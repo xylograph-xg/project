@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-27",
+  "description": "本地工具登记表；不自动导入、同步、安装或锁定版本。相对路径 source_files_sha256 的键相对 source_dir，guide 相对本登记表。",
+  "tools": [
+    {
+      "id": "literature_explorer",
+      "name": "文献发现闭环工具",
+      "summary": "输入研究主题，跨 OpenAlex / Semantic Scholar 搜索、去重、相关性排序产出候选论文池；人工标记 interesting 后自动引文扩展生成下一轮候选。",
+      "mode": "source-reference",
+      "source_dir": "../paper/fetch/crawler/literature_explorer",
+      "python_import_root": "../paper/fetch/crawler/literature_explorer",
+      "source_docs": [
+        "../paper/fetch/crawler/literature_explorer/README.md"
+      ],
+      "guide": "tools/literature_explorer/README.md",
+      "interfaces": {
+        "python": {
+          "package": null,
+          "import_style": "顶层模块导入：import config / from connectors.openalex import ...",
+          "exports": [
+            "run_discovery_cycle",
+            "search_papers",
+            "expand_from_paper",
+            "score_papers",
+            "record_feedback",
+            "get_review_queue",
+            "interesting_papers",
+            "Store.upsert_paper",
+            "Paper.dedup_key",
+            "Paper.merge"
+          ]
+        },
+        "cli": {
+          "entry": "../paper/fetch/crawler/literature_explorer/scripts",
+          "commands": [
+            "python3 scripts/search_topic.py \"<topic>\" [--limit 30] [--db path] [--no-second-wave]",
+            "python3 scripts/review_candidates.py [--limit 50] [--db path]",
+            "python3 scripts/expand_interesting.py [--limit 30] [--db path]"
+          ],
+          "behavior": "输出为人读表格，非机器协议；review_candidates 为交互式（i/r/l/s/q）。"
+        }
+      },
+      "runtime": {
+        "python": ">=3.10",
+        "platform": "任意（开发于 macOS）",
+        "dependencies": [],
+        "services": [
+          "OpenAlex 公开 API（无 key 可用，建议 OPENALEX_EMAIL polite pool）",
+          "Semantic Scholar 公开 API（无 key 时 1 rps 共享池）",
+          "可选：OpenAI 兼容 embedding 服务（LITEXP_EMBEDDING_*）"
+        ],
+        "dependency_versions_locked": false
+      },
+      "configuration": [
+        {
+          "name": "LITEXP_IMPORT_ROOT",
+          "reader": "caller example",
+          "example": "../paper/fetch/crawler/literature_explorer"
+        },
+        {
+          "name": "LITEXP_DB",
+          "reader": "tool environment at import config",
+          "default": "<source_dir>/data/literature.db"
+        },
+        {
+          "name": "OPENALEX_EMAIL",
+          "reader": "tool environment",
+          "default": ""
+        },
+        {
+          "name": "S2_API_KEY",
+          "reader": "tool environment",
+          "default": ""
+        },
+        {
+          "name": "LITEXP_EMBEDDING_BASE_URL / LITEXP_EMBEDDING_API_KEY / LITEXP_EMBEDDING_MODEL",
+          "reader": "tool environment",
+          "default": "空；三者同时设置才启用真实 embedding，否则降级词袋打分"
+        }
+      ],
+      "side_effects": [
+        "联网调用 OpenAlex / Semantic Scholar 只读 API，配置后另调 embedding 接口",
+        "写 SQLite：论文、provenance、反馈、embedding 缓存、抓取状态",
+        "单源失败降级为 stderr 警告"
+      ],
+      "source_version": null,
+      "source_files_sha256": {
+        "README.md": "75456e265a75b8c68ffc9d27069e7d9028688b598a1075f8515cb4078acea3d8",
+        "config.py": "f9745d9f3473ca265c66089c25340fcb71c211a853b899c6433f25c059e4c4e4",
+        "connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "connectors/base.py": "77ff0ecabe832ac1331696cc962fc6bd25e3b92d2a7f071eafe719b565733e81",
+        "connectors/openalex.py": "09095f789be79fa0b7949ad612688b5df64df7968f5b303404befc84f5587e6c",
+        "connectors/semantic_scholar.py": "0c9966bd23307b67a2d645df0ce660c98a402c5974cff4b03695f3ece86ef211",
+        "discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "discovery/citation_expand.py": "7323346b7a148b6e77017326e7288c2e18abf110bc79080d3d6831f72165a083",
+        "discovery/loop.py": "9d8a7d832bff62aa719c2e606dc25a6650c5c9d0c1ccb7dbdbc5cfcf63d1ded8",
+        "discovery/query_expand.py": "b1d607c68fbf1d304d35f559b31f37e5acc81a78dda4f93b98a7489ccf0973b7",
+        "discovery/search.py": "b7731f49c08d36d88f2f71d3a2b6a902e85a9c67b858c105d77c42deb2aa58d0",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/paper.py": "73fc4d02d38108e03b94f4456d7949bf3c56d42f79912e2ef8bb895f58083577",
+        "ranking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ranking/embedding.py": "e68190fc05fb73071eec35f8d715c9680ed2caf7bcbe7ad556093acddd856806",
+        "ranking/relevance.py": "197abe914e627d663afe2b740ef5e7d745beb9a61d946c1a0355882f7424bab7",
+        "screening/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "screening/feedback.py": "1206167b2492272e10c0a8c79b465a0d43cba6231510f5aca02ad3230ea89584",
+        "screening/queue.py": "ba09a60fb1c3ddc280a19b1456ba47b7dd521dbdd3193ab3a5350f919b7a26d0",
+        "scripts/expand_interesting.py": "d47505c3ce3490f5776118afe096b2b2386927f9c5c45b8ff581610d0b04c626",
+        "scripts/review_candidates.py": "7351c0df2a784d1fba16af96eeb4446f5a984ecb13b2afba4bfbaf9261a2b276",
+        "scripts/search_topic.py": "a89b1661486c99d31043779ee64d5d18186cc71b38b31bb024c9dfad192613c4",
+        "storage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storage/sqlite.py": "1fc987d2623a83204c9eb9aeab87bcdc75b5b9c5922448fcf3c26b55cf300f7f",
+        "tests/test_audit_regressions.py": "4e07af4238fa210309d4116b3bb0581750e0f6c2fa812b1093c35eedd043e4ca",
+        "tests/test_core.py": "51c650fff06bb2c9a3ac82128db0b163d52c4f9a9a474b72f8eda38955b0bb25"
+      },
+      "verified_at": null,
+      "verification": {
+        "kind": "source_review_only",
+        "scope": "20261014审核修复和工具卡逐项核对，20项临时SQLite/模拟HTTP回归通过；登记consumers为空，主fetch仅公开解析API兼容，无外网或历史库重扫。",
+        "live_generation_tested": false
+      },
+      "known_limitations": [
+        "去重为精确键匹配，不做模糊匹配；跨源无 DOI 的同一论文可能重复",
+        "embedding 未配置时词袋打分质量有限，排序仅供人工筛选参考",
+        "Store 单连接单进程，多进程并发写同一 DB 未验证",
+        "S2 无 key 时共享限速池可能频繁 429，搜索耗时可达数分钟",
+        "路径导入使用实时源码，没有版本隔离"
+      ],
+      "consumers": [],
+      "owner_project": {
+        "name": "crawler",
+        "root": "../paper/fetch/crawler",
+        "manifest_file": "tool-dependencies.json",
+        "rules_file": "AGENTS.md"
+      },
+      "sync_state": "current",
+      "current_source_files_sha256": {
+        "README.md": "75456e265a75b8c68ffc9d27069e7d9028688b598a1075f8515cb4078acea3d8",
+        "config.py": "f9745d9f3473ca265c66089c25340fcb71c211a853b899c6433f25c059e4c4e4",
+        "connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "connectors/base.py": "77ff0ecabe832ac1331696cc962fc6bd25e3b92d2a7f071eafe719b565733e81",
+        "connectors/openalex.py": "09095f789be79fa0b7949ad612688b5df64df7968f5b303404befc84f5587e6c",
+        "connectors/semantic_scholar.py": "0c9966bd23307b67a2d645df0ce660c98a402c5974cff4b03695f3ece86ef211",
+        "discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "discovery/citation_expand.py": "7323346b7a148b6e77017326e7288c2e18abf110bc79080d3d6831f72165a083",
+        "discovery/loop.py": "9d8a7d832bff62aa719c2e606dc25a6650c5c9d0c1ccb7dbdbc5cfcf63d1ded8",
+        "discovery/query_expand.py": "b1d607c68fbf1d304d35f559b31f37e5acc81a78dda4f93b98a7489ccf0973b7",
+        "discovery/search.py": "b7731f49c08d36d88f2f71d3a2b6a902e85a9c67b858c105d77c42deb2aa58d0",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/paper.py": "73fc4d02d38108e03b94f4456d7949bf3c56d42f79912e2ef8bb895f58083577",
+        "ranking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ranking/embedding.py": "e68190fc05fb73071eec35f8d715c9680ed2caf7bcbe7ad556093acddd856806",
+        "ranking/relevance.py": "197abe914e627d663afe2b740ef5e7d745beb9a61d946c1a0355882f7424bab7",
+        "screening/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "screening/feedback.py": "1206167b2492272e10c0a8c79b465a0d43cba6231510f5aca02ad3230ea89584",
+        "screening/queue.py": "ba09a60fb1c3ddc280a19b1456ba47b7dd521dbdd3193ab3a5350f919b7a26d0",
+        "scripts/expand_interesting.py": "d47505c3ce3490f5776118afe096b2b2386927f9c5c45b8ff581610d0b04c626",
+        "scripts/review_candidates.py": "7351c0df2a784d1fba16af96eeb4446f5a984ecb13b2afba4bfbaf9261a2b276",
+        "scripts/search_topic.py": "a89b1661486c99d31043779ee64d5d18186cc71b38b31bb024c9dfad192613c4",
+        "storage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storage/sqlite.py": "1fc987d2623a83204c9eb9aeab87bcdc75b5b9c5922448fcf3c26b55cf300f7f",
+        "tests/test_audit_regressions.py": "4e07af4238fa210309d4116b3bb0581750e0f6c2fa812b1093c35eedd043e4ca",
+        "tests/test_core.py": "51c650fff06bb2c9a3ac82128db0b163d52c4f9a9a474b72f8eda38955b0bb25"
+      },
+      "source_review": {
+        "at": "2026-10-13T18:24:32.400312+00:00",
+        "note": "20261014审核修复和工具卡逐项核对，20项临时SQLite/模拟HTTP回归通过；登记consumers为空，主fetch仅公开解析API兼容，无外网或历史库重扫。",
+        "kind": "source_review_only"
+      }
+    },
+    {
+      "id": "codex_desktop_chat",
+      "name": "Codex App Chat 调用工具",
+      "summary": "Codex App Chat 文本与原生附件调用；独立窗口生成并行，UI事务短锁，上传等待不持锁。",
+      "mode": "source-reference",
+      "source_dir": "../paper/codex_desktop_chat",
+      "python_import_root": "../paper",
+      "source_docs": [
+        "../paper/codex_desktop_chat/调用说明.md",
+        "../paper/codex_desktop_chat/README.md"
+      ],
+      "guide": "tools/codex_desktop_chat/README.md",
+      "interfaces": {
+        "python": {
+          "package": "codex_desktop_chat",
+          "exports": [
+            "ask_once",
+            "create_session",
+            "ChatGPTDesktop",
+            "DesktopChatError",
+            "prepare_upload_bundle"
+          ],
+          "methods": [
+            "ChatGPTDesktop.ask",
+            "ChatGPTDesktop.submit",
+            "ChatGPTDesktop.collect",
+            "ChatGPTDesktop.start_new_chat",
+            "ChatGPTDesktop.verify_settings",
+            "ChatGPTDesktop.status",
+            "ChatGPTDesktop.verify_attachment_channel"
+          ],
+          "api_namespace": "codex_desktop_chat.api",
+          "api_manifest": "../paper/codex_desktop_chat/interface.json"
+        },
+        "cli": {
+          "module": "codex_desktop_chat",
+          "entry": "../paper/codex_desktop_chat/__main__.py",
+          "commands": [
+            "python -m codex_desktop_chat status",
+            "python -m codex_desktop_chat ask --prompt-file /absolute/prompt.txt --state-dir /absolute/receipts --foreground",
+            "python -m codex_desktop_chat collect --receipt-id <id> --state-dir /absolute/receipts",
+            "python -m codex_desktop_chat submit --prompt-file /absolute/prompt.txt --file /absolute/A.png --state-dir /absolute/receipts --foreground",
+            "python -m codex_desktop_chat prepare --file /absolute/paper.pdf --file /absolute/visual.png"
+          ],
+          "behavior": "单个 JSON stdout；成功0、接口错误2。status只读；ask/submit需显式前台授权。"
+        }
+      },
+      "runtime": {
+        "python": ">=3.11",
+        "platform": "macOS visible desktop",
+        "dependencies": [],
+        "services": [
+          "已登录 Codex App Chat（com.openai.codex），辅助功能权限",
+          "Swift编译器；首次按源码哈希编译原生助手到临时缓存"
+        ],
+        "dependency_versions_locked": false,
+        "model_selection": "默认GPT-6 High；显式GPT-5.6 Sol High；发送前核对，无自动切换。"
+      },
+      "configuration": [
+        {
+          "name": "CODEX_CHAT_STATE_DIR",
+          "reader": "session construction",
+          "default": "~/Library/Application Support/codex-desktop-chat"
+        },
+        {
+          "name": "CODEX_CHAT_NATIVE_HELPER",
+          "reader": "backend construction",
+          "default": "按源码哈希编译的临时助手"
+        },
+        {
+          "name": "CODEX_CHAT_ZIP_DIR",
+          "reader": "prepare/session construction",
+          "default": "工作区 ~/process/app-upload-zips；独立安装 <python_import_root>/data/app-upload-zips"
+        }
+      ],
+      "side_effects": [
+        "显式允许时原生窗口切换、Unicode键盘输入、按语义控件位置点击文件入口并联网发送文本/附件",
+        "附件先保存私有不可变副本/指纹；原生文件面板只选择所属窗口，发送前原子核对进度/名称集合",
+        "UI事务串行、上传等待/生成并行；未知请求不重发，观察到附件额度持久阻止，显式核对原窗口后才能解除",
+        "完成窗口/输入副本保留供核对复用，总原生窗口上限20，不操作主网页制卡",
+        "本地内容指纹ZIP预存复用，后续files一律只上传单ZIP；失败不回退散文件"
+      ],
+      "source_version": "1.0.0",
+      "source_files_sha256": {
+        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
+        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
+        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
+        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
+        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
+        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
+        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
+        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
+        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
+        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
+        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
+        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
+        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
+        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
+        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
+        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
+        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
+        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
+      },
+      "verified_at": null,
+      "verification": {
+        "kind": "source_review_only",
+        "scope": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "live_generation_tested": false
+      },
+      "known_limitations": [
+        "附件本地限额10个，每个64MiB，总128MiB；非网站额度",
+        "PNG双会话实机通过，PDF等类型及多文件真实回答未验收，20路与常驻未验收",
+        "匿名正式图片只显示用户附件，以原输入指纹/上传和发送证据+原用户消息图片数量绑定，无正式conversation ID",
+        "当前真实附件额度提示保留，不自动换通道或绕过额度；显式verify_attachment_channel不保证上传成功",
+        "0.3.0默认单ZIP取代散文件上传，ZIP服务端读取未验收；额度暂停继续，不自动上传测试。",
+        "新api命名空间返回原实现对象；305项出口身份核对/1756离线回归，不代表本轮新的桌面Chat或网页科学验收。"
+      ],
+      "consumers": [
+        {
+          "project_name": "paper",
+          "project_root": "../paper/infrastructure",
+          "dependency_file": "tool-dependencies.json",
+          "integration": "python",
+          "status": "source_inspected",
+          "inspected_at": "2026-11-27",
+          "verified_at": null,
+          "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。"
+        }
+      ],
+      "owner_project": {
+        "name": "paper",
+        "root": "../paper/infrastructure",
+        "manifest_file": "tool-dependencies.json",
+        "rules_file": "AGENTS.md"
+      },
+      "sync_state": "current",
+      "current_source_files_sha256": {
+        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
+        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
+        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
+        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
+        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
+        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
+        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
+        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
+        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
+        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
+        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
+        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
+        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
+        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
+        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
+        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
+        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
+        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
+      },
+      "source_review": {
+        "at": "2026-11-27T12:18:42.151902+00:00",
+        "note": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "kind": "source_review_only"
+      }
+    },
+    {
+      "id": "codex_web_client",
+      "name": "Codex Web GPT Python 客户端",
+      "summary": "持久入队、可靠收取、按条件核对、按编号防重",
+      "mode": "source-reference",
+      "source_dir": "../paper/codex_web_client",
+      "python_import_root": "../paper",
+      "source_docs": [
+        "../paper/codex_web_client/README.md"
+      ],
+      "guide": "tools/codex_web_client/README.md",
+      "interfaces": {
+        "python": {
+          "package": "codex_web_client",
+          "exports": [
+            "Client"
+          ],
+          "api_namespace": "codex_web_client.api",
+          "api_manifest": "../paper/codex_web_client/interface.json"
+        },
+        "cli": {
+          "module": "codex_web_client",
+          "entry": "../paper/codex_web_client/__main__.py"
+        }
+      },
+      "runtime": {
+        "python": ">=3.9",
+        "platform": "macOS",
+        "dependencies": [],
+        "services": [
+          "Codex CLI",
+          "Codex Web GPT Full / Codex Native2"
+        ]
+      },
+      "configuration": [
+        {
+          "name": "state_dir",
+          "default": "~/.local/state/codex-web-client",
+          "reader": "Client constructor"
+        }
+      ],
+      "side_effects": [
+        "本机保存队列和回执",
+        "work 派发实际网页任务"
+      ],
+      "source_version": "1.3.0+proprobe.1",
+      "source_files_sha256": {
+        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
+        "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
+        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
+        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
+        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+      },
+      "verified_at": null,
+      "verification": {
+        "kind": "source_review_only",
+        "scope": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "live_generation_tested": false
+      },
+      "known_limitations": [
+        "默认工作进程串行；受保护的定向任务支持五个并行位置。需要桌面运行时及 Codex CLI，全天耐久性待验。"
+      ],
+      "consumers": [
+        {
+          "project_name": "paper",
+          "project_root": "../paper/infrastructure",
+          "dependency_file": "tool-dependencies.json",
+          "integration": "python",
+          "status": "source_inspected",
+          "inspected_at": "2026-11-27",
+          "verified_at": null,
+          "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。"
+        }
+      ],
+      "owner_project": {
+        "name": "paper",
+        "root": "../paper/infrastructure",
+        "manifest_file": "tool-dependencies.json",
+        "rules_file": "AGENTS.md"
+      },
+      "sync_state": "current",
+      "current_source_files_sha256": {
+        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
+        "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
+        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
+        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
+        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+      },
+      "source_review": {
+        "at": "2026-11-27T12:18:42.221425+00:00",
+        "note": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "kind": "source_review_only"
+      }
+    }
+  ],
+  "projects_index": "projects.json"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-27",
+  "description": "项目双向链接索引；具体导出/依赖以各项目 tool-dependencies.json 为准。无后台同步。",
+  "projects": [
+    {
+      "name": "article",
+      "root": "../paper/infrastructure/article",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    },
+    {
+      "name": "crawler",
+      "root": "../paper/fetch/crawler",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    },
+    {
+      "name": "read",
+      "root": "../paper/workbench/read",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    },
+    {
+      "name": "paper",
+      "root": "../paper/infrastructure",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    }
+  ]
+}

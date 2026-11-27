@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "project_name": "paper",
+  "project_root": "../../paper/infrastructure",
+  "registry_path": "../../tools/registry.json",
+  "projects_index_path": "../../tools/projects.json",
+  "rules_path": "../../tools/docs/跨项目接入与联动.md",
+  "exports": [
+    {
+      "id": "codex_desktop_chat",
+      "source_dir": "../../paper/codex_desktop_chat",
+      "guide_path": "../../tools/tools/codex_desktop_chat/README.md"
+    },
+    {
+      "id": "codex_web_client",
+      "source_dir": "../../paper/codex_web_client",
+      "guide_path": "../../tools/tools/codex_web_client/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "id": "codex_desktop_chat",
+      "integration": "python",
+      "source_dir": "../../paper/codex_desktop_chat",
+      "used_interfaces": [
+        "ask_once(files=...)",
+        "ChatGPTDesktop.submit(files=..., upload_timeout=180)",
+        "ChatGPTDesktop.collect",
+        "ChatGPTDesktop.verify_attachment_channel",
+        "prepare_upload_bundle(files, bundle_dir=...)",
+        "codex_desktop_chat.api.bundles__prepare_upload_bundle",
+        "codex_desktop_chat.api.bundles__verify_bundle",
+        "bundles__verify_bundle(path): read-only manifest/content hash check for unused nonce candidate restored ZIP"
+      ],
+      "used_by": [
+        "../codex_desktop_chat/examples/ask_codex_chat.py",
+        "../infrastructure/browser/web_upload_bundle.py",
+        "../review/card_review_queue.py",
+        "../infrastructure/browser/collective_page_restart.py",
+        "../oled_formulas/formula_pilot.py",
+        "../oled_formulas/formula_only.py"
+      ],
+      "environment": {
+        "PYTHONPATH": "../../paper"
+      },
+      "status": "source_inspected",
+      "verified_at": null,
+      "verified_source_files_sha256": {},
+      "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+      "current_source_files_sha256": {
+        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
+        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
+        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
+        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
+        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
+        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
+        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
+        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
+        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
+        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
+        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
+        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
+        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
+        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
+        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
+        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
+        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
+        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
+      },
+      "sync_state": "current",
+      "inspected_at": "2026-11-27",
+      "observed_source_files_sha256": {
+        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
+        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
+        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
+        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
+        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
+        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
+        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
+        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
+        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
+        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
+        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
+        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
+        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
+        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
+        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
+        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
+        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
+        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
+      }
+    },
+    {
+      "id": "codex_web_client",
+      "integration": "python",
+      "source_dir": "../../paper/codex_web_client",
+      "used_interfaces": [
+        "Client.submit",
+        "Client.run_once",
+        "Client.get"
+      ],
+      "used_by": [
+        "../oled_formulas/app_queue.py"
+      ],
+      "environment": "已登录 Codex Web GPT Full、临时聊天、Codex Native2、Codex CLI",
+      "status": "source_inspected",
+      "inspected_at": "2026-11-27",
+      "observed_source_files_sha256": {
+        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
+        "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
+        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
+        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
+        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+      },
+      "verified_at": null,
+      "verified_source_files_sha256": {},
+      "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+      "current_source_files_sha256": {
+        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
+        "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
+        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
+        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
+        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+      },
+      "sync_state": "current"
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "fetchpdf",
+      "repository": "https://github.com/The-Metascience-Observatory/fetchpdf",
+      "commit": "c4b152b8edfa88ef2af7b5f666fa715179bf334b",
+      "source_root": "vendor/fetchpdf",
+      "runtime": ".venv-fetchpdf/bin/python",
+      "lock_file": "config/pdf-retrieval-requirements.lock",
+      "used_by": [
+        "pipeline/fetchpdf_bridge.py",
+        "pipeline/services.py"
+      ],
+      "notes": "公开 HTTP 多来源获取的最小依赖配置；不启用机构 Cookie 或浏览器；固定版本独立环境。"
+    },
+    {
+      "id": "sympy-science-verifier",
+      "repository": "https://github.com/sympy/sympy",
+      "versions": {
+        "sympy": "1.14.0",
+        "antlr4-python3-runtime": "4.11.1",
+        "mpmath": "1.3.0"
+      },
+      "requirements": "requirements-science.txt",
+      "runtime_path": ".deps/scientific-verifier",
+      "used_by": [
+        "pipeline/science_verifier.py",
+        "pipeline/reading_bridge.py",
+        "pipeline/evaluate_science.py"
+      ],
+      "status": "offline_actual_cards_replayed_scientific_generation_not_accepted",
+      "notes": "实际依赖接入离线标量代数和显式量纲检查；无权重、无外部模型调用。未接入CDM/ALCE评审模型或整个Docling解析器。"
+    },
+    {
+      "id": "pdfplumber-geometry-evidence",
+      "repository": "https://github.com/jsvine/pdfplumber",
+      "versions": {
+        "pdfplumber": "0.11.9",
+        "pdfminer.six": "20251230"
+      },
+      "requirements": "requirements-pdf-geometry.txt",
+      "runtime": "Codex bundled Python 3.12; override PAPER_PDF_GEOMETRY_PYTHON",
+      "used_by": [
+        "read/app/pdf_geometry.py",
+        "read/app/parser.py",
+        "read/app/analyzer.py",
+        "pipeline/evaluate_geometry.py"
+      ],
+      "status": "retained_offline_source_evidence_benefit_scientific_generation_unverified",
+      "notes": "同区域字符与几何，补回遗漏关系，不增加模型调用；A/B七条公式6→7含原文关系符，所有正式材料哈希不变。"
+    },
+    {
+      "id": "mlx-vlm-local-benchmark",
+      "repository": "https://github.com/Blaizzy/mlx-vlm",
+      "version": "0.6.8",
+      "runtime": ".venv-mlx-benchmark/bin/python",
+      "used_by": [
+        "pipeline/mlx_ollama_server.py"
+      ],
+      "status": "installed_model_running_scientific_review_pending",
+      "notes": "既有reader/原队列通过仅loopback的Ollama兼容协议接入MLX；真实后端、量化、原生模板和思考设置独立留存。仅用户授权两篇新模型测试，主暂停保持，时段逐请求及监督守卫，正式结果逐篇独立网页评审。",
+      "runtime_versions": {
+        "mlx": "0.32.3",
+        "mlx-vlm": "0.6.8",
+        "transformers": "5.18.0",
+        "mlx-lm": "0.32.0"
+      },
+      "lock_path": "../../paper/infrastructure/data/model_comparisons/20261006_same_prompt/qwen38_8bit_low/requirements.lock.txt"
+    },
+    {
+      "id": "web_gpt",
+      "status": "source_unavailable",
+      "used_by": [
+        "../infrastructure/browser/web_card_transport.py",
+        "../infrastructure/maintenance/web_tab_watch.py",
+        "../infrastructure/browser/web_card_pool.py",
+        "../infrastructure/browser/web_page_observer.py",
+        "../infrastructure/browser/shared_window_owner.py",
+        "article/src/web_gpt_adapter.py"
+      ],
+      "notes": "旧网页制卡、观察和评审入口仍导入 web_gpt。其本机提供项目已删除，当前 test 和 web 环境均无法导入。OLED 公式 App 队列使用 codex_web_client。"
+    }
+  ],
+  "module_dependencies": [
+    {
+      "project_name": "crawler",
+      "source_files": [
+        "api.py",
+        "literature_explorer/connectors/openalex.py",
+        "literature_explorer/connectors/semantic_scholar.py",
+        "literature_explorer/models/paper.py",
+        "literature_explorer/config.py",
+        "literature_explorer/connectors/base.py"
+      ],
+      "used_by": [
+        "../fetch/discovery_bridge.py"
+      ],
+      "notes": "当前fetch.discovery_bridge通过crawler.api.load_metadata_parsers复用登记工具的解析器，隔离其顶层模块；来源HTTP与游标仍由fetch控制。"
+    },
+    {
+      "project_name": "read",
+      "source_files": [
+        "api.py",
+        "interface.json",
+        "app/analyzer.py",
+        "app/parser.py",
+        "app/exporter.py",
+        "scripts/ollama_env.sh",
+        "app/prompts/figure.md",
+        "app/prompts/equation.md",
+        "app/evidence_identity.py",
+        "app/generation_state.py",
+        "app/prompts/system.md",
+        "app/ollama_transport.py",
+        "app/prompts/domain_oled.md",
+        "app/context_budget.py",
+        "app/evidence_quotes.py",
+        "app/atomic_io.py",
+        "app/prompt_input.py",
+        "app/evidence_preparation.py",
+        "app/evidence_literal.py",
+        "app/prompts/classify.md",
+        "app/prompts/introduction.md",
+        "app/prompts/conclusion.md",
+        "app/prompts/key_findings.md",
+        "app/prompts/paper_info.md",
+        "app/pdf_geometry.py"
+      ],
+      "used_by": [
+        "../workbench/reading/reading_bridge.py",
+        "../workbench/commands/启动文献工作台.command",
+        "../workbench/reading/evidence_repair.py",
+        "../workbench/reading/prompt_overlays.py",
+        "../workbench/reading/quantity_supplement.py",
+        "../workbench/reading/reading_contract.py",
+        "../workbench/reading/reading_recovery.py",
+        "../infrastructure/core/model_job.py",
+        "../workbench/reading/science_verifier.py",
+        "../cards/web_card_evidence.py"
+      ],
+      "notes": "当前cards/reading/review通过read.api调用原文解析、图式/引文证据与原子保存；旧模型运输仍经core禁用/取消守卫。旧Streamlit及旧独立实验已删除；主配置local_models_enabled=false与持久暂停保留。"
+    },
+    {
+      "project_name": "article",
+      "source_files": [
+        "api.py",
+        "interface.json",
+        "src/web_gpt_adapter.py"
+      ],
+      "used_by": [
+        "../review/web_feedback.py"
+      ],
+      "notes": "仅保留原登记web_gpt适配接口，旧探索器/独立制卡已删除；当前默认仍GPT，显式provider能力不构成恢复其他通道的授权。"
+    },
+    {
+      "project_name": "paper",
+      "source_files": [
+        "../literature/api.py",
+        "../literature/interface.json",
+        "../literature/store.py",
+        "../literature/service.py",
+        "../literature/vocabulary.py",
+        "../literature/classifier.py",
+        "../literature/inputs.py",
+        "../literature/taxonomy.json",
+        "../literature/benchmark.py",
+        "../literature/focus.py",
+        "../literature/background.py",
+        "../literature/background_level2.py"
+      ],
+      "used_by": [
+        "../workbench/web.py",
+        "../workbench/desktop_widget/snapshot.py",
+        "../workbench/desktop_widget/TaskPanel.swift"
+      ],
+      "notes": "literature.api为workbench提供自动一二级标签；core.api只读身份和材料，read.api仅显式本地文本补解析。新增人工标签禁用，历史决定保护；10篇参考标准只用于评测，不进入规则或生产。 2026-10-22仅一级获授权全库后台，用户随后要求增加至8进程并行/60秒增量，独立一级头、原二级/历史决定保护；状态读取不启动，独立启停不触及四队、CDP或模型。 2026-10-23全库二级自动候选另获授权，独立二级头/覆盖记录、8进程、7000字符、核对原文或本地PDF补解析，独立暂停，科学规则1.4.33不变。"
+    },
+    {
+      "project_name": "paper",
+      "source_files": [
+        "core/literature_catalog.py"
+      ],
+      "used_by": [
+        "../literature/service.py"
+      ],
+      "notes": "通过core.api.literature_catalog__metadata_rows只读主Catalog，必要元信息、版本绑定原评分，不迁移主库或执行工作流。"
+    },
+    {
+      "project_name": "paper",
+      "source_files": [
+        "../oled_formulas/api.py",
+        "../oled_formulas/__main__.py",
+        "../oled_formulas/interface.json"
+      ],
+      "used_by": [
+        "../cards/web_card_service.py",
+        "browser/formula_only.py",
+        "../workbench/desktop_widget/TaskPanel.swift"
+      ],
+      "notes": "公式按篇归档通过原浏览器所有者运行，控制由工作台启动和暂停。"
+    }
+  ]
+}

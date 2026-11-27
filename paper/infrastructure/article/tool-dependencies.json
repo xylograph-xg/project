@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project_name": "article",
+  "project_root": "../../../paper/infrastructure/article",
+  "registry_path": "../../../tools/registry.json",
+  "projects_index_path": "../../../tools/projects.json",
+  "rules_path": "../../../tools/docs/跨项目接入与联动.md",
+  "check_command": "python3 ../../../tools/scripts/check_links.py",
+  "exports": [],
+  "tools": [],
+  "module_dependencies": []
+}
