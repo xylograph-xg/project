@@ -8,12 +8,12 @@
       "name": "文献发现闭环工具",
       "summary": "输入研究主题，跨 OpenAlex / Semantic Scholar 搜索、去重、相关性排序产出候选论文池；人工标记 interesting 后自动引文扩展生成下一轮候选。",
       "mode": "source-reference",
-      "source_dir": "../paper/fetch/crawler/literature_explorer",
-      "python_import_root": "../paper/fetch/crawler/literature_explorer",
+      "source_dir": "literature_explorer/literature_explorer",
+      "python_import_root": "literature_explorer/literature_explorer",
       "source_docs": [
-        "../paper/fetch/crawler/literature_explorer/README.md"
+        "literature_explorer/literature_explorer/README.md"
       ],
-      "guide": "tools/literature_explorer/README.md",
+      "guide": "literature_explorer/README.md",
       "interfaces": {
         "python": {
           "package": null,
@@ -32,7 +32,7 @@
           ]
         },
         "cli": {
-          "entry": "../paper/fetch/crawler/literature_explorer/scripts",
+          "entry": "literature_explorer/literature_explorer/scripts",
           "commands": [
             "python3 scripts/search_topic.py \"<topic>\" [--limit 30] [--db path] [--no-second-wave]",
             "python3 scripts/review_candidates.py [--limit 50] [--db path]",
@@ -56,12 +56,12 @@
         {
           "name": "LITEXP_IMPORT_ROOT",
           "reader": "caller example",
-          "example": "../paper/fetch/crawler/literature_explorer"
+          "example": "literature_explorer/literature_explorer"
         },
         {
           "name": "LITEXP_DB",
           "reader": "tool environment at import config",
-          "default": "<source_dir>/data/literature.db"
+          "default": "../paper/fetch/crawler/literature_explorer/data/literature.db"
         },
         {
           "name": "OPENALEX_EMAIL",
@@ -87,7 +87,8 @@
       "source_version": null,
       "source_files_sha256": {
         "README.md": "75456e265a75b8c68ffc9d27069e7d9028688b598a1075f8515cb4078acea3d8",
-        "config.py": "f9745d9f3473ca265c66089c25340fcb71c211a853b899c6433f25c059e4c4e4",
+        "__init__.py": "d0e3d587df1576c316566f07427274cb0a21e3b3ee543373aa21b2230978d0e5",
+        "config.py": "03d006851999f509b127de5c410c6cf60a0cc90509863a731cc32b4d48a2c928",
         "connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "connectors/base.py": "77ff0ecabe832ac1331696cc962fc6bd25e3b92d2a7f071eafe719b565733e81",
         "connectors/openalex.py": "09095f789be79fa0b7949ad612688b5df64df7968f5b303404befc84f5587e6c",
@@ -99,6 +100,7 @@
         "discovery/search.py": "b7731f49c08d36d88f2f71d3a2b6a902e85a9c67b858c105d77c42deb2aa58d0",
         "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "models/paper.py": "73fc4d02d38108e03b94f4456d7949bf3c56d42f79912e2ef8bb895f58083577",
+        "pyproject.toml": "bd6377ab0c74dfaa73667d70789f64204750b5140f3470075033a3fd7df2f940",
         "ranking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "ranking/embedding.py": "e68190fc05fb73071eec35f8d715c9680ed2caf7bcbe7ad556093acddd856806",
         "ranking/relevance.py": "197abe914e627d663afe2b740ef5e7d745beb9a61d946c1a0355882f7424bab7",
@@ -116,7 +118,7 @@
       "verified_at": null,
       "verification": {
         "kind": "source_review_only",
-        "scope": "20261014审核修复和工具卡逐项核对，20项临时SQLite/模拟HTTP回归通过；登记consumers为空，主fetch仅公开解析API兼容，无外网或历史库重扫。",
+        "scope": "核对独立包入口及 crawler 解析接口、沿用旧库路径",
         "live_generation_tested": false
       },
       "known_limitations": [
@@ -136,7 +138,8 @@
       "sync_state": "current",
       "current_source_files_sha256": {
         "README.md": "75456e265a75b8c68ffc9d27069e7d9028688b598a1075f8515cb4078acea3d8",
-        "config.py": "f9745d9f3473ca265c66089c25340fcb71c211a853b899c6433f25c059e4c4e4",
+        "__init__.py": "d0e3d587df1576c316566f07427274cb0a21e3b3ee543373aa21b2230978d0e5",
+        "config.py": "03d006851999f509b127de5c410c6cf60a0cc90509863a731cc32b4d48a2c928",
         "connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "connectors/base.py": "77ff0ecabe832ac1331696cc962fc6bd25e3b92d2a7f071eafe719b565733e81",
         "connectors/openalex.py": "09095f789be79fa0b7949ad612688b5df64df7968f5b303404befc84f5587e6c",
@@ -148,6 +151,7 @@
         "discovery/search.py": "b7731f49c08d36d88f2f71d3a2b6a902e85a9c67b858c105d77c42deb2aa58d0",
         "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "models/paper.py": "73fc4d02d38108e03b94f4456d7949bf3c56d42f79912e2ef8bb895f58083577",
+        "pyproject.toml": "bd6377ab0c74dfaa73667d70789f64204750b5140f3470075033a3fd7df2f940",
         "ranking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "ranking/embedding.py": "e68190fc05fb73071eec35f8d715c9680ed2caf7bcbe7ad556093acddd856806",
         "ranking/relevance.py": "197abe914e627d663afe2b740ef5e7d745beb9a61d946c1a0355882f7424bab7",
@@ -163,8 +167,8 @@
         "tests/test_core.py": "51c650fff06bb2c9a3ac82128db0b163d52c4f9a9a474b72f8eda38955b0bb25"
       },
       "source_review": {
-        "at": "2026-10-13T18:24:32.400312+00:00",
-        "note": "20261014审核修复和工具卡逐项核对，20项临时SQLite/模拟HTTP回归通过；登记consumers为空，主fetch仅公开解析API兼容，无外网或历史库重扫。",
+        "at": "2026-11-27T12:52:01.533175+00:00",
+        "note": "核对独立包入口及 crawler 解析接口、沿用旧库路径",
         "kind": "source_review_only"
       }
     },
@@ -173,13 +177,13 @@
       "name": "Codex App Chat 调用工具",
       "summary": "Codex App Chat 文本与原生附件调用；独立窗口生成并行，UI事务短锁，上传等待不持锁。",
       "mode": "source-reference",
-      "source_dir": "../paper/codex_desktop_chat",
-      "python_import_root": "../paper",
+      "source_dir": "codex_desktop_chat/codex_desktop_chat",
+      "python_import_root": "codex_desktop_chat",
       "source_docs": [
-        "../paper/codex_desktop_chat/调用说明.md",
-        "../paper/codex_desktop_chat/README.md"
+        "codex_desktop_chat/codex_desktop_chat/调用说明.md",
+        "codex_desktop_chat/codex_desktop_chat/README.md"
       ],
-      "guide": "tools/codex_desktop_chat/README.md",
+      "guide": "codex_desktop_chat/README.md",
       "interfaces": {
         "python": {
           "package": "codex_desktop_chat",
@@ -200,11 +204,11 @@
             "ChatGPTDesktop.verify_attachment_channel"
           ],
           "api_namespace": "codex_desktop_chat.api",
-          "api_manifest": "../paper/codex_desktop_chat/interface.json"
+          "api_manifest": "codex_desktop_chat/codex_desktop_chat/interface.json"
         },
         "cli": {
           "module": "codex_desktop_chat",
-          "entry": "../paper/codex_desktop_chat/__main__.py",
+          "entry": "codex_desktop_chat/codex_desktop_chat/__main__.py",
           "commands": [
             "python -m codex_desktop_chat status",
             "python -m codex_desktop_chat ask --prompt-file /absolute/prompt.txt --state-dir /absolute/receipts --foreground",
@@ -240,7 +244,7 @@
         {
           "name": "CODEX_CHAT_ZIP_DIR",
           "reader": "prepare/session construction",
-          "default": "工作区 ~/process/app-upload-zips；独立安装 <python_import_root>/data/app-upload-zips"
+          "default": "~/process/app-upload-zips"
         }
       ],
       "side_effects": [
@@ -252,18 +256,18 @@
       ],
       "source_version": "1.0.0",
       "source_files_sha256": {
-        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "README.md": "0c45353b68689df07f6e272bf62ee9be4780f783d5f8a78c766de62287df9289",
         "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
         "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
         "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
         "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
         "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
-        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "bundles.py": "02c93b08c1a9859b28c61fdb02f2908a746abce815505f1199f17f7fab0d9021",
         "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
         "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
         "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
         "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
-        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "interface.json": "4e2543a903032cca138612118257731c99245b35acb3ea1f4c9a887867a837b9",
         "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
         "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
         "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
@@ -277,7 +281,7 @@
       "verified_at": null,
       "verification": {
         "kind": "source_review_only",
-        "scope": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "scope": "原审计回执留在 paper 旧目录，不进入工具源码或构建包。",
         "live_generation_tested": false
       },
       "known_limitations": [
@@ -297,7 +301,7 @@
           "status": "source_inspected",
           "inspected_at": "2026-11-27",
           "verified_at": null,
-          "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。"
+          "verification": "核对独立源码路径与原审计材料位置"
         }
       ],
       "owner_project": {
@@ -308,18 +312,18 @@
       },
       "sync_state": "current",
       "current_source_files_sha256": {
-        "README.md": "70deaa93db0f593f65cc812b167b4d135dbcd2dbe96acf3b19f1db23c5acde6e",
+        "README.md": "0c45353b68689df07f6e272bf62ee9be4780f783d5f8a78c766de62287df9289",
         "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
         "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
         "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
         "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
         "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
-        "bundles.py": "c6d2e1a6fb03520f13ec1525c6a295824195bd7a637a1e14f56df06ce59f9d31",
+        "bundles.py": "02c93b08c1a9859b28c61fdb02f2908a746abce815505f1199f17f7fab0d9021",
         "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
         "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
         "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
         "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
-        "interface.json": "71c54ea2c26d55c40ddbe17b38e91e29bc16cf80465dbaf49b4502c40f002639",
+        "interface.json": "4e2543a903032cca138612118257731c99245b35acb3ea1f4c9a887867a837b9",
         "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
         "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
         "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
@@ -331,8 +335,8 @@
         "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
       },
       "source_review": {
-        "at": "2026-11-27T12:18:42.151902+00:00",
-        "note": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "at": "2026-11-27T12:54:38.403985+00:00",
+        "note": "原审计回执留在 paper 旧目录，不进入工具源码或构建包。",
         "kind": "source_review_only"
       }
     },
@@ -341,12 +345,12 @@
       "name": "Codex Web GPT Python 客户端",
       "summary": "持久入队、可靠收取、按条件核对、按编号防重",
       "mode": "source-reference",
-      "source_dir": "../paper/codex_web_client",
-      "python_import_root": "../paper",
+      "source_dir": "codex_web_client/codex_web_client",
+      "python_import_root": "codex_web_client",
       "source_docs": [
-        "../paper/codex_web_client/README.md"
+        "codex_web_client/codex_web_client/README.md"
       ],
-      "guide": "tools/codex_web_client/README.md",
+      "guide": "codex_web_client/README.md",
       "interfaces": {
         "python": {
           "package": "codex_web_client",
@@ -354,11 +358,11 @@
             "Client"
           ],
           "api_namespace": "codex_web_client.api",
-          "api_manifest": "../paper/codex_web_client/interface.json"
+          "api_manifest": "codex_web_client/codex_web_client/interface.json"
         },
         "cli": {
           "module": "codex_web_client",
-          "entry": "../paper/codex_web_client/__main__.py"
+          "entry": "codex_web_client/codex_web_client/__main__.py"
         }
       },
       "runtime": {
@@ -383,7 +387,7 @@
       ],
       "source_version": "1.3.0+proprobe.1",
       "source_files_sha256": {
-        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "README.md": "2042d16c8df91987ea7f9d326515f0a0e27ff83139543393709ba28e5295acae",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
         "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
@@ -396,7 +400,7 @@
       "verified_at": null,
       "verification": {
         "kind": "source_review_only",
-        "scope": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "scope": "核对迁移前后源码、相对路径、CLI 与 paper 依赖入口",
         "live_generation_tested": false
       },
       "known_limitations": [
@@ -411,7 +415,7 @@
           "status": "source_inspected",
           "inspected_at": "2026-11-27",
           "verified_at": null,
-          "verification": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。"
+          "verification": "核对 paper 工作区导入及消费者清单的相对路径"
         }
       ],
       "owner_project": {
@@ -422,7 +426,7 @@
       },
       "sync_state": "current",
       "current_source_files_sha256": {
-        "README.md": "e9f17aec333059288c5329ed4859f9adc39095b1fcc789aea03150c544b38df2",
+        "README.md": "2042d16c8df91987ea7f9d326515f0a0e27ff83139543393709ba28e5295acae",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
         "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
@@ -433,9 +437,147 @@
         "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
       },
       "source_review": {
-        "at": "2026-11-27T12:18:42.221425+00:00",
-        "note": "核对本轮相对路径文档及既有调用签名。桌面工具 50 项、Web 客户端 19 项离线回归通过。",
+        "at": "2026-11-27T12:50:22.393456+00:00",
+        "note": "核对迁移前后源码、相对路径、CLI 与 paper 依赖入口",
         "kind": "source_review_only"
+      }
+    },
+    {
+      "id": "oled_formulas",
+      "name": "OLED 公式整理",
+      "summary": "按论文页提取行间公式并保存来源。",
+      "mode": "python",
+      "source_dir": "oled-formulas/oled_formulas",
+      "python_import_root": "oled-formulas",
+      "source_docs": [
+        "oled-formulas/oled_formulas/README.md"
+      ],
+      "guide": "oled-formulas/README.md",
+      "interfaces": [
+        {
+          "type": "python",
+          "entry": "oled_formulas.api",
+          "api_manifest": "oled-formulas/oled_formulas/interface.json"
+        }
+      ],
+      "source_version": "1.0.0+review.2",
+      "source_files_sha256": {
+        "README.md": "dff1c73fb19a7ab3b021890ae26a38a754446bb7f81b636be7551ede01247d05",
+        "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
+        "__main__.py": "f22cca0108b4a4d51501c889486467f8ad7529f9a8eb67fe56348fe464d8f19b",
+        "api.py": "375389485c88b5ec6e522972de9fec6c74d48df1e84f75c43e9cb3a703b491b5",
+        "app_queue.py": "b06861cb4694f343c1f678e803464c8e69aa80709fbf68ed842bc032e64eca5e",
+        "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
+        "formula_only.py": "c35f9def9db9e49bb68b74a562371e2c02723cf7bb5d7943941b4ca67a2cecda",
+        "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
+        "formula_queue.py": "f13fceaf584cac5afa83ab9801c11e01d568eac8a5b2dde01a63fbadd415332d",
+        "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
+        "interface.json": "8e163b56ea16b99bbf4109897c43029755989e3ea735c2b194bd0c41e7c67a96",
+        "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
+        "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
+        "pyproject.toml": "12a9c02a70967b3a535cd53c6ebec4e9820aee3c314bc9fa5ba4077a27ff96c7",
+        "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_app_queue.py": "5c5611fbf47f190fe070c36959ade34cce964ff38f7f3a4bae321aa60d8f2b9c",
+        "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
+        "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
+        "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
+        "tests/test_project_entry.py": "fa2184eeb9da55255a69bf995992530625da14023797f6de965579a443dc71e8",
+        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
+      },
+      "verified_at": null,
+      "verification": {
+        "kind": "source_review_only",
+        "scope": "App 是唯一派发路线；移除旧网页依赖并归档处理方法，仅静态核对",
+        "live_generation_tested": false
+      },
+      "consumers": [
+        {
+          "project_name": "paper",
+          "project_root": "../paper/infrastructure",
+          "dependency_file": "tool-dependencies.json",
+          "integration": "python",
+          "status": "source_inspected",
+          "inspected_at": "2026-11-27",
+          "verified_at": null,
+          "verification": "已核对 App 唯一入口、相对路径和旧回执防重条件，未运行测试"
+        }
+      ],
+      "sync_state": "current",
+      "current_source_files_sha256": {
+        "README.md": "dff1c73fb19a7ab3b021890ae26a38a754446bb7f81b636be7551ede01247d05",
+        "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
+        "__main__.py": "f22cca0108b4a4d51501c889486467f8ad7529f9a8eb67fe56348fe464d8f19b",
+        "api.py": "375389485c88b5ec6e522972de9fec6c74d48df1e84f75c43e9cb3a703b491b5",
+        "app_queue.py": "b06861cb4694f343c1f678e803464c8e69aa80709fbf68ed842bc032e64eca5e",
+        "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
+        "formula_only.py": "c35f9def9db9e49bb68b74a562371e2c02723cf7bb5d7943941b4ca67a2cecda",
+        "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
+        "formula_queue.py": "f13fceaf584cac5afa83ab9801c11e01d568eac8a5b2dde01a63fbadd415332d",
+        "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
+        "interface.json": "8e163b56ea16b99bbf4109897c43029755989e3ea735c2b194bd0c41e7c67a96",
+        "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
+        "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
+        "pyproject.toml": "12a9c02a70967b3a535cd53c6ebec4e9820aee3c314bc9fa5ba4077a27ff96c7",
+        "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_app_queue.py": "5c5611fbf47f190fe070c36959ade34cce964ff38f7f3a4bae321aa60d8f2b9c",
+        "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
+        "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
+        "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
+        "tests/test_project_entry.py": "fa2184eeb9da55255a69bf995992530625da14023797f6de965579a443dc71e8",
+        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
+      },
+      "owner_project": {
+        "name": "paper",
+        "root": "../paper/infrastructure",
+        "manifest_file": "tool-dependencies.json",
+        "rules_file": "AGENTS.md"
+      },
+      "source_review": {
+        "at": "2026-11-27T13:07:01.883479+00:00",
+        "note": "App 是唯一派发路线；移除旧网页依赖并归档处理方法，仅静态核对",
+        "kind": "source_review_only"
+      }
+    },
+    {
+      "id": "voigt_profile",
+      "name": "Voigt 线形",
+      "summary": "计算无量纲 Voigt 线形。",
+      "source_dir": "voigt_profile/src",
+      "guide": "voigt_profile/README.md",
+      "source_docs": [
+        "voigt_profile/README.md"
+      ],
+      "interfaces": {
+        "typescript": [
+          "voigtReal(x: number, y: number): number"
+        ]
+      },
+      "source_files_sha256": {
+        "voigt.ts": "3b3cf7967918298b902f7b0feb1aa23f3fea936f20a086c43a35bdc141cb75dd"
+      },
+      "consumers": [
+        {
+          "project_name": "plot",
+          "project_root": "../plot",
+          "dependency_file": "tool-dependencies.json",
+          "integration": "TypeScript 模块导入",
+          "status": "source_inspected",
+          "inspected_at": "2026-11-27",
+          "verified_at": null,
+          "verification": null
+        }
+      ],
+      "sync_state": "current",
+      "current_source_files_sha256": {
+        "voigt.ts": "3b3cf7967918298b902f7b0feb1aa23f3fea936f20a086c43a35bdc141cb75dd"
+      },
+      "owner_project": {
+        "name": "plot",
+        "root": "../plot",
+        "manifest_file": "tool-dependencies.json",
+        "rules_file": "AGENTS.md"
       }
     }
   ],
