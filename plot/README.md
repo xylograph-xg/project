@@ -1,6 +1,6 @@
 # 个人作图工具箱
 
-双击 [个人作图工具箱 · 磷光光谱更新版](release/磷光光谱更新版-2026-11-22/个人作图工具箱.app) 启动。打包适用于 Apple 芯片的 Mac，界面和绘图资源随应用安装。
+双击 [个人作图工具箱 · 统一面板版](release/个人作图工具箱-darwin-arm64/个人作图工具箱.app) 启动。打包适用于 Apple 芯片的 Mac，界面和绘图资源随应用安装。
 
 1. 在左侧点「连接文件夹」。应用会记住所选目录，递归扫描子目录，并以可展开的文件树显示 XLSX、XLS、XLSM、XLSB、ODS、FODS、CSV、TSV、TAB、TXT 和表格型 JSON。JSON 支持记录数组和二维数组。
 2. 点文件名打开该文件的单图和数据表，多工作表文件可在文件区切换。遇到带 `XAxis`、`YAxis` 等采集参数的仪器导出，应用会跳过表首参数区，并用轴名称作为列名。要更新磁盘数据，可点「重新读取」。
@@ -19,7 +19,7 @@
 
 ## 构建桌面应用
 
-使用 Node.js 24。构建时将工具箱检出到与本项目相邻的 tools 目录，光谱分峰依赖其中的 [Voigt 线形工具](../tools/voigt_profile/README.md)。
+使用 Node.js 24。构建时将工具箱检出到与本项目相邻的 tools 目录，图表和自由画布调用[统一可视化面板](../tools/visual_panel/README.md)。光谱拟合使用[项目内的 Voigt 实现](app/src/lib/voigt.ts)。
 
 ```sh
 cd app
@@ -31,4 +31,4 @@ npm run desktop
 
 在 `app/` 执行 `npm test` 检查数值计算、导入和撤销行为。执行 `npm run bench` 会生成固定的三份 10 列 CSV 到 `app/examples/bench/`，并测量导入、热力图配置生成、拟合、编辑撤销和 SVG 导出步骤。可在桌面端连接该目录测试 1 万、1.5 万和 10 万行样本。
 
-应用源自 MIT 版本的 SciPlot，保留了[原始许可](app/LICENSE)。[开源调研](docs/upstream.md)和[后续施工方案](docs/roadmap.md)记录了项目背景。第三方参考源码在 `references/`。
+应用源自 MIT 版本的 SciPlot，保留了[原始许可](app/LICENSE)。[开源调研](docs/upstream.md)和[后续施工方案](docs/roadmap.md)记录了项目背景。第三方参考源码和前端构建结果保存在项目外，`references/` 和 `app/dist/` 链接到登记的实际目录，见[反向索引](../../process/plot/reverse-index.json)。

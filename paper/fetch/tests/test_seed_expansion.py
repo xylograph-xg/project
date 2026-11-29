@@ -5,13 +5,14 @@ import time
 import unittest
 from core.api import paths__WorkspacePath as Path
 from core.catalog import Catalog
-from cards.web_card_queue import install
 from fetch.seed_expansion import expand_when_idle
 
 class SeedExpansion(unittest.TestCase):
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
-  self.catalog=Catalog(self.root/'catalog.sqlite3');install(self.catalog)
+  self.catalog=Catalog(self.root/'catalog.sqlite3')
+  with self.catalog.connect() as db:
+   db.execute("CREATE TABLE web_card_jobs(paper_id TEXT, source_sha256 TEXT,title TEXT,selection TEXT,state TEXT,provider TEXT,updated TEXT)")
   self.config={'catalog_path':str(self.catalog.path),'fetch_pipeline':{'auto_seed_expansion':True},'discovery_channels':['seed_related']}
  def paper(self,score,metadata=None):
   pid=self.catalog.upsert({'title':'Organic triplet exciton emitter '+str(score),'doi':'10.1000/'+str(score),**(metadata or {})})

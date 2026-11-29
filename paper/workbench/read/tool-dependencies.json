@@ -5,7 +5,13 @@
   "registry_path": "../../../tools/registry.json",
   "projects_index_path": "../../../tools/projects.json",
   "rules_path": "../../../tools/tool_registry/README.md",
-  "exports": [],
+  "exports": [
+    {
+      "id": "read",
+      "source_dir": "../../../tools/read/read",
+      "guide_path": "../../../tools/read/README.md"
+    }
+  ],
   "tools": [],
   "module_dependencies": []
 }

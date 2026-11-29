@@ -1,11 +1,16 @@
-"""Load nested component import roots. No business imports or service actions."""
+"""Resolve component imports against this checkout before installed checkout paths."""
 import json
+import os
 from pathlib import Path
 import sys
-root=next(p for p in Path(__file__).resolve().parents if (p/'workspace.json').is_file())
-sys.pycache_prefix=str(root/'infrastructure/cache/python')
-if (root/'workspace.json').is_file():
-    workspace=json.loads((root/'workspace.json').read_text())
-    for entry in workspace.get('projects',{}).values():
-        parent=str((root/entry.get('path','')).parent)
-        if parent not in sys.path:sys.path.append(parent)
+
+root = Path(__file__).resolve().parents[2]
+workspace = json.loads((root / "workspace.json").read_text())
+parents = [str(root)]
+for component in workspace["projects"].values():
+    parent = str((root / component["path"]).resolve().parent)
+    if parent not in parents:
+        parents.append(parent)
+sys.path[:] = parents + [item for item in sys.path if item not in parents]
+if not sys.pycache_prefix:
+    sys.pycache_prefix = str(Path.home() / "process/paper/bytecode")

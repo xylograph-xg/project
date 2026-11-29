@@ -1,21 +1,22 @@
 #!/bin/zsh
 cd "$(dirname "$0")"
+env_dir="$HOME/venv/oled_literature_traverser"
 
 echo "OLED 文献遍历器"
 echo "项目目录：$(pwd)"
 echo
 
-if [ ! -x ".venv/bin/python" ]; then
-  echo "[首次运行] 创建本地虚拟环境 .venv ..."
-  python3 -m venv .venv || {
+if [ ! -x "$env_dir/bin/python" ]; then
+  echo "[首次运行] 创建项目虚拟环境 ..."
+  python3 -m venv "$env_dir" || {
     echo "创建虚拟环境失败。请确认 macOS 上 python3 可用。"
     read "?按回车退出..."
     exit 1
   }
 
   echo "[首次运行] 安装依赖 ..."
-  .venv/bin/python -m pip install --upgrade pip
-  .venv/bin/python -m pip install -r requirements.txt || {
+  "$env_dir/bin/python" -m pip install --upgrade pip
+  "$env_dir/bin/python" -m pip install -r requirements.txt || {
     echo "依赖安装失败。"
     read "?按回车退出..."
     exit 1
@@ -24,7 +25,12 @@ fi
 
 echo "开始读取 input/seed_doi.csv 并遍历..."
 echo
-.venv/bin/python run.py
+"$env_dir/bin/python" run.py || {
+  result=$?
+  echo "遍历未完成，请查看上面的提示。"
+  read "?按回车退出..."
+  exit "$result"
+}
 
 echo
 echo "运行结束。"

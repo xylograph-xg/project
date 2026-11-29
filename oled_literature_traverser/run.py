@@ -2,9 +2,14 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
+import os
+from tempfile import NamedTemporaryFile
 import re
+import sqlite3
 import sys
+from contextlib import closing
 import time
 from collections import deque
 from pathlib import Path
@@ -15,12 +20,14 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = Path(__file__).resolve().parent
+OUTPUT_ROOT = (Path.home() / "process" / "oled_literature_traverser"
+               if BASE.parent == Path.home() / "project" else BASE)
 INPUT = BASE / "input" / "seed_doi.csv"
 CONFIG_PATH = BASE / "config.json"
-PDF_DIR = BASE / "papers" / "pdf"
-SUPP_DIR = BASE / "papers" / "supplements"
-DATA_DIR = BASE / "data"
-LOG_DIR = BASE / "logs"
+PDF_DIR = OUTPUT_ROOT / "papers" / "pdf"
+SUPP_DIR = OUTPUT_ROOT / "papers" / "supplements"
+DATA_DIR = OUTPUT_ROOT / "data"
+LOG_DIR = OUTPUT_ROOT / "logs"
 
 VISITED_CSV = DATA_DIR / "visited.csv"
 DISCOVERED_CSV = DATA_DIR / "discovered.csv"
@@ -100,7 +107,10 @@ def openalex_by_doi(doi: str) -> dict[str, Any]:
     return r.json()
 
 def openalex_by_id(openalex_id: str) -> dict[str, Any] | None:
-    r = polite_get(openalex_id)
+    work_id = openalex_id.rstrip("/").rsplit("/", 1)[-1]
+    if not re.fullmatch(r"W[0-9]+", work_id):
+        return None
+    r = polite_get(f"https://api.openalex.org/works/{work_id}")
     if r.status_code == 404:
         return None
     r.raise_for_status()
@@ -148,43 +158,54 @@ def oa_pdf_candidates(work: dict[str, Any]) -> list[str]:
             out.append(u)
     return out
 
-def download_pdf(url: str, out: Path) -> bool:
+def complete_pdf(path: Path) -> bool:
     try:
-        r = polite_get(url, stream=True)
-        r.raise_for_status()
-        ctype = (r.headers.get("Content-Type") or "").lower()
-        first = b""
-        with out.open("wb") as f:
-            for i, chunk in enumerate(r.iter_content(256 * 1024)):
-                if not chunk:
-                    continue
-                if i == 0:
-                    first = chunk[:8]
-                f.write(chunk)
-        if "pdf" not in ctype and not first.startswith(b"%PDF"):
-            out.unlink(missing_ok=True)
-            return False
-        return True
-    except Exception:
-        out.unlink(missing_ok=True)
+        with path.open("rb") as source:
+            if b"%PDF-" not in source.read(1024):
+                return False
+            size = source.seek(0, os.SEEK_END)
+            source.seek(max(0, size - 1024))
+            return source.read().rstrip().endswith(b"%%EOF")
+    except OSError:
         return False
 
-def download_any_public_file(url: str, out: Path) -> bool:
-    """Best-effort public supplementary-file download. No authentication bypass."""
+
+def download_file(url: str, output: Path, *, pdf: bool) -> bool:
+    temporary = None
     try:
-        r = polite_get(url, stream=True)
-        r.raise_for_status()
-        ctype = (r.headers.get("Content-Type") or "").lower()
-        if "text/html" in ctype:
+        with polite_get(url, stream=True) as response:
+            response.raise_for_status()
+            if not pdf and "text/html" in response.headers.get("Content-Type", "").lower():
+                return False
+            with NamedTemporaryFile(dir=output.parent, prefix=".download-", suffix=".part", delete=False) as stream:
+                temporary = Path(stream.name)
+                for chunk in response.iter_content(256 * 1024):
+                    stream.write(chunk)
+                length = response.headers.get("Content-Length")
+                if length and not response.headers.get("Content-Encoding") and stream.tell() != int(length):
+                    return False
+                if stream.tell() == 0:
+                    return False
+                stream.flush()
+                os.fsync(stream.fileno())
+        if pdf and not complete_pdf(temporary):
             return False
-        with out.open("wb") as f:
-            for chunk in r.iter_content(256 * 1024):
-                if chunk:
-                    f.write(chunk)
-        return out.exists() and out.stat().st_size > 0
-    except Exception:
-        out.unlink(missing_ok=True)
+        temporary.replace(output)
+        return True
+    except (requests.RequestException, OSError, ValueError):
         return False
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def download_pdf(url: str, out: Path) -> bool:
+    return download_file(url, out, pdf=True)
+
+
+def download_any_public_file(url: str, out: Path) -> bool:
+    return download_file(url, out, pdf=out.suffix.lower() == ".pdf")
+
 
 def extension_from_url(url: str) -> str:
     path = urlparse(url).path
@@ -260,18 +281,6 @@ def related_dois(work: dict[str, Any]) -> list[tuple[str, str]]:
             continue
     return out
 
-def append_jsonl(path: Path, obj: dict[str, Any]) -> None:
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
-
-def append_csv(path: Path, row: dict[str, Any], fields: list[str]) -> None:
-    exists = path.exists()
-    with path.open("a", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        if not exists:
-            w.writeheader()
-        w.writerow({k: row.get(k, "") for k in fields})
-
 VISITED_FIELDS = [
     "doi", "title", "year", "journal", "depth", "parent_doi",
     "is_oa", "pdf_status", "supplement_count", "related_count",
@@ -281,12 +290,12 @@ DISCOVERED_FIELDS = [
     "doi", "parent_doi", "depth", "source"
 ]
 
-def process_one(doi: str, depth: int, parent_doi: str | None) -> list[str]:
+def process_one(doi: str, depth: int, parent_doi: str | None, rows) -> list[str]:
     log(f"处理 depth={depth}: {doi}")
     try:
         work = openalex_by_doi(doi)
     except Exception as e:
-        append_jsonl(FAILED_QUEUE, {
+        rows[FAILED_QUEUE].append({
             "doi": doi, "depth": depth, "parent_doi": parent_doi,
             "stage": "openalex", "error": str(e)
         })
@@ -297,21 +306,22 @@ def process_one(doi: str, depth: int, parent_doi: str | None) -> list[str]:
     title = meta["title"]
     stem = safe_name(f"{meta['year']} - {title}")
 
+    key = hashlib.sha256(doi.lower().encode("utf-8")).hexdigest()[:16]
+    stem = stem.encode("utf-8")[:220].decode("utf-8", "ignore")
+    out = PDF_DIR / f"{stem} - {key}.pdf"
     pdf_status = "not_found"
-    if DOWNLOAD_OA:
+    if complete_pdf(out):
+        pdf_status = "already_exists"
+    elif DOWNLOAD_OA:
         for pdf_url in oa_pdf_candidates(work):
-            out = PDF_DIR / f"{stem}.pdf"
-            if out.exists() and out.stat().st_size > 1024:
-                pdf_status = "already_exists"
-                break
             log(f"  尝试 OA PDF: {pdf_url}")
             if download_pdf(pdf_url, out):
                 pdf_status = "downloaded"
-                log(f"  PDF 已保存：{out.relative_to(BASE)}")
+                log(f"  PDF 已保存：{out.relative_to(OUTPUT_ROOT)}")
                 break
 
     if pdf_status == "not_found":
-        append_jsonl(INSTITUTION_QUEUE, {
+        rows[INSTITUTION_QUEUE].append({
             "doi": doi,
             "title": title,
             "year": meta["year"],
@@ -331,25 +341,26 @@ def process_one(doi: str, depth: int, parent_doi: str | None) -> list[str]:
     if supp_urls:
         paper_supp_dir = SUPP_DIR / safe_name(doi.replace("/", "_"), 80)
         paper_supp_dir.mkdir(parents=True, exist_ok=True)
-        for i, url in enumerate(supp_urls, 1):
+        for url in supp_urls:
             ext = extension_from_url(url)
-            out = paper_supp_dir / f"supp_{i:02d}{ext}"
-            if out.exists() and out.stat().st_size > 0:
+            url_key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+            out = paper_supp_dir / f"supp_{url_key}{ext}"
+            if out.is_file() and out.stat().st_size and (ext.lower() != ".pdf" or complete_pdf(out)):
                 supp_count += 1
                 continue
             log(f"  尝试公开补充材料：{url}")
             if download_any_public_file(url, out):
                 supp_count += 1
-                log(f"  补充材料已保存：{out.relative_to(BASE)}")
+                log(f"  补充材料已保存：{out.relative_to(OUTPUT_ROOT)}")
 
     rels = related_dois(work) if depth < MAX_DEPTH else []
     for rdoi, _ in rels:
-        append_csv(DISCOVERED_CSV, {
+        rows[DISCOVERED_CSV].append({
             "doi": rdoi,
             "parent_doi": doi,
             "depth": depth + 1,
             "source": "OpenAlex related_works"
-        }, DISCOVERED_FIELDS)
+        })
 
     row = {
         **meta,
@@ -359,10 +370,51 @@ def process_one(doi: str, depth: int, parent_doi: str | None) -> list[str]:
         "supplement_count": supp_count,
         "related_count": len(rels),
     }
-    append_csv(VISITED_CSV, row, VISITED_FIELDS)
+    rows[VISITED_CSV].append(row)
     return [d for d, _ in rels]
 
-def main() -> int:
+def pending_appends(rows):
+    appends = {}
+    for path, records in rows.items():
+        if not records:
+            continue
+        offset = path.stat().st_size if path.exists() else 0
+        if path.suffix == ".csv":
+            text = io.StringIO(newline="")
+            fields = VISITED_FIELDS if path == VISITED_CSV else DISCOVERED_FIELDS
+            writer = csv.DictWriter(text, fields, extrasaction="ignore")
+            if offset == 0:
+                text.write("\ufeff")
+                writer.writeheader()
+            writer.writerows(records)
+            content = text.getvalue()
+        else:
+            content = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records)
+        appends[path.name] = [offset, content]
+    return appends
+
+
+def publish_rows(appends):
+    # A checkpoint can survive a kill between any two writes, including inside one row.
+    for path in (VISITED_CSV, DISCOVERED_CSV, INSTITUTION_QUEUE, FAILED_QUEUE):
+        if path.name not in appends:
+            continue
+        offset, content = appends[path.name]
+        payload = content.encode("utf-8")
+        with path.open("a+b") as stream:
+            end = stream.seek(0, os.SEEK_END)
+            if end < offset or end > offset + len(payload):
+                raise RuntimeError(f"输出文件长度与断点不符，请核对 {path}")
+            stream.seek(offset)
+            previous = stream.read()
+            if not payload.startswith(previous):
+                raise RuntimeError(f"输出文件内容与断点不符，请核对 {path}")
+            stream.write(payload[len(previous):])
+            stream.flush()
+            os.fsync(stream.fileno())
+
+
+def run(checkpoints) -> int:
     seeds = read_seed_dois()
     if not seeds:
         print("seed_doi.csv 中没有 DOI。")
@@ -371,28 +423,63 @@ def main() -> int:
     log("=" * 70)
     log(f"启动：seeds={len(seeds)} max_depth={MAX_DEPTH} max_papers={MAX_PAPERS} max_related={MAX_RELATED}")
 
-    q = deque((d, 0, None) for d in seeds)
-    seen: set[str] = set()
-    processed = 0
+    fingerprint = hashlib.sha256(json.dumps([seeds, CFG], sort_keys=True).encode()).hexdigest()
+    checkpoints.execute("CREATE TABLE IF NOT EXISTS traversal (inputs TEXT PRIMARY KEY, state TEXT NOT NULL)")
+    # Finish any staged output before another input set appends to the same files.
+    for inputs, saved in checkpoints.execute("SELECT inputs, state FROM traversal").fetchall():
+        state = json.loads(saved)
+        if state.get("appends"):
+            publish_rows(state.pop("appends"))
+            with checkpoints:
+                checkpoints.execute("UPDATE traversal SET state=? WHERE inputs=?", (json.dumps(state), inputs))
+    saved = checkpoints.execute("SELECT state FROM traversal WHERE inputs=?", (fingerprint,)).fetchone()
+    if saved:
+        state = json.loads(saved[0])
+        q, seen = deque(state["queue"]), set(state["seen"])
+        log(f"从断点继续：已处理 {len(seen)} 篇，待处理 {len(q)} 项")
+    else:
+        q, seen = deque((d, 0, None) for d in seeds), set()
 
-    while q and processed < MAX_PAPERS:
+    while q and len(seen) < MAX_PAPERS:
         doi, depth, parent = q.popleft()
         doi = normalize_doi(doi)
         if not doi or doi in seen or depth > MAX_DEPTH:
             continue
         seen.add(doi)
-        processed += 1
-
-        children = process_one(doi, depth, parent)
+        rows = {path: [] for path in (VISITED_CSV, DISCOVERED_CSV, INSTITUTION_QUEUE, FAILED_QUEUE)}
+        children = process_one(doi, depth, parent, rows)
         if depth < MAX_DEPTH:
             for child in children:
                 child = normalize_doi(child)
                 if child and child not in seen:
                     q.append((child, depth + 1, doi))
 
-    log(f"完成：实际处理 {processed} 篇；已见 DOI {len(seen)} 个；队列剩余 {len(q)}")
+        state = {"queue": list(q), "seen": sorted(seen), "appends": pending_appends(rows)}
+        with checkpoints:
+            checkpoints.execute("INSERT OR REPLACE INTO traversal VALUES (?, ?)", (fingerprint, json.dumps(state)))
+        publish_rows(state["appends"])
+
+    with checkpoints:
+        checkpoints.execute("DELETE FROM traversal WHERE inputs=?", (fingerprint,))
+    log(f"完成：实际处理 {len(seen)} 篇；已见 DOI {len(seen)} 个；队列剩余 {len(q)}")
     log("不会自动绕过 CARSI、CAPTCHA、付费墙或出版社反爬。")
     return 0
+
+def main():
+    dataset = hashlib.sha256(os.fsencode(DATA_DIR.resolve())).hexdigest()[:16]
+    runtime = Path.home() / "process" / "oled_literature_traverser" / dataset
+    runtime.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(runtime / "writer.sqlite3", timeout=0)) as lock:
+        try:
+            lock.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            if "locked" not in str(exc).lower():
+                raise
+            print("同一目录已有任务在运行。", file=sys.stderr)
+            return 1
+        with closing(sqlite3.connect(runtime / "traversal.sqlite3")) as checkpoints:
+            return run(checkpoints)
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

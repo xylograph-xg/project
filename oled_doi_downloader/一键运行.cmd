@@ -20,6 +20,8 @@ echo.
 set /p DOI=请输入 DOI（例如 10.1038/s41586-020-2649-2）：
 echo.
 ".venv\Scripts\python.exe" download_by_doi.py "%DOI%"
+set "run_result=%errorlevel%"
 
 echo.
 pause
+exit /b %run_result%

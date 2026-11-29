@@ -1,4 +1,5 @@
 """Persistent, single-dispatch client for the local Codex Web GPT bridge (POSIX)."""
+import base64
 import contextlib
 import fcntl
 import hashlib
@@ -11,6 +12,8 @@ import shutil
 import signal
 import sqlite3
 import subprocess
+import sys
+import uuid
 import time
 
 MODEL = "chatgpt-web/gpt-6.2-sol"
@@ -61,7 +64,10 @@ def _quota_error(events, profile):
     error = _terminal_error(events)
     if error is None:
         return None
-    note, progressed = error
+    return _model_quota_error(*error, profile)
+
+
+def _model_quota_error(note, progressed, profile):
     if re.search(r"attachment|upload|file size|context length|account quota|附件|上传|账户额度|may have|might have", note, re.I):
         return None
     model = {PRO_FIRST[0]: r"GPT[- ]6(?: Astra)? Pro",
@@ -148,6 +154,8 @@ class Client:
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1),
                 failures INTEGER NOT NULL, next_at REAL NOT NULL)""")
             db.execute("INSERT OR IGNORE INTO dispatch VALUES(1,0,0)")
+            db.execute("""CREATE TABLE IF NOT EXISTS inspection_cooldowns (
+                slot INTEGER PRIMARY KEY, failures INTEGER NOT NULL, next_at REAL NOT NULL)""")
 
     @contextlib.contextmanager
     def _connect(self):
@@ -166,12 +174,89 @@ class Client:
             if response.status != 200:
                 return {"ready": False, "reason": f"http_{response.status}"}
             data = json.loads(response.read(65537))
-            fields = ("version", "pid", "mode", "active_http_turns", "active_browser_turns")
+            fields = ("version", "pid", "mode", "pdf_attachments", "active_http_turns", "active_browser_turns")
             return {**{k: data.get(k) for k in fields},
                     "ready": data.get("status") == "ok" and data.get("accepting_turns") is True
                              and data.get("mode") == "full"}
         except (OSError, http.client.HTTPException, ValueError, AttributeError) as exc:
             return {"ready": False, "reason": type(exc).__name__}
+        finally:
+            conn.close()
+
+    def _admit_desktop_job(self, stack):
+        """Acquire admission briefly and hold the active lease through the whole job."""
+        if sys.platform != "darwin" or self.port != 17841:
+            return None
+        directory = Path.home()/".codex-chatgpt-web"/"runtime"/"desktop-jobs"
+        directory.mkdir(parents=True, mode=0o700, exist_ok=True)
+        with (directory/"admission.lock").open("a") as gate:
+            fcntl.flock(gate, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            lease = stack.enter_context((directory/"active.lock").open("a"))
+            fcntl.flock(lease, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            return lease.fileno()
+
+    def pro_document_turn(self, prompt, pdf=None):
+        return self.document_turn(prompt, pdf, profile="pro")
+
+    def document_turn(self, prompt, pdf=None, *, profile="pro"):
+        """One loopback Responses turn. The caller owns queue, slot and reconciliation."""
+        profiles = {"pro": PRO_FIRST[0], "xhigh": PRO_FIRST[1], "high": PRO_FIRST[2]}
+        if profile not in profiles:
+            raise ValueError("document profile must be pro, xhigh or high")
+        with contextlib.ExitStack() as stack:
+            try:
+                self._admit_desktop_job(stack)
+            except BlockingIOError:
+                return {"state": "unavailable"}
+            return self._send_document(prompt, pdf, *profiles[profile])
+
+    def _send_document(self, prompt, pdf, model, effort):
+        health = self.health()
+        if not health["ready"] or not health.get("pdf_attachments"):
+            return {"state": "unavailable"}
+        content = [{"type": "input_text", "text": prompt}]
+        if pdf is not None:
+            raw = Path(pdf).read_bytes()
+            if not raw.startswith(b"%PDF-") or len(raw) > 30_000_000:
+                raise ValueError("invalid PDF")
+            content.append({"type": "input_file", "filename": "source.pdf",
+                            "file_data": "data:application/pdf;base64," + base64.b64encode(raw).decode("ascii")})
+        # Use the same turn identity contract as the desktop Responses client.
+        # A quota fallback keeps the identity of this frozen input and its retry budget.
+        fingerprint = hashlib.sha256(prompt.encode())
+        if pdf is not None:
+            fingerprint.update(hashlib.sha256(raw).digest())
+        thread = str(uuid.uuid5(uuid.NAMESPACE_URL, "manual-document:" + fingerprint.hexdigest()))
+        turn = str(uuid.uuid5(uuid.UUID(thread), "document-turn"))
+        message = dict(type="message", role="user", content=content,
+                       internal_chat_message_metadata_passthrough={"turn_id": turn})
+        metadata = dict(thread_id=thread, turn_id=turn, request_kind="turn", workflow="manual-document")
+        body = dict(model=model, reasoning={"effort": effort}, stream=False, store=False,
+                    prompt_cache_key=thread, client_metadata={"x-codex-turn-metadata": json.dumps(metadata)},
+                    input=[message], tools=[], tool_choice="none")
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
+        try:
+            conn.request("POST", "/v1/responses", json.dumps(body).encode(), {"Content-Type": "application/json"})
+            response = conn.getresponse()
+            data = json.loads(response.read())
+            error = data.get("error") or {}
+            if response.status == 503 and error.get("message") == "codex-chatgpt-web is draining for a requested service operation":
+                return {"state": "unavailable"}
+            if model == PRO_FIRST[0][0] and error.get("code") == "pro_model_wait":
+                return {"state": "pro_wait", "detail": str(error.get("message", ""))[:700]}
+            if response.status != 200 or data.get("status") != "completed":
+                if effort == "xhigh" and not data.get("output"):
+                    quota = _model_quota_error(str(error.get("message", "")), False, (model, effort))
+                    if quota and quota[1]:
+                        return {"state": "effort_wait", "detail": quota[0]}
+                raise RuntimeError(f"HTTP {response.status}: {error.get('message', data.get('status'))}")
+            if data.get("model") != body["model"]:
+                raise RuntimeError("desktop returned an unexpected model")
+            answer = "".join(c["text"] for m in data.get("output", []) if m.get("type") == "message"
+                             for c in m.get("content", []) if c.get("type") == "output_text")
+            if not answer.strip():
+                raise ValueError("empty document response")
+            return {"state": "answered", "answer": answer, "id": data.get("id"), "model": data["model"], "effort": effort}
         finally:
             conn.close()
 
@@ -238,16 +323,23 @@ class Client:
             row = db.execute("SELECT failures,next_at FROM dispatch WHERE singleton=1").fetchone()
             return {"consecutive_reviews": row["failures"], "next_dispatch_at": row["next_at"]}
 
-    def _save(self, key, state, reason=None, commands=0, answer=None, *, minimum_delay=0, parallel=False):
+    def _save(self, key, state, reason=None, commands=0, answer=None, *, minimum_delay=0, parallel=False, slot=None):
         with self._connect() as db:
             db.execute("UPDATE jobs SET state=?,reason=?,commands=?,answer=?,updated=? WHERE id=?",
                        (state, reason, commands, answer, time.time(), key))
-            if state == "review":
+            if slot is not None and reason == "session_inspection_busy":
+                db.execute("""INSERT INTO inspection_cooldowns VALUES(?,1,?)
+                    ON CONFLICT(slot) DO UPDATE SET failures=failures+1,
+                    next_at=CASE WHEN failures>=2 THEN ? ELSE excluded.next_at END""",
+                           (slot, time.time()+30, time.time()+300))
+            elif state == "review":
                 failures = db.execute("SELECT failures FROM dispatch WHERE singleton=1").fetchone()[0] + 1
                 delay = max(minimum_delay, min(300, 30 * 2 ** min(failures - 1, 4)))
                 db.execute("UPDATE dispatch SET failures=?,next_at=max(next_at,?) WHERE singleton=1",
                            (failures, time.time() + delay))
             elif state in FINAL:
+                if slot is not None:
+                    db.execute("DELETE FROM inspection_cooldowns WHERE slot=?", (slot,))
                 db.execute("UPDATE dispatch SET failures=0,next_at=0 WHERE singleton=1 AND (? OR next_at<=?)",
                            (not parallel,time.time()))
         return self.get(key)
@@ -255,12 +347,12 @@ class Client:
     def _receipt_dir(self, key):
         return self.root / ("job-" + hashlib.sha256(key.encode()).hexdigest())
 
-    def _finish(self, key, spec, folder, *, parallel=False):
+    def _finish(self, key, spec, folder, *, slot=None):
         try:
             state, reason, commands, answer = _evaluate(folder / "events.jsonl", folder / "answer.txt", spec)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             return self._save(key, "review", "unreadable_or_partial_receipt")
-        return self._save(key, state, reason, commands, answer, parallel=parallel)
+        return self._save(key, state, reason, commands, answer, parallel=slot is not None, slot=slot)
 
     def run_once(self, *, before_send=None, key=None, pro_first=False, parallel_slot=None, allow_pro=True):
         """Dispatch at most one queued task or reconcile one interrupted task. Never replays a send."""
@@ -276,6 +368,9 @@ class Client:
                               (job_dir / "worker.lock", fcntl.LOCK_EX)])
             lock_fds = []
             try:
+                lease = self._admit_desktop_job(stack)
+                if lease is not None:
+                    lock_fds.append(lease)
                 for path, mode in paths:
                     lock = stack.enter_context(path.open("a"))
                     fcntl.flock(lock, mode | fcntl.LOCK_NB)
@@ -298,10 +393,15 @@ class Client:
             if row["state"] == "sending":
                 if not (folder / "cli-exit-0").is_file():
                     return self._save(key, "review", "interrupted_without_confirmed_exit")
-                return self._finish(key, spec, folder, parallel=parallel)
+                return self._finish(key, spec, folder, slot=parallel_slot)
             dispatch = self.dispatch_status()
             if dispatch["next_dispatch_at"] > time.time():
                 return {"state": "cooldown", **dispatch}
+            if parallel:
+                with self._connect() as db:
+                    cool = db.execute("SELECT next_at FROM inspection_cooldowns WHERE slot=?", (parallel_slot,)).fetchone()
+                if cool and cool["next_at"] > time.time():
+                    return {"state": "cooldown", "reason": "session_inspection_busy", "slot_retry_at": cool["next_at"]}
             if spec["port"] != self.port:
                 return {"state": "unavailable", "reason": "worker_port_mismatch", "id": key}
             binary = shutil.which("codex")
@@ -400,6 +500,10 @@ class Client:
                             r"upload_quota_exceeded|attachment upload limit (?:was )?(?:exceeded|reached)|"
                             r"insufficient_quota|account quota (?:exhausted|exceeded)", terminal[0], re.I):
                         return self._save(key, "review", "app_account_or_attachment_quota", minimum_delay=900)
+                    if (parallel and proc.returncode == 1 and terminal == (
+                            "stream disconnected before completion: Launcher browser control channel failed: "
+                            "HTTP 400: ChatGPT browser is busy with session inspection", False)):
+                        return self._save(key, "review", "session_inspection_busy", slot=parallel_slot)
                 return self._save(key, "review", f"cli_exit_{proc.returncode}")
             (folder / "cli-exit-0").touch(exist_ok=False)
-            return self._finish(key, spec, folder, parallel=parallel)
+            return self._finish(key, spec, folder, slot=parallel_slot)

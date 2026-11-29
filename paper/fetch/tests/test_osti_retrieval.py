@@ -84,13 +84,11 @@ class OSTIRetrieval(unittest.TestCase):
     def test_acquisition_uses_verified_route_and_keeps_manuscript_out_of_card_queue(self):
         from core.catalog import ROOT
         from core.services import acquisition
-        from cards.web_card_queue import select
         import pymupdf
         self.config=json.loads((ROOT/'config/first_round.json').read_text())
         self.config.update(catalog_path=str(self.catalog.path),archive_volume=str(self.root),archive_root=str(self.root/'archive'),
                            studio_library_root=str(self.root/'cards'),require_mounted_volume=False)
         self.config['pdf_retrieval']['osti_enabled']=True
-        self.config['manual_literature']['enabled']=False
         def download(url,path):
             with pymupdf.open() as doc:
                 page=doc.new_page();page.insert_text((40,70),self.paper['title'],fontsize=12)
@@ -102,7 +100,7 @@ class OSTIRetrieval(unittest.TestCase):
             other_route.assert_not_called()
         stored=self.catalog.get(self.pid)
         self.assertTrue(Path(stored['asset_path']).is_file());self.assertTrue(stored['metadata']['version_review_required'])
-        self.assertEqual(select(self.catalog,self.config)['added'],[])
+        self.assertEqual(self.catalog.jobs(),[])
 
     def test_fast_stage_does_not_spend_time_on_repository_lookup(self):
         from core.services import acquisition

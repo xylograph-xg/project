@@ -1,1 +1,0 @@
-"""Isolated cards regression fixtures."""

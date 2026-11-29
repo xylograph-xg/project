@@ -5,7 +5,7 @@ from core.api import paths__WorkspacePath as Path
 from unittest.mock import patch
 
 from core.catalog import Catalog
-from core.services import StorageUnavailable, archive_root, store_asset, validate_assessment, verify_identity, public_url, auto_select
+from core.services import StorageUnavailable, archive_root, store_asset, verify_identity, public_url
 
 
 class WorkflowTests(unittest.TestCase):
@@ -13,10 +13,7 @@ class WorkflowTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory()
         self.root=Path(self.temp.name)
         self.catalog=Catalog(self.root/'catalog.db')
-        from core.catalog import load_config
-        self.config={'model':load_config()['model'],'archive_volume':str(self.root),'archive_root':str(self.root/'archive'),'require_mounted_volume':False,
-                     'journal_priority':{'Physical Review Letters':2},'first_round':{'direct_card_selection':{'first_round_maximum':1}}}
-
+        self.config={'archive_volume':str(self.root),'archive_root':str(self.root/'archive'),'require_mounted_volume':False}
     def tearDown(self):
         self.temp.cleanup()
 
@@ -43,39 +40,13 @@ class WorkflowTests(unittest.TestCase):
 
     def test_queue_deduplicates_recovers_and_retries(self):
         pid=self.catalog.upsert({'title':'A'})
-        job=self.catalog.enqueue('screen',pid)
-        self.assertEqual(job,self.catalog.enqueue('screen',pid))
+        job=self.catalog.enqueue('acquire',pid)
+        self.assertEqual(job,self.catalog.enqueue('acquire',pid))
         claimed=self.catalog.claim();self.assertEqual(claimed['id'],job)
         reopened=Catalog(self.root/'catalog.db');reopened.recover()
         self.assertEqual(reopened.jobs()[0]['state'],'failed')
         reopened.retry(job);self.assertEqual(reopened.claim()['id'],job)
 
-    def test_human_rejection_cancels_queued_read_and_blocks_auto(self):
-        pid=self.catalog.upsert({'title':'A'},candidate=True)
-        self.catalog.enqueue('deep_read',pid)
-        self.catalog.decide(pid,'reject')
-        self.assertEqual(self.catalog.jobs()[0]['state'],'cancelled')
-        self.catalog.decide(pid,'unreviewed')
-        self.assertFalse(self.catalog.reserve_auto(pid,{},1))
-
-    def test_quota_is_persistent_and_not_reset_by_runs(self):
-        ids=[self.catalog.upsert({'title':f'Paper {i}','doi':f'10.1000/{i}'},candidate=True) for i in range(101)]
-        self.assertTrue(self.catalog.reserve_auto(ids[0],{},1))
-        self.assertFalse(self.catalog.reserve_auto(ids[1],{},1))
-        self.assertFalse(Catalog(self.root/'catalog.db').reserve_auto(ids[2],{},1))
-        self.assertTrue(self.catalog.reserve_auto(ids[100],{},1))
-
-    def test_first_round_ranks_recent_bonus_and_allows_zero(self):
-        ids=[]
-        for name,year in [('Old',2010),('Recent',2026)]:
-            pid=self.catalog.upsert({'title':name,'venue':'Physical Review Letters','year':year},candidate=True);ids.append(pid)
-            self.catalog.update(pid,asset_path='/placeholder/source.pdf',assessment={'relevance':5,'novelty_high':True,
-                'novelty':'Compared with seed evidence','evidence_quote':'An observation','evidence_scope':'PDF 文字层全文','evidence_basis':'fulltext',
-                'recommendation_reason':'Relevant','workflow_fingerprint':__import__('core.services',fromlist=['screen_workflow_fingerprint']).screen_workflow_fingerprint(self.config['model']),'prompt_version':__import__('core.services',fromlist=['SCREEN_PROMPT_VERSION']).SCREEN_PROMPT_VERSION})
-        auto_select(self.catalog,self.config)
-        self.assertEqual(self.catalog.get(ids[1])['decision'],'deep_read')
-        self.assertEqual(self.catalog.get(ids[0])['decision'],'unreviewed')
-        self.assertFalse(self.catalog.reserve_auto(ids[0],{},1))
 
     def test_unmounted_ssd_does_not_create_fallback(self):
         self.config['require_mounted_volume']=True
@@ -96,21 +67,6 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             store_asset(file,self.config)
 
-    def test_model_cannot_invent_evidence(self):
-        data={'core_findings':'结论','recommendation_reason':'理由','novelty':'新颖','evidence_quote':'invented','relevance':4,'tags':[],'novelty_high':True}
-        with self.assertRaises(ValueError):
-            validate_assessment(data,'actual experiment')
-        data['evidence_quote']=''
-        self.assertFalse(validate_assessment(data,'actual experiment')['novelty_high'])
-
-    def test_pdf_typography_and_explicit_omissions_are_grounded(self):
-        data={'core_findings':'结论','recommendation_reason':'理由','novelty':'新颖','evidence_quote':'Measured phosphorescent emission. ... The host-guest result is reproducible.',
-              'relevance':4,'tags':[],'novelty_high':True}
-        result=validate_assessment(data,'Measured phosphores-\ncent emission. Other evidence not quoted. The host–guest result is reproducible.')
-        self.assertEqual(len(result['evidence_excerpts']),2)
-        data['evidence_quote']='The host-guest result is definitely reproducible.'
-        with self.assertRaises(ValueError):
-            validate_assessment(data,'The host–guest result is reproducible.')
 
     def test_download_rejects_private_destination_and_credentials(self):
         with patch('socket.getaddrinfo',return_value=[(None,None,None,None,('127.0.0.1',80))]):
@@ -125,6 +81,44 @@ class WorkflowTests(unittest.TestCase):
         with patch('socket.getaddrinfo',return_value=[(None,None,None,None,('198.18.0.5',80))]):
             with self.assertRaises(ValueError):
                 public_url('http://198.18.0.5/source.pdf')
+
+
+class HistoricalJobTests(unittest.TestCase):
+    def test_retired_jobs_are_inert_when_fetch_reopens_the_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Catalog(Path(directory)/'catalog.db')
+            rows = [('s', 'screen', 'queued'), ('r', 'deep_read', 'running'), ('a', 'auto_select', 'failed')]
+            with catalog.connect() as db:
+                db.executemany("INSERT INTO jobs(id,kind,state,payload,error,created,updated) "
+                               "VALUES(?,?,?,'{}','original receipt','old','old')", rows)
+            reopened = Catalog(catalog.path)
+            reopened.recover()
+            self.assertIsNone(reopened.claim())
+            for job, kind, _ in rows:
+                self.assertIsNone(reopened.claim((kind,)))
+                with self.assertRaises(ValueError):
+                    reopened.enqueue(kind)
+                self.assertIsNone(reopened.finish(job, 'done'))
+                with self.assertRaises(ValueError):
+                    reopened.retry(job)
+            with reopened.connect() as db:
+                self.assertEqual([tuple(r) for r in db.execute(
+                    "SELECT id,kind,state FROM jobs WHERE updated='old' AND attempts=0 AND error='original receipt' ORDER BY rowid")], rows)
+
+
+    def test_p5_reads_the_original_with_an_older_receipt_schema(self):
+        from core.api import literature_catalog__source_records
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Catalog(Path(directory)/'catalog.db')
+            pid = catalog.upsert({'title':'OLED emitter'})
+            catalog.update(pid, acquisition='available', asset_path='old-location.pdf', asset_hash='original')
+            with catalog.connect() as db:
+                db.execute('CREATE TABLE web_card_jobs(paper_id TEXT,receipt TEXT)')
+                db.execute('INSERT INTO web_card_jobs VALUES(?,?)', (pid,'original receipt'))
+            row, = literature_catalog__source_records(catalog.path,[pid])
+            self.assertEqual((row['id'],row['asset_hash'],row['materials']), (pid,'original',[]))
+            with catalog.connect() as db:
+                self.assertEqual(db.execute('SELECT receipt FROM web_card_jobs').fetchone()[0], 'original receipt')
 
 
 if __name__=='__main__':

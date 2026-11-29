@@ -92,6 +92,14 @@ def request_stop(config):
     return {'state':'stop_requested','pid':owner['pid'],'message':'将在停止当前子任务后退出，未完成队列仍保留'}
 
 
+def _sync_failed_dois(config):
+    try:
+        from maintenance.api import sync_failed_dois__tick
+        sync_failed_dois__tick(config)
+    except Exception as exc:
+        print(f'拉取失败 DOI 清单更新失败：{exc}', file=sys.stderr, flush=True)
+
+
 def run(config_path):
     config=load_config(config_path);folder=Path(config['catalog_path']).parent
     if _keeper_paused(config):return
@@ -99,6 +107,9 @@ def run(config_path):
     with (folder/'fetch-service.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         token=secrets.token_hex(32);process=None;stopping=False;restart_at=0;failures=0;started=0
+        main_catalog = Path(config['catalog_path']).resolve() == (ROOT/'data/catalog.sqlite3').resolve()
+        next_doi_check = 0
+        doi_thread = None
         keeper=None
         if config.get('fetch_pipeline',{}).get('prevent_idle_sleep') and Path('/usr/bin/caffeinate').is_file():
             keeper=subprocess.Popen(['/usr/bin/caffeinate','-i','-w',str(os.getpid())],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -122,12 +133,19 @@ def run(config_path):
                     started=time.time()
                 atomic_json(folder/'fetch-service.json',{'pid':os.getpid(),'token':token,'updated':time.time(),'state':'running',
                               'supervisor_pid':process.pid if process else None,'config_path':str(config_path)})
+                if main_catalog and time.monotonic() >= next_doi_check and (not doi_thread or not doi_thread.is_alive()):
+                    if Path(config['catalog_path']).is_file():
+                        doi_thread = threading.Thread(target=_sync_failed_dois, args=(config,), name='failed-doi-sync')
+                        doi_thread.start()
+                    next_doi_check = time.monotonic() + 60
                 time.sleep(2)
         finally:
             if process and process.poll() is None:
                 process.terminate()
                 try:process.wait(timeout=20)
                 except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
+            if doi_thread:
+                doi_thread.join()
             if keeper and keeper.poll() is None:keeper.terminate();keeper.wait(timeout=5)
             atomic_json(folder/'fetch-service.json',{'pid':os.getpid(),'token':token,'updated':time.time(),'state':'stopped'})
 

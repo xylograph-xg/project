@@ -1,0 +1,151 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{booktabs,tikz}
+\usetheme{YanYuan}
+% 直接编译 main.tex 查看区域色框；presentation.tex 从同一份内容生成放映稿。
+\ifdefined\YanYuanPresentation\else\YanYuanGuidetrue\fi
+
+\title[Transient Luminescence]{What Can a Decay Curve Tell Us?}
+\author[Yanhao Xiao]{Yanhao Xiao (肖严浩)}
+\institute[PKU]{School of Physics\\Peking University}
+\date{\today}
+\titlegraphic{\includegraphics[width=4.5cm]{assets/pku-h-logo.png}}
+
+\input{assets/emission-diagram.tex}
+
+\begin{document}
+\YanYuanTitleFrame
+
+\section{观测}
+\begin{frame}[label=observation]{\YanYuanView{左图右解}{关断激发后，光强如何随时间下降？}}
+  % 换成自己的图片时，将第一个参数改为 {\includegraphics{图片路径}}。
+  \begin{YanYuanFigureText}{\input{assets/decay-curve.tex}}
+    \YanYuanRegion[35mm]{YanText}{读图说明}{\textbf{先看一个特征点}\par\medskip
+    光强降至初值的 \alert{36.8\%} 时，横轴读数约为 \(4\,\mu\mathrm{s}\)。\par\medskip
+    {\small\color{YanGray}单指数衰减（single exponential decay）的示意曲线。}}
+  \end{YanYuanFigureText}
+\end{frame}
+
+% 双图对照：每张图后紧跟各自的图注。
+\begin{frame}[label=coordinates]{\YanYuanView{双图对照}{同一条衰减曲线，两种坐标各能读出什么？}}
+  \YanYuanFigurePair
+    {\input{assets/decay-curve.tex}}
+    {\textbf{线性坐标}\quad 读出光强降至初值 \(1/e\) 的时刻。}
+    {\input{assets/log-decay.tex}}
+    {\textbf{半对数坐标}\quad 斜率恒定，对应单指数衰减。}
+\end{frame}
+
+\section{模型}
+\begin{frame}[label=lifetime]{\YanYuanView{公式推导}{时间常数来自半对数坐标中的斜率}}
+  \YanYuanRegion[7mm]{YanText}{模型假设}{若背景已扣除，且衰减由一个一阶过程主导，则}\par\smallskip
+  \YanYuanRegion[15mm]{YanData}{核心公式}{\[
+    \frac{\mathrm d I}{\mathrm d t}=-\frac{I}{\tau}
+    \qquad\Longrightarrow\qquad
+    \ln\!\frac{I(t)}{I_0}=-\frac{t}{\tau}.
+  \]}\par\smallskip
+  \YanYuanRegion{YanFinding}{公式解释}{\begin{block}{怎样读出 \(\tau\)？}
+    以时间为横轴、对数光强比为纵轴。直线斜率为
+    \(-0.25\,\mu\mathrm{s}^{-1}\) 时，时间常数为 \(4\,\mu\mathrm{s}\)。
+  \end{block}}
+  \YanYuanCitation{1}{寿命定义见 J. R. Lakowicz, \href{https://doi.org/10.1007/978-0-387-46312-4}{\textit{Principles of Fluorescence Spectroscopy}}, 3rd ed. (2006), Ch. 4.}
+\end{frame}
+
+% 三步流程：每个步骤由一个短标题和一段说明组成。
+\begin{frame}[label=workflow]{\YanYuanView{三步流程}{从关断信号到寿命估计}}
+  \YanYuanThreeSteps
+    {扣除背景}{用暗计数估计背景强度，从每个采样点扣除。}
+    {选择时间窗}{从激发关断后开始，选取信号高于噪声的时段。}
+    {估计寿命}{对净光强做指数拟合，再换一个时间窗复核结果。}
+\end{frame}
+
+\section{检验}
+\begin{frame}[label=windows]{\YanYuanView{三线表}{换一个时间窗，还会得到同一个寿命吗？}}
+  \YanYuanRegion[8mm]{YanText}{比较条件}{用两个等长窗口检验同一条示意曲线。}\par\medskip
+  \YanYuanRegion[24mm]{YanData}{数据表}{\centering\renewcommand{\arraystretch}{1.38}\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    时间窗（\(\mu\mathrm{s}\)） & 末端／起点光强 & 推算的 \(\tau\)（\(\mu\mathrm{s}\)） \\
+    \midrule
+    0 至 4 & 0.368 & 4.00 \\
+    4 至 8 & 0.368 & 4.00 \\
+    \bottomrule
+  \end{tabular*}}\par\bigskip
+  \YanYuanRegion[9mm]{YanFinding}{表格结论}{\raggedright\alert{实验判据}\quad 若估计值随时间窗系统变化，应检查背景扣除和多过程衰减。}
+\end{frame}
+% 通栏主图：图下写一句可由图直接支持的判断。
+\begin{frame}[label=residual]{\YanYuanView{通栏主图}{寿命估短时，残差呈现怎样的形状？}}
+  \YanYuanWideFigure{\input{assets/decay-residual.tex}}
+    {同一条 4 微秒示意曲线减去 3 微秒模型后，残差先升后降。\alert{连续同号}提示模型系统性低估了这段信号。}
+\end{frame}
+
+% 关键数值：数值、单位或指标名、结论、适用条件。
+\begin{frame}[label=result]{\YanYuanView{关键数值}{这条曲线支持怎样的寿命估计？}}
+  \YanYuanResult{4.00\,μs}{示例曲线的时间常数}
+    {两个时间窗给出相同的估计}
+    {在这组无噪声的单指数数据中，光强每经过 4 微秒就降至原值的 \alert{36.8\%}。实测数据还需结合残差和背景水平判断。}
+\end{frame}
+\section{讨论}
+\begin{frame}[label=details]{\YanYuanView{一主两辅}{把光强、斜率和残差放在一起看}}
+  \YanYuanFigureDetail{\input{assets/decay-curve.tex}}
+    {\input{assets/log-decay.tex}}{\input{assets/decay-residual.tex}}
+\end{frame}
+
+\begin{frame}[label=evidence]{\YanYuanView{证据清单}{哪些观测支持单指数模型？}}
+  \YanYuanEvidenceRow{特征时刻}{关断后 4 微秒，归一化光强约为 0.368。}
+  \YanYuanEvidenceRow{曲线形状}{对数光强比随时间线性下降，对应恒定的衰减速率。}
+  \YanYuanEvidenceRow{跨窗复核}{前后两个 4 微秒时间窗给出相同的时间常数。}
+\end{frame}
+
+\begin{frame}[label=alternatives]{\YanYuanView{两种解释与判据}{衰减尾部变平，如何区分两种原因？}}
+  \YanYuanAlternatives
+    {存在背景偏置}{固定背景占尾部信号的比例逐渐增大，半对数曲线会向上弯曲。}
+    {存在慢衰减分量}{快速分量先衰减，慢速分量在尾部占优，也会改变表观斜率。}
+    {\textbf{区分条件}\quad 独立测量暗背景并扣除，再检查尾部曲率是否仍可复现。}
+\end{frame}
+\section{报告选例}
+\begin{frame}[label=apparatus]{\YanYuanView{装置图与三段解读}{密封管加热后，气柱怎样运动？}}
+  \YanYuanNotesFigure{\includegraphics{assets/heat-pipe.png}}
+    {\textbf{实验目的}\par 观察中部受热时，密封玻璃管内气柱的周期性运动。}
+    {\textbf{观测与解释}\par 气柱顶部近似匀速上升，可用液膜黏滞力与重力平衡解释。}
+    {\textbf{量级估计}\par 液膜厚度约 0.2 mm，顶部上升速度约 9 cm/s。}
+\end{frame}
+
+\begin{frame}[label=mechanisms]{\YanYuanView{三栏机制与逐栏引文}{三种 OLED 发光机制如何利用激子？}}
+  \begin{columns}[T,onlytextwidth]
+    \YanYuanCitedColumn{\EmissionDiagram{fluorescence}}
+      {\textbf{荧光}\par 单重态辐射跃迁，三重态难以直接发光。}
+      {1}{\href{https://doi.org/10.1063/1.98799}{Tang and VanSlyke, \textit{Appl. Phys. Lett.} (1987).}}
+    \YanYuanCitedColumn{\EmissionDiagram{phosphorescence}}
+      {\textbf{磷光}\par 自旋轨道耦合使三重态能够辐射跃迁。}
+      {2}{\href{https://doi.org/10.1038/25954}{Baldo et al., \textit{Nature} (1998).}}
+    \YanYuanCitedColumn{\EmissionDiagram{tadf}}
+      {\textbf{热活化延迟荧光}\par 三重态经反向系间窜越回到单重态发光。}
+      {3}{\href{https://doi.org/10.1038/nature11687}{Uoyama et al., \textit{Nature} (2012).}}
+  \end{columns}
+\end{frame}
+% 光学组补充报告第 15 页：同一信号、同一坐标，四种处理方式并排核对。
+\begin{frame}[label=spectra]{\YanYuanView{同坐标四图对照}{平滑功率谱后，两个相邻频峰还分得开吗？}}
+  \YanYuanPlotRow[.23\paperheight]
+    {\includegraphics{assets/optics-raw.png}}{\includegraphics{assets/optics-welch.png}}
+  \par\smallskip
+  \YanYuanPlotRow[.28\paperheight]
+    {\includegraphics{assets/optics-smooth.png}}{\includegraphics{assets/optics-multitaper.png}}
+  \par\smallskip
+  \YanYuanRegion[7mm]{YanFinding}{共同标记与结论}{\small
+    橙色虚线标出 12 Hz 和 14 Hz。四图坐标相同，可直接比较峰间谷的深浅。}
+\end{frame}
+
+% 光学组补充报告第 24 页：各步骤共享横轴，参数与构造式放在图旁。
+\begin{frame}[label=wavelet]{\YanYuanView{分步波形与公式}{怎样构造中心频率约为 10 Hz 的复 Morlet 小波？}}
+  \YanYuanPlotDerivation{\includegraphics{assets/optics-morlet.png}}
+    {\textbf{频率换算}\par\smallskip
+     取 \(\omega_0=6\)，则\par
+     \(a\approx\omega_0/(2\pi f)\)\par
+     \(\phantom{a}\approx 0.095\,\mathrm{s}\)。}
+    {\textbf{构造模板}\par\smallskip
+     令 \(u=(t-b)/a\)，将\par
+     \(e^{i6u}-e^{-18}\)\par
+     乘以包络 \(e^{-u^2/2}\)。}
+    {沿同一时间轴从上到下看：复振荡、高斯包络、两者的乘积。蓝实线为实部，橙虚线为虚部。}
+\end{frame}
+\YanYuanClosingOptions
+\end{document}

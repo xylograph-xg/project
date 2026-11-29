@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from .paths import WorkspacePath as Path
 
 ROOT = _workspace_root()
+FETCH_KINDS = ('discover', 'acquire', 'acquire_fallback', 'import')
 
 
 def now():
@@ -31,55 +32,29 @@ def load_config(path=None):
     path = Path(path or ROOT / "config/first_round.json").resolve()
     c = json.loads(path.read_text())
     c["_config_path"] = str(path)
-    if type(c.get('local_models_enabled',True)) is not bool:raise ValueError('local_models_enabled必须为布尔值')
-    if type(c.get('card_correction',{}).get('priority_passed_first',False)) is not bool:
-        raise ValueError('card_correction.priority_passed_first必须为布尔值')
-    supervisor=c.get('automatic_issue_handling',{}).get('owner_supervision',{})
-    if not isinstance(supervisor,dict) or type(supervisor.get('enabled',False)) is not bool:
-        raise ValueError('owner_supervision.enabled必须为布尔值')
-    if supervisor and (type(supervisor.get('stale_seconds',300)) is not int or supervisor.get('stale_seconds',300)<300):
-        raise ValueError('所有者双心跳故障门槛须至少300秒')
     def config_path(value):
         return str((path.parent / Path(value).expanduser()).resolve())
 
     for section, names in (
         (c.get("manual_literature", {}), ("directory", "failed_directory", "seed_directory", "completed_directory", "storage_directory", "seed_storage_directory")),
-        (c.get("card_review", {}), ("media_root",)),
         (c.get("pdf_retrieval", {}), ("python",)),
-        (c.get("web_cards", {}), ("python", "pdf_python", "media_root")),
-        (c.get("web_cards", {}).get("manual_seed_trials", {}), ("authorization",)),
     ):
         for name in names:
             value = section.get(name)
             if isinstance(value, str) and "/" in value:
                 section[name] = os.path.normpath(path.parent / Path(value).expanduser()) if name in {"python", "pdf_python"} else config_path(value)
     for key in ("archive_root", "archive_volume", "studio_library_root", "catalog_path", "seed_input_dir"):
-        c[key] = config_path(c[key])
+        if key in c:
+            c[key] = config_path(c[key])
     n = c["first_round"]["candidate_limit_total"]
     if type(n) is not int or not 1 <= n <= 100:
         raise ValueError("候选数量必须为 1–100")
-    # Local model settings are checked only at an explicitly allowed local
-    # execution boundary; fetch/web services do not require an Ollama config.
-    quota=c['first_round']['direct_card_selection']
-    for field in ('first_round_maximum','maximum_per_100_candidates'):
-        value=quota.get(field)
-        if type(value) is not int or not 0<=value<=100:raise ValueError('自动选入配额必须为 0–100：'+field)
-    if type(c.get('screen_seed_limit',5)) is not int or not 1<=c.get('screen_seed_limit',5)<=20:raise ValueError('screen_seed_limit 必须为 1–20')
-    if type(c.get('preprint_auto_select',False)) is not bool:raise ValueError('preprint_auto_select 必须是布尔值')
     for section,key,default,maximum in (('fetch_pipeline','target_retry_limit',6,100),('fetch_pipeline','url_retry_limit',3,20)):
         value=c.get(section,{}).get(key,default)
         if type(value) is not int or not 1<=value<=maximum:raise ValueError(key+' 必须为合法的正整数')
     channels=c.get('discovery_channels',[])
     if not isinstance(channels,list) or any(x not in ('oled_topic','seed_related','arxiv','chemrxiv') for x in channels):raise ValueError('检索通道配置不合法')
     policy=c.get('fetch_pipeline',{})
-    web=c.get('web_cards',{})
-    if web:
-        if type(web.get('enabled')) is not bool:raise ValueError('web_cards.enabled必须是布尔值')
-        fraction=web.get('selection_fraction',.30)
-        if isinstance(fraction,bool) or not isinstance(fraction,(int,float)) or not 0<fraction<=1:raise ValueError('网页精选比例必须在0–1内')
-        if type(web.get('max_pages_per_provider',20)) is not int or not 1<=web.get('max_pages_per_provider',20)<=20:raise ValueError('每家网页上限不能超过20')
-        if type(web.get('max_parallel_jobs',40)) is not int or not 1<=web.get('max_parallel_jobs',40)<=40:raise ValueError('网页生成并发须为1–40')
-        if type(web.get('max_total_pages',20)) is not int or not 1<=web.get('max_total_pages',20)<=20:raise ValueError('专用浏览器总页数须为1–20')
     validate_fetch_capacity(policy)
     if policy.get('fast_task_timeout_seconds',65)<20 or policy.get('fallback_task_timeout_seconds',110)<20:raise ValueError('拉取任务总预算须至少 20 秒，预留验证与落盘时间')
     return c
@@ -96,24 +71,14 @@ def validate_fetch_capacity(policy):
         raise ValueError('直链与回退总并发不能超过150')
 
 
-def validate_local_model(config):
-    """Legacy model validation is independent of current fetch/web config."""
-    model=config.get('model',{})
-    if model.get('provider')!='ollama':raise ValueError('本地模型通道只支持Ollama兼容接口')
-    parallel=model.get('parallel_reading_jobs',2)
-    if type(parallel) is not int or not 1<=parallel<=2:raise ValueError('本地初筛/制卡模型并发须为1或2')
-    from .model_schedule import validate
-    validate({'timezone':'Asia/Shanghai','start':'10:00','end':'24:00',**config.get('local_model_schedule',{})})
-
-
 class Catalog:
     def __init__(self, path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         from fetch.api import fetch_timing__install as install
-        from reading.api import reading_library__install as install_reading
+        from fetch.api import manual_seed_lineage__install as install_lineage
         from .schema_cache import signature,ready,record
-        fingerprint,required=signature((Catalog.__init__,install,install_reading))
+        fingerprint,required=signature((Catalog.__init__,install,install_lineage))
         if self.path.is_file():
             with self.connect() as db:
                 if ready(db,fingerprint,required):return
@@ -186,7 +151,7 @@ class Catalog:
                     db.execute(f'CREATE TRIGGER IF NOT EXISTS {name} AFTER {operation} ON {table} BEGIN UPDATE catalog_revision SET value=value+1 WHERE id=1; END')
 
         install(self)
-        install_reading(self)
+        install_lineage(self)
         with self.connect() as db:record(db,fingerprint)
 
     @contextmanager
@@ -196,8 +161,7 @@ class Catalog:
         db.create_function("unicode_fold",1,lambda v:__import__("unicodedata").normalize("NFKC",str(v or "")).casefold(),deterministic=True)
         db.execute("PRAGMA foreign_keys=ON")
         try:
-            from .cooperative_sql import read_checkpoints
-            with read_checkpoints(db), db:
+            with db:
                 yield db
         finally:
             db.close()
@@ -316,120 +280,6 @@ class Catalog:
             r['automatic_gate']=gates.get(r['id'])
         return rows
 
-    def page(self,limit=100,offset=0,query='',tab='all',channel='',pdf_only=False,include_read=False):
-        if not 1<=limit<=200 or offset<0:raise ValueError('分页参数不合法')
-        from reading.api import reading_library__refresh_scores as refresh_scores
-        refresh_scores(self)
-        terms=['1'];args=[]
-        filters={'seeds':'seed=1','deep':"(papers.card_path IS NOT NULL OR decision IN ('deep_read','original_read')) AND coalesce(rs.is_read,0)=0",'read':'rs.is_read=1','pending':"acquisition LIKE 'needs%'",'candidates':"candidate_order IS NOT NULL AND decision='unreviewed' AND coalesce(rs.is_read,0)=0"}
-        seed_cards = {}
-        if tab == 'manual_seed_cards':
-            from reading.api import manual_literature__seed_cards
-            seed_cards = manual_literature__seed_cards(self)
-            terms.append("EXISTS(SELECT 1 FROM json_each(?) j WHERE j.key=papers.id "
-                         "AND json_extract(j.value,'$.sha256')=sc.card_sha256 "
-                         "AND sc.card_path=papers.card_path AND sc.source_hash=papers.asset_hash)")
-            args.append(json.dumps(seed_cards))
-        if include_read:filters['deep']=filters['deep'].replace(' AND coalesce(rs.is_read,0)=0','')
-        manual_views = ('deep_regular','deep_manual_seeds','deep_manual_derived')
-        if tab not in ('all','manual_seed_cards',*filters,*manual_views):raise ValueError('列表类型不合法')
-        if tab in manual_views:terms.append(filters['deep'])
-        if tab in filters:terms.append(filters[tab])
-        if pdf_only and tab=='candidates':terms.append("acquisition='available' AND asset_path IS NOT NULL AND coalesce(json_extract(metadata,'$.out_of_scope'),0)=0")
-        public_fields=['papers.title',*[f"coalesce(json_extract(metadata,'$.{k}'),'')" for k in ('doi','venue','year','abstract','authors')],*[f"coalesce(json_extract(assessment,'$.{k}'),'')" for k in ('core_findings','recommendation_reason','novelty','tags')]]
-        public_fields.extend(("coalesce(sc.work_summary,'')","coalesce(sc.key_findings,'')","coalesce(rs.note,'')"))
-        search='unicode_fold('+"||' '||".join(public_fields)+')'
-        for word in __import__('unicodedata').normalize('NFKC',query).casefold().split():
-            terms.append(search+" LIKE ? ESCAPE '\\'");args.append('%'+word.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%')
-        if channel:terms.append("EXISTS(SELECT 1 FROM json_each(json_extract(metadata,'$.channels')) WHERE value=?)");args.append(channel)
-        where=' AND '.join(terms)
-        projection="""papers.id,papers.title,seed,candidate_order,decision,acquisition,asset_path,papers.card_path,created,
-          coalesce(rs.is_read,0) AS is_read,rs.read_at,coalesce(rs.note,'') AS note,coalesce(rs.note_version,0) AS note_version,
-          sc.overall_quality,sc.direction_novelty,sc.card_sha256 AS evaluation_card_sha256,sc.work_summary AS card_work_summary,sc.key_findings AS card_key_findings,
-          json_object('doi',json_extract(metadata,'$.doi'),'venue',json_extract(metadata,'$.venue'),'year',json_extract(metadata,'$.year'),
-            'channels',json_extract(metadata,'$.channels'),'publication_kind',json_extract(metadata,'$.publication_kind'),
-            'identity_review_required',json_extract(metadata,'$.identity_review_required'),'version_review_required',json_extract(metadata,'$.version_review_required'),'arxiv_version_id',json_extract(metadata,'$.arxiv_version_id'),'asset_preprint_version',json_extract(metadata,'$.asset_preprint_version'),'is_correction',json_extract(metadata,'$.is_correction'),'out_of_scope',json_extract(metadata,'$.out_of_scope'),
-            'abstract',substr(json_extract(metadata,'$.abstract'),1,1000),'authors',json_extract(metadata,'$.authors')) AS metadata,
-          json_object('core_findings',json_extract(assessment,'$.core_findings'),'recommendation_reason',json_extract(assessment,'$.recommendation_reason'),
-            'novelty',json_extract(assessment,'$.novelty'),'evidence_quote',json_extract(assessment,'$.evidence_quote'),
-            'evidence_scope',json_extract(assessment,'$.evidence_scope'),'tags',json_extract(assessment,'$.tags'),
-            'workflow_fingerprint',json_extract(assessment,'$.workflow_fingerprint'),'prompt_version',json_extract(assessment,'$.prompt_version')) AS assessment"""
-        with self.connect() as db:
-            source='FROM papers LEFT JOIN paper_reading_state rs ON rs.paper_id=papers.id LEFT JOIN paper_card_scores sc ON sc.paper_id=papers.id'
-            review_score=review_state=review_complete='NULL'
-            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='card_review_jobs'").fetchone():
-                source+=' LEFT JOIN card_review_jobs cr ON cr.paper_id=papers.id AND cr.card_sha256=sc.card_sha256 AND cr.source_sha256=sc.source_hash'
-                review_score="CASE WHEN json_valid(cr.result) THEN CASE WHEN json_type(cr.result,'$.weighted_score') IN ('integer','real') AND json_extract(cr.result,'$.weighted_score') BETWEEN 0 AND 100 THEN json_extract(cr.result,'$.weighted_score') END END"
-                review_state='cr.state'
-                review_complete="CASE WHEN json_valid(cr.result) THEN CASE WHEN json_type(cr.result,'$.full_source_checked') IN ('true','false') THEN json_extract(cr.result,'$.full_source_checked') END END"
-            # Correction completion is version-bound; old applied jobs cannot
-            # make a changed card/source visible in the curated reading library.
-            corrected = '0'
-            scientific_pass = '0'
-            if review_state != 'NULL':
-                scientific_pass = """cr.state='passed' AND CASE WHEN json_valid(cr.result) THEN
-                    json_extract(cr.result,'$.pass')=1
-                    AND json_extract(cr.result,'$.full_source_checked')=1
-                    AND json_extract(cr.result,'$.verdict')='pass'
-                    AND json_extract(cr.result,'$.action')='pass'
-                    AND json_type(cr.result,'$.weighted_score') IN ('integer','real')
-                    AND json_extract(cr.result,'$.weighted_score') BETWEEN 85 AND 100
-                    AND json_type(cr.result,'$.missing_inputs')='array'
-                    AND json_array_length(cr.result,'$.missing_inputs')=0
-                    AND json_extract(cr.result,'$.issue_counts.major')=0
-                    AND json_extract(cr.result,'$.issue_counts.critical')=0
-                    ELSE 0 END"""
-            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='card_correction_jobs'").fetchone():
-                corrected = """EXISTS(SELECT 1 FROM card_correction_jobs cc
-                    WHERE cc.paper_id=papers.id AND cc.state='applied'
-                      AND cc.source_sha256=papers.asset_hash AND cc.source_sha256=sc.source_hash
-                      AND sc.card_path=papers.card_path AND sc.card_sha256 IS NOT NULL
-                      AND CASE WHEN json_valid(cc.result)
-                        THEN (json_extract(cc.result,'$.after')=sc.card_sha256
-                          OR EXISTS(SELECT 1 FROM events e WHERE e.paper_id=papers.id
-                            AND e.kind='card_source_review' AND CASE WHEN json_valid(e.payload) THEN
-                              json_extract(e.payload,'$.state')='passed'
-                              AND json_extract(e.payload,'$.before')=json_extract(cc.result,'$.after')
-                              AND json_extract(e.payload,'$.after')=sc.card_sha256 ELSE 0 END)) ELSE 0 END)"""
-            corrected = '(' + corrected + ') AND (' + scientific_pass + ')'
-            if tab == 'deep' or tab in manual_views:
-                where += ' AND (' + corrected + ')'
-            from fetch.api import manual_seed_lineage__library_condition as library_condition
-            if tab in manual_views:where += ' AND ('+library_condition(db,tab)+')'
-            total_score=f'round(sc.overall_quality+({review_score}),2)'
-            projection+=f',({review_score}) AS review_score,({total_score}) AS total_score,({review_state}) AS review_state,({review_complete}) AS review_full_source_checked'
-            order='total_score IS NULL,total_score DESC,sc.overall_quality IS NULL,sc.overall_quality DESC,sc.direction_novelty IS NULL,sc.direction_novelty DESC,created DESC,papers.id' if tab!='pending' else 'seed DESC,created DESC,papers.id'
-            total=db.execute('SELECT count(*) '+source+' WHERE '+where,args).fetchone()[0]
-            rows=[dict(r) for r in db.execute('SELECT '+projection+' '+source+' WHERE '+where+' ORDER BY '+order+' LIMIT ? OFFSET ?',(*args,limit,offset))]
-            stats=dict(db.execute("SELECT count(*) papers,sum(acquisition='available' AND asset_path IS NOT NULL) assets,sum(papers.card_path IS NOT NULL) cards,"+
-                                 "sum(coalesce(rs.is_read,0)=1) read,sum((papers.card_path IS NOT NULL OR decision IN ('deep_read','original_read')) AND coalesce(rs.is_read,0)=0 AND ("+corrected+")) unread_deep "+source).fetchone())
-            for group in manual_views:
-                stats[group]=db.execute('SELECT count(*) '+source+' WHERE '+filters['deep']+
-                    ' AND ('+corrected+') AND ('+library_condition(db,group)+')').fetchone()[0]
-            revision=db.execute('SELECT value FROM catalog_revision WHERE id=1').fetchone()[0]
-            ids=[r['id'] for r in rows];details={};gates={};reasons={};automatic={}
-            if ids:
-                marks=','.join('?' for _ in ids)
-                for r in db.execute('SELECT paper_id,reason FROM discoveries WHERE paper_id IN ('+marks+')',ids):reasons.setdefault(r['paper_id'],[]).append(r['reason'])
-                automatic={r['paper_id']:{'window':r['window']} for r in db.execute('SELECT paper_id,window FROM auto_selections WHERE paper_id IN ('+marks+')',ids)}
-                gates={r['paper_id']:r['reason'] for r in db.execute('SELECT paper_id,reason FROM auto_selection_checks WHERE paper_id IN ('+marks+')',ids)}
-                for pid in ids:
-                    e=db.execute("SELECT payload FROM events WHERE paper_id=? AND kind IN ('acquisition_pending','acquisition_fast_pending') ORDER BY id DESC LIMIT 1",(pid,)).fetchone()
-                    if e:details[pid]=json.loads(e[0])
-        from .services import SCREEN_PROMPT_VERSION,screen_workflow_fingerprint
-        current_screen=screen_workflow_fingerprint(load_config()['model'])
-        for row in rows:
-            if tab == 'manual_seed_cards':
-                row['manual_seed_card'] = seed_cards[row['id']]
-            row['is_read']=bool(row['is_read'])
-            if row['review_full_source_checked'] is not None:row['review_full_source_checked']=bool(row['review_full_source_checked'])
-            row['metadata']=json.loads(row['metadata']);row['assessment']=json.loads(row['assessment'])
-            if not row['assessment'].get('core_findings'):row['assessment']=None
-            row['assessment_stale']=bool(row['assessment'] and (row['assessment'].get('prompt_version')!=SCREEN_PROMPT_VERSION or row['assessment'].get('workflow_fingerprint')!=current_screen))
-            row['reasons']=reasons.get(row['id'],[]);row['automatic_selection']=automatic.get(row['id'])
-            row['automatic_gate']=gates.get(row['id']);row['acquisition_detail']=details.get(row['id']) if row['acquisition']!='available' else None
-        return {'papers':rows,'total':total,'offset':offset,'limit':limit,'stats':stats,'revision':revision}
-
     def recheck_scope(self,limit=200):
         from fetch.api import preprints__relevant as relevant, preprints__RELEVANCE_POLICY as RELEVANCE_POLICY
         with self.connect() as db:
@@ -454,13 +304,6 @@ class Catalog:
         with self.connect() as db:
             db.execute('INSERT INTO events(paper_id,kind,payload,created) VALUES(?,?,?,?)',(pid,kind,json.dumps(payload,ensure_ascii=False),now()))
 
-    def selection_check(self,pid,reason):
-        with self.connect() as db:
-            previous=db.execute('SELECT reason FROM auto_selection_checks WHERE paper_id=?',(pid,)).fetchone()
-            if previous and previous[0]==reason:return
-            db.execute('INSERT INTO auto_selection_checks VALUES(?,?,?) ON CONFLICT(paper_id) DO UPDATE SET reason=excluded.reason,updated=excluded.updated',(pid,reason,now()))
-            db.execute('INSERT INTO events(paper_id,kind,payload,created) VALUES(?,?,?,?)',(pid,'auto_selection_gate',json.dumps({'reason':reason}),now()))
-
     def decide(self,pid,decision):
         if decision not in {'unreviewed','keep','later','reject','deep_read','original_read'}:
             raise ValueError('非法阅读决定')
@@ -469,7 +312,7 @@ class Catalog:
             db.execute('UPDATE papers SET decision=? WHERE id=?',(decision,pid))
             db.execute('INSERT INTO events(paper_id,kind,payload,created) VALUES(?,?,?,?)',(pid,'human_decision',json.dumps({'decision':decision}),now()))
             if decision=='reject':
-                db.execute("UPDATE jobs SET state='cancelled',updated=? WHERE paper_id=? AND state IN ('queued','waiting_storage')",(now(),pid))
+                db.execute("UPDATE jobs SET state='cancelled',updated=? WHERE paper_id=? AND kind IN ('acquire','import','discover','acquire_fallback') AND state IN ('queued','waiting_storage')",(now(),pid))
 
     def set_seed(self,pid,enabled):
         if type(enabled) is not bool:raise ValueError('种子状态必须为布尔值')
@@ -490,6 +333,8 @@ class Catalog:
         return {'seed':enabled,'job_id':jid}
 
     def enqueue(self,kind,pid=None,payload=None):
+        if kind not in FETCH_KINDS:
+            raise ValueError('此类型不能进入拉取队列')
         if kind=='discover' and (payload or {}).get('seed_action') in ('add','remove'):
             result=self.set_seed(payload['seed_id'],payload['seed_action']=='add')
             return result['job_id']
@@ -537,34 +382,50 @@ class Catalog:
             return jobs
 
     def claim(self,kinds=None):
-        if kinds is not None and not kinds:
+        kinds = FETCH_KINDS if kinds is None else tuple(k for k in kinds if k in FETCH_KINDS)
+        if not kinds:
             return None
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
-            where=' AND kind IN ('+','.join('?' for _ in kinds)+')' if kinds else ''
-            row=db.execute("SELECT * FROM jobs WHERE state='queued'"+where+" ORDER BY CASE WHEN kind='auto_select' THEN 0 ELSE 1 END,created LIMIT 1",tuple(kinds or [])).fetchone()
+            where=' AND kind IN ('+','.join('?' for _ in kinds)+')'
+            row=db.execute("SELECT * FROM jobs WHERE state='queued'"+where+" ORDER BY created LIMIT 1",kinds).fetchone()
             if row:
                 db.execute("UPDATE jobs SET state='running',attempts=attempts+1,updated=? WHERE id=?",(now(),row['id']))
                 result=dict(row);result['payload']=json.loads(result['payload']);return result
 
     def finish(self,jid,state,error=''):
         with self.connect() as db:
-            db.execute('UPDATE jobs SET state=?,error=?,updated=? WHERE id=?',(state,error[:2000],now(),jid))
-
-    def defer(self,jid,reason):
-        """Schedule pauses preserve the same queue entry and retry budget."""
-        with self.connect() as db:
-            row=db.execute("SELECT kind,payload FROM jobs WHERE id=? AND state='running'",(jid,)).fetchone()
-            if row and row['kind']=='deep_read':
-                payload=json.loads(row['payload']);payload['resume']=True
-                db.execute('UPDATE jobs SET payload=? WHERE id=?',(json.dumps(payload),jid))
-            db.execute("UPDATE jobs SET state='queued',attempts=max(0,attempts-1),error=?,updated=? WHERE id=? AND state='running'",(reason[:2000],now(),jid))
+            if state == 'done':
+                query = """SELECT j.paper_id, p.acquisition, p.asset_path
+                           FROM jobs j LEFT JOIN papers p ON p.id=j.paper_id
+                           WHERE j.id=? AND j.kind IN ('acquire','acquire_fallback')"""
+                asset = db.execute(query, (jid,)).fetchone()
+                if asset:
+                    available = (asset['acquisition'] == 'available' and asset['asset_path']
+                                 and Path(asset['asset_path']).is_file())
+                    db.execute('BEGIN IMMEDIATE')
+                    current = db.execute(query, (jid,)).fetchone()
+                    if not available or current != asset:
+                        state = 'deferred'
+                        error = error or '已登记的原文文件不可用或已变更，暂缓确认获取成功'
+                        if current and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fetch_targets'").fetchone():
+                            if db.execute("SELECT 1 FROM fetch_targets WHERE paper_id=? AND state='terminal'", (current['paper_id'],)).fetchone():
+                                state = 'needs_manual'
+            changed = db.execute("UPDATE jobs SET state=?,error=?,updated=? WHERE id=? AND kind IN ('discover','acquire','acquire_fallback','import')",
+                                 (state,error[:2000],now(),jid)).rowcount
+            if not changed:
+                return None
+            row = db.execute('SELECT state FROM jobs WHERE id=?', (jid,)).fetchone()
+            return row['state'] if row else None
 
     def recover(self,kinds=None):
+        kinds = FETCH_KINDS if kinds is None else tuple(k for k in kinds if k in FETCH_KINDS)
+        if not kinds:
+            return
         # Called only after acquiring the exclusive worker lock; no other worker is alive.
         with self.connect() as db:
-            where=' AND kind IN ('+','.join('?' for _ in kinds)+')' if kinds else ''
-            db.execute("UPDATE jobs SET state='failed',error='上次进程中断；已保存检查点，可恢复重试',updated=? WHERE state='running'"+where,(now(),*tuple(kinds or [])))
+            where=' AND kind IN ('+','.join('?' for _ in kinds)+')'
+            db.execute("UPDATE jobs SET state='failed',error='上次进程中断；已保存检查点，可恢复重试',updated=? WHERE state='running'"+where,(now(),*kinds))
 
     def cursors(self):
         with self.connect() as db:
@@ -631,26 +492,8 @@ class Catalog:
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT * FROM jobs WHERE id=?',(jid,)).fetchone()
-            if not row or row['state'] not in {'failed','waiting_storage','partial'}:
+            if not row or row['kind'] not in FETCH_KINDS or row['state'] not in {'failed','waiting_storage','partial'}:
                 raise ValueError('此任务不可重试')
             active=db.execute("SELECT id FROM jobs WHERE kind=? AND paper_id IS ? AND id!=? AND state IN ('queued','running','waiting_storage','waiting_workflow')",(row['kind'],row['paper_id'],jid)).fetchone()
             if active:raise ValueError('同类型任务已经排队或正在运行，历史失败记录保留')
             db.execute("UPDATE jobs SET state='queued',error='',updated=? WHERE id=?",(now(),jid))
-
-    def reserve_auto(self,pid,evidence,first_limit,window_limit=2):
-        with self.connect() as db:
-            db.execute('BEGIN IMMEDIATE')
-            p=db.execute('SELECT * FROM papers WHERE id=?',(pid,)).fetchone()
-            if not p or p['seed'] or not p['candidate_order'] or p['decision']!='unreviewed':
-                return False
-            if db.execute("SELECT 1 FROM events WHERE paper_id=? AND kind='human_decision'",(pid,)).fetchone():
-                return False
-            window=(p['candidate_order']-1)//100
-            count=db.execute('SELECT count(*) FROM auto_selections WHERE window=?',(window,)).fetchone()[0]
-            cap=min(window_limit,first_limit) if window==0 else window_limit
-            if count>=cap:
-                db.execute('INSERT INTO events(paper_id,kind,payload,created) VALUES(?,?,?,?)',(pid,'auto_selection_deferred',json.dumps({'reason':'quota','window':window,'limit':cap}),now()))
-                return False
-            db.execute('INSERT INTO auto_selections VALUES(?,?,?,?)',(pid,window,json.dumps(evidence,ensure_ascii=False),now()))
-            db.execute("UPDATE papers SET decision='deep_read' WHERE id=?",(pid,))
-            return True

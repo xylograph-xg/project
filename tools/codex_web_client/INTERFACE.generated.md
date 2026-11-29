@@ -11,13 +11,15 @@
 ## Python 声明
 
 - `main()` — [__main__.py:10](codex_web_client/__main__.py#L10)
-- `Client.__init__(self, state_dir=…, *, port=…, timeout=…)` — [api.py:126](codex_web_client/api.py#L126)
-- `Client.health(self)` — [api.py:160](codex_web_client/api.py#L160)
-- `Client.submit(self, key, prompt, *, workdir=…, require_command=…, expected=…, json_match=…, images=…, guarded=…)` — [api.py:178](codex_web_client/api.py#L178)
-- `Client.get(self, key)` — [api.py:219](codex_web_client/api.py#L219)
-- `Client.counts(self)` — [api.py:232](codex_web_client/api.py#L232)
-- `Client.dispatch_status(self)` — [api.py:236](codex_web_client/api.py#L236)
-- `Client.run_once(self, *, before_send=…, key=…, pro_first=…, parallel_slot=…, allow_pro=…)` — [api.py:265](codex_web_client/api.py#L265)
+- `Client.__init__(self, state_dir=…, *, port=…, timeout=…)` — [api.py:132](codex_web_client/api.py#L132)
+- `Client.health(self)` — [api.py:168](codex_web_client/api.py#L168)
+- `Client.pro_document_turn(self, prompt, pdf=…)` — [api.py:198](codex_web_client/api.py#L198)
+- `Client.document_turn(self, prompt, pdf=…, *, profile=…)` — [api.py:201](codex_web_client/api.py#L201)
+- `Client.submit(self, key, prompt, *, workdir=…, require_command=…, expected=…, json_match=…, images=…, guarded=…)` — [api.py:263](codex_web_client/api.py#L263)
+- `Client.get(self, key)` — [api.py:304](codex_web_client/api.py#L304)
+- `Client.counts(self)` — [api.py:317](codex_web_client/api.py#L317)
+- `Client.dispatch_status(self)` — [api.py:321](codex_web_client/api.py#L321)
+- `Client.run_once(self, *, before_send=…, key=…, pro_first=…, parallel_slot=…, allow_pro=…)` — [api.py:357](codex_web_client/api.py#L357)
 - `ClientTests.setUp(self)` — [tests/test_client.py:13](codex_web_client/tests/test_client.py#L13)
 - `ClientTests.evidence(self, text, *, command=…, message=…, completed=…, exited=…)` — [tests/test_client.py:18](codex_web_client/tests/test_client.py#L18)
 - `ClientTests.test_finished_without_command(self)` — [tests/test_client.py:35](codex_web_client/tests/test_client.py#L35)
@@ -40,19 +42,20 @@
 - `ClientTests.test_five_parallel_keys_keep_exclusive_job_and_slot_locks(self)` — [tests/test_client.py:178](codex_web_client/tests/test_client.py#L178)
 - `ClientTests.test_parallel_success_keeps_another_jobs_quota_cooldown(self)` — [tests/test_client.py:207](codex_web_client/tests/test_client.py#L207)
 - `ClientTests.test_absent_pro_starts_extra_high_then_high_on_unsent_tier_quota(self)` — [tests/test_client.py:216](codex_web_client/tests/test_client.py#L216)
+- `ClientTests.test_inspection_contention_cools_one_slot_and_keeps_failed_job_for_review(self)` — [tests/test_client.py:230](codex_web_client/tests/test_client.py#L230)
 
 ## 文件 SHA-256
 
 ```json
 {
-  "README.md": "2042d16c8df91987ea7f9d326515f0a0e27ff83139543393709ba28e5295acae",
+  "README.md": "3fe96d77e80ec488ec63099765812efb22978b0d0d033372261a05717f5cb9a8",
   "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
   "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
-  "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
-  "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+  "api.py": "aea28dbb2e3131625e9814a7f103eb9c32bfcb3a793713ae30beb63425e44fbb",
+  "interface.json": "a65d536c2c3ab7b6f2568459b55428302e3dccc2e39e55d201df351d5b9dbc48",
   "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
-  "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+  "setup.cfg": "15d16abb5ba9eb774ec7a80b5825f7e5a717cf417344e7054bf2c8e2178a3890",
   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+  "tests/test_client.py": "4b940a535d84e5e2b67714771cf4d51292981f42aeeea7f7a90a8ce173413520"
 }
 ```

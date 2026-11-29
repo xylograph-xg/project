@@ -8,3 +8,4 @@ __pycache__/
 .pw-profile/
 .sync-backups/
 .tools-sync.lock
+.tools-sync.guard

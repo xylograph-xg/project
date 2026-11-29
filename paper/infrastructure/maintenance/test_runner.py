@@ -10,9 +10,7 @@ import sys
 import unittest
 
 ROOT = Path(_workspace_root()).resolve()
-PROJECTS = ('fetch', 'cards', 'review', 'correction', 'reading', 'browser',
-            'core', 'workbench', 'maintenance', 'read', 'article',
-            'codex_desktop_chat', 'desktop_widget', 'reports', 'crawler', 'literature', 'oled_formulas', 'codex_web_client')
+PROJECTS = tuple(json.loads((ROOT / 'workspace.json').read_text())['projects'])
 SUMMARY_PREFIX = 'PAPER_TEST_SUMMARY='
 
 

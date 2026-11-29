@@ -1,5 +1,5 @@
 # Independent upstream clones; see docs/upstream.md.
-/references/
+/references
 .DS_Store
 
 /release

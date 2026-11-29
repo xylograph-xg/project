@@ -52,7 +52,15 @@ def atomic(path, data):
     try:
         with os.fdopen(fd, 'wb') as stream:
             stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(temp, path)
+        if os.name == 'posix':
+            directory = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
     finally:
         Path(temp).unlink(missing_ok=True)
 
@@ -71,6 +79,10 @@ class Plan:
             self.items.pop(path, None)
         else:
             self.items[path] = (old, data)
+
+    def check_links(self, root, pending_reviews):
+        staged = {path.resolve(): data for path, (_, data) in self.items.items()}
+        return check_links.check(root, staged=staged, pending_reviews=pending_reviews)
 
     def commit(self, root):
         if not self.items:
@@ -91,12 +103,12 @@ class Plan:
             for path, (old, data) in self.items.items():
                 if (path.read_bytes() if path.exists() else None) != old:
                     raise ValueError(f'检测到并发修改：{path}')
-                atomic(path, data)
                 done.append(path)
+                atomic(path, data)
         except BaseException:
             for path in reversed(done):
                 old, written = self.items[path]
-                if path.read_bytes() == written:
+                if path.exists() and path.read_bytes() == written:
                     if old is None:
                         path.unlink()
                     else:
@@ -107,26 +119,35 @@ class Plan:
 
 @contextmanager
 def locked(root):
-    path = root / '.tools-sync.lock'
-    try:
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    except FileExistsError:
-        raise ValueError(f'已有更新任务或遗留锁：{path}；确认原任务结束后再处理锁文件') from None
-    try:
-        with os.fdopen(fd, 'w') as stream:
-            stream.write(str(os.getpid()))
+    # Keep the inode stable across holders. Closing the descriptor, including
+    # process death, releases the kernel lock on both supported platforms.
+    with (root / '.tools-sync.guard').open('a+b') as guard:
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                guard.seek(0)
+                msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (BlockingIOError, PermissionError) as exc:
+            raise ValueError('已有登记写入任务，请等待完成') from exc
+        legacy = root / '.tools-sync.lock'
+        if legacy.exists():
+            raise ValueError(f'检测到旧版锁 {legacy}，请先核对旧进程与原回执')
         yield
-    finally:
-        path.unlink(missing_ok=True)
 
 
 def snapshot(tool, root=None):
     folder = ((root or Path(__file__).resolve().parents[1]) / tool['source_dir']).resolve()
     if not folder.is_dir():
         raise ValueError(f'源码目录不存在：{folder}')
+    generated_path = ((root or Path(__file__).resolve().parents[1]) / tool["guide"]).with_name("INTERFACE.generated.md").resolve()
     hashes, declarations = {}, []
     for path in sorted(folder.rglob('*')):
         relative = path.relative_to(folder)
+        if path.resolve() == generated_path:
+            continue
         if any(p.startswith('.') or p in EXCLUDED for p in relative.parts):
             continue
         if not path.is_file() or (path.suffix not in SUFFIXES and relative.as_posix() not in tool['source_files_sha256']):
@@ -218,6 +239,10 @@ def install(root, folder):
             'rules_path': os.path.relpath(root / 'tool_registry/README.md', folder), 'exports': [], 'tools': [], 'module_dependencies': []}
         if manifest['project_name'] != name or (folder / manifest['project_root']).resolve() != folder:
             raise ValueError('现有依赖记录属于其他项目，请先合并')
+        if manifest['tools'] or manifest['exports']:
+            manifests[name] = manifest
+            reconcile(root, registry, index, manifests)
+            plan.put(root / 'registry.json', encoded(registry))
         plan.put(path, encoded(manifest))
         plan.put(root / 'projects.json', encoded(index))
     rules = folder / found['rules_file']
@@ -227,7 +252,13 @@ def install(root, folder):
         plan.put(rules, text.rstrip() + f'\n\n从[工具目录]({prefix}/README.md)选择工具，按工具说明调用。'
                  f'接口变更时同步[登记表]({prefix}/registry.json)，运行 '
                  f'`python3 {prefix}/tool_registry/check_links.py` 核对双向关系。\n')
+    reviews = []
+    errors, _, _ = plan.check_links(root, reviews)
+    if errors:
+        raise ValueError('接入前关系检查失败：' + '；'.join(errors))
     count = plan.commit(root)
+    for line in reviews:
+        print('待审查：' + line)
     print(f'已接入 {name}；更新 {count} 个文件，原项目自定义规则保留。')
     return 0
 
@@ -277,6 +308,7 @@ def update_plan(root, accept_tool=None, acknowledge=None, note=None):
         raise ValueError('未知项目或工具')
     if (accept_tool or acknowledge) and (not note or not note.strip()):
         raise ValueError('审查登记必须填写具体 --note')
+    receipts = []
     for tool in registry['tools']:
         current = snapshot(tool, root)
         if accept_tool == tool['id']:
@@ -285,12 +317,15 @@ def update_plan(root, accept_tool=None, acknowledge=None, note=None):
             previous = report.get('tools', {}).get(tool['id'], {})
             if previous.get('files_sha256') != current['files_sha256']:
                 raise ValueError('先运行 update 并审查当前快照；源码已变化或没有最新快照')
+        if accept_tool == tool['id'] and current['changes']:
             tool['source_files_sha256'] = current['files_sha256']
-            tool['source_review'] = {'at': datetime.now(timezone.utc).isoformat(), 'note': note.strip(), 'kind': 'source_review_only'}
+            tool['source_review'] = {'at': datetime.now(timezone.utc).isoformat(), 'note': note.strip(),
+                                     'kind': 'source_review_only', 'receipt_id': uuid.uuid4().hex}
             tool['verification_history'] = tool.get('verification_history', []) + [{'verified_at': tool.get('verified_at'), 'verification': tool.get('verification')}]
             tool['verified_at'] = None
             tool['verification'] = {'kind': 'source_review_only', 'scope': note.strip(), 'live_generation_tested': False}
             current['changes'] = []
+        receipts.append((f"源码审查 {tool['id']}", tool.get('source_review', {})))
         state = 'needs_review' if current['changes'] else 'current'
         tool['sync_state'] = state
         tool['current_source_files_sha256'] = current['files_sha256']
@@ -306,10 +341,15 @@ def update_plan(root, accept_tool=None, acknowledge=None, note=None):
             if acknowledge == (name, tool['id']):
                 if tool['sync_state'] != 'current':
                     raise ValueError('工具仍待源码审查，先完成 accept')
-                entry.setdefault('verification_history', []).append({'status': entry.get('status'), 'verified_at': entry.get('verified_at'), 'verification': entry.get('verification')})
-                entry.update(status='source_inspected', inspected_at=datetime.now().date().isoformat(), verified_at=None,
-                             observed_source_files_sha256=current, verified_source_files_sha256={}, verification=note.strip())
-                baseline = current
+                date_field = 'verified_at' if entry.get('status') == 'verified' else 'inspected_at'
+                if baseline != current or not entry.get(date_field) or entry.get('status') not in {'verified', 'source_inspected'}:
+                    entry['source_review'] = {'at': datetime.now(timezone.utc).isoformat(),
+                                              'note': note.strip(), 'receipt_id': uuid.uuid4().hex}
+                    entry.setdefault('verification_history', []).append({'status': entry.get('status'), 'verified_at': entry.get('verified_at'), 'verification': entry.get('verification')})
+                    entry.update(status='source_inspected', inspected_at=datetime.now().date().isoformat(), verified_at=None,
+                                 observed_source_files_sha256=current, verified_source_files_sha256={}, verification=note.strip())
+                    baseline = current
+            receipts.append((f"使用方核对 {name} → {tool['id']}", entry.get('source_review', {})))
             entry['current_source_files_sha256'] = current
             entry['sync_state'] = 'current' if baseline == current and tool['sync_state'] == 'current' else 'needs_review'
             if entry['sync_state'] != 'current':
@@ -348,11 +388,18 @@ def update_plan(root, accept_tool=None, acknowledge=None, note=None):
         summary.append(f'- [{tool["id"]}]({quote(relative)})：{tool["sync_state"]}')
     summary += ['', '模块指纹变化见 module-changes.json。', '']
     plan.put(state_dir(root) / 'updates/latest.md', '\n'.join(summary))
-    if accept_tool or acknowledge:
-        changelog = root / 'CHANGELOG.md'
-        existing = changelog.read_text() if changelog.exists() else '# 变更记录\n'
-        label = f'源码审查 {accept_tool}' if accept_tool else f'使用方核对 {acknowledge[0]} → {acknowledge[1]}'
-        plan.put(changelog, existing.rstrip() + f'\n\n- {datetime.now().date()}：{label}。{note.strip()}（命令未执行业务验收。）\n')
+    # Review records are authoritative. After a kill between the manifest
+    # replacement and CHANGELOG, even a plain update can finish the receipt.
+    changelog = root / 'CHANGELOG.md'
+    existing = changelog.read_text() if changelog.exists() else '# 变更记录\n'
+    additions = []
+    for label, review in receipts:
+        if review and review.get('receipt_id'):
+            marker = f"<!-- tools-review:{review['receipt_id']} -->"
+            if marker not in existing:
+                additions.append(f"{review['at'][:10]}：{label}。{review['note']}（命令未执行业务验收。）{marker}")
+    if additions:
+        plan.put(changelog, existing.rstrip() + ''.join(f'\n\n- {line}' for line in additions) + '\n')
     return plan, pending
 
 
@@ -370,7 +417,7 @@ def main(argv=None):
     try:
         if args.command == 'check':
             plan, pending = update_plan(root)
-            errors, notes, counts = check_links.check(root)
+            errors, _, counts = plan.check_links(root, pending)
             for line in pending + errors:
                 print('待处理：' + line)
             print(f'检查：{counts}；待同步文件 {len(plan.items)}，未写入文件。')
@@ -383,12 +430,14 @@ def main(argv=None):
             plan, pending = update_plan(root, accept_tool=args.tool if args.command == 'accept' else None,
                                         acknowledge=(args.project, args.tool) if args.command == 'acknowledge' else None,
                                         note=getattr(args, 'note', None))
+            errors, _, counts = plan.check_links(root, pending)
+            if errors:
+                raise ValueError('写入前关系检查失败：' + '；'.join(errors))
             count = plan.commit(root)
-            errors, notes, counts = check_links.check(root)
-            for line in pending + errors:
+            for line in pending:
                 print('待处理：' + line)
             print(f'全局更新完成：{count} 个文件，{counts}。报告：{state_dir(root) / "updates/latest.md"}')
-            return int(bool(pending or errors))
+            return int(bool(pending))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, StopIteration, SyntaxError) as error:
         print(f'未完成：{error}', file=sys.stderr)
         return 2

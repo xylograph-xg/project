@@ -22,7 +22,7 @@ oled_doi_downloader/
 └── README.md
 ```
 
-所有运行路径都是相对本项目目录的，不依赖你的用户名或固定磁盘路径。
+下载结果和人工队列沿用项目目录。单写入锁按数据目录区分，操作系统在进程退出后释放。默认布局可查[运行状态索引](../../process/oled_doi_downloader/reverse-index.json)。
 
 ## Windows
 双击：
@@ -59,8 +59,10 @@ python download_by_doi.py 10.1038/s41586-020-2649-2
 成功下载：
 
 ```text
-papers/2020 - Array programming with NumPy.pdf
+papers/2020 - Array programming with NumPy - <DOI 摘要>.pdf
 ```
+
+文件名附带 DOI 摘要，避免同年同题的论文互相覆盖。下载先写同目录临时文件，校验 PDF 头、结束标记和可用的响应长度后再发布。旧版无 DOI 摘要的文件原位保留，首次重跑会单独获取可归属的新文件。
 
 如果没有可直接下载的 OA 全文：
 
@@ -74,8 +76,9 @@ data/institution_queue.jsonl
 这个版本先验证 DOI → 元数据 → OA PDF → 队列 的入口是否稳定。后续可以继续加入：
 - 批量 DOI
 - OpenAlex 检索
-- 自动去重
 - PDF 元数据校验
 - 下载目录监控
 - CARSI/学校权限的集中人工队列
 - OLED 文献解析与知识图谱摄取
+
+在本机 `~/project/` 工作区运行时，下载结果与运行记录写入 `~/process/oled_doi_downloader/`，macOS 启动器使用 `~/venv/oled_doi_downloader/`。路径登记见[反向索引](../../process/oled_doi_downloader/reverse-index.json)。

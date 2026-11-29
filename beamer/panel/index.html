@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燕园 · 排版微调</title><link rel="stylesheet" href="/style.css">
+<template id="fontControls">
+  <div class="font-row"><label>字号 / pt<input data-size type="number" min="1" max="120" step="0.01" placeholder="沿用原稿"></label>
+    <label>字重<select data-weight><option value="0">沿用原稿</option><option value="1">粗体</option><option value="2">常规</option></select></label>
+    <label>字形<select data-shape><option value="0">沿用原稿</option><option value="1">斜体</option><option value="2">正体</option></select></label></div>
+  <button type="button" data-clear>恢复原格式</button>
+</template>
+<visual-workspace>
+  <header slot="toolbar"><strong>燕园 · 排版微调</strong><select id="view" aria-label="预览版本"><option value="presentation">放映稿</option><option value="main">设计稿</option></select><a id="pdf" href="/presentation.pdf" target="_blank" rel="noopener">打开 PDF</a><button id="save" disabled>保存并编译</button></header>
+  <nav slot="navigation" id="pages" aria-label="选择页面"></nav>
+  <visual-viewport controls><div id="sheet"><canvas></canvas><div id="overlay"></div></div></visual-viewport>
+  <section slot="inspector"><h2 id="number">页面</h2><fieldset id="fields" disabled>
+    <label>放映标题<input id="title" maxlength="180"></label><button id="original">恢复原标题</button>
+    <fieldset id="titleFormat" aria-label="放映标题格式"></fieldset>
+    <hr><label>区域<select id="region"></select></label>
+    <div class="pair"><label>水平偏移 / mm<input id="x" type="number" step="0.1"></label>
+    <label>垂直偏移 / mm<input id="y" type="number" step="0.1"></label></div>
+    <label>区域缩放 / %<input id="scale" type="number" min="10" max="400" step="1"></label>
+    <button id="reset">恢复区域原位</button>
+    <div id="copyEditor" hidden><hr><label>说明文字<textarea id="copy" rows="5" maxlength="2000"></textarea></label>
+      <small>修改后以纯文字排版，可恢复源码中的公式和强调格式。</small><br><button id="originalCopy">恢复原文</button><fieldset id="copyFormat" aria-label="说明文字格式"></fieldset></div>
+  </fieldset><p id="status" role="status">正在读取排版…</p></section>
+</visual-workspace><script type="module" src="/editor.js"></script></html>

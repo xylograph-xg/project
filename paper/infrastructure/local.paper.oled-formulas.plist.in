@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.paper.oled-formulas</string>
+  <key>ProgramArguments</key><array>
+    <string>__PAPER_ROOT__/infrastructure/oled-formulas.command</string><string>serve</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ExitTimeOut</key><integer>1200</integer>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardErrorPath</key><string>__PAPER_ROOT__/infrastructure/data/logs/local.paper.oled-formulas.log</string>
+  <key>StandardOutPath</key><string>__PAPER_ROOT__/infrastructure/data/logs/local.paper.oled-formulas.log</string>
+</dict>
+</plist>

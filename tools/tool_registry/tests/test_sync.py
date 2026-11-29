@@ -4,7 +4,9 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+import textwrap
 import unittest
 from unittest.mock import patch
 
@@ -32,12 +34,13 @@ class GlobalSync(unittest.TestCase):
             return sync.main(['--root', str(self.root), *args])
 
     def files(self):
-        return {str(p): p.read_bytes() for p in Path(self.temp.name).rglob('*') if p.is_file()}
+        return {str(p): p.read_bytes() for p in Path(self.temp.name).rglob('*') if p.is_file() and p.name != '.tools-sync.guard'}
 
     def test_check_is_readonly_and_update_is_idempotent(self):
         before = self.files()
         self.assertEqual(self.run_sync('check'), 1)
         self.assertEqual(self.files(), before)
+        self.assertFalse((self.root / '.tools-sync.guard').exists())
         self.assertEqual(self.run_sync('update'), 0)
         after = self.files()
         self.assertEqual(self.run_sync('update'), 0)
@@ -117,6 +120,115 @@ class GlobalSync(unittest.TestCase):
         with sync.locked(self.root):
             self.assertEqual(self.run_sync('update'), 2)
         self.assertFalse((self.root / '.tools-sync.lock').exists())
+
+    def test_kill_during_update_releases_lock_and_retry_converges(self):
+        plan, _ = sync.update_plan(self.root.resolve())
+        expected = {path: data for path, (_, data) in plan.items.items()}
+        target = list(expected)[2]
+        child = textwrap.dedent("""
+            import sys, time
+            from pathlib import Path
+            sys.path.insert(0, sys.argv[1])
+            import sync_tools as sync
+            original = sync.atomic
+            def pause_after_write(path, data):
+                original(path, data)
+                if path == Path(sys.argv[3]):
+                    print('third file written', flush=True)
+                    time.sleep(30)
+            sync.atomic = pause_after_write
+            sys.exit(sync.main(['--root', sys.argv[2], 'update']))
+        """)
+        with subprocess.Popen([sys.executable, '-c', child, str(HUB), str(self.root), str(target)],
+                              stdout=subprocess.PIPE, text=True) as process:
+            try:
+                self.assertEqual(process.stdout.readline().strip(), 'third file written')
+                self.assertEqual(self.run_sync('update'), 2)
+                self.assertEqual(self.run_sync('check'), 1)
+            finally:
+                process.kill()
+                process.wait()
+        self.assertEqual(self.run_sync('update'), 0)
+        for path, data in expected.items():
+            self.assertEqual(path.read_bytes(), data)
+        self.assertEqual(self.run_sync('check'), 0)
+
+    def test_review_replay_preserves_history_and_later_business_verification(self):
+        self.code.write_text('VALUE = 42\n')
+        accept = ('accept', '--tool', 'demo', '--note', 'review')
+        ack = ('acknowledge', '--project', 'user', '--tool', 'demo', '--note', 'adapter')
+        self.assertEqual(self.run_sync('update'), 1)
+        self.assertEqual(self.run_sync(*accept), 1)
+        self.assertEqual(self.run_sync(*ack), 0)
+        before = self.files()
+        self.assertEqual(self.run_sync(*accept), 0)
+        self.assertEqual(self.run_sync(*ack), 0)
+        self.assertEqual(self.files(), before)
+        path = self.user / 'tool-dependencies.json'
+        manifest = sync.read_json(path)
+        entry = manifest['tools'][0]
+        entry.update(status='verified', verified_at='2026-11-27',
+                     verified_source_files_sha256=entry['observed_source_files_sha256'])
+        self.write(path, manifest)
+        registry = sync.read_json(self.root / 'registry.json')
+        registry['tools'][0]['verified_at'] = '2026-11-27'
+        self.write(self.root / 'registry.json', registry)
+        self.assertEqual(self.run_sync('update'), 0)
+        before = self.files()
+        self.assertEqual(self.run_sync(*accept), 0)
+        self.assertEqual(self.run_sync(*ack), 0)
+        self.assertEqual(self.files(), before)
+
+    def test_interrupted_review_restores_missing_changelog_receipt(self):
+        self.code.write_text('VALUE = 9\n')
+        self.assertEqual(self.run_sync('update'), 1)
+        child = textwrap.dedent("""
+            import os, sys
+            sys.path.insert(0, sys.argv[1])
+            import sync_tools as sync
+            original = sync.atomic
+            def exit_before_changelog(path, data):
+                if path.name == 'CHANGELOG.md':
+                    os._exit(77)
+                original(path, data)
+            sync.atomic = exit_before_changelog
+            sys.exit(sync.main(sys.argv[2:]))
+        """)
+        for args, pending in [(('accept', '--tool', 'demo'), 1),
+                              (('acknowledge', '--project', 'user', '--tool', 'demo'), 0)]:
+            note = args[0] + ' review'
+            result = subprocess.run([sys.executable, '-c', child, str(HUB), '--root', str(self.root),
+                                     *args, '--note', note], timeout=15)
+            self.assertEqual(result.returncode, 77)
+            self.assertEqual(self.run_sync('update'), pending)
+            self.assertEqual((self.root / 'CHANGELOG.md').read_text().count(note), 1)
+            before = self.files()
+            self.assertEqual(self.run_sync(*args, '--note', note), pending)
+            self.assertEqual(self.files(), before)
+
+    def test_invalid_project_links_rejected_before_commit(self):
+        path = self.user / 'tool-dependencies.json'
+        manifest = sync.read_json(path)
+        manifest['registry_path'] = 'wrong.json'
+        self.write(path, manifest)
+        before = self.files()
+        self.assertEqual(self.run_sync('check'), 1)
+        self.assertEqual(self.run_sync('update'), 2)
+        self.assertEqual(self.files(), before)
+
+    def test_install_validates_existing_manifest_before_registration(self):
+        project = self.root.parent / 'new'
+        project.mkdir()
+        manifest = sync.read_json(self.user / 'tool-dependencies.json')
+        manifest.update(project_name='new', project_root='.', registry_path='wrong.json')
+        self.write(project / 'tool-dependencies.json', manifest)
+        before = self.files()
+        self.assertEqual(self.run_sync('install', '--project', str(project)), 2)
+        self.assertEqual(self.files(), before)
+        manifest['registry_path'] = '../tools/registry.json'
+        self.write(project / 'tool-dependencies.json', manifest)
+        self.assertEqual(self.run_sync('install', '--project', str(project)), 0)
+        self.assertFalse(sync.check_links.check(self.root)[0])
 
     def test_failed_write_rolls_back_already_written_files(self):
         first, second = self.root / 'first.md', self.root / 'second.md'

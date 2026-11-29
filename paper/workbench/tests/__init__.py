@@ -1,1 +1,0 @@
-"""Isolated workbench regression fixtures."""

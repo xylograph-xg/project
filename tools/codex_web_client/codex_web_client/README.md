@@ -67,3 +67,5 @@ print(result["state"], result["answer"])
 App 返回明确的账户或附件额度错误时，整个公式 App 队列至少冷却 15 分钟，保留原批回执。
 
 OLED 公式队列在同一 App 所有者下使用五个并行位置。run_once(key=..., before_send=..., pro_first=True, parallel_slot=0..4) 分别锁定批号和位置，默认串行工作进程与并行模式互斥。各批独立收取，所有者依次发布单篇结果，并在空位补入待办。实际 App 活动数读取 /healthz 的 active_browser_turns。
+
+受保护的并行请求遇到明确的 HTTP 400 会话检查占用，且没有任务执行进展时，原批进入待复核。本位置冷却 30 秒，累计三次升至 300 秒，本位置成功后清零。账户额度和其他不确定失败继续使用共享退避。

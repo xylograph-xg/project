@@ -1,0 +1,650 @@
+[
+  {
+    "key": "stack-scattering",
+    "title": "层状介质散射矩阵",
+    "reason": "下标 i 表示起始层，末端层写作 N 或 j。式（66）用于整个层堆，式（71）用于到第 j 层的子堆；两者的入射、出射振幅排列一致，矩阵元素随层范围改变。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "274c48f82bf722cb7c602837a5653bb1260356522df814770cffe69a4cb40cf5"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "72b1d0f6ce2cb8c824faa50b32f59ce475d00b3bbe60f8a0c7e8bcfcec7f9c87"
+      }
+    ]
+  },
+  {
+    "key": "principal-index",
+    "title": "主折射率与介电常数",
+    "reason": "普通光取垂直介电分量，非普通光主折射率取平行分量。按同一主值关系归组，方向和取值随原式保留。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "2195327acdef0d437166a46539db2487b58833264211d5e8725ebd0e4c96a740"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "263ace0668bbaae0ab0e44f71c0b3f73163d0edfbb47ee6ebfd652babaa58d70"
+      }
+    ]
+  },
+  {
+    "key": "hamiltonian-elements",
+    "title": "哈密顿矩阵元",
+    "reason": "Hᵢⱼ 由基函数与哈密顿算符的积分给出。令 j=i 得到对角元；保留对角与非对角的原始标记。",
+    "sources": [
+      {
+        "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+        "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+        "latex_sha256": "3a93d47a388ea39a988b34adffda8d8242ebd9186760d968e620522c8f7372f8"
+      },
+      {
+        "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+        "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+        "latex_sha256": "9f36bd550f701d483bbcab139ac7b134efabc9f6c5664f11c7055e81bef77f15"
+      }
+    ]
+  },
+  {
+    "key": "overlap-elements",
+    "title": "基函数重叠矩阵元",
+    "reason": "Sᵢⱼ 是两基函数的重叠积分。对角式取 j=i，非对角式保留两个基函数。",
+    "sources": [
+      {
+        "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+        "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+        "latex_sha256": "f33750f3b42013b176dab329f351932eae3a2eb94445cbeae7534070933d13be"
+      },
+      {
+        "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+        "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+        "latex_sha256": "89caa5ad94e600b54d02cb40bb45180f7656a8b833c7e4828a29ea1da23a1a40"
+      }
+    ]
+  },
+  {
+    "key": "stimulated-rate",
+    "title": "按偏振分解的受激发射项",
+    "reason": "在同一论文中，分子、场及强度的选定分量统一取平行或垂直方向。两式保留相同的取向归一化分母。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "7eb24f6384bd6d4e34aae9a3e0f3e195ff3dac7e729257483cbcf49fe7dae5bc"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "3ba0313a52cc18d3216076848fe3916cb3fff35d9168f875c524cc99f6b99349"
+      }
+    ]
+  },
+  {
+    "key": "stimulated-coeff",
+    "title": "按偏振分解的爱因斯坦 B 系数",
+    "reason": "平行与垂直式取各自方向的跃迁矩阵元和偶极数，分母的取向计数相同。各分量可以取不同数值。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "ecd2aa6e25992d6092e72c85de5246498570031bade119105181c3655d306b8c"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "e223979946045e1d277a85f75b7799950fab70ef6c60ff750938a303b62485c1"
+      }
+    ]
+  },
+  {
+    "key": "gain-components",
+    "title": "取向加权的偏振增益",
+    "reason": "普通光以垂直偶极数加权，非普通光以平行偶极数加权；两条式子的公共因子和总偶极数分母一致。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "f1725071e7e493c22d65192d11c87cbbbe8131938b3c098ed205fc533dfe8967"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "9b4e8200b017cc69fd24a9a391bce9338a5a89890bb5300889df0a49bdfc88cc"
+      }
+    ]
+  },
+  {
+    "key": "eqe-four",
+    "title": "OLED 外量子效率的四因子分解",
+    "reason": "四项依次可对应电荷平衡、可发光激子份额、光致发光量子产率、光提取效率。原文中的 ηᵣ 与 rₑₓ 承担相应的激子份额角色；乘法次序和是否另列内量子效率随来源保留。",
+    "sources": [
+      {
+        "paper": "009eef79-2f21-4c6d-b99d-b0fda05f1ffa",
+        "pdf_sha256": "72a0b545f6b23989951b844311ae255092c68e925248a41c7a8bb98c934a6ec8",
+        "latex_sha256": "d0d9b6b53ab1c27fee2aaf9afd9b0abdf1902ef4c8edf25c9b5797d8e5316cc9"
+      },
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "7b886fd8620da016f31cae9ad0a86ae4a83d3d441708986705b15795dcd4da9b"
+      },
+      {
+        "paper": "093000d7-771c-4950-8b6b-eae88952f71e",
+        "pdf_sha256": "014eefd6dfa0017b0237429aecd52b4f1766d0c73a9e2c0873029b1f6c01a381",
+        "latex_sha256": "009ce12467e2aa1be50bc2aa48e627899e75129cb6813e2cbc57a98b8c1a438f"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "ee1cabdc83170f754bef1c717dd1cfcc79655a8b87a6d68a42a7d1dd6bfa878c"
+      }
+    ]
+  },
+  {
+    "key": "mobility-pf",
+    "title": "热激活与 Poole–Frenkel 场依赖迁移率",
+    "reason": "两式均为零场前因子乘以热激活项和场强平方根指数项。Δ 与 Θ 位于同一激活能位置，比较材料时仍须分别确定参数。",
+    "sources": [
+      {
+        "paper": "4645c310-c9f4-4269-bf55-86c9ba04b1b7",
+        "pdf_sha256": "0e7578e302bb23f61ec10020be776cfe61a6a3de7b245df810bfad8fc87b0325",
+        "latex_sha256": "b425e82f809002dfe65de6b496c9c01ae702cd1669b709e3e924205933c0af1b"
+      },
+      {
+        "paper": "ffb49802-c317-47ce-a316-13206353ba66",
+        "pdf_sha256": "c3dff1d6eb60978a823b80e1673cf5870ca86601093cc34373bad401f4a10caf",
+        "latex_sha256": "a4d7e05c121d9aad8f9b3ee86ea112618ecd8c75f5849014d2f82f65526c9143"
+      }
+    ]
+  },
+  {
+    "key": "current-efficiency",
+    "title": "OLED 电流效率",
+    "reason": "亮度除以电流密度。J 与 j 表示电流密度；面积形式 LS/I 取 J=I/S，须沿用原文的面积与亮度约定。",
+    "sources": [
+      {
+        "paper": "114988fd-d961-4314-82aa-539904365690",
+        "pdf_sha256": "bd4e4466cf2cf07c404bba69d12f7797dd5ffa44106e8e6c256aa8f8aa1a7672",
+        "latex_sha256": "5d200b8e848b09ae1608ffb3262df7eff43ddebbfdceb3e62fe2270b5cbed646"
+      },
+      {
+        "paper": "ff825792-5de4-41df-a260-096965b858b6",
+        "pdf_sha256": "9cee646e45e2f4e0a30bb5db68c0950ef55fa9d71745b8f97c6d334e05dea4e7",
+        "latex_sha256": "55861343d6605c9334dd93640c7f64dcec8f1decd5026de21cf565e76d0431b8"
+      },
+      {
+        "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+        "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+        "latex_sha256": "8c190b54a0006a6c8e9d714227a05d1426e2bf42dbdef3e633619be6118283d2"
+      }
+    ]
+  },
+  {
+    "key": "decay-normalized",
+    "title": "拉伸指数亮度衰减",
+    "reason": "一篇记录绝对亮度，另一篇记录相对初始亮度。初始亮度大于零时，绝对亮度式两边除以 L₀ 即得归一化式。",
+    "sources": [
+      {
+        "paper": "23116e45-48dc-471e-b93f-24fe3ed31ec0",
+        "pdf_sha256": "88572ea15a139b127799a49d4cf7378db907ee359ffa3c38714bafdbb47495ac",
+        "latex_sha256": "157357018225bc3142cf56bfcd1aecd460d193c4a03ed4cc591bb9fe48dd2fcb"
+      },
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "85dd462ffabed25534fa6f19926d68e4683c18e1c02ea430614c111bb91afc7b"
+      },
+      {
+        "paper": "23116e45-48dc-471e-b93f-24fe3ed31ec0",
+        "pdf_sha256": "88572ea15a139b127799a49d4cf7378db907ee359ffa3c38714bafdbb47495ac",
+        "latex_sha256": "c9b6efd2566290468347ffc017911d47c89dfa4d0875883cf7f358529fa02a80"
+      }
+    ]
+  },
+  {
+    "key": "radiative-yield",
+    "title": "两通道竞争的辐射量子效率",
+    "reason": "辐射速率占总衰减速率的比例；κ 等于辐射和总非辐射速率之和时，两种分母写法等价。保留原论文对效率的具体称谓。",
+    "sources": [
+      {
+        "paper": "035f185d-fad2-48d5-ab00-d3275ff59992",
+        "pdf_sha256": "512cdd835bb6df8b4ffc8d3c8160f67b147b5b6f975f42772561a340f653b5fb",
+        "latex_sha256": "1176116cb123113ba8870247e9778b3731a9f8a0a638a0b9c80467614af7cd3d"
+      },
+      {
+        "paper": "74b923ba-153f-461f-ac46-d3d1967cea43",
+        "pdf_sha256": "3c1e670b64a566b935dfe5c4adb2e4adfc826a283b7e83e3d4962c0a66ca59ec",
+        "latex_sha256": "b24c4b5d5082bcd9a146983243fb9935c51cdc996da0725eb64d6e1d5a4d394b"
+      }
+    ]
+  },
+  {
+    "key": "singlet-spin",
+    "title": "双电子反对称自旋函数",
+    "reason": "两篇都取反对称线性组合。电子编号 1、2 及两项之间的负号保留。",
+    "sources": [
+      {
+        "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+        "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+        "latex_sha256": "6e4e4d86b98a2cb5e8204d479d9b59e88174c9e3a9ee9764550a9f233cfe7a7b"
+      },
+      {
+        "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+        "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+        "latex_sha256": "9784d5bc9765849fb3faad37dfb8b9add1cf7f1f04e98584387ad92dcb63605f"
+      }
+    ]
+  },
+  {
+    "key": "triplet-spin",
+    "title": "双电子三重态的零投影自旋函数",
+    "reason": "两篇都取对称线性组合。电子编号 1、2 及两项之间的正号保留。",
+    "sources": [
+      {
+        "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+        "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+        "latex_sha256": "e3068f4bede0a1339c46647309d8f7b5b3cb46b02a7f1aae802d746e1a707bd6"
+      },
+      {
+        "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+        "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+        "latex_sha256": "ef923cbae0695221887d078a703b50097e6ceb5e356bdb8963bffc06e3816e28"
+      }
+    ]
+  },
+  {
+    "key": "isc-branch",
+    "title": "单重态系间窜越的分支比",
+    "reason": "三条竞争通道为系间窜越、单重态辐射与其他非辐射衰减。在此通道定义下，k_f 对应 k_r；保留材料和态的差别。",
+    "sources": [
+      {
+        "paper": "07daec48-799d-41f0-9a01-248f50481303",
+        "pdf_sha256": "13a8eb27a9918d2a3a28786c6cd60c7618dc2b5aa7c1debcdd6c9a0de8832545",
+        "latex_sha256": "ad0a5a133fe8632c8e10671b0e80aa4adecb0c170d6502cdda12aa21b0f2ae93"
+      },
+      {
+        "paper": "06731113-bf91-49ee-8657-961ba3bc0a6a",
+        "pdf_sha256": "db1034d6b04a62c9c02079d9d3fc56b155e073a3d2ad608ee704be174fa094cf",
+        "latex_sha256": "aeac87aedc7121e084dfdfba8021601db31861edc84a89874565460d22ccbccc"
+      }
+    ]
+  },
+  {
+    "key": "particle-box",
+    "title": "一维无限深势阱能级",
+    "reason": "两式均给出能量与量子数平方成正比、与阱宽平方成反比的关系。电子情形取 m=mₑ，量子数从 1 起。",
+    "sources": [
+      {
+        "paper": "07daec48-799d-41f0-9a01-248f50481303",
+        "pdf_sha256": "13a8eb27a9918d2a3a28786c6cd60c7618dc2b5aa7c1debcdd6c9a0de8832545",
+        "latex_sha256": "5e258f47608b35c5f50e0987a73391610be0c63388389397263427a1aeb31912"
+      },
+      {
+        "paper": "712bbc99-703b-432d-b086-0a3a9e0c9f73",
+        "pdf_sha256": "754981f109e46e606203bca05414a96e1db710dc78d2646af2603d31f00802f1",
+        "latex_sha256": "73a502ec262d279b7d6e0b253c5070689e11b37a09de06fca19fcdcb90498070"
+      }
+    ]
+  },
+  {
+    "key": "cie-xyz",
+    "title": "CIE 三刺激值的光谱积分",
+    "reason": "X、Y、Z 分量分别使用对应的标准观察者配色函数。比较数值时须统一光谱量、积分范围和归一化。",
+    "sources": [
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "272a3b661b327b245429528ce7f7494ddce21d2d39e4102746695504c6f9d1f4"
+      },
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "dc820d5fa0cfa48c2b77e59a86d0d141cb167bb0cadc769b2aa543f3ced243ea"
+      },
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "eafcae5b249fb9b19d2e7c0785b9261a9fedb7c871d3bd46fb38b72ea8aa0311"
+      },
+      {
+        "paper": "2bb4ce50-3464-486c-a2b6-72381325e93d",
+        "pdf_sha256": "f3c13865b63bf081c05b54494e22e9f6aac4b266219a4b673b294f80a0713803",
+        "latex_sha256": "20b7e9bfa40f3dfad17108722e20b33206c5ad97ef54e0ec90b17323e5f3862e"
+      }
+    ]
+  },
+  {
+    "key": "cie-xy",
+    "title": "CIE 色度坐标归一化",
+    "reason": "x 和 y 分别取 X 或 Y 作分子，总三刺激值 X+Y+Z 作共同分母；要求分母非零。",
+    "sources": [
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "abc33a99438b65bbc4bfe63769d353daeffd5b4effa3808392aac92a2e89da88"
+      },
+      {
+        "paper": "00f64e80-2e66-4fb6-a5e7-a716c5e5dac1",
+        "pdf_sha256": "48571ba0f3e253a74585fc1574f3b7d4013fcdcf267614da1d1d1c81df69500c",
+        "latex_sha256": "c7061ea5d8393f4c1e56feb4ec2922336f7cb19521d706518a7bb7e17b30c8fa"
+      }
+    ]
+  },
+  {
+    "key": "weighted-colour",
+    "title": "光谱加权配色函数的分量均值",
+    "reason": "三条转录以相同光谱积分作分母，分别以 x、y、z 配色函数加权。此组保留论文给出的归一化方式。",
+    "sources": [
+      {
+        "paper": "ffb49802-c317-47ce-a316-13206353ba66",
+        "pdf_sha256": "c3dff1d6eb60978a823b80e1673cf5870ca86601093cc34373bad401f4a10caf",
+        "latex_sha256": "63d772c4110572cd651d460dfe3e6c279ab74729db612772ac6f62b704c67c5d"
+      },
+      {
+        "paper": "ffb49802-c317-47ce-a316-13206353ba66",
+        "pdf_sha256": "c3dff1d6eb60978a823b80e1673cf5870ca86601093cc34373bad401f4a10caf",
+        "latex_sha256": "bfec2a2a84e1bdeee8c6c29fed5de178ab7c4ec8a7edab0b7eec4647f2697246"
+      },
+      {
+        "paper": "ffb49802-c317-47ce-a316-13206353ba66",
+        "pdf_sha256": "c3dff1d6eb60978a823b80e1673cf5870ca86601093cc34373bad401f4a10caf",
+        "latex_sha256": "fb143b1b341c3ef76aacadb98c9197f9396d7fe968a030cf5bf949ad4e6c8ce7"
+      }
+    ]
+  },
+  {
+    "key": "triplet-population",
+    "title": "三重态总布居分解",
+    "reason": "各原式均把总三重态分为两个子态。按窗口态和陷阱态的模型角色对应；具体体系中的态归属需沿用各自文献。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "08dc613e737701cc356d6e60ad765b3cde580461e03c71ef9cd18d96c23f47cf"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "f58ded4b6532aa4fcba4e581998b5fc5c08bd2247384095dc54fde9f9c225d2d"
+      }
+    ]
+  },
+  {
+    "key": "singlet-population-rate",
+    "title": "含系间窜越的单重态布居速率",
+    "reason": "单重态有辐射、非辐射和 ISC 三项损失，并由可发生 RISC 的三重态回填。两文以不同态名表示这些角色。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "94ddd57d51816e58a449e86545863127746477e24a23299101e02205df742cb5"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "67b5e6c5d670a3eff9dba0fdc7117551bc77eea4178bc2e8d1ebff3e4c43af87"
+      }
+    ]
+  },
+  {
+    "key": "triplet-population-rate",
+    "title": "总三重态布居速率",
+    "reason": "两式均含单重态 ISC 馈入、活动三重态 RISC 回流、总三重态辐射与非辐射损失。活动子态按原文分别写作 LE 和 window。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "606099ed32115f3535fba9bdf3af0b5e66d0bebaac9551b0dd90cb6c757bb507"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "d0fbd86105103e2b344fd5b9dd45af322df87f761284d3e0ec9d2f41d8b3c620"
+      }
+    ]
+  },
+  {
+    "key": "thermal-population",
+    "title": "两个三重态的热平衡布居比",
+    "reason": "按分子态相对分母态的能差定义 ΔE，两式均为 exp(−ΔE/kBT)。态的名称和能量次序随各论文保留。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "f2335b0eace50ef85a07d729c5ba1ee7e39571f924640dc63bea7ef11df1bb8f"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "39488e138d9082d9598991f3217892e85c7f9e6c03e7f102393cc44804c9d848"
+      }
+    ]
+  },
+  {
+    "key": "triplet-gap-temperature",
+    "title": "三重态能隙相对 300 K 的线性温度模型",
+    "reason": "两式均以 300 K 为参考点，另一个系数乘以 (300−T)。保留每篇的态对和温度系数定义。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "335c991880e322c4a78b38e47516a934ef9b862c3525530f71b245baa2b33952"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "0808d51238d6f4e5a62e97f2c0a872f66ab1b700392784cb21c822464b42cdab"
+      }
+    ]
+  },
+  {
+    "key": "activation-slope",
+    "title": "以活化能温度系数之差估计能隙斜率",
+    "reason": "RISC 项减 ISC 项，原式均为近似。温度系数上下标的排列方式随论文保留。",
+    "sources": [
+      {
+        "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+        "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+        "latex_sha256": "4378925f5593e6f123a6c736cd49e4ba659cbe3db8c8c381423c3de95d92de21"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "eafb8c6889fd45557b3c1f47a547d43f8a3380821069ee215dd856fba313f506"
+      }
+    ]
+  },
+  {
+    "key": "exchange-gap",
+    "title": "交换积分近似下的单重态与三重态能隙",
+    "reason": "在两组态的交换分裂模型中，能隙为交换积分的两倍。交换积分分别记作 J、Kₙₖ 或 K；含近似号的来源保留该限制。",
+    "sources": [
+      {
+        "paper": "2e8c6a7c-7fa1-44d1-af79-02299bfc976b",
+        "pdf_sha256": "0b236899f87089ecf93c7fee3ae250e4d3ca98f8dbf393fd28b3e4c7bc1c662e",
+        "latex_sha256": "660459910f70c246ace9e52d8161b25e2764edf80c846b083a8eae05d6faa71f"
+      },
+      {
+        "paper": "712bbc99-703b-432d-b086-0a3a9e0c9f73",
+        "pdf_sha256": "754981f109e46e606203bca05414a96e1db710dc78d2646af2603d31f00802f1",
+        "latex_sha256": "ffcbe4fd4f1aef789dada8bdcf41a8b4b6e048efeec457fa3e96a2848ba0d682"
+      },
+      {
+        "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+        "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+        "latex_sha256": "ba8e1af18248d048baef109061391803600a889e1bc8514e59a03c142cc6fad6"
+      }
+    ]
+  },
+  {
+    "key": "exchange-energies",
+    "title": "交换作用下的双电子能量分支",
+    "reason": "两种记法共享能量基线与直接库仑项，并按态对称性取正负交换项。原式的两个分支分别保留。",
+    "sources": [
+      {
+        "paper": "712bbc99-703b-432d-b086-0a3a9e0c9f73",
+        "pdf_sha256": "754981f109e46e606203bca05414a96e1db710dc78d2646af2603d31f00802f1",
+        "latex_sha256": "2cd190fc35fb413256e6b0286a52d30af4fbb2ac1b1ea5caf48b8339d4b66bc2"
+      },
+      {
+        "paper": "712bbc99-703b-432d-b086-0a3a9e0c9f73",
+        "pdf_sha256": "754981f109e46e606203bca05414a96e1db710dc78d2646af2603d31f00802f1",
+        "latex_sha256": "ba54aea9ad0b76bc812300cc3e08417b68f1d8e93083302ec33f19e1d8b94750"
+      }
+    ]
+  },
+  {
+    "key": "faraday",
+    "title": "麦克斯韦–法拉第感应定律",
+    "reason": "零和形式与移项形式等价。B=μH 时可写成 μH 的时间导数；将 μ 提出导数还要求它与时间无关。相对磁导率写法另带 μ₀。",
+    "sources": [
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "71fd4023bcb3b04e92e3f65dda448209674abd5aedfdadcfc14390f2ce7094b8"
+      },
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "1213259f5a343498e7b0eff0732bfb7bbe768a8d1a325c0c98f07b1df5af7827"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "72274d9dd41a83b52083edc83709e463ace179e5410b57d979a5f389689bd31e"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "65c904c194e105a088e5ae0b675781108bfcb95569c27f8e9ce489cafab15955"
+      }
+    ]
+  },
+  {
+    "key": "gauss-magnetic",
+    "title": "磁感应强度的高斯定律",
+    "reason": "在采用 B=μH 的介质中，磁通散度为零可写成 B 或 μH 的散度为零。",
+    "sources": [
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "c97ff6aa3538dc6fb35afb131893f50e54f0fda4ef8953d38dd6d4ee109a2c2b"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "4d2cecbbc08f82aa5ef41cd721cec740a3e18db08d8dedb65c3a34e7d381d7bc"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "7230e4d941468373764f9ddf76a1953158c2ea326d1cc9cd9058646a02508b3a"
+      }
+    ]
+  },
+  {
+    "key": "gauss-electric",
+    "title": "电位移的高斯定律",
+    "reason": "两处均将电位移写成介电张量作用于电场，散度等于自由电荷密度，张量标记排版不同。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "cd42241f587122b9523e0c1c996b6fe294ccf5ffda5fcd9d2160556bc7418ec8"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "e2f6f3896e6631c99bd122b1bb5f6b8ef13b33df1f4a4384b846bbfbe153360a"
+      }
+    ]
+  },
+  {
+    "key": "ampere-maxwell",
+    "title": "含位移电流的安培定律",
+    "reason": "在 D=εE 的介质中，两处均保留位移电流和传导电流。张量符号与求导括号按各条原式展示。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "d86ec782d80df9613dacd155117ec941db3b2684db9dfd170c13337b21060d3d"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "ee77910cfd06a046193214f3c961fb637b7719a68a786ae5b411a5e08b3b54a1"
+      }
+    ]
+  },
+  {
+    "key": "layer-interface",
+    "title": "相邻层的界面矩阵变换",
+    "reason": "从第 j 层到 j+1 层的场变换与反向变换共享同一界面关系，反向式要求界面矩阵可逆。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "3a302d43a84c0ad22b4fdce928e0feba7ca2094c3ae8077b642e541d10d44a87"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "3f003a0012cbf5c5c1f6cfbadfae6f9e82930d9ab3024d926091b8c34143700e"
+      }
+    ]
+  },
+  {
+    "key": "propagation-directions",
+    "title": "腔内场的正反向标量振幅",
+    "reason": "交换传播方向标签及上下两侧反射系数即可得到另一支。分别保留正向和反向场，振幅一般不同。",
+    "sources": [
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "70e56eb0a731cd830811d006726d52bcd59a30d628ea3dd71ef9c69cf23bd5c5"
+      },
+      {
+        "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+        "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+        "latex_sha256": "7cce665959308cb4693d44d96682e3c35a46dc0465310867762e6b8b05e53e57"
+      }
+    ]
+  },
+  {
+    "key": "plane-waves",
+    "title": "各入射光束的平面波电场",
+    "reason": "每束都服从 Eₐ cos(kₐ·r−ωt+φₐ)。下标选择光束；空间系数的正负和角度决定各自的波矢，逐条保留。",
+    "sources": [
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "f7e65e87e713cacde3f991cd8c099975b57c83d5f9104c824e087e7bc96c5ee1"
+      },
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "1185b06ed60bba914ade669140a7839afdd06cb064525c473d049a48f0840575"
+      },
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "fcf6c2b43929346edc33b644ec0fce5cc319a1b75afb22b3d4b2d12e38ae9d12"
+      },
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "3c5a9c5e040dde63e9ae7050fa92f69d628d5e8147f6d47127e98bbba242295a"
+      },
+      {
+        "paper": "02685bde-5148-42dc-895e-7523319cadb2",
+        "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
+        "latex_sha256": "612b9ddb3fca067cd5458de0dd6b38cf9adb67b0228e087b79b1ffb2d962aec0"
+      }
+    ]
+  }
+]

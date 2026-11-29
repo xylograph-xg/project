@@ -1,0 +1,4 @@
+interface:
+  display_name: "物理先例与资源检索"
+  short_description: "追踪物理课题的最近先例、代码版本和实验数据，判断已有工作覆盖到哪里。"
+  default_prompt: "使用 $physics-evidence-search，核对候选课题的最近论文、可复算的 GitHub 版本以及可配对的实验数据。"

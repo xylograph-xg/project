@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project": "desktop_widget",
+  "version": "1.0.0",
+  "python_entry": "desktop_widget.api",
+  "python_exports": {
+    "snapshot": "desktop_widget.snapshot",
+    "control": "desktop_widget.control"
+  },
+  "export_contracts": {
+    "snapshot": {"implementation": "desktop_widget.snapshot", "kind": "module"},
+    "control": {"implementation": "desktop_widget.control", "kind": "module"}
+  },
+  "dependencies": ["core", "fetch", "oled_formulas"],
+  "cli_modules": ["desktop_widget.snapshot", "desktop_widget.control"],
+  "state_contract": "snapshot [--panel] returns updated, rows, ended, commands, warnings and app. Reading status never requests a workflow change. Unknown App task counts are null.",
+  "side_effects": "P1 start/pause calls fetch.api. P5 start/pause invokes python -m oled_formulas. Publishing and launching workbench require explicit user action.",
+  "runtime_activation": "Explicit controls only",
+  "physical_source_root": "../tools/desktop_widget/desktop_widget",
+  "workspace_project": "desktop_widget"
+}

@@ -1,4 +1,4 @@
-"""Route unsent OLED display batches to the desktop app under the existing owner lock."""
+"""Route unsent OLED display batches to the desktop app under the formula App owner lock."""
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import closing
 from threading import Lock
@@ -18,7 +18,7 @@ from . import display_equations
 from .formula_only import digest, fresh
 from .formula_pilot import replace_text, save_formulas
 from .formula_queue import publish
-from .pro_menu import ProMenu
+from .owner import client_directory
 
 ROUTE = 'codex_web_gpt'
 PARALLEL = 5
@@ -59,11 +59,15 @@ def admit(db, output, *, control=None, traces=None):
     if not queued:
         return
     folders = {int(p.name) for p in (output/'batches').iterdir() if p.name.isdigit()}
-    complete_trace = traces is not None and traces.refresh()
+    try:
+        complete_trace = traces is not None and traces.refresh()
+    except (OSError, ValueError):
+        complete_trace = False
     with db:
         for (batch,) in queued:
             recovered = batch in folders and complete_trace and archived_unsent(db,output,batch,control,traces)
-            if recovered or batch not in folders:
+            clean = complete_trace and batch not in folders and not traces.events.get(f'formula-display-{batch}')
+            if recovered or clean:
                 db.execute("""update batches set state='app_queued' where id=? and state='queued'
                     and not exists(select 1 from pending_collections where batch=?)
                     and (? or not exists(select 1 from entry_retries where batch=?))
@@ -204,6 +208,17 @@ def set_state(db, batch, state, reason=None):
 
 def prepare_job(client, db, config, root, folder, batch):
     prior = read(folder/'app-job.json')
+    # A lost app-job.json must not turn a prior transfer into a new keyed request.
+    with closing(sqlite3.connect(client.db.as_uri()+'?mode=ro', uri=True)) as ledger:
+        keys = [row[0] for row in ledger.execute('select id from jobs where id glob ?', (f'oled-{batch}-*',))]
+    if keys and keys != [prior.get('key')]:
+        raise ValueError('原 App 请求与批次登记不一致，须核对回执')
+    if prior:
+        if not (folder/'packet.json').is_file() or not (folder/'batch.zip').is_file():
+            raise ValueError('原 App 批次冻结材料缺失')
+        client.get(prior['key'])
+    elif any((folder/name).exists() for name in ('attempt.json', 'response.txt', 'records.jsonl')):
+        raise ValueError('批次已有历史回执，须核对原请求')
     answer_format = prior.get('answer_format') if prior else 'fenced-jsonl-v1'
     sha, rows, images, prompt = material(config,root,folder,batch,db,answer_format=answer_format)
     sources_ok(config,root,rows)
@@ -220,6 +235,10 @@ def dispatch_job(client, config, root, output, batch, active, slot, guard):
     folder = output/'batches'/f'{batch:06d}'
     job = read(folder/'app-job.json')
     key = job['key']
+    packet = read(folder/'packet.json')
+    if (key != f"oled-{batch}-{job['sha256']}" or packet.get('batch') != batch
+            or packet.get('sha256') != job['sha256']):
+        raise ValueError('App 回执键与原冻结批次不一致')
     receipt = client.get(key)
     if receipt['state'] not in ('queued','sending'):
         return receipt
@@ -244,7 +263,7 @@ def dispatch_job(client, config, root, output, batch, active, slot, guard):
             return None if active() else '任务已暂停'
 
     receipt = client.run_once(key=key,before_send=before_send,pro_first=True,parallel_slot=slot,
-                              allow_pro=slot in guard.pro_slots)
+                              allow_pro=False)
     if token is not None and receipt.get('id')==key:
         guard.completed(token,receipt)
     return client.get(key) if receipt['state']=='idle' else receipt
@@ -280,15 +299,14 @@ def run(config, control, db, output, active):
     from .formula_queue import recover_publications
     root = Path(control['folder'])
     base = Path(config['catalog_path']).parent
-    state_dir = Path.home()/'.local/state/codex-web-client-oled'/hashlib.sha256(str(output.resolve()).encode()).hexdigest()[:16]
+    state_dir = client_directory(output)
     client = Client(state_dir,timeout=900)
     from .legacy_receipts import EntryTraces
     admit(db,output,control=control,traces=EntryTraces(base/'upload-attempt-events.jsonl'))
     index_paper_order(db)
     running = {}
+    slot_retry_at = {}
     guard = AccountCheck()
-    menu = ProMenu(base / ('oled-pro-menu-' + state_dir.name + '.json'),
-                   Path.home()/'.codex-chatgpt-web/diagnostics/browser-turns')
     recover_at = retry_at = 0
     last_status = None
     reason = None
@@ -298,33 +316,27 @@ def run(config, control, db, output, active):
         counts = dict(db.execute('select state,count(*) from batches group by state'))
         batches = sorted(running)
         values = dict(state=stage,batches=batches,batch=next(iter(batches),None),parallel_limit=PARALLEL,
-                      reason=reason,counts=counts,pro_menu=menu.state)
+                      reason=reason,counts=counts)
         if values!=last_status:
             write(output/'app-status.json',dict(route=ROUTE,pid=os.getpid(),time=time.time(),**values))
             last_status = values
 
     errors = (ValueError,KeyError,TypeError,zipfile.BadZipFile)
     with ThreadPoolExecutor(max_workers=PARALLEL,thread_name_prefix='oled-app') as pool:
-        while active():
+        while True:
             now = time.monotonic()
-            wall_time = time.time()
-            if running:
-                menu.observe(wall_time)
-            guard.pro_slots = tuple(menu.state['pro_slots'])
             for batch,(slot,future) in list(running.items()):
                 if not future.done():
                     continue
                 del running[batch]
                 try:
                     receipt = future.result()
-                    if (receipt.get('effort') == 'max' and receipt.get('state') == 'review'
-                            or receipt.get('reason') == 'model_quota_before_send' and
-                            client.get(receipt['id']).get('effort') == 'max'):
-                        menu.retire_slot(slot, receipt.get('id'))
-                        guard.pro_slots = tuple(menu.state['pro_slots'])
                     if receipt['state'] in ('unavailable','busy','cooldown'):
                         reason = receipt.get('reason',receipt['state'])
-                        retry_at = now+5
+                        if 'slot_retry_at' in receipt:
+                            slot_retry_at[slot] = receipt['slot_retry_at']
+                        else:
+                            retry_at = now+5
                     else:
                         collect_job(db,control,root,output,batch,receipt)
                 except errors as exc:
@@ -332,10 +344,27 @@ def run(config, control, db, output, active):
                         set_state(db,batch,'review',str(exc)[:500])
                 except (OSError,sqlite3.Error) as exc:
                     reason,retry_at = str(exc)[:250],now+5
+            if not active():
+                if not running:
+                    status('paused')
+                    return
+                status('draining')
+                wait([future for _, future in running.values()], timeout=2, return_when=FIRST_COMPLETED)
+                continue
             if now>=recover_at:
                 recover_at = now+300
                 recover_publications(db,root,output,active)
-            if now>=retry_at and len(running)<PARALLEL:
+            used = {slot for slot,_ in running.values()}
+            free = [slot for slot in range(PARALLEL)
+                    if slot not in used and slot_retry_at.get(slot, 0) <= time.time()]
+            # A ready document waits for the next free desktop slot. Expire stale requests.
+            priority = state_dir/'priority-document.wait'
+            try:
+                if free and time.time()-priority.stat().st_mtime < 35:
+                    free.pop(0)
+            except FileNotFoundError:
+                pass
+            if now>=retry_at and free:
                 reason = None
                 candidates = db.execute("""select b.id,b.state from batches b join formula_paper_order p on p.batch=b.id
                     where b.state in ('app_queued','app_prepared')
@@ -345,14 +374,13 @@ def run(config, control, db, output, active):
                     status('finished')
                     return
                 for batch,previous in candidates:
-                    if batch in running or not active() or len(running)>=PARALLEL:
+                    if batch in running or not active() or not free:
                         continue
                     folder = output/'batches'/f'{batch:06d}'
                     try:
                         if previous=='app_queued':
                             prepare_job(client,db,config,root,folder,batch)
-                        used = {slot for slot,_ in running.values()}
-                        slot = next(s for s in range(PARALLEL) if s not in used)
+                        slot = free.pop(0)
                         future = pool.submit(dispatch_job,client,config,root,output,batch,active,slot,guard)
                         running[batch] = slot,future
                         status('dispatching')
@@ -364,5 +392,7 @@ def run(config, control, db, output, active):
             status('dispatching' if running else 'waiting_app')
             if running:
                 wait([future for _,future in running.values()],timeout=2,return_when=FIRST_COMPLETED)
+            elif not free:
+                time.sleep(1)
             elif retry_at>now:
                 time.sleep(min(2,retry_at-now))

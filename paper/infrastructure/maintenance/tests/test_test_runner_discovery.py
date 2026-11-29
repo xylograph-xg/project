@@ -18,40 +18,40 @@ class Discovery(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.projects = {'review': {'path': 'review'}}
+        self.projects = {'fetch': {'path': 'fetch'}}
         (self.root/'workspace.json').write_text(json.dumps({'projects': self.projects}))
 
     def test_missing_directory_is_not_a_pass(self):
-        suite, info = runner.discover('review', self.root, self.projects, 'test_*.py')
+        suite, info = runner.discover('fetch', self.root, self.projects, 'test_*.py')
         self.assertIsNone(suite)
         self.assertEqual(info['status'], 'MISSING')
         self.assertEqual(info['tests_run'], 0)
 
     def test_empty_directory_is_not_a_pass(self):
-        (self.root/'review/tests').mkdir(parents=True)
+        (self.root/'fetch/tests').mkdir(parents=True)
         loader = Mock(errors=[])
         loader.discover.return_value = unittest.TestSuite()
         with patch.object(runner.unittest, 'TestLoader', return_value=loader), \
              patch.object(runner, 'source_errors', return_value=[]):
-            suite, info = runner.discover('review', self.root, self.projects, 'test_*.py')
+            suite, info = runner.discover('fetch', self.root, self.projects, 'test_*.py')
         self.assertIsNone(suite)
         self.assertEqual(info['status'], 'EMPTY')
 
     def test_loader_errors_block_execution(self):
-        (self.root/'review/tests').mkdir(parents=True)
+        (self.root/'fetch/tests').mkdir(parents=True)
         loader = Mock(errors=['broken import'])
         loader.discover.return_value = unittest.TestSuite()
         with patch.object(runner.unittest, 'TestLoader', return_value=loader):
-            suite, info = runner.discover('review', self.root, self.projects, 'test_*.py')
+            suite, info = runner.discover('fetch', self.root, self.projects, 'test_*.py')
         self.assertIsNone(suite)
         self.assertEqual(info['loader_errors'], ['broken import'])
 
     def test_discovery_exception_is_reported(self):
-        (self.root/'review/tests').mkdir(parents=True)
+        (self.root/'fetch/tests').mkdir(parents=True)
         loader = Mock(errors=[])
         loader.discover.side_effect = ImportError('wrong directory')
         with patch.object(runner.unittest, 'TestLoader', return_value=loader):
-            suite, info = runner.discover('review', self.root, self.projects, 'test_*.py')
+            suite, info = runner.discover('fetch', self.root, self.projects, 'test_*.py')
         self.assertIsNone(suite)
         self.assertEqual(info['status'], 'DISCOVERY_FAILED')
 
@@ -65,23 +65,23 @@ class Discovery(unittest.TestCase):
         self.assertEqual(runner.source_errors([test], runner.ROOT, {}), [])
 
     def test_foreign_component_package_is_rejected(self):
-        fake = SimpleNamespace(__file__='/outside/review/__init__.py')
-        with patch.dict(sys.modules, {'review.foreign_fixture': fake}):
-            self.assertTrue(runner.source_errors([], self.root, {'review': {}}))
+        fake = SimpleNamespace(__file__='/outside/fetch/__init__.py')
+        with patch.dict(sys.modules, {'fetch.foreign_fixture': fake}):
+            self.assertTrue(runner.source_errors([], self.root, {'fetch': {}}))
 
     def test_duplicate_ids_are_counted_without_deduplication(self):
-        (self.root/'review/tests').mkdir(parents=True)
+        (self.root/'fetch/tests').mkdir(parents=True)
         tests = [Discovery('test_empty_directory_is_not_a_pass') for _ in range(2)]
         loader = Mock(errors=[])
         loader.discover.return_value = unittest.TestSuite(tests)
         with patch.object(runner.unittest, 'TestLoader', return_value=loader), \
              patch.object(runner, 'source_errors', return_value=[]):
-            suite, info = runner.discover('review', self.root, self.projects, 'special*.py')
+            suite, info = runner.discover('fetch', self.root, self.projects, 'special*.py')
         self.assertEqual(info['test_slots'], 2)
         self.assertEqual(info['unique_ids'], 1)
         self.assertEqual(info['duplicate_ids'], 1)
         self.assertEqual(suite.countTestCases(), 2)
-        loader.discover.assert_called_once_with(str(self.root/'review/tests'),
+        loader.discover.assert_called_once_with(str(self.root/'fetch/tests'),
             pattern='special*.py', top_level_dir=str(self.root))
 
     def receipt(self, **changes):
@@ -125,9 +125,9 @@ class Discovery(unittest.TestCase):
     def test_targeting_missing_component_returns_nonzero(self):
         output = io.StringIO()
         with patch.object(runner, 'ROOT', self.root), contextlib.redirect_stdout(output):
-            self.assertEqual(runner.main(['--project', 'review']), 1)
+            self.assertEqual(runner.main(['--project', 'fetch']), 1)
         report = json.loads(output.getvalue().split(runner.SUMMARY_PREFIX)[-1])
-        self.assertEqual(report['missing_components'], ['review'])
+        self.assertEqual(report['missing_components'], ['fetch'])
         self.assertEqual(report['tests_run'], 0)
 
     def test_multiple_projects_and_pattern_are_not_lost(self):
@@ -135,19 +135,19 @@ class Discovery(unittest.TestCase):
         with patch.object(runner, 'ROOT', self.root), \
              patch.object(runner, 'discover', wraps=runner.discover) as discover, \
              contextlib.redirect_stdout(output):
-            self.assertEqual(runner.main(['--project', 'review', '--project', 'correction',
+            self.assertEqual(runner.main(['--project', 'fetch', '--project', 'core',
                                          '--pattern', 'special*.py']), 1)
-        self.assertEqual([c.args[0] for c in discover.call_args_list], ['review', 'correction'])
+        self.assertEqual([c.args[0] for c in discover.call_args_list], ['fetch', 'core'])
         self.assertTrue(all(c.args[-1] == 'special*.py' for c in discover.call_args_list))
 
     def test_no_test_runs_when_source_validation_fails(self):
         tests = [Discovery('test_empty_directory_is_not_a_pass')]
-        info = {'project': 'review', 'status': 'DISCOVERED'}
+        info = {'project': 'fetch', 'status': 'DISCOVERED'}
         with patch.object(runner, 'ROOT', self.root), \
              patch.object(runner, 'discover', return_value=(unittest.TestSuite(tests), info)), \
              patch.object(runner.unittest, 'TextTestRunner') as execute, \
              contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(runner.main(['--project', 'review']), 1)
+            self.assertEqual(runner.main(['--project', 'fetch']), 1)
         execute.assert_not_called()
         self.assertEqual(info['status'], 'SOURCE_FAILED')
 

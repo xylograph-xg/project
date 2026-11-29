@@ -2,7 +2,7 @@
 import argparse
 import ast
 import json
-from core.api import paths__WorkspacePath as Path
+from pathlib import Path
 import sys
 
 ROOT = __import__('core.api',fromlist=['paths__workspace_root']).paths__workspace_root()
@@ -20,11 +20,19 @@ def sources(folder):
         yield path
 
 
-def check(root=ROOT):
+def check(root=ROOT, *, source_only=False):
     root = Path(root).resolve()
     workspace = json.loads((root / 'workspace.json').read_text())
     projects = set(workspace['projects'])
     errors = []
+    optional = workspace.get('optional_external_result_paths', {})
+    result_paths = {**optional, **workspace.get('external_result_paths', {})}
+    for source, target in result_paths.items():
+        entry = root / source
+        if source in optional and not entry.is_symlink() and not entry.exists():
+            continue
+        if not entry.is_symlink() or (not source_only and not entry.exists()) or entry.resolve() != (root / target).resolve():
+            errors.append('结果存储位置错误：' + source)
     exports = 0
     source_count = 0
     for project in sorted(projects):
@@ -43,7 +51,7 @@ def check(root=ROOT):
             relative = alias.relative_to(folder)
             if any(part in EXCLUDED or part.startswith('.') for part in relative.parts):
                 continue
-            if alias.is_symlink():
+            if alias.is_symlink() and str(alias.relative_to(root)) not in result_paths:
                 errors.append('源码或说明仍有跨目录链接：' + str(alias.relative_to(root)))
         for path in sources(folder):
             source_count += 1
@@ -64,17 +72,17 @@ def check(root=ROOT):
                         errors.append('新源码依赖旧适配项目：' + str(path.relative_to(root)))
                     if owner in projects and owner != project:
                         allowed = name == owner + '.api' or name.startswith(owner + '.api.')
-                        if owner == 'codex_desktop_chat' and name == owner:
-                            allowed = True  # Existing registered public __all__ interface.
                         if not allowed:
                             errors.append('绕过公开接口：' + str(path.relative_to(root)) + ' -> ' + name)
                         if owner not in interface.get('dependencies', []):
                             errors.append('未声明依赖：' + project + ' -> ' + owner)
         for target in interface.get('python_exports', {}).values():
             module = target.partition(':')[0]
-            path = root.joinpath(*module.split('.')).with_suffix('.py')
+            owner, *parts = module.split('.')
+            module_root = root / workspace['projects'].get(owner, {}).get('path', owner)
+            path = module_root.joinpath(*parts).with_suffix('.py')
             if not path.is_file():
-                package = root.joinpath(*module.split('.')) / '__init__.py'
+                package = module_root.joinpath(*parts) / '__init__.py'
                 if not package.is_file():
                     errors.append('接口实现缺失：' + project + ' -> ' + target)
     for retired in workspace['removed_roots']:
@@ -89,7 +97,9 @@ def check(root=ROOT):
 
 
 def main():
-    result = check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-only", action="store_true", help="Check link destinations without mounting runtime storage")
+    result = check(source_only=parser.parse_args().source_only)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result['passed'] else 1
 

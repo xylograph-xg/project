@@ -4,12 +4,6 @@
   "description": "项目双向链接索引；具体导出/依赖以各项目 tool-dependencies.json 为准。无后台同步。",
   "projects": [
     {
-      "name": "article",
-      "root": "../paper/infrastructure/article",
-      "rules_file": "AGENTS.md",
-      "manifest_file": "tool-dependencies.json"
-    },
-    {
       "name": "crawler",
       "root": "../paper/fetch/crawler",
       "rules_file": "AGENTS.md",
@@ -30,6 +24,18 @@
     {
       "name": "plot",
       "root": "../plot",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    },
+    {
+      "name": "fomula",
+      "root": "../fomula",
+      "rules_file": "AGENTS.md",
+      "manifest_file": "tool-dependencies.json"
+    },
+    {
+      "name": "beamer",
+      "root": "../beamer",
       "rules_file": "AGENTS.md",
       "manifest_file": "tool-dependencies.json"
     }

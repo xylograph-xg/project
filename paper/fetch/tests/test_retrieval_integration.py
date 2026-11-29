@@ -20,7 +20,7 @@ class RetrievalIntegrationTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_download_is_validated_and_rescreened(self):
+    def test_download_is_validated_without_follow_up_jobs(self):
         def fake_run(*args,**kwargs):
             import pymupdf
             payload=json.loads(kwargs['input']);doc=pymupdf.open();page=doc.new_page()
@@ -30,7 +30,7 @@ class RetrievalIntegrationTests(unittest.TestCase):
         with patch('core.process_runner.run',side_effect=fake_run):
             acquisition(self.c,self.config,self.pid)
         self.assertEqual(self.c.get(self.pid)['acquisition'],'available')
-        self.assertTrue(any(j['kind']=='screen' for j in self.c.jobs()))
+        self.assertEqual(self.c.jobs(), [])
 
     def test_timeout_remains_manual_and_is_not_authentication_claim(self):
         with patch('core.process_runner.run',side_effect=subprocess.TimeoutExpired('fetchpdf',10)):

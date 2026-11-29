@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import '../../../tools/visual_panel/src/panel.js';
+import { createElement, useEffect } from 'react';
 import { useStore } from './store/useStore';
 import { TopBar } from './components/layout/TopBar';
 import { RightPanel } from './components/layout/RightPanel';
@@ -11,28 +12,10 @@ export default function App() {
   const mode = useStore((s) => s.mode);
   useEffect(startFitWindowSync, []);
 
-  return (
-    <div className="flex flex-col h-full">
-      <TopBar />
-      <div className="flex flex-1 min-h-0">
-        {mode === 'chart' && (
-          <aside
-            className="w-72 shrink-0 border-r flex flex-col min-h-0"
-            style={{ background: 'var(--bg-panel)', borderColor: 'var(--border)' }}
-          >
-            <DataPanel />
-          </aside>
-        )}
-        <main className="flex-1 min-w-0">
-          {mode === 'chart' ? <ChartCanvas /> : <FreeCanvas />}
-        </main>
-        <aside
-          className="w-72 shrink-0 border-l flex flex-col min-h-0"
-          style={{ background: 'var(--bg-panel)', borderColor: 'var(--border)' }}
-        >
-          <RightPanel />
-        </aside>
-      </div>
-    </div>
+  return createElement('visual-workspace', null,
+    <div slot="toolbar"><TopBar /></div>,
+    mode === 'chart' && <div slot="navigation" className="flex flex-col h-full min-h-0"><DataPanel /></div>,
+    mode === 'chart' ? <ChartCanvas /> : <FreeCanvas />,
+    <div slot="inspector" className="h-full min-h-0"><RightPanel /></div>,
   );
 }

@@ -7,7 +7,7 @@ from unittest.mock import patch
 from datetime import datetime,timezone,timedelta
 from core.catalog import Catalog
 from core.services import acquisition, discover, verify_identity, maybe_daily, maintain_jobs
-from core.runtime import queue_drained, alive
+from core.runtime import alive
 import subprocess
 
 
@@ -74,27 +74,13 @@ class RuntimeRevisionTests(unittest.TestCase):
         self.assertEqual(len(chosen),1)
         with self.c.connect() as db:self.assertEqual(db.execute("SELECT state FROM discovery_pending WHERE key='10.1000/bad'").fetchone()[0],'quarantined')
 
-    def test_reading_queue_does_not_block_fetch_below_backpressure_limit(self):
-        p=self.c.upsert({'title':'OLED','doi':'10.1000/read'})
-        self.c.enqueue('screen',p)
-        self.assertIsNotNone(maybe_daily(self.c,self.config))
-        read=self.c.claim(('screen',));self.assertEqual(read['kind'],'screen')
-        fetch=self.c.claim(('discover',));self.assertEqual(fetch['kind'],'discover')
-        self.c.recover(('screen',))
-        with self.c.connect() as db:self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(fetch['id'],)).fetchone()[0],'running')
-
     def test_waiting_storage_resumes_and_retries_are_bounded(self):
         job=self.c.enqueue('discover');self.c.finish(job,'waiting_storage','SSD absent')
         maintain_jobs(self.c,self.config)
         with self.c.connect() as db:self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(job,)).fetchone()[0],'queued')
         p=self.c.upsert({'title':'OLED','doi':'10.1000/retry'})
         asset=self.root/'asset.pdf';asset.write_bytes(b'fixture');self.c.update(p,asset_path=str(asset),acquisition='available')
-        screen=self.c.enqueue('screen',p);self.c.finish(screen,'failed','bad quote')
-        with self.c.connect() as db:db.execute('UPDATE jobs SET attempts=3,updated=? WHERE id=?',((datetime.now(timezone.utc)-timedelta(hours=1)).isoformat(),screen))
+        job=self.c.enqueue('acquire',p);self.c.finish(job,'failed','failed transfer')
+        with self.c.connect() as db:db.execute('UPDATE jobs SET attempts=3,updated=? WHERE id=?',((datetime.now(timezone.utc)-timedelta(hours=1)).isoformat(),job))
         with patch('core.services.verify_identity'):maintain_jobs(self.c,self.config)
-        with self.c.connect() as db:self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(screen,)).fetchone()[0],'failed')
-
-    def test_handover_waits_for_running_and_queued_work(self):
-        job=self.c.enqueue('discover');self.assertFalse(queue_drained(self.c))
-        self.c.claim();self.assertFalse(queue_drained(self.c))
-        self.c.finish(job,'done');self.assertTrue(queue_drained(self.c))
+        with self.c.connect() as db:self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(job,)).fetchone()[0],'failed')

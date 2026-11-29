@@ -1,6 +1,6 @@
 import { panelLabel } from '../../lib/chartSources';
 import { getTheme } from '../../lib/themes';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, createElement, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { currentAnnotations, useStore } from '../../store/useStore';
 import { millimetersToPixels } from '../../lib/journals';
@@ -42,9 +42,6 @@ export function ChartCanvas() {
   const W = millimetersToPixels(figureWidthMm);
   const H = millimetersToPixels(figureHeightMm);
 
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(1);
-  const [autoFit, setAutoFit] = useState(true);
   const [residuals, setResiduals] = useState<Record<string, ResidualPlot>>({});
   const onResiduals = useCallback((id: string, plot: ResidualPlot | null) => {
     setResiduals((current) => {
@@ -65,25 +62,6 @@ export function ChartCanvas() {
     .map((chart, col) => ({ chart, index: row * cols + col, plot: residuals[chart.id] })))
     .filter((row) => row.some(({ plot }) => plot));
   const displayHeight = H + residualRows.length * residualStripHeight;
-
-  useLayoutEffect(() => {
-    if (!autoFit) return;
-    const el = wrapRef.current;
-    if (!el) return;
-    const compute = () => {
-      const pad = 48;
-      const z = Math.min(
-        (el.clientWidth - pad) / W,
-        (el.clientHeight - pad) / displayHeight,
-        2,
-      );
-      setZoom(Math.max(0.2, z));
-    };
-    compute();
-    const ro = new ResizeObserver(compute);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [W, displayHeight, autoFit]);
 
   const panelLabels = figureView === 'layout' && layout.showPanelLabels && visibleCharts.length > 1
     ? visibleCharts.map((chart, i) => ({
@@ -114,86 +92,46 @@ export function ChartCanvas() {
           ))}
         </div>
       )}
-      <div
-        ref={wrapRef}
-        className="flex-1 overflow-auto relative"
-        style={{ background: 'var(--bg-canvas)' }}
-      >
+      {createElement('visual-viewport', { width: W, height: displayHeight, controls: '' },
         <div
-          className="absolute"
-          style={{
-            left: '50%',
-            top: '50%',
-            transform: `translate(-50%, -50%) scale(${zoom})`,
-          }}
+          id={FIGURE_DOM_ID}
+          className="relative shadow-xl"
+          style={{ width: W, background: '#ffffff' }}
         >
-          <div
-            id={FIGURE_DOM_ID}
-            className="relative shadow-xl"
-            style={{ width: W, background: '#ffffff' }}
-          >
-            <div data-figure-main="true" className="relative" style={{ height: H }}>
-              <div
-                className="grid"
-                style={{
-                  gridTemplateColumns: `repeat(${cols}, ${cellW}px)`,
-                  gridTemplateRows: `repeat(${rows}, ${cellH}px)`,
-                }}
-              >
-                {visibleCharts.map((c) => (
-                  <ChartPanel key={c.id} chart={c} width={cellW} height={cellH} onResiduals={onResiduals} />
-                ))}
-              </div>
-              <AnnotationLayer
-                key={figureView === 'single' ? activeChart?.id ?? 'single' : 'layout'}
-                width={W}
-                height={H}
-                annotations={annotations}
-                interactive={!selecting}
-                panelLabels={panelLabels}
-                labelFont={activeChart?.style.fontFamily ?? 'Arial'}
-              />
+          <div data-figure-main="true" className="relative" style={{ height: H }}>
+            <div
+              className="grid"
+              style={{
+                gridTemplateColumns: `repeat(${cols}, ${cellW}px)`,
+                gridTemplateRows: `repeat(${rows}, ${cellH}px)`,
+              }}
+            >
+              {visibleCharts.map((c) => (
+                <ChartPanel key={c.id} chart={c} width={cellW} height={cellH} onResiduals={onResiduals} />
+              ))}
             </div>
-            {residualRows.map((row) => (
-              <div key={row[0].chart.id} className="grid" style={{
-                gridTemplateColumns: `repeat(${cols}, ${cellW}px)`, height: residualStripHeight,
-              }}>
-                {row.map(({ chart, index, plot }) => plot
-                  ? <ResidualStrip key={chart.id} plot={plot} chart={chart} width={cellW}
-                      panel={figureView === 'layout' && visibleCharts.length > 1 ? panelLabel(index) : undefined} />
-                  : <div key={chart.id} />)}
-              </div>
-            ))}
+            <AnnotationLayer
+              key={figureView === 'single' ? activeChart?.id ?? 'single' : 'layout'}
+              width={W}
+              height={H}
+              annotations={annotations}
+              interactive={!selecting}
+              panelLabels={panelLabels}
+              labelFont={activeChart?.style.fontFamily ?? 'Arial'}
+            />
           </div>
-        </div>
-        {/* zoom controls */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-1 panel rounded-lg px-1.5 py-1 z-20">
-          <button
-            className="tool-btn !w-6 !h-6"
-            onClick={() => {
-              setAutoFit(false);
-              setZoom((z) => Math.max(0.2, z - 0.1));
-            }}
-          >
-            −
-          </button>
-          <span className="text-[11px] w-10 text-center" style={{ color: 'var(--text-2)' }}>
-            {Math.round(zoom * 100)}%
-          </span>
-          <button
-            className="tool-btn !w-6 !h-6"
-            onClick={() => {
-              setAutoFit(false);
-              setZoom((z) => Math.min(3, z + 0.1));
-            }}
-          >
-            +
-          </button>
-          <button className="tool-btn !w-6 !h-6 text-[10px]" onClick={() => setAutoFit(true)}>
-            ⊡
-          </button>
-        </div>
-      </div>
+          {residualRows.map((row) => (
+            <div key={row[0].chart.id} className="grid" style={{
+              gridTemplateColumns: `repeat(${cols}, ${cellW}px)`, height: residualStripHeight,
+            }}>
+              {row.map(({ chart, index, plot }) => plot
+                ? <ResidualStrip key={chart.id} plot={plot} chart={chart} width={cellW}
+                    panel={figureView === 'layout' && visibleCharts.length > 1 ? panelLabel(index) : undefined} />
+                : <div key={chart.id} />)}
+            </div>
+          ))}
+        </div>,
+      )}
     </div>
   );
 }

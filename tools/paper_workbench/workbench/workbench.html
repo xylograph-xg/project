@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paper-passwordless" content="__PAPER_PASSWORDLESS__"><title>文献阅读工作台</title>
+<style>
+:root{font:16px/1.6 system-ui,sans-serif;color:#22342f;background:#f8f9f6;color-scheme:light}
+body{max-width:62rem;margin:auto;padding:1.5rem}h1{font-size:2rem;margin:.5rem 0 1.25rem}
+form,nav,footer,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+button,select,input,textarea{font:inherit}button,select,input{border:1px solid #879a91;border-radius:.35rem;padding:.3rem .65rem;background:white}
+button,a{color:#175847;cursor:pointer}input[type=search]{min-width:12rem;flex:1}
+article{background:white;border:1px solid #d0d9d3;margin:1rem 0;padding:1rem;border-radius:.4rem}
+h2{font-size:1.2rem;margin:0}article p{white-space:pre-wrap}small{color:#425a50}dialog{max-width:min(90vw,38rem)}
+textarea{display:block;width:min(74vw,34rem);height:9rem}footer{justify-content:center}
+</style><script defer nonce="__CSP_NONCE__" src="/reader.js"></script></head>
+<body><main><h1>文献阅读工作台</h1>
+<form id="login" hidden><label>访问口令 <input id="token" type="password" autocomplete="current-password" required></label><button>登录</button></form>
+<section id="library" hidden><form id="filters"><select id="tab" aria-label="文献范围"><option value="all">全部文献</option><option value="manual">手选文献</option><option value="originals">已有原文</option><option value="read">已读</option><option value="pending">等待原文</option></select>
+<input type="search" id="query" aria-label="搜索" placeholder="搜索题名、DOI 或备注"><button>查找</button></form>
+<label>手选 PDF 入库 <input id="files" type="file" accept=".pdf,application/pdf" multiple></label>
+<div id="papers"></div><footer><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></footer>
+</section><p id="status" role="status"></p></main>
+<dialog id="editor"><h2>阅读备注</h2><p id="noteTitle"></p><textarea id="note" maxlength="20000" aria-label="备注"></textarea>
+<p id="noteStatus" role="status"></p><button id="save">保存</button> <button id="close">关闭</button></dialog></body></html>

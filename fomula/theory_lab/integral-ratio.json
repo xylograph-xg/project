@@ -1,0 +1,6 @@
+{
+  "observable": "Ratio of H-band to L-band photons, integrated from pulse end to infinity",
+  "origin": "Roadmap section 11.1, public analytic control",
+  "assumptions": ["linear time-independent transfer", "no post-pulse pump", "resolved radiative channels", "stable transient states", "nonzero integrated L emission"],
+  "expression": ["/", ["*", "rH", ["+", ["*", ["+", "b", "u"], "H0"], ["*", "u", "L0"]]], ["*", "rL", ["+", ["*", "d", "H0"], ["*", ["+", "a", "d"], "L0"]]]]
+}

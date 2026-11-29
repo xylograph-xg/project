@@ -10,15 +10,28 @@ from urllib.parse import unquote
 from pathlib import Path
 
 
-def check(root: Path) -> tuple[list[str], list[str], dict]:
+def check(root: Path, *, staged=None, pending_reviews=None) -> tuple[list[str], list[str], dict]:
     errors, notes = [], []
 
     def expect(condition, message):
         if not condition:
             errors.append(message)
 
+    staged = staged or {}
+
+    def is_file(path):
+        return path.resolve() in staged or path.is_file()
+
+    def read_text(path):
+        data = staged.get(path.resolve())
+        return data.decode('utf-8') if data is not None else path.read_text(encoding='utf-8')
+
     def read(path):
-        return json.loads(path.read_text(encoding='utf-8'))
+        return json.loads(read_text(path))
+
+    def expect_review(condition, message):
+        if not condition:
+            (errors if pending_reviews is None else pending_reviews).append(message)
 
     def unique(rows, key, label):
         result = {}
@@ -38,13 +51,13 @@ def check(root: Path) -> tuple[list[str], list[str], dict]:
         folder = (root / project['root'])
         rules = folder / project['rules_file']
         manifest_path = folder / project['manifest_file']
-        expect(rules.is_file(), f'{name} 缺少规则文件：{rules}')
-        if rules.is_file():
-            text = rules.read_text(encoding='utf-8')
+        expect(is_file(rules), f'{name} 缺少规则文件：{rules}')
+        if is_file(rules):
+            text = read_text(rules)
             linked_paths = re.findall(r'(?:\(([^()\n]*registry\.json)\)|^([^\s()]+registry\.json)$)', text, re.M)
             expect(any((folder / unquote(link or plain)).resolve() == registered_root for link, plain in linked_paths) and 'check_links.py' in text,
                    f'{name} 规则缺少 tools 清单链接或联动检查命令')
-        if not manifest_path.is_file():
+        if not is_file(manifest_path):
             errors.append(f'{name} 缺少关系表：{manifest_path}')
             continue
         manifest = read(manifest_path)
@@ -67,18 +80,20 @@ def check(root: Path) -> tuple[list[str], list[str], dict]:
             path = source / relative
             expect(path.resolve().is_relative_to(source.resolve()), f'{tool_id} 基线路径越界：{relative}')
             if not path.is_file():
-                errors.append(f'{tool_id} 已登记文件缺失：{path}')
+                expect_review(False, f'{tool_id} 已登记文件缺失：{path}')
                 continue
             source_count += 1
             actual = hashlib.sha256(path.read_bytes()).hexdigest()
-            expect(actual == expected, f'{tool_id} 源码基线过期：{relative}；先核对接口/工具卡/使用方，再更新摘要')
+            expect_review(actual == expected, f'{tool_id} 源码基线过期：{relative}；先核对接口/工具卡/使用方，再更新摘要')
         # New public implementation/docs must not silently escape the baseline.
         for path in source.rglob('*') if source.is_dir() else []:
             relative = path.relative_to(source)
+            if path.resolve() == guide.with_name('INTERFACE.generated.md').resolve():
+                continue
             if any(part.startswith('.') or part in {'__pycache__', 'node_modules', 'venv', 'dist', 'build'} for part in relative.parts):
                 continue
             if path.is_file() and path.suffix in {'.py', '.js', '.ts', '.json', '.md', '.toml'}:
-                expect(relative.as_posix() in hashes, f'{tool_id} 新文件尚未登记基线：{relative}')
+                expect_review(relative.as_posix() in hashes, f'{tool_id} 新文件尚未登记基线：{relative}')
         owner = tool.get('owner_project', {})
         owner_name = owner.get('name')
         expect(owner_name in projects, f'{tool_id} 缺少有效维护方项目')
@@ -127,13 +142,13 @@ def check(root: Path) -> tuple[list[str], list[str], dict]:
             status = entry.get('status')
             expect(status in {'source_inspected', 'verified'}, f'{name}/{tool_id} 核对状态无效')
             if status == 'source_inspected':
-                expect(bool(entry.get('inspected_at')), f'{name}/{tool_id} 缺少静态核对日期')
+                expect_review(bool(entry.get('inspected_at')), f'{name}/{tool_id} 缺少静态核对日期')
                 baseline = entry.get('observed_source_files_sha256')
                 notes.append(f'{name} → {tool_id}：已核对源码，尚未完成真实接入验收')
             else:
                 expect(bool(entry.get('verified_at')), f'{name}/{tool_id} 缺少验收日期')
                 baseline = entry.get('verified_source_files_sha256')
-            expect(baseline == tool['source_files_sha256'], f'{name}/{tool_id} 使用方记录落后于工具基线；需审查影响并记录验证范围')
+            expect_review(baseline == tool['source_files_sha256'], f'{name}/{tool_id} 使用方记录落后于工具基线；需审查影响并记录验证范围')
             for path in entry.get('used_by', []):
                 expect((folder / path).is_file(), f'{name}/{tool_id} 调用入口失效：{path}')
         for dependency in manifest.get('module_dependencies', []):

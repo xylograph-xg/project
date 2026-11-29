@@ -1,1 +1,0 @@
-"""Isolated reading regression fixtures."""

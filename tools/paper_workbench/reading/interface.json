@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "project": "reading",
+  "version": "1.0.0",
+  "python_entry": "reading.api",
+  "python_exports": {
+    "reading_contract__file_digest": "reading.storage:digest",
+    "reading_library__install": "reading.reading_library:install",
+    "reading_library__reading": "reading.reading_library:reading",
+    "reading_library__update": "reading.reading_library:update",
+    "reading_library__ReadingConflict": "reading.reading_library:ReadingConflict",
+    "manual_literature__install": "reading.manual_literature:install",
+    "manual_literature__run_once": "reading.manual_literature:run_once",
+    "log_output__spawn_logged": "reading.log_output:spawn_logged",
+    "batch_import__match_pdf": "reading.batch_import:match_pdf",
+    "library_page__page": "reading.library_page:page",
+    "manual_literature__import_selected_pdf": "reading.manual_literature:import_selected_pdf",
+    "library_index__rebuild": "reading.library_index:rebuild"
+  },
+  "dependencies": [
+    "core",
+    "fetch",
+    "read"
+  ],
+  "cli_modules": [
+    "reading.manual_literature"
+  ],
+  "export_contracts": {
+    "reading_contract__file_digest": {
+      "implementation": "reading.storage:digest",
+      "signature": "digest(path)",
+      "description": ""
+    },
+    "reading_library__install": {
+      "implementation": "reading.reading_library:install",
+      "signature": "install(catalog)",
+      "description": ""
+    },
+    "reading_library__reading": {
+      "implementation": "reading.reading_library:reading",
+      "signature": "reading(catalog, pid)",
+      "description": ""
+    },
+    "reading_library__update": {
+      "implementation": "reading.reading_library:update",
+      "signature": "update(catalog, pid, patch)",
+      "description": ""
+    },
+    "reading_library__ReadingConflict": {
+      "implementation": "reading.reading_library:ReadingConflict",
+      "description": "",
+      "kind": "class"
+    },
+    "manual_literature__install": {
+      "implementation": "reading.manual_literature:install",
+      "signature": "install(catalog)",
+      "description": ""
+    },
+    "manual_literature__run_once": {
+      "implementation": "reading.manual_literature:run_once",
+      "signature": "run_once(catalog, config)",
+      "description": "扫描配置的手选与普通入库目录，保存原文登记和本次回执。"
+    },
+    "log_output__spawn_logged": {
+      "implementation": "reading.log_output:spawn_logged",
+      "signature": "spawn_logged(args, path, **kwargs)",
+      "description": "Python -m/-c child owns bounded stdout/stderr rotating logs, 5MiB × 4 files; survives launcher exit, no extra process or activation on import."
+    },
+    "batch_import__match_pdf": {
+      "implementation": "reading.batch_import:match_pdf",
+      "signature": "match_pdf(path, papers)",
+      "description": ""
+    },
+    "library_page__page": {
+      "implementation": "reading.library_page:page",
+      "signature": "page(catalog, *, tab='all', query='', limit=100, offset=0, channel='')"
+    },
+    "manual_literature__import_selected_pdf": {
+      "implementation": "reading.manual_literature:import_selected_pdf",
+      "signature": "import_selected_pdf(catalog, config, path)"
+    },
+    "library_index__rebuild": {
+      "implementation": "reading.library_index:rebuild",
+      "signature": "rebuild(folder, items=(), *, jobs=None)"
+    }
+  }
+}

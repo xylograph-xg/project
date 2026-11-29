@@ -1,7 +1,9 @@
 # Project
 
-五个项目的公开源码，可在 GitHub 中直接浏览。
+项目的公开源码，可在 GitHub 中直接浏览。
 
+- [beamer](beamer/) · 燕园 Beamer 演示模板
+- [fomula](fomula/) · OLED 公式图谱与理论研究工具
 - [paper](paper/) · 文献获取、阅读与 OLED 公式处理
 - [plot](plot/) · 绘图与光谱分析应用
 - [tools](tools/) · 工具登记、跨项目接口与双向引用检查

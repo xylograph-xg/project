@@ -1,0 +1,315 @@
+[
+  {
+    "id": "quantum",
+    "domain": "物质与激发态",
+    "title": "电子结构与自旋",
+    "summary": "从基函数、对称性和哈密顿量得到电子态和能级。先明确基底、归一化与近似。",
+    "prerequisites": []
+  },
+  {
+    "id": "rates",
+    "domain": "物质与激发态",
+    "title": "跃迁速率与分支产率",
+    "summary": "一个激发态可通过多个通道离开。速率具有时间倒数单位，通道概率取决于竞争速率。",
+    "prerequisites": [
+      "quantum"
+    ]
+  },
+  {
+    "id": "kinetics",
+    "domain": "物质与激发态",
+    "title": "ISC、RISC 与态布居",
+    "summary": "用耦合速率方程追踪单重态和三重态；区分总布居与真正参与回流的子态。",
+    "prerequisites": [
+      "rates",
+      "thermal"
+    ]
+  },
+  {
+    "id": "transfer",
+    "domain": "物质与激发态",
+    "title": "激发能转移与猝灭",
+    "summary": "辨认供体、受体和距离依赖，区分 Förster 偶极耦合与 Dexter 交换机制。",
+    "prerequisites": [
+      "rates"
+    ]
+  },
+  {
+    "id": "excitons",
+    "domain": "物质与激发态",
+    "title": "激子扩散与湮灭",
+    "summary": "把局域寿命、产生率和扩散联系起来；密度升高时须检验双粒子损失。",
+    "prerequisites": [
+      "rates",
+      "math"
+    ]
+  },
+  {
+    "id": "mobility",
+    "domain": "电荷与器件",
+    "title": "迁移率与跳跃输运",
+    "summary": "把漂移速度和电场相联系，识别迁移率对温度、场强与材料结构的依赖。",
+    "prerequisites": [
+      "thermal"
+    ]
+  },
+  {
+    "id": "transport",
+    "domain": "电荷与器件",
+    "title": "电荷守恒与漂移扩散",
+    "summary": "由迁移率、浓度梯度和电场建立电流，再用连续性和泊松方程约束空间分布。",
+    "prerequisites": [
+      "mobility",
+      "fields"
+    ]
+  },
+  {
+    "id": "contacts",
+    "domain": "电荷与器件",
+    "title": "接触势垒与载流子注入",
+    "summary": "区分电极功函数、界面偶极和电场导致的势垒变化；给输运模型设边界。",
+    "prerequisites": [
+      "fields",
+      "thermal"
+    ]
+  },
+  {
+    "id": "electrodes",
+    "domain": "电荷与器件",
+    "title": "薄膜电极与横向电流",
+    "summary": "由电导率、厚度和图案几何估算片电阻、电压损失和透射。",
+    "prerequisites": [
+      "transport"
+    ]
+  },
+  {
+    "id": "circuits",
+    "domain": "电荷与器件",
+    "title": "电路响应与功耗",
+    "summary": "从电流、节点电荷和电容得到瞬态响应，明确测量带宽及工作点。",
+    "prerequisites": [
+      "transport"
+    ]
+  },
+  {
+    "id": "transistor",
+    "domain": "电荷与器件",
+    "title": "晶体管与像素驱动",
+    "summary": "把栅压、阈值、迁移率和节点电容映射到驱动电流与补偿过程。",
+    "prerequisites": [
+      "circuits",
+      "contacts"
+    ]
+  },
+  {
+    "id": "photovoltaics",
+    "domain": "电荷与器件",
+    "title": "光伏与光生电流",
+    "summary": "用暗电流、光生电流和负载解释开路电压、填充因子与输出功率。",
+    "prerequisites": [
+      "contacts",
+      "transport"
+    ]
+  },
+  {
+    "id": "fields",
+    "domain": "电磁场与出光",
+    "title": "电磁场与本构关系",
+    "summary": "先写场方程，再指定介质的介电和磁响应。张量、本构近似与单位制会改变表达形式。",
+    "prerequisites": []
+  },
+  {
+    "id": "waves",
+    "domain": "电磁场与出光",
+    "title": "波传播与色散",
+    "summary": "用波矢分解、色散和界面相位条件判断传播方向与倏逝区。",
+    "prerequisites": [
+      "fields"
+    ]
+  },
+  {
+    "id": "dipole",
+    "domain": "电磁场与出光",
+    "title": "偶极辐射与各向异性",
+    "summary": "把源取向投影到偏振与传播模上，求功率谱和总衰减率。",
+    "prerequisites": [
+      "fields",
+      "waves"
+    ]
+  },
+  {
+    "id": "stack",
+    "domain": "电磁场与出光",
+    "title": "薄膜、微腔与散射矩阵",
+    "summary": "利用界面连续性连接各层的入射和出射振幅，求多次反射和腔共振。",
+    "prerequisites": [
+      "waves"
+    ]
+  },
+  {
+    "id": "extraction",
+    "domain": "电磁场与出光",
+    "title": "光子逃逸与出光效率",
+    "summary": "以输出光子数或功率占比描述可收集的通道，逐篇核对角域、光谱和分母。",
+    "prerequisites": [
+      "dipole",
+      "stack"
+    ]
+  },
+  {
+    "id": "polarization",
+    "domain": "电磁场与出光",
+    "title": "偏振与取向观测",
+    "summary": "由偏振选择、左右旋强度或各向异性读出分子取向及发射性质。",
+    "prerequisites": [
+      "waves",
+      "dipole"
+    ]
+  },
+  {
+    "id": "gain",
+    "domain": "电磁场与出光",
+    "title": "受激发射与增益",
+    "summary": "将跃迁系数和布居结合成材料增益，并与腔损耗比较得到阈值。",
+    "prerequisites": [
+      "rates",
+      "stack"
+    ]
+  },
+  {
+    "id": "spectroscopy",
+    "domain": "光学计量与性能",
+    "title": "光谱与能量标定",
+    "summary": "通过谱形、峰位和仪器响应约束跃迁能量；保留波长域与能量域的区别。",
+    "prerequisites": []
+  },
+  {
+    "id": "photometry",
+    "domain": "光学计量与性能",
+    "title": "辐射度与光度计量",
+    "summary": "把辐射功率按角度、面积、波长及人眼响应加权，区分 W、lm 和 cd。",
+    "prerequisites": [
+      "spectroscopy"
+    ]
+  },
+  {
+    "id": "color",
+    "domain": "光学计量与性能",
+    "title": "色度与颜色再现",
+    "summary": "先得到三刺激值，再归一化为色度坐标；保留标准观察者和积分区间。",
+    "prerequisites": [
+      "spectroscopy"
+    ]
+  },
+  {
+    "id": "efficiency",
+    "domain": "光学计量与性能",
+    "title": "器件效率与光子收支",
+    "summary": "连接输入电荷、激子分支、内生光子和外部光子。跨实验比较前先统一效率的分子和分母。",
+    "prerequisites": [
+      "rates",
+      "extraction",
+      "photometry"
+    ]
+  },
+  {
+    "id": "aging",
+    "domain": "光学计量与性能",
+    "title": "亮度衰减与寿命",
+    "summary": "区分器件运行时间与激发态寿命，比较基线、驱动历史和实际观测的亮度阈值。",
+    "prerequisites": [
+      "photometry",
+      "circuits"
+    ]
+  },
+  {
+    "id": "thermal",
+    "domain": "材料、实验与数学方法",
+    "title": "热激活、热流与温度",
+    "summary": "识别 kBT 的能量尺度，并区分热平衡布居、热输运和耗散导致的温升。",
+    "prerequisites": []
+  },
+  {
+    "id": "math",
+    "domain": "材料、实验与数学方法",
+    "title": "微分方程与积分方法",
+    "summary": "用边界条件、变换、极点和积分近似连接局域方程与可观测的解。",
+    "prerequisites": []
+  },
+  {
+    "id": "films",
+    "domain": "材料、实验与数学方法",
+    "title": "薄膜结构、润湿与阻隔",
+    "summary": "把膜厚、润湿、结晶和渗透等材料表征与制样条件联系起来。",
+    "prerequisites": []
+  },
+  {
+    "id": "inference",
+    "domain": "材料、实验与数学方法",
+    "title": "信号反演与误差",
+    "summary": "识别卷积核、测量误差、拟合目标与参数可辨识性。",
+    "prerequisites": [
+      "math"
+    ]
+  },
+  {
+    "id": "mechanics",
+    "domain": "材料、实验与数学方法",
+    "title": "力学、传感与几何",
+    "summary": "梳理位移、应变、接触力与传感读数之间的转换，保留几何假设。",
+    "prerequisites": [
+      "math"
+    ]
+  },
+  {
+    "id": "imaging",
+    "domain": "材料、实验与数学方法",
+    "title": "图像与显示信号处理",
+    "summary": "从滤波、子带和增益重构图像，区分处理后的像素值与物理光度量。",
+    "prerequisites": [
+      "inference"
+    ]
+  },
+  {
+    "id": "process",
+    "domain": "材料、实验与数学方法",
+    "title": "激光加工与脉冲测量",
+    "summary": "从脉冲能量、面积与时间尺度换算通量，并检验材料阈值模型。",
+    "prerequisites": [
+      "thermal",
+      "spectroscopy"
+    ]
+  },
+  {
+    "id": "doping",
+    "domain": "电荷与器件",
+    "title": "分子掺杂与载流子统计",
+    "summary": "从掺杂比、电离平衡和态密度求自由载流子浓度，再联系电导率与热电势。",
+    "prerequisites": [
+      "quantum",
+      "thermal",
+      "transport"
+    ]
+  },
+  {
+    "id": "trap-spectroscopy",
+    "domain": "电荷与器件",
+    "title": "陷阱占据与电学谱",
+    "summary": "把俘获、热释放的速率映射到频域电容或升温电流，区分单能级、能量分布与提取条件。",
+    "prerequisites": [
+      "transport",
+      "thermal",
+      "circuits"
+    ]
+  },
+  {
+    "id": "magnetotransport",
+    "domain": "电荷与器件",
+    "title": "有机磁输运与磁共振",
+    "summary": "从自旋、超精细场及共振条件解释磁场改变电导或发光时的响应与线形。",
+    "prerequisites": [
+      "quantum",
+      "transport"
+    ]
+  }
+]

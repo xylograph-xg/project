@@ -37,7 +37,8 @@
   },
   "dependencies": [
     "core",
-    "crawler"
+    "crawler",
+    "maintenance"
   ],
   "cli_modules": [
     "fetch.acquire_bridge",

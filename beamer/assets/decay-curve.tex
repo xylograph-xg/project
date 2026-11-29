@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.59cm,y=2.65cm,font=\scriptsize]
+  \foreach \y in {0,.5,1}{
+    \draw[YanLine] (0,\y) -- (10,\y);
+    \node[left] at (0,\y) {\y};
+  }
+  \draw[YanGray] (0,1.05) -- (0,0) -- (10.2,0);
+  \foreach \x in {0,2,4,6,8,10}{
+    \draw (\x,0) -- ++(0,-.025) node[below] {\x};
+  }
+  \draw[YanRed,very thick,domain=0:10,samples=60] plot (\x,{exp(-\x/4)});
+  \fill[YanRed] (4,{exp(-1)}) circle (1.7pt);
+  \node[above right,text=YanRed] at (4,{exp(-1)}) {\(1/e\)};
+  \node[below] at (5,-.17) {关断后时间（\(\mu\mathrm{s}\)）};
+  \node[above right] at (0,1.03) {归一化光强 \(I/I_0\)};
+\end{tikzpicture}

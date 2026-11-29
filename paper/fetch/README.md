@@ -20,7 +20,7 @@
 from fetch.api import fetch_timing__install
 ```
 
-运行依赖：[core](../infrastructure/core/README.md)、[crawler](crawler/README.md)。
+运行依赖：[core](../infrastructure/core/README.md)、[crawler](crawler/README.md)、[失败 DOI 清单维护](../infrastructure/maintenance/README.md)。
 
 CLI/子进程入口：`python -m fetch.acquire_bridge`, `python -m fetch.discovery_bridge`, `python -m fetch.fetch_diagnostics`, `python -m fetch.fetch_service`, `python -m fetch.fetchpdf_bridge`, `python -m fetch.requeue_oa`。标准输入JSON桥仍使用原请求/响应结构，不混入诊断输出。
 
@@ -80,16 +80,14 @@ make check
 - [tests/test_fetch_timing.py](tests/test_fetch_timing.py)：离线/隔离回归，验证当前合同。
 - [tests/test_diagnostic_extraction.py](tests/test_diagnostic_extraction.py)：离线/隔离回归，验证当前合同。
 - [tests/test_fetch_source_efficiency.py](tests/test_fetch_source_efficiency.py)：离线/隔离回归，验证当前合同。
-- [tests/test_owner_runtime_diagnostics.py](tests/test_owner_runtime_diagnostics.py)：离线/隔离回归，验证当前合同。
 - [tests/test_retrieval_integration.py](tests/test_retrieval_integration.py)：离线/隔离回归，验证当前合同。
 - [tests/test_fetch_asset_integrity.py](tests/test_fetch_asset_integrity.py)：离线/隔离回归，验证当前合同。
-- [tests/browser_seed_membership.cjs](tests/browser_seed_membership.cjs)：离线/隔离回归，验证当前合同。
 - [tests/test_fetch_improvement.py](tests/test_fetch_improvement.py)：离线/隔离回归，验证当前合同。
 - [tests/test_osti_retrieval.py](tests/test_osti_retrieval.py)：离线/隔离回归，验证当前合同。
 - [tests/test_fetch_efficiency_repairs.py](tests/test_fetch_efficiency_repairs.py)：拉取效率修复回归，覆盖来源冷却、缓存与入队。
 - [tests/test_oa_gate.py](tests/test_oa_gate.py)：OA 门禁回归，覆盖 `oa_policy` 与 `requeue_oa`。
 - [docs/按文献质量自动扩展种子.md](docs/按文献质量自动扩展种子.md)：当前接口使用说明或配置；实际规则以AGENTS和实现为准。
-- [docs/持续拉取问题审查.md](docs/持续拉取问题审查.md)：当前接口使用说明或配置；实际规则以AGENTS和实现为准。
+- docs/持续拉取问题审查.md：当前接口使用说明或配置；实际规则以AGENTS和实现为准。
 - [docs/新文献发现与来源回退.md](docs/新文献发现与来源回退.md)：当前接口使用说明或配置；实际规则以AGENTS和实现为准。
 - [docs/持续拉取通道.md](docs/持续拉取通道.md)：当前接口使用说明或配置；实际规则以AGENTS和实现为准。
 - [docs/文献拉取并发与当前瓶颈.md](docs/文献拉取并发与当前瓶颈.md)：当前接口使用说明或配置；实际规则以AGENTS和实现为准。

@@ -1,1 +1,0 @@
-"""Isolated correction regression fixtures."""

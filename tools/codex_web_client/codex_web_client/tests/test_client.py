@@ -226,3 +226,29 @@ class ClientTests(unittest.TestCase):
         with patch.object(c,'health',return_value={'ready':True}),patch('shutil.which',return_value=cli):
             self.assertEqual(c.run_once(key='job',before_send=lambda _:None,pro_first=True,
                                         allow_pro=False)['reason'],'all_model_tiers_exhausted')
+
+    def test_inspection_contention_cools_one_slot_and_keeps_failed_job_for_review(self):
+        import time
+        c = self.client
+        message = ('stream disconnected before completion: Launcher browser control channel failed: '
+                   'HTTP 400: ChatGPT browser is busy with session inspection')
+        failure = {'type':'turn.failed', 'error':{'message':message}}
+        cli = self.fake_cli("echo '"+json.dumps(failure)+"'\nexit 1")
+        for key in 'abcde':
+            c.submit(key, 'read', guarded=True)
+        def run(client, key, slot):
+            with patch.object(client, 'health', return_value={'ready':True, 'active_browser_turns':0}), patch('shutil.which', return_value=cli):
+                return client.run_once(key=key, before_send=lambda _:None, pro_first=True, parallel_slot=slot)
+        now = time.time()
+        for n, key in enumerate('abc'):
+            with patch('time.time', return_value=now+n*31):
+                self.assertEqual(run(c, key, 0)['state'], 'review')
+                self.assertEqual(run(c, key, 0)['state'], 'idle')
+                deadline = run(Client(c.root), 'd', 0)['slot_retry_at']
+                self.assertEqual(deadline, now+n*31+(300 if n==2 else 30))
+                self.assertEqual(c.dispatch_status()['next_dispatch_at'], 0)
+        self.assertEqual(run(c, 'd', 1)['reason'], 'session_inspection_busy')
+        ambiguous = dict(type='item.started', item=dict(type='agent_message'))
+        cli = self.fake_cli("echo '"+json.dumps(ambiguous)+"'\necho '"+json.dumps(failure)+"'\nexit 1")
+        self.assertEqual(run(c, 'e', 2)['reason'], 'cli_exit_1')
+        self.assertGreater(c.dispatch_status()['next_dispatch_at'], now)

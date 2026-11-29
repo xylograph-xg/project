@@ -22,8 +22,12 @@ class FetchPause(unittest.TestCase):
 
     def test_direct_keeper_and_fetch_supervisor_cannot_bypass_pause(self):
         from core import runtime
-        with patch.object(fetch_service,'load_config',return_value=self.config),patch.object(fetch_service.subprocess,'Popen') as spawn:
-            fetch_service.run(self.root/'config.json');spawn.assert_not_called()
+        with (patch.object(fetch_service,'load_config',return_value=self.config),
+              patch.object(fetch_service.subprocess,'Popen') as spawn,
+              patch.object(fetch_service,'_sync_failed_dois') as sync):
+            fetch_service.run(self.root/'config.json')
+            spawn.assert_not_called()
+            sync.assert_not_called()
         with patch.object(runtime,'load_config',return_value=self.config),patch.object(runtime.subprocess,'Popen') as spawn:
             runtime.supervise(self.root/'config.json',fetch_only=True);spawn.assert_not_called()
 

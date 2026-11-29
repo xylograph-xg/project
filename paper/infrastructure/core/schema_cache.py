@@ -41,11 +41,9 @@ def ready(db,fingerprint,required):
     if fingerprint is None:return False
     objects={row[0] for row in db.execute('SELECT name FROM sqlite_master')}
     if MARKER not in objects or not required<=objects or 'seed_control_compat' in objects:return False
-    for table in ('papers','jobs','events','runs','auto_selection_checks','paper_reading_state','paper_card_scores','card_review_jobs','card_correction_jobs'):
+    for table in ('papers','jobs','events','runs','auto_selection_checks','manual_seed_roots','seed_discovery_origins','manual_seed_lineage'):
         if table in objects and any('revision_'+table+'_'+operation not in objects for operation in ('insert','update','delete')):
             return False
-    columns={row[1] for row in db.execute('PRAGMA table_info(paper_card_scores)')}
-    if not {'key_findings','work_summary'}<=columns:return False
     row=db.execute(f"SELECT fingerprint FROM {MARKER} WHERE name='catalog-bootstrap-v1'").fetchone()
     return row is not None and row[0]==fingerprint
 

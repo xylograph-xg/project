@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project": "workbench",
+  "version": "1.0.0",
+  "python_entry": "workbench.api",
+  "python_exports": {
+    "web__serve": "workbench.web:serve",
+    "manual_literature__run_once": "reading.manual_literature:run_once",
+    "reading_library__update": "reading.reading_library:update",
+    "reading_library__reading": "reading.reading_library:reading",
+    "manual_literature__import_selected_pdf": "reading.manual_literature:import_selected_pdf"
+  },
+  "dependencies": [
+    "core",
+    "reading"
+  ],
+  "cli_modules": [
+    "workbench.workbench_service",
+    "workbench.upload_storage"
+  ],
+  "export_contracts": {
+    "web__serve": {
+      "implementation": "workbench.web:serve",
+      "signature": "serve(config, config_path, port, open_browser, *, background=False, access_token=None)",
+      "description": ""
+    },
+    "manual_literature__run_once": {
+      "implementation": "reading.manual_literature:run_once",
+      "signature": "run_once(catalog, config)",
+      "description": "扫描配置的手选与普通入库目录，保存原文登记和本次回执。"
+    },
+    "reading_library__update": {
+      "implementation": "reading.reading_library:update",
+      "signature": "update(catalog, pid, patch)"
+    },
+    "reading_library__reading": {
+      "implementation": "reading.reading_library:reading",
+      "signature": "reading(catalog, pid)"
+    },
+    "manual_literature__import_selected_pdf": {
+      "implementation": "reading.manual_literature:import_selected_pdf",
+      "signature": "import_selected_pdf(catalog, config, path)"
+    }
+  }
+}

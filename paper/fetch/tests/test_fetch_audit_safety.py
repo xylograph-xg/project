@@ -66,6 +66,25 @@ class FetchAuditSafety(fixtures.FetchFixtures):
             fetching.fetch_loop(self.catalog,self.config,True,lambda:False)
         self.assertEqual(run.call_count,1);self.assertEqual(self.row(ids[0])['state'],'done');self.assertEqual(self.row(ids[1])['state'],'queued')
 
+    def test_terminal_completion_does_not_enqueue_fallback_even_for_manual_request(self):
+        from fetch.fetch_policy import begin
+        record = self.record()
+        self.catalog.retain_discovery([record], {})
+        key = self.catalog.pending_discovery()[0][0]
+        pid = self.catalog.upsert(record)
+        begin(self.catalog, self.catalog.get(pid), self.config, key)
+        self.catalog.enqueue('acquire', pid, dict(pending_key=key, manual_retry=True))
+        job = self.catalog.claim(('acquire',))
+        with self.catalog.connect() as db:
+            db.execute("UPDATE fetch_targets SET state='terminal',retry_at=100 WHERE paper_id=?", (pid,))
+        self.config['pdf_retrieval'] = {'enabled': True}
+        fetching.complete_acquisition(self.catalog, self.config, job, {})
+        with self.catalog.connect() as db:
+            self.assertEqual(tuple(db.execute("SELECT state,retry_at FROM discovery_pending WHERE key=?", (key,)).fetchone()),
+                             ('blocked_fetch', 100))
+            self.assertEqual(db.execute("SELECT count(*) FROM jobs WHERE kind='acquire_fallback'").fetchone()[0], 0)
+        self.assertEqual(self.row(job['id'])['state'], 'needs_manual')
+
     def test_policy_block_is_not_human_rejection_and_retains_target_clock(self):
         from fetch.fetch_policy import begin
         record=self.record();self.catalog.retain_discovery([record],{})

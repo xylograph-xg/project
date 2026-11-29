@@ -1,11 +1,9 @@
-"""One-shot corpus organization on the existing locked web owner."""
+"""Formula validation, compatibility controls and original source checks."""
 import hashlib
 import json
-import os
-import time
 from pathlib import Path
 
-from core.api import control__read_record as read_record, services__atomic_json as atomic_json
+from core.api import control__read_record as read_record
 from core.api import literature_catalog__source_records as sources, paths__WorkspacePath as WorkspacePath
 CONTROLS=('web-card-control.json','card-review-control.json','card-correction-control.json','web-tab-watch-control.json')
 
@@ -21,11 +19,20 @@ def app_route(request):
 def enabled(config):
     base=Path(config['catalog_path']).parent
     request=read_record(base/'formula-only-control.json')
-    return request.get('enabled') is True and _pauses_match(base, request)
+    return request.get('app_owner') is None and request.get('enabled') is True and _pauses_match(base, request)
 
 def _pauses_match(base, request):
+    hashes = request.get('pause_hashes')
+    if not isinstance(hashes, dict):
+        return False
     for name in CONTROLS:
-        if read_record(base/name).get('paused_by_user') is not True or digest(base/name)!=request.get('pause_hashes',{}).get(name):
+        try:
+            raw = (base/name).read_bytes()
+            record = json.loads(raw)
+        except (OSError, ValueError):
+            return False
+        if (not isinstance(record, dict) or record.get('paused_by_user') is not True
+                or hashlib.sha256(raw).hexdigest() != hashes.get(name)):
             return False
     return True
 
@@ -71,43 +78,10 @@ def publish(db,job,article,receipt,raw):
     db.execute("update jobs set state='organized' where id=?",(job['id'],));db.commit()
 
 def run(config):
-    choice=read_record(Path(config['catalog_path']).parent/'formula-only-control.json')
-    if app_route(choice):
-        from . import formula_queue
-        base = Path(config['catalog_path']).parent
-        try:
-            result = formula_queue.run(config,choice)
-        except Exception as exc:
-            import traceback
-            atomic_json(base/'formula-owner-exit.json',dict(state='owner_error',time=time.time(),pid=os.getpid(),
-                        error_type=type(exc).__name__,reason=str(exc)[:700],traceback=traceback.format_exc()[-5000:]))
-            raise
-        if read_record(base/'formula-only-control.json') != choice or not enabled(config):
-            atomic_json(base/'formula-owner-exit.json',dict(state='control_changed',time=time.time(),pid=os.getpid(),
-                        owner_revision=choice.get('owner_revision')))
-        return result
-    raise ValueError('公式队列仅支持已登记的 App 整页模式')
+    """Retired card-service hook. Only the dedicated service can run the App loop."""
+    raise RuntimeError('公式执行已迁移到 local.paper.oled-formulas，请完成暂停交接')
+
 
 def control_pilot(config, start):
-    from core.api import control__mutate_record as mutate
-    import subprocess
-
-    base = Path(config['catalog_path']).parent
-    path = base / 'formula-only-control.json'
-
-    def validate(request):
-        if not start:
-            return
-        if not app_route(request):
-            raise ValueError('公式队列仅支持已登记的 App 整页模式')
-        if not _pauses_match(base, request):
-            raise ValueError('原网页任务暂停记录已变化，请核对后启动')
-        if not (Path(request['folder'])/'jobs.sqlite3').is_file():
-            raise ValueError('公式材料库无法读取')
-
-    mutate(path, {'enabled': start}, event='formula_pilot_control', validate=validate)
-    if start:
-        service = f'gui/{os.getuid()}/local.paper.web-cards'
-        result = subprocess.run(['/bin/launchctl', 'kickstart', service], capture_output=True, text=True)
-        if result.returncode:
-            raise RuntimeError('未能启动公式测试：' + result.stderr.strip())
+    from .owner import change
+    change(config, 'start' if start else 'pause')

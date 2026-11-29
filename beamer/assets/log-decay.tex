@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.59cm,y=1.08cm,font=\scriptsize]
+  \foreach \y in {0,-1,-2}{
+    \draw[YanLine] (0,\y) -- (10,\y);
+    \node[left] at (0,\y) {\(\y\)};
+  }
+  \draw[YanGray] (0,.12) -- (0,-2.6) -- (10.2,-2.6);
+  \foreach \x in {0,2,4,6,8,10}{
+    \draw (\x,-2.6) -- ++(0,-.06) node[below] {\x};
+  }
+  \draw[YanBlue,very thick] (0,0) -- (10,-2.5);
+  \fill[YanBlue] (4,-1) circle (1.7pt);
+  \node[above right] at (0,.05) {对数光强比 \(\ln(I/I_0)\)};
+  \node[below] at (5,-3.02) {关断后时间（\(\mu\mathrm{s}\)）};
+\end{tikzpicture}

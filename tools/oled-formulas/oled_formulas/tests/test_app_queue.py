@@ -16,12 +16,15 @@ class AppQueueTests(unittest.TestCase):
             (root/'batches'/'000002').mkdir(parents=True)
             db.executescript("""create table batches(id integer primary key,state);
                 create table pending_collections(batch);create table outputs(batch);
-                create table entry_retries(batch);insert into entry_retries values(4);
+                create table entry_retries(batch,admitted_at);insert into entry_retries(batch) values(4);
                 insert into pending_collections values(3);insert into outputs values(6);""")
             db.executemany('insert into batches values(?,?)',enumerate(
                 ['queued','queued','queued','queued','review','queued','done','active'],1))
-            admit(db,root)
-            admit(db,root)
+            from oled_formulas.legacy_receipts import EntryTraces
+            log = root/'events.jsonl'
+            log.touch()
+            for _ in range(2):
+                admit(db,root,traces=EntryTraces(log))
             self.assertEqual(dict(db.execute('select id,state from batches')),
                              {1:'app_queued',2:'queued',3:'queued',4:'queued',5:'review',6:'queued',7:'done',8:'active'})
 
@@ -88,7 +91,7 @@ class AppQueueTests(unittest.TestCase):
                 db.execute('create table batches(id integer,state text)')
                 db.execute("insert into batches values(1,'active')")
                 db.commit()
-            with (patch.object(formula_queue,'enabled',return_value=True),
+            with (patch('oled_formulas.owner.eligible',return_value=True),
                   patch('oled_formulas.app_queue.Path.home',return_value=root)):
                 formula_queue.run({'catalog_path':str(root/'catalog.sqlite3')},control)
             self.assertEqual(json.loads((output/'app-status.json').read_text())['state'],'finished')
@@ -124,6 +127,48 @@ class AppQueueTests(unittest.TestCase):
             self.assertEqual(set(slots.values()),set(range(5)))
             self.assertEqual(slots[1],slots[6])
             self.assertEqual(db.execute("select count(*) from batches where state='done'").fetchone(),(6,))
+
+    def test_pause_collects_inflight_receipt_and_leaves_next_batch_prepared(self):
+        from threading import Event
+        from oled_formulas import app_queue
+        paused = Event()
+        with tempfile.TemporaryDirectory() as tmp, closing(sqlite3.connect(':memory:')) as db:
+            root = Path(tmp)
+            db.executescript("""create table batches(id integer primary key,state,reason);
+                create table crops(batch,paper);insert into batches values(1,'app_prepared',null),(2,'app_prepared',null);
+                insert into crops values(1,'p'),(2,'p');""")
+            def dispatch(client,config,folder,output,batch,active,slot,guard):
+                paused.set()
+                return {'state':'executed'}
+            def collect(db,control,folder,output,batch,receipt):
+                app_queue.set_state(db,batch,'done')
+            with (patch.object(app_queue,'PARALLEL',1), patch.object(app_queue,'dispatch_job',side_effect=dispatch),
+                  patch.object(app_queue,'collect_job',side_effect=collect), patch.object(app_queue,'Client'),
+                  patch('oled_formulas.formula_queue.recover_publications')):
+                app_queue.run({'catalog_path':str(root/'catalog')},{'folder':tmp},db,root,lambda:not paused.is_set())
+            self.assertEqual(db.execute('select state from batches order by id').fetchall(), [('done',),('app_prepared',)])
+
+    def test_prepared_batch_can_use_other_slot_while_first_slot_cools(self):
+        import time
+        from oled_formulas import app_queue
+        with tempfile.TemporaryDirectory() as tmp, closing(sqlite3.connect(':memory:')) as db:
+            root = Path(tmp)
+            db.executescript("""create table batches(id integer primary key,state,reason);
+                create table crops(batch,paper);insert into batches values(1,'app_prepared',null);
+                insert into crops values(1,'p');""")
+            slots = []
+            def dispatch(client, config, folder, output, batch, active, slot, guard):
+                slots.append(slot)
+                if len(slots) == 1:
+                    return {'state':'cooldown', 'slot_retry_at':time.time()+300}
+                return {'state':'executed'}
+            def collect(db, control, folder, output, batch, receipt):
+                app_queue.set_state(db, batch, 'done')
+            with (patch.object(app_queue, 'dispatch_job', side_effect=dispatch),
+                  patch.object(app_queue, 'collect_job', side_effect=collect),
+                  patch.object(app_queue, 'Client'), patch('oled_formulas.formula_queue.recover_publications')):
+                app_queue.run({'catalog_path':str(root/'catalog')}, {'folder':tmp}, db, root, lambda:True)
+            self.assertEqual(slots, [0, 1])
 
     def test_busy_inspector_needs_recent_same_session_evidence(self):
         from oled_formulas import app_queue as app

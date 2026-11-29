@@ -229,7 +229,7 @@ class DurableFetchTests(FetchFixtures):
         self.assertEqual(sum(j['kind']=='acquire' for j in self.catalog.jobs()),2)
 
     def test_fetch_schedule_is_independent_of_model_and_existing_downloads(self):
-        pid=self.catalog.upsert(self.record());self.catalog.enqueue('screen',pid);self.catalog.enqueue('acquire',pid)
+        pid=self.catalog.upsert(self.record());self.catalog.enqueue('acquire',pid)
         scheduled=schedule_discovery(self.catalog,self.config)
         self.assertIsNotNone(scheduled);self.assertIsNone(schedule_discovery(self.catalog,self.config))
 
@@ -248,7 +248,7 @@ class DurableFetchTests(FetchFixtures):
         fetch_loop(self.catalog,self.config,False,lambda:False)
         paths=[self.catalog.get(pid)['asset_path'] for pid in ids]
         self.assertTrue(all(paths));self.assertEqual(paths[0],paths[1])
-        self.assertEqual(sum(j['kind']=='screen' for j in self.catalog.jobs()),2)
+        self.assertEqual(sum(j['kind']=='screen' for j in self.catalog.jobs()),0)
         self.assertFalse(list((self.root/'archive').rglob('*.part')))
 
     def test_slow_fallback_does_not_block_fast_slot(self):

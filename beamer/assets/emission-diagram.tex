@@ -1,0 +1,15 @@
+% 三栏用相同能级位置和比例展示三种辐射路径。
+\newcommand{\EmissionDiagram}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+    \path[use as bounding box] (-.15,-.24) rectangle (3.65,2.35);
+    \draw[YanGray] (0,0) -- (3.5,0) node[above left] {\(S_0\)};
+    \draw[YanBlue,thick] (0,1.8) -- (1.25,1.8) node[above left] {\(S_1\)};
+    \draw[YanGray,thick] (2.18,1.17) -- (3.5,1.17) node[above left] {\(T_1\)};
+    \ifstrequal{#1}{phosphorescence}{%
+      \draw[->,very thick,YanRed] (2.72,1.13) -- (2.72,.03);
+    }{%
+      \draw[->,very thick,YanRed] (.6,1.76) -- (.6,.03);
+      \ifstrequal{#1}{tadf}{\draw[->,thick,YanBlue] (2.4,1.23) -- (1.15,1.77);}{}
+    }
+  \end{tikzpicture}%
+}

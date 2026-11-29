@@ -1,0 +1,7 @@
+{
+  "name": "@local/visual-panel",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./panel.js",
+  "license": "MIT"
+}

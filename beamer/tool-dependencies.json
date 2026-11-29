@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_name": "beamer",
+  "project_root": ".",
+  "registry_path": "../tools/registry.json",
+  "projects_index_path": "../tools/projects.json",
+  "rules_path": "../tools/tool_registry/README.md",
+  "exports": [],
+  "tools": [
+    {
+      "id": "visual_panel",
+      "source_dir": "../tools/visual_panel/src",
+      "guide_path": "../tools/visual_panel/README.md",
+      "integration": "浏览器 ES 模块与 Web Components",
+      "used_by": [
+        "panel/server.py",
+        "panel/index.html",
+        "panel/editor.js"
+      ],
+      "status": "verified",
+      "inspected_at": "2026-11-29",
+      "observed_source_files_sha256": {
+        "package.json": "688b16f6db4829771e2f37e4bcdf73305f5a224fd95021074e1afed832078ee5",
+        "panel.js": "dfcee3ee9899730b68ae9a7aa1340a0a70b7bb057a7f50552e6a5595a55b865e"
+      },
+      "current_source_files_sha256": {
+        "package.json": "688b16f6db4829771e2f37e4bcdf73305f5a224fd95021074e1afed832078ee5",
+        "panel.js": "dfcee3ee9899730b68ae9a7aa1340a0a70b7bb057a7f50552e6a5595a55b865e"
+      },
+      "sync_state": "current",
+      "verified_at": "2026-11-29",
+      "verified_source_files_sha256": {
+        "package.json": "688b16f6db4829771e2f37e4bcdf73305f5a224fd95021074e1afed832078ee5",
+        "panel.js": "dfcee3ee9899730b68ae9a7aa1340a0a70b7bb057a7f50552e6a5595a55b865e"
+      },
+      "verification": "双击入口脚本的隔离副本启动本地编辑器，真实浏览器拖动区域、缩放至 95%、修改放映标题及说明文字，XeLaTeX 编译后从 PDF 读回中文和特殊字符，通过刷新核对持久化和恢复原稿；旧版本保存返回 409；源文件外部更新后刷新重编译；两份 PDF 各 18 页，14 种正文版式各有稳定区域，54 个区域标识唯一且边界位于页内。两份逐页缩略图已核对。",
+      "verification_receipt": "../../process/beamer/panel-verification-20261129.json"
+    }
+  ],
+  "module_dependencies": []
+}

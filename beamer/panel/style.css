@@ -1,0 +1,12 @@
+:root{--border:#dcd8d5;--bg-panel:#fff;--bg-canvas:#e8e5e1;--panel-side:clamp(150px,19vw,250px);color:#25272a;font:14px "Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;height:100vh}header{display:flex;align-items:center;gap:16px;height:55px;padding:0 18px;border-bottom:1px solid var(--border)}
+header strong{font-size:17px;margin-right:auto}a{color:#7c2025}button,select,input{font:inherit}button,select{cursor:pointer}button,select,input{border:1px solid var(--border);background:white;color:inherit;border-radius:5px;padding:6px 8px}button:disabled{opacity:.5;cursor:default}
+#save{background:#920f14;color:white;border-color:#920f14}#pages,section{padding:15px 12px;overflow:auto}#pages button{display:flex;text-align:left;align-items:baseline;gap:8px;width:100%;border:0;border-radius:3px;margin-bottom:3px;line-height:1.4}
+#pages small{color:#777;font-variant-numeric:tabular-nums}#pages [aria-current=true]{background:#f2e7e7;color:#761218}
+visual-viewport{height:100%}#sheet{position:relative;background:white;box-shadow:0 3px 18px #38312a38}canvas{width:100%;height:100%;display:block}#overlay{position:absolute;inset:0}.box{position:absolute;padding:0;border:1px solid transparent;background:none;border-radius:0;touch-action:none;cursor:move}.box:hover,.box.active{border:1px solid #a1262a;background:#920f1407}.box:focus-visible{outline:2px solid #486795}
+h2{font-size:16px;margin:2px 0 18px}fieldset{margin:0;padding:0;border:0}label{display:block;font-size:12px;color:#505357;margin:13px 0 8px}input,section select{width:100%;margin-top:6px;font-size:14px}hr{margin:20px 0;border:0;border-top:1px solid var(--border)}.pair{display:flex;gap:8px}.pair label{min-width:0;flex:1}#status{font-size:13px;line-height:1.55;white-space:pre-wrap}
+
+textarea{width:100%;resize:vertical;font:inherit;border:1px solid var(--border);border-radius:5px;padding:7px;margin-top:6px}#copyEditor small{color:#666}#originalCopy{margin-top:8px}
+
+.font-row{display:grid;grid-template-columns:.85fr 1fr 1fr;gap:5px}
+.font-row label{min-width:0}.font-row input,.font-row select{padding:5px 2px;font-size:12px}

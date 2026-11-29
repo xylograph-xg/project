@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "project": "oled_formulas",
-  "version": "1.0.0+review.2",
+  "version": "1.1.0",
   "python_entry": "oled_formulas.api",
   "python_exports": {
     "control_pilot": "oled_formulas.formula_only:control_pilot",
     "enabled": "oled_formulas.formula_only:enabled",
     "run": "oled_formulas.formula_only:run",
-    "oled_candidate": "oled_formulas.scope:oled_candidate"
+    "oled_candidate": "oled_formulas.scope:oled_candidate",
+    "owner_status": "oled_formulas.owner:status"
   },
   "dependencies": [
     "core",
@@ -19,7 +20,8 @@
   "physical_source_root": "../tools/oled-formulas/oled_formulas",
   "workspace_project": "oled_formulas",
   "state_contract": "Use the authorized formula-only-control.json folder, original queues, receipts, and by-paper results. Display by-paper JSON includes expected_pages, pages_checked, missing_pages, complete, source_batches and failed_batches_at_export. Published formulas carry python_status for static scalar syntax. A confirmed terminal response without text retains the submitted receipt in review. Local publication resumes from publishing. Export schema 3 quarantines contradictory page claims, lists visual-review pages separately from coverage, withholds unconfirmed Python mappings, and distinguishes archival formulas, topic-filtered unverified training_candidates, and scientifically approved training_formulas. Late image warnings re-render every associated paper.",
-  "runtime_activation": "The resident web-cards owner calls run under its exclusive service lock. The CLI controls only the formula queue.",
-  "app_queue": "App route admits untouched queued batches under original owner lock. Same source, account, attachment and temporary-chat controls. Frozen page JPEGs attach by ordered manifest. Original outputs use the existing per-paper publication contract. OLED 新批次先用 GPT-6.2 Sol Extra High，明确该档额度耗尽且未发送时降为 High。每三小时由公式所有者读取一个 App 窗口新鲜的已登录模型菜单。出现可用 Pro 时，下一批最多新增一个优先 Pro 的并行位置，保留已有可用位置；选档失败的位置回到 Extra High。App 每回合核对实际选档。未收取的批次沿用原回执。 Account verification uses the embedded App session inspector. App route neither starts Chrome nor collects via legacy targets. The owner refills five independent App slots and serializes publication of overlapping papers.",
-  "historical_handling": "../旧网页分支处理方法.md"
+  "runtime_activation": "local.paper.oled-formulas launches oled_formulas serve with formula-app-owner.lock. The original formula-only-control.json holds app_owner, app_enabled, app_epoch and app_binding. Keep legacy enabled=false and require the four original pause hashes. Pause, drain and disable the previous LaunchAgent before adopt. start requires an online dedicated owner. See ../CUTOVER.md.",
+  "app_queue": "App route admits untouched queued batches under the dedicated App owner lock. Same source, account, attachment and temporary-chat controls. Frozen page JPEGs attach by ordered manifest. Original outputs use the existing per-paper publication contract. OLED 新批次先用 GPT-6.2 Sol Extra High，明确该档额度耗尽且未发送时降为 High。每三小时由公式所有者读取一个 App 窗口新鲜的已登录模型菜单。出现可用 Pro 时，下一批最多新增一个优先 Pro 的并行位置，保留已有可用位置；选档失败的位置回到 Extra High。App 每回合核对实际选档。未收取的批次沿用原回执。 Account verification uses the embedded App session inspector. App route neither starts Chrome nor collects via legacy targets. The owner refills five independent App slots and serializes publication of overlapping papers.",
+  "historical_handling": "../旧网页分支处理方法.md",
+  "slot_cooldown": "受保护的并行请求遇到明确的 HTTP 400 会话检查占用，且没有任务执行进展时，原批进入待复核。本位置冷却 30 秒，累计三次升至 300 秒，本位置成功后清零。账户额度和其他不确定失败继续使用共享退避。"
 }

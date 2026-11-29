@@ -1,0 +1,1219 @@
+{
+  "anchors": {
+    "radiative": {
+      "paper": "035f185d-fad2-48d5-ab00-d3275ff59992",
+      "page": 8,
+      "pdf_sha256": "512cdd835bb6df8b4ffc8d3c8160f67b147b5b6f975f42772561a340f653b5fb",
+      "latex_sha256": "1176116cb123113ba8870247e9778b3731a9f8a0a638a0b9c80467614af7cd3d"
+    },
+    "eqe": {
+      "paper": "009eef79-2f21-4c6d-b99d-b0fda05f1ffa",
+      "page": 1,
+      "pdf_sha256": "72a0b545f6b23989951b844311ae255092c68e925248a41c7a8bb98c934a6ec8",
+      "latex_sha256": "d0d9b6b53ab1c27fee2aaf9afd9b0abdf1902ef4c8edf25c9b5797d8e5316cc9"
+    },
+    "extract": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 66,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "1d3ce65ae08704e1af2fee142951e5d0883c25ff4e8cb6c23cb7cd2128dbc02a"
+    },
+    "count": {
+      "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+      "page": 123,
+      "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+      "latex_sha256": "2ba2d772edc328c571adf528101b7a4165e12d5910befdccf68cfb77341a15c5"
+    },
+    "electrons": {
+      "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+      "page": 123,
+      "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+      "latex_sha256": "00425bb974aa98f92b29301cb3311c24ac629a3d6e0227aab7db2348f247bf76"
+    },
+    "photons": {
+      "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+      "page": 124,
+      "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+      "latex_sha256": "39b6574ff820b74dc2ab7f88d18e8663f0c6e5029253f1200d7d9aad66456149"
+    },
+    "pde": {
+      "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+      "page": 131,
+      "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+      "latex_sha256": "84c995e2a8f2b2277522f37e6392902668eef26aa57fc933a5efde6fb6af775a"
+    },
+    "steady": {
+      "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+      "page": 132,
+      "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+      "latex_sha256": "5fdd0da1c0924a5ce2fe7fb4cdfc5a44cee07affd07aebc89f0f5943421bf4d1"
+    },
+    "balance": {
+      "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+      "page": 133,
+      "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+      "latex_sha256": "2c9e535f2b405fb69da6a607261fbd7cf50e222f7a2664f87a8f66a18f2b40e5"
+    },
+    "profile": {
+      "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+      "page": 133,
+      "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+      "latex_sha256": "cfcd34b9a7ba02c7b891ebb2bd9ce9dd17bb0639033a1086c91403173d5bd323"
+    },
+    "length": {
+      "paper": "0f72bd0d-2641-4aa2-8d84-3280041c05ab",
+      "page": 133,
+      "pdf_sha256": "42ace92c4cad8138ea90c18ff2237f4756593459d372dc8fb1f7d5ae744f5a9b",
+      "latex_sha256": "d4884327b09e09771947b6f3f4bbfbe33a692ba454d02ed323c7207bef384e72"
+    },
+    "thermal-gap": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 5,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "335c991880e322c4a78b38e47516a934ef9b862c3525530f71b245baa2b33952"
+    },
+    "ratio": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 3,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "f2335b0eace50ef85a07d729c5ba1ee7e39571f924640dc63bea7ef11df1bb8f"
+    },
+    "total": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 3,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "08dc613e737701cc356d6e60ad765b3cde580461e03c71ef9cd18d96c23f47cf"
+    },
+    "singlet": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 3,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "94ddd57d51816e58a449e86545863127746477e24a23299101e02205df742cb5"
+    },
+    "triplet": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 3,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "606099ed32115f3535fba9bdf3af0b5e66d0bebaac9551b0dd90cb6c757bb507"
+    },
+    "basis": {
+      "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+      "page": 245,
+      "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+      "latex_sha256": "60527847abc6b1bb58ed4c5ad7281a469afc7b19ff0d3de1709d80518036ab6f"
+    },
+    "eigen": {
+      "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+      "page": 245,
+      "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+      "latex_sha256": "baec587d0056aa4bdfd087a44739183b9732667663b5007ef1d7d7568dd7c339"
+    },
+    "h": {
+      "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+      "page": 246,
+      "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+      "latex_sha256": "9f36bd550f701d483bbcab139ac7b134efabc9f6c5664f11c7055e81bef77f15"
+    },
+    "s": {
+      "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+      "page": 246,
+      "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+      "latex_sha256": "89caa5ad94e600b54d02cb40bb45180f7656a8b833c7e4828a29ea1da23a1a40"
+    },
+    "secular": {
+      "paper": "02025909-8d90-4de5-b976-8a94556fc391",
+      "page": 246,
+      "pdf_sha256": "3972de425692eab662b508e65559f037c6ac1ff99dc55d31c09622e1778d3a14",
+      "latex_sha256": "638df04f9fbdfa8619b72747fa8ca0ede043a9494ff183031352d0887a16c8d4"
+    },
+    "spectrum": {
+      "paper": "2bb4ce50-3464-486c-a2b6-72381325e93d",
+      "page": 2,
+      "pdf_sha256": "f3c13865b63bf081c05b54494e22e9f6aac4b266219a4b673b294f80a0713803",
+      "latex_sha256": "20b7e9bfa40f3dfad17108722e20b33206c5ad97ef54e0ec90b17323e5f3862e"
+    },
+    "chromaticity": {
+      "paper": "073c8a9a-bd4f-4772-b093-c92f53446a01",
+      "page": 124,
+      "pdf_sha256": "343fdb391f9ba66e81b3b4868a15a90d05c802e944709c9d9c693cc6fef70de6",
+      "latex_sha256": "4dee785a2e12fde37d99c3d5d223ae563485373301ffbeabab96ce5766725e4a"
+    },
+    "metamer": {
+      "paper": "2bb4ce50-3464-486c-a2b6-72381325e93d",
+      "page": 2,
+      "pdf_sha256": "f3c13865b63bf081c05b54494e22e9f6aac4b266219a4b673b294f80a0713803",
+      "latex_sha256": "a9f6eb771aee5867a0f0599b8052cfeaf6a8d21c93aa93261c1147aed4412ea5"
+    },
+    "mu": {
+      "paper": "4645c310-c9f4-4269-bf55-86c9ba04b1b7",
+      "page": 2,
+      "pdf_sha256": "0e7578e302bb23f61ec10020be776cfe61a6a3de7b245df810bfad8fc87b0325",
+      "latex_sha256": "b425e82f809002dfe65de6b496c9c01ae702cd1669b709e3e924205933c0af1b"
+    },
+    "hole-current": {
+      "paper": "4645c310-c9f4-4269-bf55-86c9ba04b1b7",
+      "page": 2,
+      "pdf_sha256": "0e7578e302bb23f61ec10020be776cfe61a6a3de7b245df810bfad8fc87b0325",
+      "latex_sha256": "48b5a97b46c73d253332f000c86d7ecaecc284f7581bbb664f49bad3b318e7c3"
+    },
+    "continuity": {
+      "paper": "4645c310-c9f4-4269-bf55-86c9ba04b1b7",
+      "page": 2,
+      "pdf_sha256": "0e7578e302bb23f61ec10020be776cfe61a6a3de7b245df810bfad8fc87b0325",
+      "latex_sha256": "5fcbc387e15c2bca09d9933ae2cb8339663de519eb0fc571f442281cbd1cbdad"
+    },
+    "decay": {
+      "paper": "23116e45-48dc-471e-b93f-24fe3ed31ec0",
+      "page": 1,
+      "pdf_sha256": "88572ea15a139b127799a49d4cf7378db907ee359ffa3c38714bafdbb47495ac",
+      "latex_sha256": "157357018225bc3142cf56bfcd1aecd460d193c4a03ed4cc591bb9fe48dd2fcb"
+    },
+    "duty": {
+      "paper": "23116e45-48dc-471e-b93f-24fe3ed31ec0",
+      "page": 2,
+      "pdf_sha256": "88572ea15a139b127799a49d4cf7378db907ee359ffa3c38714bafdbb47495ac",
+      "latex_sha256": "dd93ad1c222d596262e850c11ddfa1a1ca500ceb58bddcea917735903310a77e"
+    },
+    "driven": {
+      "paper": "23116e45-48dc-471e-b93f-24fe3ed31ec0",
+      "page": 2,
+      "pdf_sha256": "88572ea15a139b127799a49d4cf7378db907ee359ffa3c38714bafdbb47495ac",
+      "latex_sha256": "cedab7d38c8390217dd36cc0fd2fa91ae9b78f51669ee045c4bb3dca01c31d03"
+    },
+    "orientation": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 89,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "383d8970e059f897654635f2f0a8aca57baa1f685bc1546063150b08299fa8d3"
+    },
+    "total-power": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 89,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "56bd87d17a32740fa7894e6fded428dc07ad43faa20d75a1be7ee3be908fec5c"
+    },
+    "captured-power": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 89,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "ee8ed5aa23e1f44f1f3cf424664f46f91f1f839e8f594ba9589ce2ce2dc202e5"
+    },
+    "orient-extract": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 89,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "c9f4a6af3428511a2e4363405baffcdf9c3578f45d2b6d4ded054874b4dd5c73"
+    },
+    "total-decay": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 92,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "2ef09333275d3e4060c43a828c41d1e53bba23051ba728ccbbdb07cf5cae64a2"
+    },
+    "population-decay": {
+      "paper": "01565bcc-5ffe-4da4-bdab-597e7187fadc",
+      "page": 93,
+      "pdf_sha256": "7aa23e3fb893493549e29b9f5e8cca900656b9e2796d30f5439a3e399342b12c",
+      "latex_sha256": "dd0b40f4be3e76556715e60683999282dbfaf9d47217c7a41fce92d9cb87bd3e"
+    },
+    "lifetime": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 39,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "17d287f4d29f3e55f642dfbd6324d99dfc837416772071ee583a6950ef478ef5"
+    },
+    "free-decay": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 39,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "b7377c71f25015e3b7f86eb7d039bb8d9cc8df82ee41a01655d4b5b7399c14cb"
+    },
+    "observed-light": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 39,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "5e9d3e7297a7c1c76c0c5cf6819385226371094740f0929745ed17f2bbd6b690"
+    },
+    "cycle-series": {
+      "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+      "page": 72,
+      "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+      "latex_sha256": "2655b23d52caf0a3e3cd15671287da3c9fd89a4447d5e8ec2942906f210b9341"
+    },
+    "cycle-areas": {
+      "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+      "page": 72,
+      "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+      "latex_sha256": "494ad8b5f2bdbe93e2e17e695325b5dbe2f118749e58354d30cc021f1b2390fe"
+    },
+    "cycle-isc": {
+      "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+      "page": 72,
+      "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+      "latex_sha256": "1e29470046d4925b58986bbf1e00328874c1dd8549dce92ad634bb61e6bfe68a"
+    },
+    "cycle-rate": {
+      "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+      "page": 73,
+      "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+      "latex_sha256": "02902eecc43dcb639184fd77ec32163e1d4f2d7fe541b7e90c2f63bc505d3c49"
+    },
+    "trap-balance": {
+      "paper": "1b009aed-2f90-4f1b-a407-4f7340c23123",
+      "page": 65,
+      "pdf_sha256": "c027c346dc57452448975a6737ad848b9d63d15acf757a7ae9cbf4fa46e03f67",
+      "latex_sha256": "201472865c7811dc92d64f1b483ae9788ed28e8c961423a8c16d69995ed3fc52"
+    },
+    "trap-occupation": {
+      "paper": "1b009aed-2f90-4f1b-a407-4f7340c23123",
+      "page": 65,
+      "pdf_sha256": "c027c346dc57452448975a6737ad848b9d63d15acf757a7ae9cbf4fa46e03f67",
+      "latex_sha256": "10b867b5f9ed11861392fa050a6434555fa54119e86892673b27bd3f3be76f0d"
+    },
+    "trap-response": {
+      "paper": "1b009aed-2f90-4f1b-a407-4f7340c23123",
+      "page": 66,
+      "pdf_sha256": "c027c346dc57452448975a6737ad848b9d63d15acf757a7ae9cbf4fa46e03f67",
+      "latex_sha256": "0f7cc3da64ad23ef75bd3e59b0bdc7b3da954b9d0eb3d4e11d6dc53d75f2d82d"
+    },
+    "trap-frequency": {
+      "paper": "1b009aed-2f90-4f1b-a407-4f7340c23123",
+      "page": 66,
+      "pdf_sha256": "c027c346dc57452448975a6737ad848b9d63d15acf757a7ae9cbf4fa46e03f67",
+      "latex_sha256": "794ae54810d4b4f4e11b2f796c7fd13cc4d6739cade71522bb715e759a16e044"
+    },
+    "area-lifetime": {
+      "paper": "15e6899d-88ba-4891-8902-5e06cee0de67",
+      "page": 16,
+      "pdf_sha256": "e87de9fb55ce78ae768ce5887672949c0ffea9eb4707fbac0d21fa8f32965055",
+      "latex_sha256": "165016e0269cadbc9a9e2d2cab7961066cf6e9bd970c4f6127914738a4f93b22"
+    },
+    "donor-trace": {
+      "paper": "1c596822-21b7-4427-86e3-7eb4083ccdc5",
+      "page": 67,
+      "pdf_sha256": "2e0565dd44b206a5f86da2d4c827e9fbf19c5596870c53875d6ac348b5f72c29",
+      "latex_sha256": "a8ba75dd16e1216b420c6f5ea7da6ae26862c4b2adf5fd10bd2fc42475be9bee"
+    },
+    "donor-branch": {
+      "paper": "1c596822-21b7-4427-86e3-7eb4083ccdc5",
+      "page": 67,
+      "pdf_sha256": "2e0565dd44b206a5f86da2d4c827e9fbf19c5596870c53875d6ac348b5f72c29",
+      "latex_sha256": "e9159e4c3927a169da789fb456493c8434606ce0e9e57fad0a8ffd44800bb28e"
+    },
+    "donor-diffusion": {
+      "paper": "1c596822-21b7-4427-86e3-7eb4083ccdc5",
+      "page": 69,
+      "pdf_sha256": "2e0565dd44b206a5f86da2d4c827e9fbf19c5596870c53875d6ac348b5f72c29",
+      "latex_sha256": "a38f2f064ea48886d78af83be134273387fa7f70a358cd78ca8f3f3569038cdf"
+    }
+  },
+  "relations": [
+    {
+      "id": "yield-eqe",
+      "inputs": [
+        "radiative"
+      ],
+      "output": "eqe",
+      "type": "代入",
+      "title": "把辐射分支代入外量子效率",
+      "operation": "以同一发光态的两通道分支比代替四因子模型中的光致发光量子产率。",
+      "conditions": "低激发密度，忽略额外淬灭与态间循环；两篇采用相容的产率定义，γ、ηᵣ、ηout 分别取器件条件下的值。",
+      "result": "\\mathrm{EQE}=\\gamma\\eta_r\\eta_{out}\\,k_r/(k_r+k_{nr})"
+    },
+    {
+      "id": "escape-eqe",
+      "inputs": [
+        "extract"
+      ],
+      "output": "eqe",
+      "type": "因子对应",
+      "title": "把光提取模型接到器件收支",
+      "operation": "将被收集的光功率份额对应到 ηout。",
+      "conditions": "输出介质与收集立体角一致；单色时功率份额可直接换成光子份额，宽谱时按光子数加权。",
+      "result": "\\eta_{out}=N_{out}/N_{generated}"
+    },
+    {
+      "id": "measure-eqe",
+      "inputs": [
+        "electrons",
+        "photons"
+      ],
+      "output": "count",
+      "type": "观测换算",
+      "title": "用电流和光谱独立估计 EQE",
+      "operation": "用 I/e 得到电子通量，用绝对辐射功率和能量光谱得到光子通量，再取比。",
+      "conditions": "同一时间窗和收光角域，波长与 hc 单位配套；I/e 的单位是每秒，积分计数需乘时间。",
+      "result": "\\mathrm{EQE}=\\dot N_\\gamma/(I/e)"
+    },
+    {
+      "id": "compare-eqe",
+      "inputs": [
+        "eqe"
+      ],
+      "output": "count",
+      "type": "交叉检验",
+      "title": "比较模型预测与计数结果",
+      "operation": "用独立测得的外量子效率约束四因子乘积。",
+      "conditions": "外部效率定义及驱动条件一致。一次 EQE 测量只约束乘积，分解需要独立测量。",
+      "result": "\\gamma\\eta_r\\Phi_{PL}\\eta_{out}=\\dot N_\\gamma/\\dot N_e"
+    },
+    {
+      "id": "steady-diffusion",
+      "inputs": [
+        "pde"
+      ],
+      "output": "steady",
+      "type": "取极限",
+      "title": "从时变扩散取稳态",
+      "operation": "令时间导数为零，得到常系数二阶方程。",
+      "conditions": "一维、半无限均匀薄膜，D、τ 为正常数，体内无源，单粒子损失主导。",
+      "result": "n''-n/(D\\tau)=0"
+    },
+    {
+      "id": "solve-profile",
+      "inputs": [
+        "steady",
+        "balance"
+      ],
+      "output": "profile",
+      "type": "边界求解",
+      "title": "用粒子守恒确定衰减曲线的幅度",
+      "operation": "舍去无穷远发散的解，以单位面积注入率 G 等于积分损失率解出表面密度。",
+      "conditions": "G 的单位为面积⁻¹时间⁻¹；无穷远密度趋零，所有注入最终在半空间内损失。",
+      "result": "n(x)=G\\sqrt{\\tau/D}\\,e^{-x/\\sqrt{D\\tau}}"
+    },
+    {
+      "id": "read-length",
+      "inputs": [
+        "profile"
+      ],
+      "output": "length",
+      "type": "参数识别",
+      "title": "由空间斜率识别扩散长度",
+      "operation": "归一化密度后取对数，斜率的负倒数给出扩散长度。",
+      "conditions": "若用发光强度代理密度，需验证比例系数与位置无关。D 和 τ 不能仅由这一斜率分别确定。",
+      "result": "-d\\ln n/dx=1/L_d,\\quad L_d=\\sqrt{D\\tau}"
+    },
+    {
+      "id": "thermal-ratio",
+      "inputs": [
+        "thermal-gap"
+      ],
+      "output": "ratio",
+      "type": "代入",
+      "title": "温度如何改变两个三重态的比例",
+      "operation": "把相对 300 K 的能隙模型代入玻尔兹曼因子。",
+      "conditions": "用绝对温度；ΔE 定义为分子态减分母态；等简并或简并比已吸收到模型中。",
+      "result": "r(T)=\\exp[-\\Delta E(T)/(k_BT)]"
+    },
+    {
+      "id": "active-fraction",
+      "inputs": [
+        "ratio",
+        "total"
+      ],
+      "output": "singlet",
+      "type": "消元",
+      "title": "从总布居中解出参与 RISC 的子态",
+      "operation": "把 CT/LE 比记作 r，由总量得到 LE=Ttotal/(1+r)，代入单重态方程的回填项。",
+      "conditions": "子态热平衡须比所考察的布居演化快；只计这两个三重态。",
+      "result": "R_{\\rm return}=k_{RISC}T_{total}/(1+r)"
+    },
+    {
+      "id": "cancel-flows",
+      "inputs": [
+        "singlet"
+      ],
+      "output": "triplet",
+      "type": "联立守恒",
+      "title": "检查跨态流量守恒",
+      "operation": "单重态与总三重态导数相加，ISC 和 RISC 的内部通量分别相消。",
+      "conditions": "两式用同一体积、布居及时间单位；采用原式没有外部泵浦，若有泵浦需另加入源项。",
+      "result": "\\dot S+\\dot T=-(k_r^S+k_{nr}^S)S-(k_r^T+k_{nr}^T)T"
+    },
+    {
+      "id": "project-h",
+      "inputs": [
+        "basis",
+        "eigen"
+      ],
+      "output": "h",
+      "type": "基底投影",
+      "title": "用基函数投影哈密顿量",
+      "operation": "将展开式代入本征方程，并从左用各基函数投影。",
+      "conditions": "原式采用实基；复基取共轭内积。基函数需在算符定义域内。",
+      "result": "H_{ij}=\\langle\\phi_i|H|\\phi_j\\rangle"
+    },
+    {
+      "id": "matrix-problem",
+      "inputs": [
+        "h",
+        "s"
+      ],
+      "output": "secular",
+      "type": "组装",
+      "title": "由矩阵元构造广义本征问题",
+      "operation": "分别收集左端能量矩阵与右端重叠矩阵。非平凡系数要求久期行列式为零。",
+      "conditions": "H 为厄米矩阵；基线性独立时 S 正定。原式是四基函数，练习取二基函数特例。",
+      "result": "Hc=ESc,\\quad\\det(H-ES)=0"
+    },
+    {
+      "id": "normalize-color",
+      "inputs": [
+        "spectrum"
+      ],
+      "output": "chromaticity",
+      "type": "归一化",
+      "title": "由光谱积分转为色度",
+      "operation": "分别用三条配色函数积分得到 X、Y、Z，再除以其总和。",
+      "conditions": "同一标准观察者、积分范围和光谱单位，且 X+Y+Z>0。",
+      "result": "x=X/(X+Y+Z),\\qquad y=Y/(X+Y+Z)"
+    },
+    {
+      "id": "match-color",
+      "inputs": [
+        "chromaticity",
+        "spectrum"
+      ],
+      "output": "metamer",
+      "type": "条件比较",
+      "title": "判断色度相同是否意味着等色",
+      "operation": "已知 x、y 且 y>0 时，额外指定同一 Y 才能恢复相同 XYZ；不同光谱可有相同三刺激值。",
+      "conditions": "同一观察者与观看条件。等色判据取 XYZ 三分量相等。",
+      "result": "X=xY/y,\\quad Z=(1-x-y)Y/y"
+    },
+    {
+      "id": "field-current",
+      "inputs": [
+        "mu"
+      ],
+      "output": "hole-current",
+      "type": "本构代入",
+      "title": "由场依赖迁移率得到漂移电流",
+      "operation": "在浓度均匀区消去梯度项，将空穴迁移率代入漂移项。",
+      "conditions": "只取空穴分量；工作温度固定，场以与拟合参数相容的单位表示，迁移率参数来自同一材料。",
+      "result": "J_p=q p\\mu_p(E,T) E"
+    },
+    {
+      "id": "current-balance",
+      "inputs": [
+        "hole-current"
+      ],
+      "output": "continuity",
+      "type": "联立守恒",
+      "title": "从电流梯度判断空穴积累",
+      "operation": "把电流的空间导数送入连续性方程，区分电流本身与净流出。",
+      "conditions": "沿用同一篇的坐标、载流子电荷和电流方向；G、R 是体积产生和复合速率。",
+      "result": "\\partial_t p=G-R-(1/q)\\partial_x J_p"
+    },
+    {
+      "id": "duty-aging",
+      "inputs": [
+        "decay",
+        "duty"
+      ],
+      "output": "driven",
+      "type": "模型扩展",
+      "title": "将恒定占空比基线与驱动修正对应",
+      "operation": "在修正式中取 D(t)=Dconst，归一化至起始亮度，即回收拉伸指数基线，时间尺度取 τmeas。",
+      "conditions": "仅在所用驱动标定与参考条件一致时比较；占空比可变时按原文修正式。",
+      "result": "L(t)/L(0)=\\exp[-(t/\\tau_{meas})^\\beta]"
+    },
+    {
+      "id": "orient-total",
+      "inputs": [
+        "orientation"
+      ],
+      "output": "total-power",
+      "type": "取向平均",
+      "title": "从取向分布得到总功率权重",
+      "operation": "对归一化取向分布 H 求平面内偶极权重 α，分别加权平行和垂直取向的总功率。",
+      "conditions": "面内方位角对称，两个单取向结果采用同一参考偶极与同一归一化。",
+      "result": "F=\\alpha F_{\\parallel}+(1-\\alpha)F_\\perp"
+    },
+    {
+      "id": "orient-fraction",
+      "inputs": [
+        "captured-power",
+        "total-power"
+      ],
+      "output": "orient-extract",
+      "type": "组装比值",
+      "title": "先加权功率，再求出光效率",
+      "operation": "将同一 α 下的输出功率除以总功率。若两取向的总功率不同，直接平均两个效率会改变结果。",
+      "conditions": "分母为正；收集介质、角域和谱权重一致。",
+      "result": "\\eta_{out}=\\frac{\\alpha I_\\parallel+(1-\\alpha) I_\\perp}{\\alpha F_\\parallel+(1-\\alpha)F_\\perp}"
+    },
+    {
+      "id": "radiative-env",
+      "inputs": [
+        "total-power"
+      ],
+      "output": "total-decay",
+      "type": "速率映射",
+      "title": "把光学环境接到激发态寿命",
+      "operation": "总辐射增强乘以参考辐射速率，并加上独立的非辐射损失。",
+      "conditions": "参考辐射速率为同一发光体；环境引入的其他损失须按原模型定义归属。",
+      "result": "\\Gamma_{tot}=F\\Gamma_{r,0}+\\Gamma_{nr}"
+    },
+    {
+      "id": "observe-lifetime",
+      "inputs": [
+        "total-decay"
+      ],
+      "output": "population-decay",
+      "type": "动力学求解",
+      "title": "由总损失率预测布居衰减",
+      "operation": "无继续注入时对一阶损失方程积分，单指数时间常数是总速率的倒数。",
+      "conditions": "恒定速率与单种布居；速率分布较宽的样品可能出现多指数衰减。",
+      "result": "N(t)/N(0)=e^{-\\Gamma_{tot}t}"
+    },
+    {
+      "id": "population-observation",
+      "inputs": [
+        "free-decay"
+      ],
+      "output": "observed-light",
+      "type": "观测映射",
+      "title": "从粒子数衰减到发光时间曲线",
+      "operation": "积分一阶布居方程。观测发光强度正比于辐射速率乘以布居，故在常系数条件下斜率相同。",
+      "conditions": "脉冲激发结束后无继续泵浦，辐射速率与收集效率恒定，仪器响应已处理。",
+      "result": "I(t)/I(0)=n(t)/n(0)"
+    },
+    {
+      "id": "lifetime-channels",
+      "inputs": [
+        "observed-light"
+      ],
+      "output": "lifetime",
+      "type": "模型扩展",
+      "title": "加入非辐射通道，测得总寿命",
+      "operation": "独立一阶损失相加，单指数斜率对应总损失速率。",
+      "conditions": "各通道来自同一初态，无回填或其他动力学分量；荧光淬灭须在同一激发条件下量测。",
+      "result": "1/\\tau=k_r+k_{nr}"
+    },
+    {
+      "id": "inverse-branch",
+      "inputs": [
+        "lifetime"
+      ],
+      "output": "radiative",
+      "type": "联立反演",
+      "title": "由寿命和产率分别确定两种速率",
+      "operation": "总寿命固定速率之和，绝对发光量子产率固定其比例，联立即能分开辐射与总非辐射速率。",
+      "conditions": "同一发光态、相同条件，τ>0；Φ 用每个已产生激发态的绝对辐射分支比，已校正吸收、出光及探测效率。",
+      "result": "k_r=\\Phi/\\tau,\\qquad k_{nr}=(1-\\Phi)/\\tau"
+    },
+    {
+      "id": "cycle-product",
+      "inputs": [
+        "cycle-series",
+        "cycle-areas"
+      ],
+      "output": "cycle-isc",
+      "type": "循环求和",
+      "title": "从两段光子数得到一次往返的概率",
+      "operation": "令 q 为一次 ISC 后再经 rISC 返回的概率。扣除零次返回的瞬时项，延迟与瞬时的面积比为 q/(1−q)。原式（3.5）的闭式取无限循环极限；有限 n 的和另含因子 1−qⁿ⁺¹。",
+      "conditions": "0≤q<1，固定分支概率且每次返回后的发光分支相同；PF 面积非零，两分量已分离、积分充分、探测响应可比。",
+      "result": "R=\\Phi_{DF}/\\Phi_{PF},\\quad q=\\Phi_{ISC}\\Phi_{rISC}=R/(1+R)"
+    },
+    {
+      "id": "cycle-rate-bound",
+      "inputs": [
+        "cycle-areas",
+        "cycle-isc"
+      ],
+      "output": "cycle-rate",
+      "type": "约束反演",
+      "title": "给出 ISC 速率的可辨识区间",
+      "operation": "回流产率至多为 1，因此 ISC 产率至少为 q。原式（3.9）的乘积估计在单位回流产率下取到下界；独立约束回流产率可收紧区间。",
+      "conditions": "τPF 为单重态初次离开的总寿命且 kISC=ΦISC/τPF。上界可由额外的绝对发光分支进一步收紧。",
+      "result": "q/\\tau_{PF}\\le k_{ISC}\\le 1/\\tau_{PF}"
+    },
+    {
+      "id": "trap-stationary",
+      "inputs": [
+        "trap-balance"
+      ],
+      "output": "trap-occupation",
+      "type": "取稳态",
+      "title": "用占据率约束捕获与释放之比",
+      "operation": "定义 c=βp̄ 为每个空陷阱的有效捕获率。令占据率导数为零，得到 c(1−f̄)=εf̄。",
+      "conditions": "单一陷阱能级；温度和自由空穴浓度固定，两通道为一阶过程，c+ε>0。",
+      "result": "\\bar f=c/(c+\\epsilon)"
+    },
+    {
+      "id": "trap-pole",
+      "inputs": [
+        "trap-balance",
+        "trap-occupation",
+        "trap-response"
+      ],
+      "output": "trap-frequency",
+      "type": "线性化",
+      "title": "联合特征频率和占据率分开两种速率",
+      "operation": "在稳态施加小扰动，恢复项系数为 c+ε；响应分母给出该角频率。独立测得绝对占据率可把频率拆成两项。",
+      "conditions": "单极点、小信号且 0<f̄<1，ωT 单位 rad/s；扫频以 Hz 给出时需乘 2π。连续陷阱分布和串联阻抗可改变测得响应。β 本身还需 p̄。",
+      "result": "\\omega_T=c+\\epsilon,\\quad c=\\bar f\\omega_T,\\quad\\epsilon=(1-\\bar f)\\omega_T"
+    },
+    {
+      "id": "donor-area",
+      "inputs": [
+        "donor-trace",
+        "area-lifetime"
+      ],
+      "output": "donor-branch",
+      "type": "归一化积分",
+      "title": "算出供体衰减面积究竟约束什么",
+      "operation": "以对照寿命 τ₀=1/Kc 和初始强度归一化，定义 w=C₂/(C₁+C₂)。按式（17）积分后，面积缩短给出 w 乘以式（18）的通道效率。面积寿命的定义借自另一篇工作。",
+      "conditions": "Kc>0，ket≥0，C₁、C₂ 非负且和大于零；同一供体通道、可比对照，已去背景、校正仪器响应并覆盖衰减尾部。w 是初始发光振幅权重，解释为粒子数比例还需相同的单粒子亮度。",
+      "result": "1-\\tau_{area}/\\tau_0=w\\,k_{et}/(K_c+k_{et})"
+    },
+    {
+      "id": "donor-third",
+      "inputs": [
+        "donor-trace",
+        "donor-branch"
+      ],
+      "output": "donor-diffusion",
+      "type": "推广与反例",
+      "title": "多一个衰减分量会怎样改变面积？",
+      "operation": "式（19）的三个指数各自积分，wᵢ=Cᵢ/ΣC。取 k₁=0、k₂=ket、k₃=κet。不同速率先各自换算为面积缩短，再按振幅加权。",
+      "conditions": "各分量遵循原式的指数表示并共用 Kc。κet 在原文对应扩散相关项；面积关系取决于拟合结构，机制归属需要独立观测。",
+      "result": "1-\\tau_{area}/\\tau_0=\\sum_{i=1}^3 w_i\\,k_i/(K_c+k_i)"
+    },
+    {
+      "id": "donor-gate-annihilation",
+      "inputs": [
+        "donor-trace"
+      ],
+      "output": "donor-diffusion",
+      "type": "等宽门积分与差分",
+      "title": "消去常背景与对照指数",
+      "operation": "令 r=exp(−Kc h)，xᵢ=r exp(−kᵢh)，相邻等宽门起点相隔 h。对 Yⱼ=B+Σaᵢxᵢʲ 作 Vⱼ=rYⱼ−(1+r)Yⱼ₊₁+Yⱼ₊₂，得到权重 bᵢ=aᵢ(1−xᵢ)(r−xᵢ)。五门行列式量出额外速率的离散程度。",
+      "conditions": "本项目从式（17）、（19）推广。正指数混合、恒定背景、固定对照率、同增益、首门在激发和有效响应之后。V₀>0 时 H=0 等价于只有一个可见额外率；线性漂移可令单率给出假阳性。",
+      "result": "H=V_0V_2-V_1^2=\\sum_{i<j} b_i b_j(x_i-x_j)^2"
+    },
+    {
+      "id": "donor-gate-box",
+      "inputs": [
+        "donor-trace"
+      ],
+      "output": "donor-diffusion",
+      "type": "误差传播",
+      "title": "在五个共同读数的误差盒上判别",
+      "operation": "构造 Qₑ=eV₂−2zV₁+z²V₀。对五个原门系数符号交替，最小值共用角点 (L₀,U₁,L₂,U₃,L₄)。固定 z 时 Qₑ 对 r 仿射，只需检查 r 下端、上端与 r=z 三条边的驻点与端点。",
+      "conditions": "0<e≤1、0≤z≤r、r 在对照范围内。e=1 时全域严格为正可排除单一额外率；未通过只表示证据不足。",
+      "result": "\\min_{L\\le Y\\le U}Q_e(z,r;Y)=Q_e(z,r;L_0,U_1,L_2,U_3,L_4)"
+    },
+    {
+      "id": "donor-gate-span",
+      "inputs": [
+        "donor-trace"
+      ],
+      "output": "donor-diffusion",
+      "type": "速率跨度下界",
+      "title": "由门矩估计最小速率跨度",
+      "operation": "以 bᵢ 归一作正权，设 x 在 [l,u]。由 (x−l)(u−x)≥0 对均值优化，得 V₀V₂/V₁²≤(l+u)²/(4lu)。以 e=sech²(hd/2) 代入前步，检验整片误差盒是否排除跨度≤d。",
+      "conditions": "V₀,V₁>0，h 有时间单位，D 是额外衰减率最大与最小之差。恰有两个端点且加权均值为其调和平均时取等。机制归属仍需独立受体观测。",
+      "result": "D\\ge\\frac{2}{h}\\operatorname{arcosh}\\!\\left(\\frac{\\sqrt{V_0V_2}}{V_1}\\right)"
+    },
+    {
+      "id": "donor-tail-span",
+      "inputs": [
+        "donor-trace"
+      ],
+      "output": "donor-diffusion",
+      "type": "正性与有限尾窗",
+      "title": "用晚门限制背景，给任意多个额外率求界",
+      "operation": "写 Yⱼ=Tⱼ+Fⱼ，Tⱼ=B+A exp(−Cjδ)。晚门给 Mⱼ=minₗ≥ⱼ Uₗ exp[Cmax(l−j)δ]≥Tⱼ。对每对门，最快总率至少为 ln(Lᵢ/Uⱼ)/Δ，最慢额外分量的总率至多为 ln[(Uᵢ−Mⱼ)/(Lⱼ−Mⱼ)]/Δ。跨所有窗对取差，C 抵消。",
+      "conditions": "B、A 非负，Δ=(j−i)δ>0，慢率上界须 Lⱼ>Mⱼ 且 Uᵢ≥Lⱼ。允许连续正速率分布；若 B≥−b 已知，可先共同加 b。读图界与背景假设需分别核对。",
+      "result": "D\\ge\\max\\{0,\\max_{i<j} F_{ij}-\\min_{i<j} S_{ij}\\}"
+    },
+    {
+      "id": "donor-intrinsic-spread",
+      "inputs": [
+        "donor-trace"
+      ],
+      "output": "donor-diffusion",
+      "type": "解除共同本底假设",
+      "title": "总率跨度能有多少归给额外通道？",
+      "operation": "令 λᵢ=Cᵢ+kᵢ，a≤Cᵢ≤b。从总率跨度至多扣除 b−a。给定任意 λ_min≥a 的总率谱，取 kᵢ=max(λ_min−a,λᵢ−b)，再取 Cᵢ=λᵢ−kᵢ，即达到下界且所有门读数不变。无群级本底约束时，取公共 k₀≤λ_min 即能消去额外率差异。",
+      "conditions": "速率单位一致、非负。本底的范围须适用于每一群；不同浓度对照的整体寿命范围不能直接替代。尾门推论只需慢干扰非负、非增且衰减不快于 b；快率下界须超过 b。",
+      "result": "\\inf_{\\{C_i\\in[a,b]\\}}\\operatorname{diam}(k)=\\max\\{0,\\operatorname{diam}(\\lambda)-(b-a)\\}"
+    }
+  ],
+  "routes": [
+    {
+      "id": "photon-budget",
+      "title": "器件效率",
+      "goal": "一个电子能换来多少个外部光子？",
+      "steps": [
+        "yield-eqe",
+        "escape-eqe",
+        "measure-eqe",
+        "compare-eqe"
+      ],
+      "question": "如果只测 EQE，哪些参数的变化可以彼此抵消？设计一个独立观测，区分非辐射损失和出光损失。",
+      "benchmark": "取 γ=0.8、ηᵣ=1、ηout=0.25、kᵣ:kₙᵣ=3:1，预测 EQE=0.15。保持速率比，同时放大两个速率，预测值不变。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "charge_balance": {
+            "value": 0.8,
+            "unit": "1"
+          },
+          "exciton_fraction": {
+            "value": 1,
+            "unit": "1"
+          },
+          "outcoupling": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "radiative_yield": {
+            "value": 0.75,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "EQE": {
+            "value": 0.15,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "diffusion-length",
+      "title": "激子扩散",
+      "goal": "能从一条发光衰减曲线反推出什么？",
+      "steps": [
+        "steady-diffusion",
+        "solve-profile",
+        "read-length"
+      ],
+      "question": "若薄膜厚度只有一个扩散长度，哪一步的边界条件先失效？给出可区分 D 与 τ 的第二个测量。",
+      "benchmark": "D=10⁻⁸ m²/s，τ=100 ns 时 Ld≈31.62 nm。在 x=Ld 处 n/n(0)=1/e；将 D 加倍且 τ 减半，归一化曲线完全相同。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "D": {
+            "value": 1e-08,
+            "unit": "m²/s"
+          },
+          "tau": {
+            "value": 1e-07,
+            "unit": "s"
+          }
+        },
+        "expected": {
+          "diffusion_length": {
+            "value": 3.162277660168379e-08,
+            "unit": "m"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-reservoir",
+      "title": "延迟荧光",
+      "goal": "哪个三重态真正参与回流？",
+      "steps": [
+        "thermal-ratio",
+        "active-fraction",
+        "cancel-flows"
+      ],
+      "question": "在子态热平衡变慢时，应把哪一个代数约束替换成速率方程？检验新方程的粒子数守恒。",
+      "benchmark": "若 ΔE=kBT ln 3，则 CT/LE=1/3，参与回流的 LE 占总三重态的 3/4。若关闭所有辐射、非辐射损失，原方程给出总布居恒定。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "gap_over_kBT": {
+            "value": 1.0986122886681098,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "CT_over_LE": {
+            "value": 0.3333333333333333,
+            "unit": "1"
+          },
+          "LE_fraction": {
+            "value": 0.75,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "matrix-spectrum",
+      "title": "分子能级",
+      "goal": "为什么非正交基需要重叠矩阵？",
+      "steps": [
+        "project-h",
+        "matrix-problem"
+      ],
+      "question": "当两个基函数趋于线性相关时，哪一个特征值对扰动敏感？解释如何从 S 的谱发现这个问题。",
+      "benchmark": "二基函数取 H₁₁=H₂₂=2 eV，H₁₂=H₂₁=−0.4 eV，S 对角元为 1，非对角元为 0.2。对称支为 1.6/1.2≈1.333 eV，反对称支为 2.4/0.8=3 eV。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "onsite": {
+            "value": 2,
+            "unit": "eV"
+          },
+          "coupling": {
+            "value": -0.4,
+            "unit": "eV"
+          },
+          "overlap": {
+            "value": 0.2,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "symmetric_energy": {
+            "value": 1.3333333333333333,
+            "unit": "eV"
+          },
+          "antisymmetric_energy": {
+            "value": 3,
+            "unit": "eV"
+          }
+        }
+      }
+    },
+    {
+      "id": "spectral-color",
+      "title": "颜色计量",
+      "goal": "同色的两条光谱能相差多远？",
+      "steps": [
+        "normalize-color",
+        "match-color"
+      ],
+      "question": "在离散化光谱上构造三刺激矩阵的零空间扰动，并找到保持谱强非负的扰动幅度。",
+      "benchmark": "取 XYZ=(2,3,5)，则 x=0.2、y=0.3。整体乘 2 后色度不变，Y 翻倍。原来和放大后的刺激仍可按亮度区分。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "X": {
+            "value": 2,
+            "unit": "relative"
+          },
+          "Y": {
+            "value": 3,
+            "unit": "relative"
+          },
+          "Z": {
+            "value": 5,
+            "unit": "relative"
+          }
+        },
+        "expected": {
+          "x": {
+            "value": 0.2,
+            "unit": "1"
+          },
+          "y": {
+            "value": 0.3,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "hole-transport",
+      "title": "电荷输运",
+      "goal": "场依赖电流在什么条件下形成积累？",
+      "steps": [
+        "field-current",
+        "current-balance"
+      ],
+      "question": "在稳态、无净产生条件下能否让电流随位置变化？分别讨论电场变化和迁移率变化的作用。",
+      "benchmark": "均匀 p=10²¹ m⁻³，μ=10⁻⁸ m²/(V·s)，E=10⁷ V/m 时 J≈16.02 A/m²。若电流也空间均匀且 G=R，则 ∂p/∂t=0。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "p": {
+            "value": 1e+21,
+            "unit": "m⁻³"
+          },
+          "mobility": {
+            "value": 1e-08,
+            "unit": "m²/(V·s)"
+          },
+          "E": {
+            "value": 10000000.0,
+            "unit": "V/m"
+          },
+          "q": {
+            "value": 1.602176634e-19,
+            "unit": "C"
+          }
+        },
+        "expected": {
+          "hole_current_density": {
+            "value": 16.02176634,
+            "unit": "A/m²"
+          }
+        }
+      }
+    },
+    {
+      "id": "device-lifetime",
+      "title": "运行寿命",
+      "goal": "如何从参考驱动外推半亮度时间？",
+      "steps": [
+        "duty-aging"
+      ],
+      "question": "用两个亮度阈值的到达时间反求 β 与 τ，并分析阈值靠近时的灵敏度。",
+      "benchmark": "恒定参考驱动下取 β=1、τ=100 h，半亮度时间约 69.31 h。在 t=τ 时，相对亮度为 1/e。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "beta": {
+            "value": 1,
+            "unit": "1"
+          },
+          "tau": {
+            "value": 100,
+            "unit": "h"
+          }
+        },
+        "expected": {
+          "half_brightness_time": {
+            "value": 69.31471805599453,
+            "unit": "h"
+          }
+        }
+      }
+    },
+    {
+      "id": "orientation-optics",
+      "title": "偶极取向与出光",
+      "goal": "水平偶极更多，出光和寿命会如何一起变化？",
+      "steps": [
+        "orient-total",
+        "orient-fraction",
+        "radiative-env",
+        "observe-lifetime"
+      ],
+      "question": "求出光效率对 α 的导数。何时效率的变化方向与寿命的变化方向相同？给出所需的独立光学测量。",
+      "benchmark": "取 α=0.5、F∥=2、F⊥=1、I∥=0.8、I⊥=0.1，先平均得 ηout=0.45/1.5=0.30。直接平均单取向的效率会得到 0.25。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "alpha": {
+            "value": 0.5,
+            "unit": "1"
+          },
+          "F_parallel": {
+            "value": 2,
+            "unit": "relative"
+          },
+          "F_perp": {
+            "value": 1,
+            "unit": "relative"
+          },
+          "I_parallel": {
+            "value": 0.8,
+            "unit": "relative"
+          },
+          "I_perp": {
+            "value": 0.1,
+            "unit": "relative"
+          }
+        },
+        "expected": {
+          "outcoupling": {
+            "value": 0.3,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "rate-identification",
+      "title": "寿命与速率反演",
+      "goal": "测出发光量子产率后，再测什么才能分开两种衰减速率？",
+      "steps": [
+        "population-observation",
+        "lifetime-channels",
+        "inverse-branch"
+      ],
+      "question": "若时间曲线有两个指数分量，单个绝对产率还能否唯一确定各自的速率？列出未知数并构造一个反例。",
+      "benchmark": "设 Φ=0.75、τ=20 ns，则 kᵣ=3.75×10⁷ s⁻¹，kₙᵣ=1.25×10⁷ s⁻¹。两者之和的倒数须回到 20 ns。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "yield": {
+            "value": 0.75,
+            "unit": "1"
+          },
+          "lifetime": {
+            "value": 2e-08,
+            "unit": "s"
+          }
+        },
+        "expected": {
+          "k_r": {
+            "value": 37500000.0,
+            "unit": "s⁻¹"
+          },
+          "k_nr": {
+            "value": 12500000.0,
+            "unit": "s⁻¹"
+          }
+        }
+      }
+    },
+    {
+      "id": "tadf-cycle-product",
+      "title": "TADF 循环与速率边界",
+      "goal": "延迟与瞬时发光面积能限定哪个速率组合？",
+      "steps": [
+        "cycle-product",
+        "cycle-rate-bound"
+      ],
+      "question": "(ΦISC, ΦrISC)=(0.8,0.9375) 或 (0.9375,0.8) 时，哪项面积观测相同？怎样独立约束其中一个分支？",
+      "benchmark": "面积比 R=3，τPF=20 ns，得到 q=0.75。仅凭这两项可把 kISC 约束在 3.75×10⁷ 至 5.00×10⁷ s⁻¹。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "R": {
+            "value": 3,
+            "unit": "1"
+          },
+          "tau_prompt": {
+            "value": 20,
+            "unit": "ns"
+          }
+        },
+        "expected": {
+          "q": {
+            "value": 0.75,
+            "unit": "1"
+          },
+          "k_min": {
+            "value": 37500000.0,
+            "unit": "s⁻¹"
+          },
+          "k_max": {
+            "value": 50000000.0,
+            "unit": "s⁻¹"
+          }
+        }
+      }
+    },
+    {
+      "id": "trap-rate-identification",
+      "title": "陷阱占据与频率反演",
+      "goal": "单个陷阱的特征频率能否分别给出捕获率和释放率？",
+      "steps": [
+        "trap-stationary",
+        "trap-pole"
+      ],
+      "question": "若只有角频率，(300,700) 和 (600,400) s⁻¹ 怎么区分？若多个能级都影响电容谱，还能用单极点反演吗？",
+      "benchmark": "ωT=1000 rad/s，独立测得 f̄=0.30，则有效捕获率为 300 s⁻¹，释放率为 700 s⁻¹。占据率从同一谱拟合时还需检验独立性。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "omega": {
+            "value": 1000,
+            "unit": "rad/s"
+          },
+          "occupation": {
+            "value": 0.3,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "capture": {
+            "value": 300,
+            "unit": "s⁻¹"
+          },
+          "release": {
+            "value": 700,
+            "unit": "s⁻¹"
+          }
+        }
+      }
+    },
+    {
+      "id": "donor-area-transfer",
+      "title": "供体衰减与转移效率",
+      "goal": "共掺杂薄膜中，供体寿命缩短一半意味着什么？",
+      "steps": [
+        "donor-area",
+        "donor-third"
+      ],
+      "question": "若 w=1/2 且通道效率为 1/2，和 w=1 且通道效率为 1/4 能否仅靠积分面积区分？",
+      "benchmark": "取 Kc=ket=1 μs⁻¹，C₁=C₂。对照寿命 1 μs，面积寿命 0.75 μs。面积缩短 25%，参与转移分量的通道效率为 50%。",
+      "example": {
+        "origin": "本项目教学设定",
+        "inputs": {
+          "Kc": {
+            "value": 1,
+            "unit": "μs⁻¹"
+          },
+          "ket": {
+            "value": 1,
+            "unit": "μs⁻¹"
+          },
+          "w": {
+            "value": 0.5,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "area_lifetime": {
+            "value": 0.75,
+            "unit": "μs"
+          },
+          "fraction_lost": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "channel_efficiency": {
+            "value": 0.5,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "donor-gate-span",
+      "title": "供体时间门与衰减速率跨度",
+      "goal": "有限精度下，能否给共掺薄膜的额外衰减速率跨度一个正下界？",
+      "steps": [
+        "donor-gate-annihilation",
+        "donor-gate-box",
+        "donor-gate-span",
+        "donor-tail-span",
+        "donor-intrinsic-spread"
+      ],
+      "question": "若峰值归一信号有未知的负背景，晚门界还成立吗？允许有界过扣时，如何改写？",
+      "benchmark": "取 h=1 μs，r=4/5。两个额外门因子为 1/5、3/5，过滤后的权重为 3、1，得到 V=(4,6/5,12/25)，跨度下界 ln(3) μs⁻¹ 正好取等。",
+      "example": {
+        "origin": "本项目精确算术构造",
+        "inputs": {
+          "h": {
+            "value": 1,
+            "unit": "μs"
+          },
+          "r": {
+            "value": 0.8,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "span": {
+            "value": 1.0986122886681098,
+            "unit": "μs⁻¹"
+          }
+        }
+      }
+    }
+  ]
+}

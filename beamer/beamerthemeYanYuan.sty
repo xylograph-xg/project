@@ -1,0 +1,402 @@
+\ProvidesPackage{beamerthemeYanYuan}[2026/11/28 Personal academic Beamer theme]
+\RequirePackage{tikz}
+\mode<presentation>
+
+% Beamer 正文用 sans 家族，H 组封面在自己的 frame 中选用 roman。
+\setsansfont{Times New Roman}
+\IfFontExistsTF{Microsoft YaHei}
+  {\setCJKsansfont{Microsoft YaHei}[AutoFakeSlant=.2]}
+  {\setCJKsansfont{msyh.ttc}[FontIndex=0,BoldFont=msyhbd.ttc,BoldFeatures={FontIndex=0},ItalicFont=msyh.ttc,
+    ItalicFeatures={FontIndex=0,FakeSlant=.2},BoldItalicFont=msyhbd.ttc,
+    BoldItalicFeatures={FontIndex=0,FakeSlant=.2}]}
+
+\definecolor{YanRed}{HTML}{920F14}
+\definecolor{YanBlue}{HTML}{475C87}
+\definecolor{YanInk}{HTML}{24272B}
+\definecolor{YanGray}{HTML}{60676B}
+\definecolor{YanLine}{HTML}{D7D2CF}
+\setbeamercolor{normal text}{fg=YanInk,bg=white}
+\setbeamercolor{structure}{fg=YanRed}
+\setbeamercolor{alerted text}{fg=YanRed}
+\setbeamercolor{title}{fg=white,bg=YanRed}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{frametitle}{fg=YanInk,bg=white}
+\setbeamercolor{footline}{fg=YanGray,bg=white}
+\setbeamercolor{block title}{fg=white,bg=YanBlue}
+\setbeamercolor{block body}{fg=YanInk,bg=YanBlue!10}
+\setbeamerfont{title}{family=\rmfamily,size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large,series=\mdseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.24ex}{\rule{.48ex}{.48ex}}}
+\setbeamertemplate{blocks}[default]
+
+% 正文的默认居中页上下平分余量；封面使用 H 组原有的垂直位置。
+\let\yanyuan@originalcenter\KV@beamerframe@c
+\define@key{beamerframe}{c}[true]{%
+  \yanyuan@originalcenter{#1}%
+  \beamer@framebottomskip=0pt plus 1fill\relax
+}
+
+% 主题默认输出放映稿。main.tex 开启设计视图后，以同尺寸色框替换内容。
+\newif\ifYanYuanGuide
+\newcommand{\YanYuanCopy}[2]{\expandafter\def\csname yanyuan@copy@#1\endcsname{#2}}
+\newcommand{\YanYuanHeading}[2]{\expandafter\def\csname yanyuan@title@#1\endcsname{#2}}
+\newcommand{\YanYuanView}[2]{\ifYanYuanGuide #1\else #2\fi}
+\newcommand{\yanyuan@displaytitle}{%
+  \ifYanYuanGuide\insertframetitle
+  \else\ifcsname yanyuan@title@\beamer@againname\endcsname
+    \csname yanyuan@title@\beamer@againname\endcsname
+  \else\insertframetitle\fi\fi}
+\definecolor{YanFigure}{HTML}{4275A8}
+\definecolor{YanText}{HTML}{397969}
+\definecolor{YanData}{HTML}{885F9E}
+\definecolor{YanFinding}{HTML}{A06A30}
+% 每个正文区域以 frame 的 label、顺序和用途标识。微调参与正常排版。
+\newcounter{YanYuanSlot}
+\AddToHook{env/beamer@frameslide/begin}{\setcounter{YanYuanSlot}{0}}
+\newsavebox{\yanyuan@paint}
+\newsavebox{\yanyuan@scaled}
+\newwrite\yanyuan@positions
+\AtBeginDocument{\immediate\openout\yanyuan@positions=\jobname.regions}
+\newcommand{\YanYuanAdjust}[4]{%
+  \expandafter\def\csname yanyuan@adjust@#1\endcsname{%
+    \def\yanyuan@dx{#2bp}\def\yanyuan@dy{#3bp}\def\yanyuan@scale{#4}}}
+% 字号 0 沿用模板；字重、字形 0/1/2 表示沿用、启用、关闭。
+\newcommand{\YanYuanFormat}[4]{%
+  \expandafter\def\csname yanyuan@format@#1\endcsname{%
+    \ifdim #2pt>0pt
+      \def\yanyuan@size{\fontsize{#2}{\dimexpr#2pt*6/5\relax}\selectfont}%
+      \@for\yanyuan@name:=tiny,scriptsize,footnotesize,small,normalsize,large,Large,LARGE,huge,Huge\do{%
+        \expandafter\let\csname\yanyuan@name\endcsname\yanyuan@size}%
+      \yanyuan@size
+    \fi
+    \ifcase#3\or\bfseries\let\mdseries\bfseries\or\mdseries\let\bfseries\mdseries\fi
+    \ifcase#4\or\itshape\let\upshape\itshape\or\upshape\let\itshape\upshape\fi}}
+\newcommand{\yanyuan@format}[1]{%
+  \ifcsname yanyuan@format@#1\endcsname\csname yanyuan@format@#1\endcsname\fi}
+\InputIfFileExists{visual-adjustments.tex}{}{}
+\newsavebox{\yanyuan@slot}
+\newcommand{\YanYuanRegion}[4][0pt]{%
+  \begingroup
+  \stepcounter{YanYuanSlot}%
+  \edef\yanyuan@key{\ifx\beamer@againname\@empty frame-\insertframenumber\else\beamer@againname\fi
+    .\arabic{YanYuanSlot}.\pdf@mdfivesum{#3}}%
+  \sbox{\yanyuan@slot}{\begin{minipage}{\linewidth}%
+    \yanyuan@format{copy.\yanyuan@key}%
+    \ifcsname yanyuan@copy@\yanyuan@key\endcsname
+      \csname yanyuan@copy@\yanyuan@key\endcsname
+    \else #4\fi\end{minipage}}%
+  \ifdim\dimexpr\ht\yanyuan@slot+\dp\yanyuan@slot\relax<#1\relax
+    \sbox{\yanyuan@slot}{\parbox[c][#1][c]{\linewidth}{\usebox{\yanyuan@slot}}}%
+  \fi
+  \sbox{\yanyuan@paint}{%
+  \ifYanYuanGuide
+    \raisebox{-\dp\yanyuan@slot}[\ht\yanyuan@slot][\dp\yanyuan@slot]{%
+      \begin{tikzpicture}
+        \coordinate (corner) at (\wd\yanyuan@slot,\the\dimexpr\ht\yanyuan@slot+\dp\yanyuan@slot\relax);
+        \clip (0,0) rectangle (corner);
+        \filldraw[fill=#2!10,draw=#2!80,line width=.8pt] (0,0) rectangle (corner);
+        \path (0,0) -- (corner) node[midway,font=\scriptsize,text=#2!80!black]{#3};
+      \end{tikzpicture}}%
+  \else
+    \usebox{\yanyuan@slot}%
+  \fi}%
+  \def\yanyuan@dx{0bp}\def\yanyuan@dy{0bp}\def\yanyuan@scale{1}%
+  \csname yanyuan@adjust@\yanyuan@key\endcsname
+  \sbox{\yanyuan@scaled}{\scalebox{\yanyuan@scale}{\usebox{\yanyuan@paint}}}%
+  \leavevmode\pdfsavepos
+  \edef\yanyuan@record{\noexpand\write\yanyuan@positions{%
+    \noexpand\thepage|\yanyuan@key|\detokenize{#3}|#2|\noexpand\the\noexpand\pdflastxpos|%
+    \noexpand\the\noexpand\pdflastypos|\number\wd\yanyuan@paint|%
+    \number\ht\yanyuan@paint|\number\dp\yanyuan@paint}}\yanyuan@record
+  \makebox[\wd\yanyuan@paint][l]{\hspace*{\yanyuan@dx}%
+    \raisebox{\dimexpr\ht\yanyuan@paint-\ht\yanyuan@scaled-\yanyuan@dy\relax}%
+      [\ht\yanyuan@paint][\dp\yanyuan@paint]{\usebox{\yanyuan@scaled}}}%
+  \endgroup
+}
+
+% 仅用宽、高约束图片或 TikZ 图，区域本身透明。
+\ExplSyntaxOn
+\box_new:N \l__yanyuan_figure_box
+\dim_new:N \l__yanyuan_figure_height_dim
+\NewDocumentCommand \yanyuan@fitfigure { O{.54\paperheight} m }
+  {
+    \dim_set:Nn \l__yanyuan_figure_height_dim { #1 }
+    \hbox_set:Nn \l__yanyuan_figure_box { \ignorespaces #2\unskip }
+    \box_resize_to_wd:Nn \l__yanyuan_figure_box { \linewidth }
+    \dim_compare:nNnT
+      { \box_ht:N \l__yanyuan_figure_box + \box_dp:N \l__yanyuan_figure_box }
+      > { \l__yanyuan_figure_height_dim }
+      { \box_resize_to_ht_plus_dp:Nn \l__yanyuan_figure_box { \l__yanyuan_figure_height_dim } }
+    \vbox to \l__yanyuan_figure_height_dim {
+      \vfil
+      \hbox to \linewidth { \hfil \box_use:N \l__yanyuan_figure_box \hfil }
+      \vfil
+    }
+  }
+\ExplSyntaxOff
+\NewDocumentCommand\YanYuanFramedFigure{O{.54\paperheight} m}{%
+  \YanYuanRegion{YanFigure}{图片}{\yanyuan@fitfigure[#1]{#2}}%
+}
+\newenvironment{YanYuanFigureText}[1]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.58\textwidth}
+      \YanYuanFramedFigure{#1}
+    \end{column}
+    \begin{column}{.37\textwidth}
+}{%
+    \end{column}
+  \end{columns}
+}
+
+% 两图各自按比例内接于等高区域，图注共享一条起始基线。
+\newcommand{\YanYuanFigurePair}[4]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.475\textwidth}
+      \YanYuanFramedFigure[.41\paperheight]{#1}\par\smallskip
+      {\small\YanYuanRegion[7mm]{YanText}{图注}{#2}\par}
+    \end{column}
+    \begin{column}{.475\textwidth}
+      \YanYuanFramedFigure[.41\paperheight]{#3}\par\smallskip
+      {\small\YanYuanRegion[7mm]{YanText}{图注}{#4}\par}
+    \end{column}
+  \end{columns}
+}
+\newcommand{\YanYuanWideFigure}[2]{%
+  \YanYuanFramedFigure[.43\paperheight]{#1}\par\medskip
+  {\small\YanYuanRegion[7mm]{YanText}{图注}{#2}\par}
+}
+
+% 三步流程的次序由列的位置和序号共同表示。
+\newcommand{\yanyuan@step}[3]{%
+  \begin{column}{.30\textwidth}
+    {\large\color{YanRed}#1}\par\smallskip
+    {\color{YanLine}\hrule height .4pt}\medskip
+    \YanYuanRegion[32mm]{YanText}{步骤说明}{{\large\textbf{#2}}\par\medskip #3}
+  \end{column}%
+}
+\newcommand{\YanYuanThreeSteps}[6]{%
+  \begin{columns}[T,onlytextwidth]
+    \yanyuan@step{01}{#1}{#2}
+    \yanyuan@step{02}{#3}{#4}
+    \yanyuan@step{03}{#5}{#6}
+  \end{columns}
+}
+\newcommand{\YanYuanResult}[4]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.32\textwidth}
+      \YanYuanRegion[32mm]{YanData}{关键数值}{%
+        {\fontsize{32}{36}\selectfont\color{YanRed}#1\par}\smallskip
+        {\small\color{YanGray}#2\par}}
+    \end{column}
+    \begin{column}{.62\textwidth}
+      \YanYuanRegion[32mm]{YanFinding}{结论与依据}{\textbf{#3}\par\medskip #4}
+    \end{column}
+  \end{columns}
+}
+
+% 主图配两张细节图。三图独立等比内接，右侧两行合计与主图等高。
+\newcommand{\YanYuanFigureDetail}[3]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.59\textwidth}
+      \YanYuanFramedFigure[.54\paperheight]{#1}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \YanYuanFramedFigure[.25\paperheight]{#2}\par\nointerlineskip
+      \vskip.04\paperheight
+      \YanYuanFramedFigure[.25\paperheight]{#3}
+    \end{column}
+  \end{columns}
+}
+% 每行独立调用，按报告需要增减行数。
+\newcommand{\YanYuanEvidenceRow}[2]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.24\textwidth}
+      \YanYuanRegion[11mm]{YanData}{观测项}{\textbf{#1}}
+    \end{column}
+    \begin{column}{.71\textwidth}
+      \YanYuanRegion[11mm]{YanText}{证据说明}{#2}
+    \end{column}
+  \end{columns}\par\smallskip
+  {\color{YanLine}\hrule height .35pt}\medskip
+}
+\newcommand{\YanYuanAlternatives}[5]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \YanYuanRegion[26mm]{YanText}{解释一}{\textbf{#1}\par\smallskip #2}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \YanYuanRegion[26mm]{YanText}{解释二}{\textbf{#3}\par\smallskip #4}
+    \end{column}
+  \end{columns}\par\bigskip
+  {\color{YanLine}\hrule height .35pt}\medskip
+  \YanYuanRegion[11mm]{YanFinding}{区分条件}{#5}
+}
+
+% 引用框随栏宽换行；正式页保留浅灰底和可点击的书目信息。
+\definecolor{YanRef}{HTML}{526477}
+\newcommand{\YanYuanCitation}[2]{%
+  \par\smallskip
+  \YanYuanRegion{YanRef}{参考文献}{%
+    \setlength{\fboxsep}{2.5pt}%
+    \colorbox{YanRef!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \raggedright\sffamily\fontsize{8.3}{10}\selectfont\color{YanInk}%
+      [#1]\enspace #2\strut}}}%
+}
+\newcommand{\YanYuanNotesFigure}[4]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.42\textwidth}
+      \YanYuanFramedFigure[.57\paperheight]{#1}
+    \end{column}
+    \begin{column}{.53\textwidth}
+      \YanYuanRegion[13mm]{YanText}{实验目的}{#2}\par\smallskip
+      \YanYuanRegion[15mm]{YanData}{观测与解释}{#3}\par\smallskip
+      \YanYuanRegion[13mm]{YanFinding}{收获或结论}{#4}
+    \end{column}
+  \end{columns}
+}
+% 在 columns 中并列使用；每栏同时容纳图、说明和相邻的来源。
+\newcommand{\YanYuanCitedColumn}[4]{%
+  \begin{column}{.314\textwidth}
+    \YanYuanFramedFigure[.28\paperheight]{#1}\par\smallskip
+    \YanYuanRegion[14mm]{YanText}{机制说明}{#2}
+    \YanYuanCitation{#3}{#4}
+  \end{column}
+}
+
+% 一行两幅图共用相同的物理尺寸；调用方为各图设置一致的数据坐标。
+\newcommand{\YanYuanPlotRow}[3][.25\paperheight]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\YanYuanFramedFigure[#1]{#2}\end{column}
+    \begin{column}{.49\textwidth}\YanYuanFramedFigure[#1]{#3}\end{column}
+  \end{columns}%
+}
+\newcommand{\YanYuanPlotDerivation}[4]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.64\textwidth}
+      \YanYuanFramedFigure[.50\paperheight]{#1}
+    \end{column}
+    \begin{column}{.32\textwidth}
+      \YanYuanRegion[17mm]{YanData}{参数换算}{#2}\par\medskip
+      \YanYuanRegion[17mm]{YanData}{构造公式}{#3}
+    \end{column}
+  \end{columns}\par\medskip
+  \YanYuanRegion[7mm]{YanText}{读图提示}{\small #4}
+}
+
+% H 组的封面使用 Madrid 的原生圆角与阴影。
+\definecolor{YanCoverRed}{cmyk}{0,1,1,.45}
+\setbeamertemplate{title page}[default][colsep=-4bp,rounded=true,shadow=true]
+\addtobeamertemplate{title page}{%
+  \vskip2mm
+  \centering\inserttitlegraphic\vspace{-5mm}%
+  \setbeamertemplate{titlegraphic}{}%
+}{\vskip-2mm}
+\newcommand{\YanYuanTitleFrame}{%
+  \begingroup
+    \let\KV@beamerframe@c\yanyuan@originalcenter
+    \setbeamercolor{title}{fg=white,bg=YanCoverRed}
+    \setbeamercolor{normal text}{fg=black,bg=white}
+    \setbeamercolor{navigation symbols}{fg=blue!40!white}
+    \setbeamertemplate{navigation symbols}[default]
+    \addtobeamertemplate{navigation symbols}{\raise2pt\hbox\bgroup}{\egroup}
+    \setmainfont{TeXGyreTermesX-Regular.otf}[BoldFont=TeXGyreTermesX-Bold.otf,
+      ItalicFont=TeXGyreTermesX-Italic.otf,BoldItalicFont=TeXGyreTermesX-BoldItalic.otf]
+    \setbeamerfont{title}{family=\rmfamily,size=\Large,series=\bfseries}
+    \setbeamerfont{institute}{size=\scriptsize}
+    \frame[plain,noframenumbering]{%
+      \rmfamily\color{black}\titlepage}%
+  \endgroup
+}
+
+\setbeamercolor{section in head/foot}{fg=white,bg=YanRed}
+\setbeamerfont{section in head/foot}{size=\scriptsize}
+\setbeamertemplate{section in head/foot}{\textbf{\insertsectionhead}}
+\setbeamertemplate{section in head/foot shaded}[default][72]
+\setbeamercolor{mini frame}{parent=section in head/foot}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{section in head/foot}
+    \vskip2.15mm
+    \hbox{\hskip8mm\insertnavigation{\dimexpr\paperwidth-16mm\relax}}%
+    \vskip1.65mm
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip3.8mm
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+   \ifYanYuanGuide\else\yanyuan@format{title.\beamer@againname}\fi\yanyuan@displaytitle\strut\par}
+  \ifx\insertframesubtitle\@empty\else
+    {\small\color{YanGray}\insertframesubtitle\par}
+  \fi
+  \nointerlineskip\vskip2mm
+  {\color{YanLine}\hrule height .35pt}
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{footline}
+    \vbox to 10mm{\vfil
+      \ifbeamer@noframenumbering\else
+        \hbox to \paperwidth{\hskip9mm
+          \parbox[c]{23mm}{\includegraphics[width=\linewidth]{assets/pku-physics.png}}%
+          \hskip3mm
+          \parbox[c]{\dimexpr\paperwidth-44mm\relax}{%
+            {\color{YanLine}\hrule height .35pt}\vskip1pt
+            \raggedleft\usebeamerfont{footline}\insertframenumber\,/\,\inserttotalframenumber\strut\par}%
+          \hskip9mm}%
+      \fi
+    \vfil}%
+  \end{beamercolorbox}%
+}
+
+\newcommand{\YanYuanClosingFrame}{%
+  \begingroup
+    \part{}% 结束页单列，避免给最后一章多加一个导航圆点。
+    \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{assets/closing.pdf}}%
+    \frame[plain,noframenumbering]{}%
+  \endgroup
+}
+% 两种个人报告结束页均用可编辑的中英文前景文字。
+\newcommand{\YanYuanInterviewEnding}{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay,x=\paperwidth,y=\paperheight]
+      \begin{scope}[shift={(current page.south west)}]
+        \fill[YanRed] (0,.21) rectangle (1,.78);
+        \node[anchor=south west,inner sep=0pt,opacity=.35] at (0,.21)
+          {\includegraphics[width=.21\paperwidth]{assets/closing-cloud.png}};
+        \node[anchor=south east,inner sep=0pt,opacity=.35] at (1,.21)
+          {\reflectbox{\includegraphics[width=.21\paperwidth]{assets/closing-cloud.png}}};
+        \node[circle,fill=white,inner sep=2pt] at (.5,.78)
+          {\includegraphics[width=14mm]{assets/pku-round.png}};
+        \node[white,font=\LARGE\bfseries] at (.5,.535) {敬请各位老师批评与指导};
+        \node[white,font=\large] at (.5,.405) {Thank you for your attention};
+        \node[YanInk] at (.5,.105) {\insertauthor\quad 北京大学物理学院};
+      \end{scope}
+    \end{tikzpicture}
+  \end{frame}
+}
+\newcommand{\YanYuanDefenseEnding}{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay,x=\paperwidth,y=\paperheight]
+      \begin{scope}[shift={(current page.south west)}]
+        \node[anchor=south west,inner sep=0pt] at (0,0)
+          {\includegraphics[width=\paperwidth]{assets/closing-campus.jpg}};
+        \fill[white,opacity=.78] (0,0) rectangle (1,1);
+        \draw[YanRed,line width=2pt] (.022,.06) -- (.022,.965) -- (.53,.965);
+        \node at (.5,.74) {\includegraphics[width=12mm]{assets/pku-round.png}};
+        \node[YanInk,font=\LARGE\bfseries] at (.5,.51) {感谢各位老师同学批评与指导};
+        \node[YanInk,font=\large] at (.5,.375) {Questions and Discussion};
+        \node[YanInk] at (.5,.185) {\insertauthor\qquad\insertdate};
+      \end{scope}
+    \end{tikzpicture}
+  \end{frame}
+}
+\newcommand{\YanYuanClosingOptions}{%
+  \YanYuanClosingFrame
+  \YanYuanInterviewEnding
+  \YanYuanDefenseEnding
+}
+\mode<all>

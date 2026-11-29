@@ -1,0 +1,10 @@
+[
+  {"id":"integration","title":"积分与连续分布","tokens":["\\int","\\iint","\\iiint","\\oint"],"question":"积分变量和测度是什么？检查积分界、归一化和积分后量纲。"},
+  {"id":"summation","title":"求和与离散态","tokens":["\\sum","\\prod"],"question":"逐项确定指标的物理对象、重复计数和截断条件。"},
+  {"id":"field-operators","title":"场的空间微分","tokens":["\\nabla"],"question":"算符作用于标量、矢量还是张量？选择坐标和边界条件后再展开。"},
+  {"id":"partial-derivative","title":"偏导与演化方程","tokens":["\\partial"],"question":"哪些量保持不变？求解前列出初始条件、边界条件及守恒量。"},
+  {"id":"matrix","title":"矩阵与线性系统","tokens":["\\begin{bmatrix}","\\begin{pmatrix}","\\begin{vmatrix}","\\det"],"question":"矩阵作用在哪种基底上？检查维数、顺序、可逆性及病态极限。"},
+  {"id":"exponential","title":"指数依赖","tokens":["\\exp"],"question":"先检查指数无量纲，再判断变量代表时间、距离、场强还是逆温度。"},
+  {"id":"logarithm","title":"对数变换","tokens":["\\ln","\\log"],"question":"对数自变量是否无量纲且为正？检验变换后的误差权重。"},
+  {"id":"angular","title":"角度与投影","tokens":["\\sin","\\cos","\\tan","\\arcsin","\\arccos"],"question":"角度相对哪一法线或轴定义？检查角度单位和小角极限。"}
+]

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(26, 28, 31)" viewBox="0 0 640 360" width="100%">
+  <defs>
+    <radialGradient id="glow" cx="81%" cy="58%" r="63%">
+      <stop offset="0%" stop-color="#154EAD" />
+      <stop offset="35%" stop-color="#122854" />
+      <stop offset="100%" stop-color="#080E19" />
+    </radialGradient>
+    <linearGradient id="device" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#71D8FF" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#2465D8" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#glow)" />
+  <g transform="translate(459 173)">
+    <path d="M-123 0 L33 -57 L143 -6 L-14 52 Z" fill="#6394D3" fill-opacity="0.13" stroke="#87BAFD" stroke-opacity=".5" stroke-width=".8" />
+    <path d="M-123 10 L33 -47 L143 4 L-14 62 Z" fill="#6394D3" fill-opacity="0.13" stroke="#87BAFD" stroke-opacity=".5" stroke-width=".8" />
+    <path d="M-123 20 L33 -37 L143 14 L-14 72 Z" fill="url(#device)" fill-opacity="0.9" stroke="#87BAFD" stroke-opacity=".5" stroke-width=".8" />
+    <path d="M-123 30 L33 -27 L143 24 L-14 82 Z" fill="#6394D3" fill-opacity="0.13" stroke="#87BAFD" stroke-opacity=".5" stroke-width=".8" />
+    <path d="M-123 40 L33 -17 L143 34 L-14 92 Z" fill="#6394D3" fill-opacity="0.13" stroke="#87BAFD" stroke-opacity=".5" stroke-width=".8" />
+    <path d="M-72 -8 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+    <path d="M-48 -14 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+    <path d="M-24 -20 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+    <path d="M0 -26 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+    <path d="M24 -32 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+    <path d="M48 -38 l-9 -65" stroke="#71C5FF" stroke-width="1.5" opacity=".5" />
+  </g>
+  <text x="36" y="35" font-size="10" letter-spacing="2" fill="#A4B6D2">ORGANIC OPTOELECTRONICS</text>
+  <path d="M36 52 H604" stroke="#A0B5DD" stroke-opacity=".25" />
+  <text x="36" y="157" font-size="52" font-weight="600" fill="white">Thank you.</text>
+  <text x="39" y="189" font-size="16" letter-spacing="1" fill="#9FC9F5">Questions &amp; Discussion</text>
+  <path d="M39 222 H84" stroke="#78B8FF" stroke-width="2" />
+  <text x="39" y="282" font-size="11" fill="#A4B6D2">School of Physics, Peking University</text>
+  <path d="M36 314 H604" stroke="#A0B5DD" stroke-opacity=".25" />
+  <text x="36" y="335" font-size="9" letter-spacing="1.5" fill="#A4B6D2">RESEARCH PRESENTATION</text>
+</svg>

@@ -109,4 +109,4 @@ class ChannelTests(unittest.TestCase):
             self.assertEqual(len(chosen),1)
             self.assertEqual(c.get(chosen[0])['title'],'OLED 1')
             self.assertEqual(sum(p['candidate_order'] is not None for p in c.list()),1)
-            self.assertEqual(sum(j['kind']=='screen' for j in c.jobs()),1)
+            self.assertEqual(sum(j['kind']=='screen' for j in c.jobs()),0)

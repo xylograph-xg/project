@@ -312,15 +312,19 @@ def complete_acquisition(catalog,config,job,result):
                     retry_at=target['retry_at'] if target else time.time()+config.get('fetch_pipeline',{}).get('transient_retry_seconds',900),
                     error='目标获取策略暂缓；不是人工忽略')
         return
-    available=paper['asset_path'] and Path(paper['asset_path']).is_file() and paper['acquisition']=='available'
-    catalog.finish(job['id'],'done' if available else 'deferred')
-    if available:
+    state = catalog.finish(job['id'], 'done')
+    if state is None:
+        return
+    if state == 'done':
         if not paper['seed']:catalog.upsert(paper['metadata'],candidate=True)
         if key:catalog.pending_result(key)
-        catalog.enqueue('screen',pid)
     elif job['kind']=='acquire' and config.get('pdf_retrieval',{}).get('enabled') and not paper['metadata'].get('arxiv_id'):
         target=target_policy()
-        if target and target['state']!='terminal' and target['retry_at']>time.time():
+        if state == 'needs_manual' or (target and target['state']=='terminal'):
+            if key:catalog.pending_result(key,'blocked_fetch',retry_at=target['retry_at'] if target else 0,
+                                          error='目标获取策略要求人工处理')
+            return
+        if target and target['retry_at']>time.time():
             if key:catalog.pending_result(key,'pending',retry_at=target['retry_at'],error='未发出请求的主机槽位等待')
             return
         with catalog.connect() as db:

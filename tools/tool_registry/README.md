@@ -26,4 +26,10 @@ python3 sync_tools.py install --project ../../项目名
 3. 出现源码漂移时，对照实现、工具说明和使用方。核对后运行 `python3 sync_tools.py accept --tool ID --note "核对依据"`。使用方确认适配后运行 `python3 sync_tools.py acknowledge --project 项目名 --tool ID --note "核对范围"`。实际业务验收另记验证日期与回执。
 4. 再运行 update 和本页开头的两条检查。Mac 和 Windows 也可以用同目录的全局更新启动文件执行 update 或 check。
 
+## 中断与重试
+
+写命令使用系统文件锁。进程退出后锁自动释放，目录里保留的 `.tools-sync.guard` 可供后续进程复用，请勿在写入期间删除。升级前应结束旧版写进程。如发现旧版 `.tools-sync.lock`，先核对其中的 PID、原任务及备份，再处理遗留文件。
+
+`check` 只读核对计划写入的登记关系。写命令遇到结构错误会在提交前退出；源码漂移与使用方待核对仍可生成更新报告。审查绑定源码指纹，重跑同一基线保留已有的业务验收。进程中断后可运行 `check` 查看待同步项，再运行 `update` 补齐派生文件和已登记的审查回执。若审查本身尚未登记，核对当前指纹及原依据后重新运行对应审查命令。
+
 本机工具箱的报告在 `~/process/tools/updates/`，更新前的备份在 `~/process/tools/backups/`，反向索引见 `~/process/tools/reverse-index.json`。其他检出目录各自使用独立的状态目录，测试和临时导出可用 TOOLS_STATE_DIR 指定隔离位置。

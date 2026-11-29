@@ -1,1 +1,0 @@
-"""Isolated article regression fixtures."""

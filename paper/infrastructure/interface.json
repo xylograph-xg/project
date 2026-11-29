@@ -5,18 +5,13 @@
   "python_entry": "infrastructure.api",
   "python_exports": {
     "core_api": "core.api",
-    "browser_api": "browser.api",
-    "maintenance_api": "maintenance.api",
-    "article_api": "article.api"
+    "maintenance_api": "maintenance.api"
   },
   "components": [
     "core",
-    "browser",
-    "maintenance",
-    "article",
-    "pipeline"
+    "maintenance"
   ],
-  "storage": "data/interface.json",
+  "storage": "data-contract/interface.json",
   "configuration": "config/interface.json",
   "authorizations": "docs/interface.json",
   "rules": "../../tools/tool_registry/README.md",

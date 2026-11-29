@@ -1,13 +1,24 @@
 import unittest
-from reading.tests.test_reading_library import ReadingLibrary
-from correction.tests.test_corrected_library import mark_corrected
+import hashlib
+import tempfile
+from pathlib import Path
+from core.catalog import Catalog
 from fetch import manual_seed_lineage as lineage
-from reading.reading_library import update
 
 class ManualLineageTests(unittest.TestCase):
-    setUp=ReadingLibrary.setUp
-    tearDown=ReadingLibrary.tearDown
-    paper=ReadingLibrary.paper
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.catalog = Catalog(self.root/'catalog.db')
+        self.source = self.root/'original.pdf'
+        self.source.write_bytes(b'synthetic original')
+        self.source_hash = hashlib.sha256(self.source.read_bytes()).hexdigest()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def paper(self, title):
+        return self.catalog.upsert({'title':title, 'doi':'10.1000/'+title})
 
     def register(self,pid):
         lineage.install(self.catalog)
@@ -35,33 +46,23 @@ class ManualLineageTests(unittest.TestCase):
         with self.catalog.connect() as db:
             self.assertEqual(db.execute("SELECT count(*) FROM seed_discovery_origins WHERE seed_doi IN ('10.1000/one','10.1000/two')").fetchone()[0],0)
 
-    def test_library_split_preserves_review_read_search_and_pagination(self):
-        root=self.paper('root',90,80);self.register(root)
-        child=self.paper('child',95,80);grand=self.paper('grand',80,80)
-        ordinary=self.paper('ordinary',100,80);pending=self.paper('pending',99,80)
-        for name,parent in [('child','root'),('grand','child'),('pending','root')]:
-            self.catalog.upsert({'title':name,'doi':'10.1000/'+name,'discovered_from_seed_dois':['10.1000/'+parent]},seed=name=='child')
+    def test_library_filters_split_roots_derived_and_ordinary(self):
+        root = self.paper('root')
+        self.register(root)
+        child = self.catalog.upsert({'title':'child', 'discovered_from_seed_dois':['10.1000/root']})
+        ordinary = self.paper('ordinary')
         lineage.reconcile(self.catalog)
-        for pid in (root,child,grand,ordinary):mark_corrected(self.catalog,pid,self.root)
-        self.assertEqual([r['id'] for r in self.catalog.page(tab='deep_regular')['papers']],[ordinary])
-        seeds=self.catalog.page(tab='deep_manual_seeds')
-        self.assertEqual([r['id'] for r in seeds['papers']],[root])
-        self.assertEqual(seeds['stats']['deep_manual_derived'],2)
-        self.assertEqual(self.catalog.page(1,0,tab='deep_manual_derived')['papers'][0]['id'],child)
-        self.assertEqual(self.catalog.page(1,1,tab='deep_manual_derived')['papers'][0]['id'],grand)
-        self.assertEqual(self.catalog.page(query='pending',tab='deep_manual_derived')['total'],0)
-        update(self.catalog,child,{'is_read':True})
-        self.assertEqual(self.catalog.page(tab='deep_manual_derived')['total'],1)
-        self.assertEqual(self.catalog.page(tab='read')['papers'][0]['id'],child)
-        update(self.catalog,child,{'is_read':False})
-        self.assertEqual(self.catalog.page(tab='deep_manual_derived')['total'],2)
+        with self.catalog.connect() as db:
+            for group, expected in [('deep_manual_seeds',root), ('deep_manual_derived',child), ('deep_regular',ordinary)]:
+                condition = lineage.library_condition(db,group)
+                self.assertEqual([r[0] for r in db.execute('SELECT id FROM papers WHERE '+condition)], [expected])
 
     def test_multiple_roots_are_preserved_and_repeated_scan_is_stable(self):
         a=self.paper('a');b=self.paper('b');self.register(a);self.register(b)
         self.catalog.upsert({'title':'child','doi':'10.1000/child','discovered_from_seed_dois':['10.1000/a']})
         self.catalog.upsert({'title':'child','doi':'10.1000/child','discovered_from_seed_dois':['10.1000/b']})
         lineage.reconcile(self.catalog)
-        before=self.catalog.page()['revision']
+        with self.catalog.connect() as db:before=db.execute('SELECT value FROM catalog_revision').fetchone()[0]
         self.register(a);lineage.reconcile(self.catalog)
-        self.assertEqual(self.catalog.page()['revision'],before)
+        with self.catalog.connect() as db:self.assertEqual(db.execute('SELECT value FROM catalog_revision').fetchone()[0],before)
         with self.catalog.connect() as db:self.assertEqual(db.execute('SELECT count(*) FROM manual_seed_lineage').fetchone()[0],2)

@@ -131,6 +131,10 @@ def main():
     os.environ.pop('ELSEVIER_TDM_API_KEY',None)
     source=[None]
     with contextlib.redirect_stdout(sys.stderr):
+        # Public exports may supply the pinned distribution via the isolated venv.
+        upstream = Path(__file__).resolve().parents[2] / 'tools/fetchpdf/upstream'
+        if (upstream / 'fetchpdf/__init__.py').is_file():
+            sys.path.insert(0, str(upstream))
         from fetchpdf import fetch_pdf
         from fetchpdf.retrieval.institutional import disable_cookies
         disable_cookies()

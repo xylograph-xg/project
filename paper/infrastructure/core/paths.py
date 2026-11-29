@@ -21,6 +21,8 @@ def _host():
 _ROOT=_host()
 _MANIFEST=json.loads((_ROOT/'workspace.json').read_text())
 _ALIASES=_MANIFEST.get('physical_roots',{})
+_LEGACY_COMPONENTS = {tuple(NativePath(old).parts): target
+                      for old, target in _MANIFEST.get('legacy_component_roots', {}).items()}
 _ORIGINAL=NativePath(os.environ.get('PAPER_LEGACY_WORKSPACE_ROOT', NativePath.home() / 'project/paper'))
 
 _PREFIX_PARTS=tuple(dict.fromkeys((_ROOT.parts,_ORIGINAL.parts)))
@@ -33,6 +35,10 @@ def _relocate(value):
     for prefix in _PREFIX_PARTS:
         offset=len(prefix)
         if len(parts)>offset and parts[:offset]==prefix:
+            for legacy, target in _LEGACY_COMPONENTS.items():
+                if parts[offset:offset+len(legacy)] == legacy:
+                    current = _ROOT / target / NativePath(*parts[offset+len(legacy):])
+                    return path if path.exists() and not current.exists() else current
             destination=_ALIASES.get(parts[offset])
             if destination is not None:return _ROOT/destination/NativePath(*parts[offset+1:])
     return path

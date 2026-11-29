@@ -1,6 +1,5 @@
 {
   "schema_version": 1,
-  "local_models_enabled": false,
   "pdf_retrieval": {
     "enabled": true,
     "python": "../../fetch/environments/fetchpdf/bin/python",
@@ -27,22 +26,9 @@
   },
   "archive_volume": "~/process/paper/archive-volume",
   "archive_root": "~/process/paper/archive-volume/paper-library",
-  "studio_library_root": "~/process/paper/archive-volume/paper-library/cards",
   "catalog_path": "../../infrastructure/data/catalog.sqlite3",
-  "model": {
-    "provider": "ollama",
-    "base_url": "http://127.0.0.1:11435",
-    "name": "gemma4:31b",
-    "num_ctx": 32768,
-    "parallel_reading_jobs": 2,
-    "autostart": true
-  },
   "first_round": {
-    "candidate_limit_total": 10,
-    "direct_card_selection": {
-      "maximum_per_100_candidates": 2,
-      "first_round_maximum": 1
-    }
+    "candidate_limit_total": 10
   },
   "discovery_channels": [
     "oled_topic",
@@ -133,8 +119,6 @@
   "pdf_only": true,
   "pdf_attempt_limit": 20,
   "pdf_retry_hours": 24,
-  "codex_monitor_enabled": false,
-  "reading_queue_limit": 60,
   "job_retry_limit": 3,
   "job_retry_delay_seconds": 300,
   "runtime_revision": "fetch-v3",
@@ -173,186 +157,9 @@
     "crossref_topic_budget": 3,
     "crossref_topic_rows": 25
   },
-  "local_model_schedule": {
-    "timezone": "Asia/Shanghai",
-    "start": "10:00",
-    "end": "24:00"
-  },
-  "screen_seed_limit": 5,
   "journal_aliases": {},
   "preprint_auto_select": false,
-  "reading_domain_prompt": "domain_oled",
   "scope_recheck_batch_size": 200,
-  "reading_recovery_batch_size": 20,
-  "card_review": {
-    "enabled": true,
-    "parallel_jobs": 20,
-    "media_root": "~/process/paper/archive-volume/paper-library/card-reviews",
-    "max_reworks": 2,
-    "authorization": "docs/authorizations/20261009-parallel-card-review.md",
-    "min_reserved_pages": 4,
-    "upload_retry": {
-      "enabled": true,
-      "backoff_seconds": [
-        300,
-        900,
-        3600
-      ],
-      "authorization": "docs/authorizations/20261015-review-upload-backoff.md",
-      "scope": "review lane only; proven unsent native upload receipts; pause, quota, verification, human protection, active and unknown receipts always outrank expiry"
-    }
-  },
-  "web_cards": {
-    "enabled": false,
-    "selection_fraction": 0.3,
-    "max_pages_per_provider": 20,
-    "qwen_model": "Qwen3.7-Plus",
-    "answer_timeout_seconds": 1800,
-    "python": "../../infrastructure/environments/web/bin/python",
-    "pdf_python": "~/venv/bin/python",
-    "selection_basis": "主题相关性/现有可信评估/项目期刊优先级/引用与年份；元数据精选不等于科学验收",
-    "provider": "chatgpt",
-    "allowed_providers": [
-      "chatgpt"
-    ],
-    "reuse_single_window": true,
-    "max_parallel_jobs": 20,
-    "max_total_pages": 20,
-    "shared_window": {
-      "enabled": true,
-      "slot_count": 20,
-      "missing_page_policy": "repair_archived_faults",
-      "capacity_scope": "registered_window",
-      "health_repair": {
-        "enabled": true,
-        "check_interval_seconds": 30,
-        "max_replacements_per_cycle": 20,
-        "replace_unrecoverable_pages": true,
-        "unrecoverable_after_seconds": 120,
-        "stalled_check_rounds": 2,
-        "collective_restart_enabled": true,
-        "failed_upload_recovery_enabled": true,
-        "collective_min_pages": 5,
-        "collective_max_replacements_per_cycle": 20,
-        "startup_stalled_reopen_enabled": true,
-        "stalled_after_seconds_by_lane": {
-          "cards": 128.76412200927734,
-          "review": 61.935250997543335,
-          "correction": 177.0495879650116
-        },
-        "startup_stalled_after_seconds": 128.52633595466614,
-        "timeout_distribution": {
-          "snapshot": "data/audit_index/stall-timeout-p85-exact-20261013.json",
-          "percentile": 85,
-          "margin_seconds": 0,
-          "round_up_seconds": 0,
-          "window_id": 437809399,
-          "frozen": true
-        },
-        "hard_restart_after_seconds": 3600
-      },
-      "dispatch_policy": "cards_reservation_then_fifo",
-      "hold_card_reservation": true,
-      "backlog": {
-        "enabled": true,
-        "idle_borrow_enabled": true,
-        "low_watermark": 85,
-        "queue_order": "paper_score",
-        "target_tasks": 100,
-        "queue_depth": 4,
-        "fast_lane": {
-          "enabled": true,
-          "card_quality_min": 80,
-          "review_score_min": 85,
-          "total_score_min": 170
-        },
-        "leftover_order": [
-          "correction",
-          "review"
-        ]
-      },
-      "fixed_lane_slots": {
-        "cards": [
-          "16",
-          "08",
-          "11",
-          "07",
-          "06",
-          "19",
-          "09",
-          "02"
-        ],
-        "review": [
-          "03",
-          "04",
-          "12",
-          "13"
-        ],
-        "correction": [
-          "14",
-          "15",
-          "17"
-        ]
-      }
-    },
-    "background_dom": true,
-    "background_no_create": true,
-    "parallel_uploads": {
-      "enabled": true,
-      "max_pages": 3,
-      "local_file_paths": true,
-      "max_total_zip_bytes": 32000000
-    },
-    "media_root": "~/process/paper/archive-volume/paper-library/web-inputs",
-    "browser_recovery": {
-      "enabled": true
-    },
-    "target_pool_pages": 20,
-    "upload_settle_timeout_seconds": 300,
-    "upload_large_settle_timeout_seconds": 480,
-    "retry": {
-      "enabled": true,
-      "max_retries": 2,
-      "backoff_seconds": 300,
-      "batch_size": 3
-    },
-    "refill_min_pending": 20,
-    "preferred_model": "GPT-6",
-    "fallback_model": "GPT-5.6 Sol",
-    "thinking_effort": "High",
-    "status_poll_seconds": 10,
-    "page_queue_depth": 2,
-    "min_reserved_pages": 5,
-    "original_put_http1": {
-      "enabled": false
-    },
-    "material_prepare_workers": 4,
-    "manual_seed_trials": {
-      "enabled": false
-    }
-  },
-  "card_correction": {
-    "enabled": true,
-    "partial_ambiguous_rework": true,
-    "parallel_jobs": 20,
-    "authorization": "docs/authorizations/20261009-four-workflows.md",
-    "min_reserved_pages": 3,
-    "priority_passed_first": true,
-    "prepare_workers": 4
-  },
-  "automatic_issue_handling": {
-    "enabled": false,
-    "interval_seconds": 60,
-    "owner_supervision": {
-      "enabled": true,
-      "stale_seconds": 300
-    }
-  },
   "discovery_timeout_seconds": 300,
-  "review_standard": {
-    "no_user_state": true,
-    "pass_min": 85,
-    "external_supplements_optional": true
-  },
   "discovery_max_age_years": 20
 }

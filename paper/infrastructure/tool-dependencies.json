@@ -7,11 +7,6 @@
   "rules_path": "../../tools/tool_registry/README.md",
   "exports": [
     {
-      "id": "codex_desktop_chat",
-      "source_dir": "../../tools/codex_desktop_chat/codex_desktop_chat",
-      "guide_path": "../../tools/codex_desktop_chat/README.md"
-    },
-    {
       "id": "codex_web_client",
       "source_dir": "../../tools/codex_web_client/codex_web_client",
       "guide_path": "../../tools/codex_web_client/README.md"
@@ -20,85 +15,24 @@
       "id": "oled_formulas",
       "source_dir": "../../tools/oled-formulas/oled_formulas",
       "guide_path": "../../tools/oled-formulas/README.md"
+    },
+    {
+      "id": "desktop_widget",
+      "source_dir": "../../tools/desktop_widget/desktop_widget",
+      "guide_path": "../../tools/desktop_widget/README.md"
+    },
+    {
+      "id": "fetchpdf",
+      "source_dir": "../../tools/fetchpdf/upstream",
+      "guide_path": "../../tools/fetchpdf/README.md"
+    },
+    {
+      "id": "paper_workbench",
+      "source_dir": "../../tools/paper_workbench",
+      "guide_path": "../../tools/paper_workbench/README.md"
     }
   ],
   "tools": [
-    {
-      "id": "codex_desktop_chat",
-      "integration": "python",
-      "source_dir": "../../tools/codex_desktop_chat/codex_desktop_chat",
-      "used_interfaces": [
-        "ask_once(files=...)",
-        "ChatGPTDesktop.submit(files=..., upload_timeout=180)",
-        "ChatGPTDesktop.collect",
-        "ChatGPTDesktop.verify_attachment_channel",
-        "prepare_upload_bundle(files, bundle_dir=...)",
-        "codex_desktop_chat.api.bundles__prepare_upload_bundle",
-        "codex_desktop_chat.api.bundles__verify_bundle",
-        "bundles__verify_bundle(path): read-only manifest/content hash check for unused nonce candidate restored ZIP"
-      ],
-      "used_by": [
-        "../../tools/codex_desktop_chat/codex_desktop_chat/examples/ask_codex_chat.py",
-        "../infrastructure/browser/web_upload_bundle.py",
-        "../review/card_review_queue.py",
-        "../infrastructure/browser/collective_page_restart.py"
-      ],
-      "environment": {
-        "PYTHONPATH": "../../paper"
-      },
-      "status": "source_inspected",
-      "verified_at": null,
-      "verified_source_files_sha256": {},
-      "verification": "核对独立源码路径与原审计材料位置",
-      "current_source_files_sha256": {
-        "README.md": "0c45353b68689df07f6e272bf62ee9be4780f783d5f8a78c766de62287df9289",
-        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
-        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
-        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
-        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
-        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
-        "bundles.py": "02c93b08c1a9859b28c61fdb02f2908a746abce815505f1199f17f7fab0d9021",
-        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
-        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
-        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
-        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
-        "interface.json": "4e2543a903032cca138612118257731c99245b35acb3ea1f4c9a887867a837b9",
-        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
-        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
-        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
-        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
-        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
-        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
-        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
-        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
-        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
-      },
-      "sync_state": "current",
-      "inspected_at": "2026-11-27",
-      "observed_source_files_sha256": {
-        "README.md": "0c45353b68689df07f6e272bf62ee9be4780f783d5f8a78c766de62287df9289",
-        "__init__.py": "1b6b732b80c86a954ad29dd5bb7a4218cec3b72952b434fd2b51a58e2318dd23",
-        "__main__.py": "b5d18132b48c05fc490bc6b1500999b9f1b3978f2107b97c4600e4d522595647",
-        "api.py": "f45a4174ca17d8fe5c178d5e21c2b5e84f28974e5934b012b68cbf613ff19e1d",
-        "attachments.py": "2aa166be16069a11f8e5006828f0975b38ec3f213511cf42de72be1282e59f47",
-        "backend.py": "f8b49e67e6cb070c5456d595de284c72d15fe09efa678e927390f7d7a683244d",
-        "bundles.py": "02c93b08c1a9859b28c61fdb02f2908a746abce815505f1199f17f7fab0d9021",
-        "core.py": "a88e0bfaee157ce4f9d54a5e1ee170ff397217506f4351b8b62ce9892ec5dac4",
-        "errors.py": "8aeb8fc64fe42e70892b946a983c745d79857767f433601e9aca7450f41feef8",
-        "examples/ask_codex_chat.py": "771dc79f6b33ec7da4a3093a9cb0a42f80db3b097fee85ad3e633a57d13f5d86",
-        "input.schema.json": "368cb8c5cf8487179c85b3089ae914ada01a2f995cb86860908b973cd317bd0c",
-        "interface.json": "4e2543a903032cca138612118257731c99245b35acb3ea1f4c9a887867a837b9",
-        "native.swift": "cd15cf5b067f929fef0ef0ff7c75fa3bac2b9e36c932acb6aedb7a0645b09538",
-        "pyproject.toml": "cb7091ae2e4af2ec8e90564498bf8cf69818d987f942cd6a2daaeba23f057aa4",
-        "state.py": "8bcd18e406af8b17cc7c361f533baea562aee6df695752d6c2633fd6ed328c71",
-        "tests/__init__.py": "fb944c320ac7e19a5eb780d82676bedee218e48ac298310954e9bec70b38081e",
-        "tests/test_audit_regressions.py": "61fc5e56266a1933116c09d50dc104c64ca53d0b5cc466943a64419efaa89e38",
-        "tests/test_codex_desktop_attachments.py": "3cace24e20399dae866c641b6ef05d58e91cb2cbdcc6356ae17fac11ee0da773",
-        "tests/test_codex_desktop_bundles.py": "da614705c145f8335c86757e113f27b3cddc43f7bc72cca5f1c9a8e8620378e8",
-        "tests/test_codex_desktop_chat.py": "0fbaccc58d0d13bfa67ba047e1bad6c73efce05905e4abfdf3e9e758a7c1a0d9",
-        "调用说明.md": "ed03c215d4ff602ac0b2c7b683f45ebb815319adc293b2db9ee8fb8c0ecc7596"
-      }
-    },
     {
       "id": "codex_web_client",
       "integration": "python",
@@ -106,38 +40,40 @@
       "used_interfaces": [
         "Client.submit",
         "Client.run_once",
-        "Client.get"
+        "Client.get",
+        "Client.document_turn"
       ],
       "used_by": [
-        "../../tools/oled-formulas/oled_formulas/app_queue.py"
+        "../../tools/oled-formulas/oled_formulas/app_queue.py",
+        "../manual_cards/api.py"
       ],
       "environment": "已登录 Codex Web GPT Full、临时聊天、Codex Native2、Codex CLI",
       "status": "source_inspected",
-      "inspected_at": "2026-11-27",
+      "inspected_at": "2026-11-29",
       "observed_source_files_sha256": {
-        "README.md": "2042d16c8df91987ea7f9d326515f0a0e27ff83139543393709ba28e5295acae",
+        "README.md": "3fe96d77e80ec488ec63099765812efb22978b0d0d033372261a05717f5cb9a8",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
-        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
-        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "api.py": "aea28dbb2e3131625e9814a7f103eb9c32bfcb3a793713ae30beb63425e44fbb",
+        "interface.json": "a65d536c2c3ab7b6f2568459b55428302e3dccc2e39e55d201df351d5b9dbc48",
         "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
-        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "setup.cfg": "15d16abb5ba9eb774ec7a80b5825f7e5a717cf417344e7054bf2c8e2178a3890",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+        "tests/test_client.py": "4b940a535d84e5e2b67714771cf4d51292981f42aeeea7f7a90a8ce173413520"
       },
       "verified_at": null,
       "verified_source_files_sha256": {},
-      "verification": "核对 paper 工作区导入及消费者清单的相对路径",
+      "verification": "文献制卡仍调用 document_turn，正文和综合标记已通过离线解析，无需修改队列。",
       "current_source_files_sha256": {
-        "README.md": "2042d16c8df91987ea7f9d326515f0a0e27ff83139543393709ba28e5295acae",
+        "README.md": "3fe96d77e80ec488ec63099765812efb22978b0d0d033372261a05717f5cb9a8",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
-        "api.py": "19b72e8096437ba9e0d8161f9b515ec2193a4f6bb8e25d7b835bc8376650eb06",
-        "interface.json": "c45e54d270377719d4f81b5f934a11ce0af09ad2dd507e0f14ae453e814331ef",
+        "api.py": "aea28dbb2e3131625e9814a7f103eb9c32bfcb3a793713ae30beb63425e44fbb",
+        "interface.json": "a65d536c2c3ab7b6f2568459b55428302e3dccc2e39e55d201df351d5b9dbc48",
         "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
-        "setup.cfg": "0b76feba0424280a3c635eecf1eef5b2b54f3a70f7d1d7041dc01c647f5e365e",
+        "setup.cfg": "15d16abb5ba9eb774ec7a80b5825f7e5a717cf417344e7054bf2c8e2178a3890",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_client.py": "4b83c3591c24a13cabbe6ebe3fb23959bbbc16fd2190420ed0b3904b8001ce7d"
+        "tests/test_client.py": "4b940a535d84e5e2b67714771cf4d51292981f42aeeea7f7a90a8ce173413520"
       },
       "sync_state": "current"
     },
@@ -147,65 +83,333 @@
       "guide_path": "../../tools/oled-formulas/README.md",
       "integration": "python",
       "used_by": [
-        "browser/formula_only.py"
+        "oled-formulas.command",
+        "../oled_formulas/__init__.py",
+        "../manual_cards/api.py"
       ],
       "used_interfaces": [
-        "oled_formulas.api"
+        "oled_formulas.api",
+        "desktop_queue_directory"
       ],
       "status": "source_inspected",
-      "inspected_at": "2026-11-27",
+      "inspected_at": "2026-11-28",
       "verified_at": null,
       "current_source_files_sha256": {
-        "README.md": "dff1c73fb19a7ab3b021890ae26a38a754446bb7f81b636be7551ede01247d05",
+        "README.md": "15fa88f43287727d58f0d1d4a344e4720e406081f76f7c8dcb8223e37da44e2d",
         "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
-        "__main__.py": "f22cca0108b4a4d51501c889486467f8ad7529f9a8eb67fe56348fe464d8f19b",
-        "api.py": "375389485c88b5ec6e522972de9fec6c74d48df1e84f75c43e9cb3a703b491b5",
-        "app_queue.py": "b06861cb4694f343c1f678e803464c8e69aa80709fbf68ed842bc032e64eca5e",
+        "__main__.py": "6511c24f9c0432c4d867ee2f325f82fdc1ac948be6314f8fbaa3d1a725bc9a76",
+        "api.py": "8541afae3506dc532b50a67fc6136b72a52f57822727a19cd5474fef9a4b428e",
+        "app_queue.py": "c14b48d6c21e12ca359e17fb15a8c15d2fbaf90f3eb257ec015ec08e73e82a44",
         "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
-        "formula_only.py": "c35f9def9db9e49bb68b74a562371e2c02723cf7bb5d7943941b4ca67a2cecda",
+        "formula_only.py": "35ba56486b823c10c69ee9ad78c0bb56d58055c518857ae493b817905744fda2",
         "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
-        "formula_queue.py": "f13fceaf584cac5afa83ab9801c11e01d568eac8a5b2dde01a63fbadd415332d",
+        "formula_queue.py": "a265268dfad4b891c5a5a52aeb8aac7a2bd07e60d1b86c8766210a5bf5ee138e",
         "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
-        "interface.json": "8e163b56ea16b99bbf4109897c43029755989e3ea735c2b194bd0c41e7c67a96",
+        "interface.json": "dd0499527e112787842509cb5cc551e4430741dcee9b34612a3270d10909c56c",
         "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
+        "owner.py": "a8a30523340d514d95eaf74cfde8b2204c9dbff262dd0eaf66aafb5acb9e23bd",
         "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
-        "pyproject.toml": "12a9c02a70967b3a535cd53c6ebec4e9820aee3c314bc9fa5ba4077a27ff96c7",
+        "pyproject.toml": "1f09280e38fbb1a5e636044b70f45e348449facc99ec76484c71cbbbd0ced8a8",
         "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_app_queue.py": "5c5611fbf47f190fe070c36959ade34cce964ff38f7f3a4bae321aa60d8f2b9c",
+        "tests/test_app_queue.py": "0578d89ca2dd9881eaf0cd3f5f31db2ec1305c772a0dd90e73a3d9321d040b04",
         "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
         "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
+        "tests/test_owner.py": "ab40a6cf6b748a284750114739ef4634b2ed56d53198478bd282d550f7283378",
         "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
-        "tests/test_project_entry.py": "fa2184eeb9da55255a69bf995992530625da14023797f6de965579a443dc71e8",
+        "tests/test_project_entry.py": "1cf54f82ad0fb2feb435cd416378c013ff3e7f224b14652595b1038f25791873",
         "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
       },
       "sync_state": "current",
       "observed_source_files_sha256": {
-        "README.md": "dff1c73fb19a7ab3b021890ae26a38a754446bb7f81b636be7551ede01247d05",
+        "README.md": "15fa88f43287727d58f0d1d4a344e4720e406081f76f7c8dcb8223e37da44e2d",
         "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
-        "__main__.py": "f22cca0108b4a4d51501c889486467f8ad7529f9a8eb67fe56348fe464d8f19b",
-        "api.py": "375389485c88b5ec6e522972de9fec6c74d48df1e84f75c43e9cb3a703b491b5",
-        "app_queue.py": "b06861cb4694f343c1f678e803464c8e69aa80709fbf68ed842bc032e64eca5e",
+        "__main__.py": "6511c24f9c0432c4d867ee2f325f82fdc1ac948be6314f8fbaa3d1a725bc9a76",
+        "api.py": "8541afae3506dc532b50a67fc6136b72a52f57822727a19cd5474fef9a4b428e",
+        "app_queue.py": "c14b48d6c21e12ca359e17fb15a8c15d2fbaf90f3eb257ec015ec08e73e82a44",
         "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
-        "formula_only.py": "c35f9def9db9e49bb68b74a562371e2c02723cf7bb5d7943941b4ca67a2cecda",
+        "formula_only.py": "35ba56486b823c10c69ee9ad78c0bb56d58055c518857ae493b817905744fda2",
         "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
-        "formula_queue.py": "f13fceaf584cac5afa83ab9801c11e01d568eac8a5b2dde01a63fbadd415332d",
+        "formula_queue.py": "a265268dfad4b891c5a5a52aeb8aac7a2bd07e60d1b86c8766210a5bf5ee138e",
         "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
-        "interface.json": "8e163b56ea16b99bbf4109897c43029755989e3ea735c2b194bd0c41e7c67a96",
+        "interface.json": "dd0499527e112787842509cb5cc551e4430741dcee9b34612a3270d10909c56c",
         "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
+        "owner.py": "a8a30523340d514d95eaf74cfde8b2204c9dbff262dd0eaf66aafb5acb9e23bd",
         "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
-        "pyproject.toml": "12a9c02a70967b3a535cd53c6ebec4e9820aee3c314bc9fa5ba4077a27ff96c7",
+        "pyproject.toml": "1f09280e38fbb1a5e636044b70f45e348449facc99ec76484c71cbbbd0ced8a8",
         "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_app_queue.py": "5c5611fbf47f190fe070c36959ade34cce964ff38f7f3a4bae321aa60d8f2b9c",
+        "tests/test_app_queue.py": "0578d89ca2dd9881eaf0cd3f5f31db2ec1305c772a0dd90e73a3d9321d040b04",
         "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
         "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
+        "tests/test_owner.py": "ab40a6cf6b748a284750114739ef4634b2ed56d53198478bd282d550f7283378",
         "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
-        "tests/test_project_entry.py": "fa2184eeb9da55255a69bf995992530625da14023797f6de965579a443dc71e8",
+        "tests/test_project_entry.py": "1cf54f82ad0fb2feb435cd416378c013ff3e7f224b14652595b1038f25791873",
         "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
       },
       "verified_source_files_sha256": {},
-      "verification": "已核对 App 唯一入口、相对路径和旧回执防重条件，未运行测试"
+      "verification": "已核对渐进停止与面板、手选制卡和公式接入。"
+    },
+    {
+      "id": "desktop_widget",
+      "integration": "CLI/Python",
+      "source_dir": "../../tools/desktop_widget/desktop_widget",
+      "used_interfaces": [
+        "desktop_widget.api.snapshot",
+        "desktop_widget.api.control"
+      ],
+      "used_by": [
+        "../workbench/commands/启动任务面板.command"
+      ],
+      "status": "source_inspected",
+      "verified_at": null,
+      "current_source_files_sha256": {
+        "README.md": "144f41bdf291499279ca4eb3ca7893d2bb56a7684042ad2e300c3d06b09fa257",
+        "TaskPanel.swift": "71d5aae95dd6354d8f43f73960f0ad851f8c43da48057f8b510dbbf0dfbb9f65",
+        "__init__.py": "078975e13a62652e925d3c196677526ca623e526ba3ee1985870ae67e0e2ca8f",
+        "api.py": "eec65b732bc369c5216bb8eecc31191b7950850b19f47f8158353ea537d5bd3e",
+        "app_windows.py": "6eb94ea12e813e65124480e196720de8f5190150e810afb99bb6c0f328417e0e",
+        "control.py": "8dfa631eb584cdf587e0e1f9d8edc3cef0607cb5db1e4c705aecdbda46676794",
+        "interface.json": "8ab1a25ccb7cb8164b8b47492df8b83073fa3b1f827d6985e94660a55eac4256",
+        "panel_config.py": "19f58a24ab4b2fcb19112b6b079de2b67548f78b2ce0878ebfb5bd969dd7b71a",
+        "pyproject.toml": "880bd4217f68e6f86c91e80649deb6594dfdda681363db590ebf04c57956577f",
+        "snapshot.py": "876bbf7c93f58bc1f2756127f64030dde7c8a409cc21c7de8d59631a2723e40f",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_app_windows.py": "01e31e3afa8387f8f117ed9dcf41cecf567f4123b6db3d660b2e3d2d7307838c",
+        "tests/test_panel_boundaries.py": "2813fdba6b6823489f1f8fcc7ec49fcb680cbad28e2bd4f9ef8dd28aa577f427",
+        "tests/test_panel_snapshot.py": "b29281d52eb38134e1354dba0b049c194131c6a07668430ba57ccc441fcfa0a4",
+        "启动任务面板.command": "839c888467c0842f01bb9baff51e2b5d679dd990b6265d0843e906784fb3a469"
+      },
+      "sync_state": "current",
+      "inspected_at": "2026-11-29",
+      "observed_source_files_sha256": {
+        "README.md": "144f41bdf291499279ca4eb3ca7893d2bb56a7684042ad2e300c3d06b09fa257",
+        "TaskPanel.swift": "71d5aae95dd6354d8f43f73960f0ad851f8c43da48057f8b510dbbf0dfbb9f65",
+        "__init__.py": "078975e13a62652e925d3c196677526ca623e526ba3ee1985870ae67e0e2ca8f",
+        "api.py": "eec65b732bc369c5216bb8eecc31191b7950850b19f47f8158353ea537d5bd3e",
+        "app_windows.py": "6eb94ea12e813e65124480e196720de8f5190150e810afb99bb6c0f328417e0e",
+        "control.py": "8dfa631eb584cdf587e0e1f9d8edc3cef0607cb5db1e4c705aecdbda46676794",
+        "interface.json": "8ab1a25ccb7cb8164b8b47492df8b83073fa3b1f827d6985e94660a55eac4256",
+        "panel_config.py": "19f58a24ab4b2fcb19112b6b079de2b67548f78b2ce0878ebfb5bd969dd7b71a",
+        "pyproject.toml": "880bd4217f68e6f86c91e80649deb6594dfdda681363db590ebf04c57956577f",
+        "snapshot.py": "876bbf7c93f58bc1f2756127f64030dde7c8a409cc21c7de8d59631a2723e40f",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_app_windows.py": "01e31e3afa8387f8f117ed9dcf41cecf567f4123b6db3d660b2e3d2d7307838c",
+        "tests/test_panel_boundaries.py": "2813fdba6b6823489f1f8fcc7ec49fcb680cbad28e2bd4f9ef8dd28aa577f427",
+        "tests/test_panel_snapshot.py": "b29281d52eb38134e1354dba0b049c194131c6a07668430ba57ccc441fcfa0a4",
+        "启动任务面板.command": "839c888467c0842f01bb9baff51e2b5d679dd990b6265d0843e906784fb3a469"
+      },
+      "verified_source_files_sha256": {},
+      "verification": "核对手选队列、五个共享工作位及回执。"
+    },
+    {
+      "id": "fetchpdf",
+      "integration": "python",
+      "source_dir": "../../tools/fetchpdf/upstream",
+      "used_by": [
+        "../fetch/fetchpdf_bridge.py"
+      ],
+      "used_interfaces": [
+        "fetchpdf.fetch_pdf",
+        "fetchpdf.retrieval.institutional.disable_cookies"
+      ],
+      "status": "source_inspected",
+      "verified_at": null,
+      "current_source_files_sha256": {
+        "LICENSE": "612b9daf4e6fe6bb814e81c2d30ae3355f26e69d794d54927957322976c3d705",
+        "UPSTREAM.json": "f14b67227a0d748deea42a40daa349dd58b8b43136520b21afc7f54120b4615b"
+      },
+      "sync_state": "current",
+      "inspected_at": "2026-11-27",
+      "observed_source_files_sha256": {
+        "LICENSE": "612b9daf4e6fe6bb814e81c2d30ae3355f26e69d794d54927957322976c3d705",
+        "UPSTREAM.json": "f14b67227a0d748deea42a40daa349dd58b8b43136520b21afc7f54120b4615b"
+      },
+      "verified_source_files_sha256": {},
+      "verification": "逐文件比对固定版本，复核隔离环境、拉取适配器和公开导出边界"
+    },
+    {
+      "id": "paper_workbench",
+      "integration": "CLI/Python",
+      "source_dir": "../../tools/paper_workbench",
+      "used_interfaces": [
+        "workbench.api.web__serve",
+        "workbench.api.manual_literature__import_selected_pdf",
+        "reading.api.library_index__rebuild"
+      ],
+      "used_by": [
+        "../workbench/commands/启动文献工作台.command",
+        "../manual_cards/library.py"
+      ],
+      "status": "source_inspected",
+      "verified_at": null,
+      "inspected_at": "2026-11-29",
+      "current_source_files_sha256": {
+        "README.md": "a24ed09e5a09a10475d16f047788e8a405a40d456960c5c76de4e9d69d6c153d",
+        "reading/README.md": "f06f7c0914d05c04f03b2fd17d25aba9a47085a3ba8685b7e9f7c914300213e7",
+        "reading/__init__.py": "660f469dc0b0e26ec14bd132f69b9cb2d19e0cc35d6a0b83f380ddeb2979e72b",
+        "reading/api.py": "47b873bd46e0ff58f3c8db5a662df88f0216335e1caee3fbae44858a1a2927b6",
+        "reading/batch_import.py": "8b02073098a0c40e029d51ef0f9a07b04268e2105be6af886bf1101209868c62",
+        "reading/interface.json": "7cf520bfed6a4075428566e0be2312674e88b71f8628b1bd2b5dbae7590bccc6",
+        "reading/library_index.py": "e99ca2bffc7d81da74026c3a81d40b961d880e58e956695b27a94775b6b0d7a3",
+        "reading/library_page.py": "54f96c8a9bb411946decb95c57adb5e3e9ec5d5384e450fa73717ba18cfc3b22",
+        "reading/log_output.py": "bd91adc293e817d58e964115b28c747dbe4d36ad3fb132e33d2ab13153c81728",
+        "reading/manual_literature.py": "e659744037aed6ff855a82cbd32f208dc9cf0d9e723f0b29ffc5ebab894c5273",
+        "reading/pyproject.toml": "359ebf900916e4ec71f556c590d3a1630c81ff3a67ea00f350338ed4ef5061d6",
+        "reading/reading_library.py": "f692f6d1352ccd28dc66d2ca0f008de0debbeb0e33457f7b864ab2c58a54de6d",
+        "reading/storage.py": "d934e84e0e08a2d52bf0ff21c0e4ce6afc85d2475680ea3b8eb6aae0abc131ee",
+        "reading/tests/__init__.py": "3a55b3b4ff49b9f5657fa82ffe6a56c461a5728ce78a7910c0d29834c6b91cf0",
+        "reading/tests/test_batch_import.py": "8143c619b4d67a3c618cb5bbbfa4acbee719c56cf82d46567dcb99c7dfa0e00b",
+        "reading/tests/test_manual_intake.py": "14e528da54d0fb5e70eb65b7bed29ea3124b47aa61c5e6c8d1994601587b82ac",
+        "workbench/README.md": "b2a6d8d2c931fcf3d0ceef8faa9f84725241c1e39e4395e1b0dd0fef0290ab5b",
+        "workbench/__init__.py": "2a704838b856500571c6252da877c2d384019dcef54b0c23c7df087fa47942a7",
+        "workbench/api.py": "47b873bd46e0ff58f3c8db5a662df88f0216335e1caee3fbae44858a1a2927b6",
+        "workbench/interface.json": "5275a2bc8f91dead7ca687f5ea2e1147ad914b0eddf602246dbd98a1d69ad0cd",
+        "workbench/pyproject.toml": "f58122ac30fd5dce509f87280da8d3131250da9c0e319726e9d3578dbc85f31c",
+        "workbench/reader.js": "e253de352fb2ae3b6b971291ef7951452087ff0f159cc926fe9cde9baf29d9b9",
+        "workbench/tailscale_access.py": "fe48471a415b3729a0f5081b20d9b2b26c5dbd19917dddbb321a06c1819b57c5",
+        "workbench/tests/__init__.py": "3a55b3b4ff49b9f5657fa82ffe6a56c461a5728ce78a7910c0d29834c6b91cf0",
+        "workbench/tests/test_audit_regressions.py": "6262c4c82c93405e5ac2b96433feda6ed8a0885dd8b2503f2f68468720058b9d",
+        "workbench/tests/test_tailscale.py": "31fccc070f0bbf5d02eaa8ec6de2bfbb498212b4be69dd4c2b08f022986ae8ca",
+        "workbench/tests/test_workbench_access.py": "a5de1bcd617eec59d969837874e08229d9167738ac6c97c9126592f2933655b2",
+        "workbench/tests/test_workbench_service.py": "da6ac5858e388093108ba61b45625399580795e1d0728a76341440c676d48164",
+        "workbench/upload_storage.py": "95193c663899855ac62789b729cc8ab441b2bf4057944b4d386fc2f515a1a2de",
+        "workbench/web.py": "6cfe7e1613e5d25ccc68b6b8b6700134bf0938b329280cb310cd053ed5c424c7",
+        "workbench/workbench.html": "09817b07f08e7883488c631202a9a0a87301d3d5867ba7420eb85615bd60eb61",
+        "workbench/workbench_service.py": "efd24e57b1a825ca7c8d17f364d9b90b2f91abf5f1b9d40848593f11dd975a1a"
+      },
+      "sync_state": "current",
+      "observed_source_files_sha256": {
+        "README.md": "a24ed09e5a09a10475d16f047788e8a405a40d456960c5c76de4e9d69d6c153d",
+        "reading/README.md": "f06f7c0914d05c04f03b2fd17d25aba9a47085a3ba8685b7e9f7c914300213e7",
+        "reading/__init__.py": "660f469dc0b0e26ec14bd132f69b9cb2d19e0cc35d6a0b83f380ddeb2979e72b",
+        "reading/api.py": "47b873bd46e0ff58f3c8db5a662df88f0216335e1caee3fbae44858a1a2927b6",
+        "reading/batch_import.py": "8b02073098a0c40e029d51ef0f9a07b04268e2105be6af886bf1101209868c62",
+        "reading/interface.json": "7cf520bfed6a4075428566e0be2312674e88b71f8628b1bd2b5dbae7590bccc6",
+        "reading/library_index.py": "e99ca2bffc7d81da74026c3a81d40b961d880e58e956695b27a94775b6b0d7a3",
+        "reading/library_page.py": "54f96c8a9bb411946decb95c57adb5e3e9ec5d5384e450fa73717ba18cfc3b22",
+        "reading/log_output.py": "bd91adc293e817d58e964115b28c747dbe4d36ad3fb132e33d2ab13153c81728",
+        "reading/manual_literature.py": "e659744037aed6ff855a82cbd32f208dc9cf0d9e723f0b29ffc5ebab894c5273",
+        "reading/pyproject.toml": "359ebf900916e4ec71f556c590d3a1630c81ff3a67ea00f350338ed4ef5061d6",
+        "reading/reading_library.py": "f692f6d1352ccd28dc66d2ca0f008de0debbeb0e33457f7b864ab2c58a54de6d",
+        "reading/storage.py": "d934e84e0e08a2d52bf0ff21c0e4ce6afc85d2475680ea3b8eb6aae0abc131ee",
+        "reading/tests/__init__.py": "3a55b3b4ff49b9f5657fa82ffe6a56c461a5728ce78a7910c0d29834c6b91cf0",
+        "reading/tests/test_batch_import.py": "8143c619b4d67a3c618cb5bbbfa4acbee719c56cf82d46567dcb99c7dfa0e00b",
+        "reading/tests/test_manual_intake.py": "14e528da54d0fb5e70eb65b7bed29ea3124b47aa61c5e6c8d1994601587b82ac",
+        "workbench/README.md": "b2a6d8d2c931fcf3d0ceef8faa9f84725241c1e39e4395e1b0dd0fef0290ab5b",
+        "workbench/__init__.py": "2a704838b856500571c6252da877c2d384019dcef54b0c23c7df087fa47942a7",
+        "workbench/api.py": "47b873bd46e0ff58f3c8db5a662df88f0216335e1caee3fbae44858a1a2927b6",
+        "workbench/interface.json": "5275a2bc8f91dead7ca687f5ea2e1147ad914b0eddf602246dbd98a1d69ad0cd",
+        "workbench/pyproject.toml": "f58122ac30fd5dce509f87280da8d3131250da9c0e319726e9d3578dbc85f31c",
+        "workbench/reader.js": "e253de352fb2ae3b6b971291ef7951452087ff0f159cc926fe9cde9baf29d9b9",
+        "workbench/tailscale_access.py": "fe48471a415b3729a0f5081b20d9b2b26c5dbd19917dddbb321a06c1819b57c5",
+        "workbench/tests/__init__.py": "3a55b3b4ff49b9f5657fa82ffe6a56c461a5728ce78a7910c0d29834c6b91cf0",
+        "workbench/tests/test_audit_regressions.py": "6262c4c82c93405e5ac2b96433feda6ed8a0885dd8b2503f2f68468720058b9d",
+        "workbench/tests/test_tailscale.py": "31fccc070f0bbf5d02eaa8ec6de2bfbb498212b4be69dd4c2b08f022986ae8ca",
+        "workbench/tests/test_workbench_access.py": "a5de1bcd617eec59d969837874e08229d9167738ac6c97c9126592f2933655b2",
+        "workbench/tests/test_workbench_service.py": "da6ac5858e388093108ba61b45625399580795e1d0728a76341440c676d48164",
+        "workbench/upload_storage.py": "95193c663899855ac62789b729cc8ab441b2bf4057944b4d386fc2f515a1a2de",
+        "workbench/web.py": "6cfe7e1613e5d25ccc68b6b8b6700134bf0938b329280cb310cd053ed5c424c7",
+        "workbench/workbench.html": "09817b07f08e7883488c631202a9a0a87301d3d5867ba7420eb85615bd60eb61",
+        "workbench/workbench_service.py": "efd24e57b1a825ca7c8d17f364d9b90b2f91abf5f1b9d40848593f11dd975a1a"
+      },
+      "verified_source_files_sha256": {},
+      "verification": "成品位置、调用方和编辑入口已核对。"
+    },
+    {
+      "id": "read",
+      "integration": "python",
+      "source_dir": "../../tools/read/read",
+      "used_interfaces": [
+        "read.api.atomic_io__atomic_text"
+      ],
+      "used_by": [
+        "../../tools/paper_workbench/reading/manual_literature.py"
+      ],
+      "status": "source_inspected",
+      "verified_at": null,
+      "current_source_files_sha256": {
+        "README.md": "50349bc87bf8442aec8522d4eeee4cab60deace980c17b35707a660013d6e3a7",
+        "__init__.py": "67cb511643f45fb414d7313ae65f06fc12131eae1f05974835ac494d639768dc",
+        "api.py": "2d63b359c9afb6e87f2e4de7b40f1430cef7df2df6ceb408618a01ea82c5b874",
+        "app/analyzer.py": "150600aea4586293aeea42def504b411f4bbac1045ae2b1d834d96a81c839eb4",
+        "app/atomic_io.py": "8a8fb260034a0dc53cb5a182c9b370d51a4f8e2bca37be4753a842a98c3fca88",
+        "app/config.json": "79dea075ee3efcee03432dcaf1799cfb9934be8b49db2b0c7739f6841065fe3c",
+        "app/context_budget.py": "1e725cb3193e2c3eb8846662944e73476a15d4d297a403d8eebef1d74908a725",
+        "app/evidence_identity.py": "3d3967e666d07f8d8c373ffab00ec714555090a7d77e7bda6b9310b2e46d6b2a",
+        "app/evidence_literal.py": "ffc2638c741be75fbbcd7bbc2e11ce8d30a9b366a90a859ab4499d7cae275d17",
+        "app/evidence_preparation.py": "bf208a1164b27f865f5288fa5487082fa6e8fa89f9843b3c9296247a35fd5981",
+        "app/evidence_quotes.py": "509f336af6b8b07b1d1266c78723cd4086cb06abdab0288181d77e4d07f318d9",
+        "app/exporter.py": "b831340d7f0b2ea14c0937b32537b0cdc01b7599c159a47f5d56f7bf70c5f3e3",
+        "app/generation_state.py": "959ab251d42c2a59120224700f929af21161ff8001729c57a6cd8d80a21a7d9a",
+        "app/ollama_transport.py": "4b91ac7b8ed9884b694915335800ab38b1331243e8d203811330388f8323160a",
+        "app/parser.py": "c0013ef23201787f005c1dacc85d5765b50af379cebf4ab99e33d7de3bf59d79",
+        "app/pdf_geometry.py": "8946c27efc533a3dda56e0cf206340e1da7589444ddae8723181ef8f0761b17b",
+        "app/prompt_input.py": "099ab59c9fb2d333f9cf21c057ccb2bcf77c4b17403293ae4c8e8fbaa2594ec2",
+        "app/prompts/classify.md": "fd84e2a90bed4f76232e6cd347c63fa99b2a85a15f085143a490bb5ec7dcfae7",
+        "app/prompts/conclusion.md": "fca768d3d2eadb501d84c0e546ba41867e4a843cd8260f752ba24a2faaea76fe",
+        "app/prompts/domain_oled.md": "bde6ad8b649e74d2909dc1417b16a85d42e791a6c6fe09d6476bf0c4164b5566",
+        "app/prompts/equation.md": "e692179918dd4df72cafc8ef82e050f1e17b6c19efc356ded105731265d1d689",
+        "app/prompts/figure.md": "2dd3df5d7d4cb744ab37972007d8618f3b4136055e7dfbfe21867bce1f291042",
+        "app/prompts/introduction.md": "1d75517d23157462482d4ec3f81fa956e0ac616402033a5539123f8434d81e37",
+        "app/prompts/key_findings.md": "d89fb813f4935c5a9c4b9247f132d34dd6ab97b519d2ab55aced7c66513e629d",
+        "app/prompts/paper_info.md": "e9846401c638c75417e252a220c7dce1ce1d9d13cab58c74f6cc5df6b5d743d1",
+        "app/prompts/system.md": "87771c56c383f6da32f290efd67c24c56ac8032b1dd0bca50bf712960f456200",
+        "app/render.py": "9a6051fca6d7958db3903508d7fa5f8e9d3508934ca5bf2c97a91fb2b65ede64",
+        "app/requirements-mac-studio.lock.txt": "fd718dbfebfa7bb86cd16b0437dc8bcebdf3c53bde869aad7a20f1b93288978f",
+        "app/requirements.txt": "e2253cc6b149b00cc0dcc1b9e86c7599d3cd721f3e9875f79a037f7cd97d4681",
+        "app/tags.py": "c8e581ed0dfb956031fe69ccde09324b3b9e686cabed70e4818b5d55535b13fa",
+        "interface.json": "b0465bac9ce76375dfdd9285b4cb4959ee3bbef91f71315f900942fa9549618c",
+        "pyproject.toml": "bd0b3c8f530892896353446ee005c8ace10079e414b6ad695ab2b0cf5b8da032",
+        "requirements-pdf-geometry.txt": "7b3e672b0bc3c3a0228284448a1b353d870c984233b5ba1f312e0f40b6f7a09d",
+        "scripts/ollama": "4085e5fe98ea9f375261107974798e145d4266763567fc1af81c59a276fd5cb2",
+        "scripts/ollama_env.sh": "20b2fb584c5517af14cdedaa60d40334da91475fd5c63f2f817fbcaa0b14db37",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_source_contract.py": "a5f8b7a246563b18cd276a53c23a19dc84d728d738f0dd7870653c570f61eab1"
+      },
+      "sync_state": "current",
+      "inspected_at": "2026-11-27",
+      "observed_source_files_sha256": {
+        "README.md": "50349bc87bf8442aec8522d4eeee4cab60deace980c17b35707a660013d6e3a7",
+        "__init__.py": "67cb511643f45fb414d7313ae65f06fc12131eae1f05974835ac494d639768dc",
+        "api.py": "2d63b359c9afb6e87f2e4de7b40f1430cef7df2df6ceb408618a01ea82c5b874",
+        "app/analyzer.py": "150600aea4586293aeea42def504b411f4bbac1045ae2b1d834d96a81c839eb4",
+        "app/atomic_io.py": "8a8fb260034a0dc53cb5a182c9b370d51a4f8e2bca37be4753a842a98c3fca88",
+        "app/config.json": "79dea075ee3efcee03432dcaf1799cfb9934be8b49db2b0c7739f6841065fe3c",
+        "app/context_budget.py": "1e725cb3193e2c3eb8846662944e73476a15d4d297a403d8eebef1d74908a725",
+        "app/evidence_identity.py": "3d3967e666d07f8d8c373ffab00ec714555090a7d77e7bda6b9310b2e46d6b2a",
+        "app/evidence_literal.py": "ffc2638c741be75fbbcd7bbc2e11ce8d30a9b366a90a859ab4499d7cae275d17",
+        "app/evidence_preparation.py": "bf208a1164b27f865f5288fa5487082fa6e8fa89f9843b3c9296247a35fd5981",
+        "app/evidence_quotes.py": "509f336af6b8b07b1d1266c78723cd4086cb06abdab0288181d77e4d07f318d9",
+        "app/exporter.py": "b831340d7f0b2ea14c0937b32537b0cdc01b7599c159a47f5d56f7bf70c5f3e3",
+        "app/generation_state.py": "959ab251d42c2a59120224700f929af21161ff8001729c57a6cd8d80a21a7d9a",
+        "app/ollama_transport.py": "4b91ac7b8ed9884b694915335800ab38b1331243e8d203811330388f8323160a",
+        "app/parser.py": "c0013ef23201787f005c1dacc85d5765b50af379cebf4ab99e33d7de3bf59d79",
+        "app/pdf_geometry.py": "8946c27efc533a3dda56e0cf206340e1da7589444ddae8723181ef8f0761b17b",
+        "app/prompt_input.py": "099ab59c9fb2d333f9cf21c057ccb2bcf77c4b17403293ae4c8e8fbaa2594ec2",
+        "app/prompts/classify.md": "fd84e2a90bed4f76232e6cd347c63fa99b2a85a15f085143a490bb5ec7dcfae7",
+        "app/prompts/conclusion.md": "fca768d3d2eadb501d84c0e546ba41867e4a843cd8260f752ba24a2faaea76fe",
+        "app/prompts/domain_oled.md": "bde6ad8b649e74d2909dc1417b16a85d42e791a6c6fe09d6476bf0c4164b5566",
+        "app/prompts/equation.md": "e692179918dd4df72cafc8ef82e050f1e17b6c19efc356ded105731265d1d689",
+        "app/prompts/figure.md": "2dd3df5d7d4cb744ab37972007d8618f3b4136055e7dfbfe21867bce1f291042",
+        "app/prompts/introduction.md": "1d75517d23157462482d4ec3f81fa956e0ac616402033a5539123f8434d81e37",
+        "app/prompts/key_findings.md": "d89fb813f4935c5a9c4b9247f132d34dd6ab97b519d2ab55aced7c66513e629d",
+        "app/prompts/paper_info.md": "e9846401c638c75417e252a220c7dce1ce1d9d13cab58c74f6cc5df6b5d743d1",
+        "app/prompts/system.md": "87771c56c383f6da32f290efd67c24c56ac8032b1dd0bca50bf712960f456200",
+        "app/render.py": "9a6051fca6d7958db3903508d7fa5f8e9d3508934ca5bf2c97a91fb2b65ede64",
+        "app/requirements-mac-studio.lock.txt": "fd718dbfebfa7bb86cd16b0437dc8bcebdf3c53bde869aad7a20f1b93288978f",
+        "app/requirements.txt": "e2253cc6b149b00cc0dcc1b9e86c7599d3cd721f3e9875f79a037f7cd97d4681",
+        "app/tags.py": "c8e581ed0dfb956031fe69ccde09324b3b9e686cabed70e4818b5d55535b13fa",
+        "interface.json": "b0465bac9ce76375dfdd9285b4cb4959ee3bbef91f71315f900942fa9549618c",
+        "pyproject.toml": "bd0b3c8f530892896353446ee005c8ace10079e414b6ad695ab2b0cf5b8da032",
+        "requirements-pdf-geometry.txt": "7b3e672b0bc3c3a0228284448a1b353d870c984233b5ba1f312e0f40b6f7a09d",
+        "scripts/ollama": "4085e5fe98ea9f375261107974798e145d4266763567fc1af81c59a276fd5cb2",
+        "scripts/ollama_env.sh": "20b2fb584c5517af14cdedaa60d40334da91475fd5c63f2f817fbcaa0b14db37",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_source_contract.py": "a5f8b7a246563b18cd276a53c23a19dc84d728d738f0dd7870653c570f61eab1"
+      },
+      "verified_source_files_sha256": {},
+      "verification": "核对阅读库、制卡和原入口，解析与逐字证据使用 tools/read"
     }
   ],
   "external_dependencies": [
@@ -213,81 +417,13 @@
       "name": "fetchpdf",
       "repository": "https://github.com/The-Metascience-Observatory/fetchpdf",
       "commit": "c4b152b8edfa88ef2af7b5f666fa715179bf334b",
-      "source_root": "vendor/fetchpdf",
-      "runtime": ".venv-fetchpdf/bin/python",
+      "source_root": "../../tools/fetchpdf/upstream",
+      "runtime": "../fetch/environments/fetchpdf/bin/python",
       "lock_file": "config/pdf-retrieval-requirements.lock",
       "used_by": [
-        "pipeline/fetchpdf_bridge.py",
-        "pipeline/services.py"
+        "../fetch/fetchpdf_bridge.py"
       ],
       "notes": "公开 HTTP 多来源获取的最小依赖配置；不启用机构 Cookie 或浏览器；固定版本独立环境。"
-    },
-    {
-      "id": "sympy-science-verifier",
-      "repository": "https://github.com/sympy/sympy",
-      "versions": {
-        "sympy": "1.14.0",
-        "antlr4-python3-runtime": "4.11.1",
-        "mpmath": "1.3.0"
-      },
-      "requirements": "requirements-science.txt",
-      "runtime_path": ".deps/scientific-verifier",
-      "used_by": [
-        "pipeline/science_verifier.py",
-        "pipeline/reading_bridge.py",
-        "pipeline/evaluate_science.py"
-      ],
-      "status": "offline_actual_cards_replayed_scientific_generation_not_accepted",
-      "notes": "实际依赖接入离线标量代数和显式量纲检查；无权重、无外部模型调用。未接入CDM/ALCE评审模型或整个Docling解析器。"
-    },
-    {
-      "id": "pdfplumber-geometry-evidence",
-      "repository": "https://github.com/jsvine/pdfplumber",
-      "versions": {
-        "pdfplumber": "0.11.9",
-        "pdfminer.six": "20251230"
-      },
-      "requirements": "requirements-pdf-geometry.txt",
-      "runtime": "Codex bundled Python 3.12; override PAPER_PDF_GEOMETRY_PYTHON",
-      "used_by": [
-        "read/app/pdf_geometry.py",
-        "read/app/parser.py",
-        "read/app/analyzer.py",
-        "pipeline/evaluate_geometry.py"
-      ],
-      "status": "retained_offline_source_evidence_benefit_scientific_generation_unverified",
-      "notes": "同区域字符与几何，补回遗漏关系，不增加模型调用；A/B七条公式6→7含原文关系符，所有正式材料哈希不变。"
-    },
-    {
-      "id": "mlx-vlm-local-benchmark",
-      "repository": "https://github.com/Blaizzy/mlx-vlm",
-      "version": "0.6.8",
-      "runtime": ".venv-mlx-benchmark/bin/python",
-      "used_by": [
-        "pipeline/mlx_ollama_server.py"
-      ],
-      "status": "installed_model_running_scientific_review_pending",
-      "notes": "既有reader/原队列通过仅loopback的Ollama兼容协议接入MLX；真实后端、量化、原生模板和思考设置独立留存。仅用户授权两篇新模型测试，主暂停保持，时段逐请求及监督守卫，正式结果逐篇独立网页评审。",
-      "runtime_versions": {
-        "mlx": "0.32.3",
-        "mlx-vlm": "0.6.8",
-        "transformers": "5.18.0",
-        "mlx-lm": "0.32.0"
-      },
-      "lock_path": "../../paper/infrastructure/data/model_comparisons/20261006_same_prompt/qwen38_8bit_low/requirements.lock.txt"
-    },
-    {
-      "id": "web_gpt",
-      "status": "source_unavailable",
-      "used_by": [
-        "../infrastructure/browser/web_card_transport.py",
-        "../infrastructure/maintenance/web_tab_watch.py",
-        "../infrastructure/browser/web_card_pool.py",
-        "../infrastructure/browser/web_page_observer.py",
-        "../infrastructure/browser/shared_window_owner.py",
-        "article/src/web_gpt_adapter.py"
-      ],
-      "notes": "旧网页制卡、观察和评审入口仍导入 web_gpt。其本机提供项目已删除，当前 test 和 web 环境均无法导入。OLED 公式 App 队列使用 codex_web_client。"
     }
   ],
   "module_dependencies": [
@@ -305,108 +441,6 @@
         "../fetch/discovery_bridge.py"
       ],
       "notes": "当前fetch.discovery_bridge通过crawler.api.load_metadata_parsers复用登记工具的解析器，隔离其顶层模块；来源HTTP与游标仍由fetch控制。"
-    },
-    {
-      "project_name": "read",
-      "source_files": [
-        "api.py",
-        "interface.json",
-        "app/analyzer.py",
-        "app/parser.py",
-        "app/exporter.py",
-        "scripts/ollama_env.sh",
-        "app/prompts/figure.md",
-        "app/prompts/equation.md",
-        "app/evidence_identity.py",
-        "app/generation_state.py",
-        "app/prompts/system.md",
-        "app/ollama_transport.py",
-        "app/prompts/domain_oled.md",
-        "app/context_budget.py",
-        "app/evidence_quotes.py",
-        "app/atomic_io.py",
-        "app/prompt_input.py",
-        "app/evidence_preparation.py",
-        "app/evidence_literal.py",
-        "app/prompts/classify.md",
-        "app/prompts/introduction.md",
-        "app/prompts/conclusion.md",
-        "app/prompts/key_findings.md",
-        "app/prompts/paper_info.md",
-        "app/pdf_geometry.py"
-      ],
-      "used_by": [
-        "../workbench/reading/reading_bridge.py",
-        "../workbench/commands/启动文献工作台.command",
-        "../workbench/reading/evidence_repair.py",
-        "../workbench/reading/prompt_overlays.py",
-        "../workbench/reading/quantity_supplement.py",
-        "../workbench/reading/reading_contract.py",
-        "../workbench/reading/reading_recovery.py",
-        "../infrastructure/core/model_job.py",
-        "../workbench/reading/science_verifier.py",
-        "../cards/web_card_evidence.py"
-      ],
-      "notes": "当前cards/reading/review通过read.api调用原文解析、图式/引文证据与原子保存；旧模型运输仍经core禁用/取消守卫。旧Streamlit及旧独立实验已删除；主配置local_models_enabled=false与持久暂停保留。"
-    },
-    {
-      "project_name": "article",
-      "source_files": [
-        "api.py",
-        "interface.json",
-        "src/web_gpt_adapter.py"
-      ],
-      "used_by": [
-        "../review/web_feedback.py"
-      ],
-      "notes": "仅保留原登记web_gpt适配接口，旧探索器/独立制卡已删除；当前默认仍GPT，显式provider能力不构成恢复其他通道的授权。"
-    },
-    {
-      "project_name": "paper",
-      "source_files": [
-        "../literature/api.py",
-        "../literature/interface.json",
-        "../literature/store.py",
-        "../literature/service.py",
-        "../literature/vocabulary.py",
-        "../literature/classifier.py",
-        "../literature/inputs.py",
-        "../literature/taxonomy.json",
-        "../literature/benchmark.py",
-        "../literature/focus.py",
-        "../literature/background.py",
-        "../literature/background_level2.py"
-      ],
-      "used_by": [
-        "../workbench/web.py",
-        "../workbench/desktop_widget/snapshot.py",
-        "../workbench/desktop_widget/TaskPanel.swift"
-      ],
-      "notes": "literature.api为workbench提供自动一二级标签；core.api只读身份和材料，read.api仅显式本地文本补解析。新增人工标签禁用，历史决定保护；10篇参考标准只用于评测，不进入规则或生产。 2026-10-22仅一级获授权全库后台，用户随后要求增加至8进程并行/60秒增量，独立一级头、原二级/历史决定保护；状态读取不启动，独立启停不触及四队、CDP或模型。 2026-10-23全库二级自动候选另获授权，独立二级头/覆盖记录、8进程、7000字符、核对原文或本地PDF补解析，独立暂停，科学规则1.4.33不变。"
-    },
-    {
-      "project_name": "paper",
-      "source_files": [
-        "core/literature_catalog.py"
-      ],
-      "used_by": [
-        "../literature/service.py"
-      ],
-      "notes": "通过core.api.literature_catalog__metadata_rows只读主Catalog，必要元信息、版本绑定原评分，不迁移主库或执行工作流。"
-    },
-    {
-      "project_name": "paper",
-      "source_files": [
-        "../../tools/oled-formulas/oled_formulas/api.py",
-        "../../tools/oled-formulas/oled_formulas/__main__.py",
-        "../../tools/oled-formulas/oled_formulas/interface.json"
-      ],
-      "used_by": [
-        "../cards/web_card_service.py",
-        "browser/formula_only.py",
-        "../workbench/desktop_widget/TaskPanel.swift"
-      ],
-      "notes": "公式按篇归档通过原浏览器所有者运行，控制由工作台启动和暂停。"
     }
   ]
 }

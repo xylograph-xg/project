@@ -1,5 +1,5 @@
 .DS_Store
-.venv/
+/.venv
 __pycache__/
 *.py[cod]
 .env
@@ -10,3 +10,8 @@ __pycache__/
 /logs/**
 !/papers/**/
 !.gitkeep
+
+# Local compatibility links to external runtime data.
+/papers
+/data
+/logs

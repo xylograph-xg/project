@@ -1,6 +1,6 @@
 # Codex Web GPT 的 Python 客户端
 
-工具编号为 `codex_web_client`，维护方为 paper，采用唯一源码引用。版本 1.3.0+proprobe.1 提供持久提交、默认串行和定向并行派发、原回执查询和可选结果核对。[权威使用说明](codex_web_client/README.md)　[接口清单](codex_web_client/interface.json)
+工具编号为 `codex_web_client`，维护方为 paper，采用唯一源码引用。版本 1.3.0+proprobe.2 提供持久提交、默认串行和定向并行派发、原回执查询和可选结果核对。[权威使用说明](codex_web_client/README.md)　[接口清单](codex_web_client/interface.json)
 
 在 macOS 使用 Python 3.9+，运行时只依赖标准库。实际网页任务由 PATH 中的 Codex CLI 和已登录、Full 模式且已接入 Codex Native2 的桌面应用执行。默认本机端口 17841，可设置状态目录、端口、超时。状态目录由当前用户独占。
 
@@ -23,3 +23,9 @@ App 返回明确的账户或附件额度错误时，整个公式 App 队列至�
 
 OLED 公式队列在同一 App 所有者下使用五个并行位置。run_once(key=..., before_send=..., pro_first=True, parallel_slot=0..4) 分别锁定批号和位置，默认串行工作进程与并行模式互斥。各批独立收取，所有者依次发布单篇结果，并在空位补入待办。实际 App 活动数读取 /healthz 的 active_browser_turns。
 
+
+受保护的并行请求遇到明确的 HTTP 400 会话检查占用，且没有任务执行进展时，原批进入待复核。本位置冷却 30 秒，累计三次升至 300 秒，本位置成功后清零。账户额度和其他不确定失败继续使用共享退避。
+
+[手选制卡](../../paper/manual_cards/README.md)调用 Client.document_turn，通过本机 Responses 接口提交单个原生 PDF 或全文综合提示词，支持独立 Pro、Sol Extra High 及 Sol High，成功回执记录模型和请求档位。每轮带有手选文献标记，桌面端对正文、补件和纯文本综合均允许 20 分钟无新进展，公式为 10 分钟。接收端需公布 pdf_attachments 能力。返回原始回答或模型选择前的额度提示，发送不明的请求由调用方保留待核对。
+
+macOS 桌面端渐进退出时，排队的请求等下次启动。客户端以进程锁覆盖整次 Codex 执行，已接任务的后续回合可以完成。
