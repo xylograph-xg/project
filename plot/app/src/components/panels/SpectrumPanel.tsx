@@ -10,106 +10,154 @@ import {
   activeSpectrumFits, isSpectrumTarget, maxSpectrumPeaks, spectrumBaselines, spectrumShapes,
   spectrumAdjustmentKey, spectrumExtraParameter, validSpectrumParameters, type SpectrumResult,
 } from '../../lib/spectrum';
-import { spectralSeriesUnit, type SpectralUnit } from '../../lib/spectralAxis';
+import { hc, mljFitAxis, spectralSeriesUnit, type SpectralUnit } from '../../lib/spectralAxis';
 import { hasCategoricalX, isCurveVisible, resolveChartSeries, type ResolvedSeries } from '../../lib/xySeries';
 
-function SpectrumSettings({ curve, fits, unit, onChange }: {
+function SpectrumSettings({ curve, fits, unit, selectedRows, onChange }: {
   curve: ResolvedSeries;
+  selectedRows?: number[];
   fits: SpectrumFitConfig[];
   unit?: SpectralUnit;
   onChange: (fits: SpectrumFitConfig[]) => void;
 }) {
   const { t } = useTranslation();
-  const [selectedBaseline, setSelectedBaseline] = useState<SpectrumBaseline>();
-  const [selectedCount, setSelectedCount] = useState<number>();
-  const [centerInput, setCenterInput] = useState<string[]>();
-  const [invalid, setInvalid] = useState(false);
   const first = fits[0];
-  const baseline = selectedBaseline ?? (first ? first.baseline ?? 'linear' : 'zero');
-  const count = selectedCount ?? first?.count ?? 2;
-  const centers = centerInput ?? first?.centers?.map(String) ?? [];
-  const fields = Array.from({ length: count }, (_, index) => centers[index] ?? '');
+  const [defaults, setDefaults] = useState<Pick<SpectrumFitConfig, 'count' | 'baseline' | 'centers'>>({
+    count: 2, baseline: 'zero',
+  });
+  const settings = first ?? defaults;
+  const { count, baseline = 'linear' } = settings;
+  const source = JSON.stringify([count, settings.centers]);
+  const [draft, setDraft] = useState<{ source: string; values: string[] }>();
+  const [invalid, setInvalid] = useState(false);
+  const advanced = useRef<HTMLDetailsElement>(null);
+  const fields = draft?.source === source ? draft.values
+    : Array.from({ length: count }, (_, i) => settings.centers?.[i]?.toString() ?? '');
 
-  const apply = (shapes: SpectrumShape[], preserveAdjustments = false) => {
-    const guesses = fields.some((value) => value.trim()) ? fields.map((value) => value.trim() ? Number(value) : NaN) : undefined;
-    if (guesses && !guesses.every(Number.isFinite)) {
+  const applyCenters = (commit: (centers?: number[]) => void) => {
+    const centers = fields.some((text) => text.trim())
+      ? fields.map((text) => text.trim() ? Number(text) : NaN) : undefined;
+    if (centers && !centers.every(Number.isFinite)) {
       setInvalid(true);
+      if (advanced.current) advanced.current.open = true;
       return;
     }
     setInvalid(false);
-    onChange(shapes.map((shape) => {
-      const existing = fits.find((fit) => fit.shape === shape);
-      return {
-        seriesId: curve.mapping.id, group: curve.mapping.groupCol >= 0 ? curve.name : undefined,
-        shape, baseline, count, centers: guesses,
-        adjustments: preserveAdjustments && existing?.count === count && (existing.baseline ?? 'linear') === baseline
-          ? existing.adjustments : undefined,
-      };
-    }));
+    setDraft(undefined);
+    commit(centers);
+  };
+
+  const withCenters = (centers?: number[]) => fits.map((fit) =>
+    fit.count === count && fit.centers?.length === centers?.length &&
+    (centers?.every((value, i) => value === fit.centers?.[i]) ?? true)
+      ? fit : { ...fit, count, centers, adjustments: undefined });
+
+  const changeCount = (next: number) => {
+    const resized = (centers?: number[]) => centers && centers.length >= next ? centers.slice(0, next) : undefined;
+    setDraft(undefined);
+    setInvalid(false);
+    if (first) {
+      onChange(fits.map((fit) => fit.count === next ? fit : {
+        ...fit, count: next, centers: resized(fit.centers), adjustments: undefined,
+      }));
+    } else {
+      setDefaults({ ...defaults, count: next, centers: resized(settings.centers) });
+    }
+  };
+  const remove = (next: SpectrumFitConfig[]) => {
+    if (!next.length) setDefaults({ count, baseline, centers: settings.centers });
+    setDraft(undefined);
+    setInvalid(false);
+    onChange(next);
   };
   const toggle = (shape: SpectrumShape) => {
     if (fits.some((fit) => fit.shape === shape)) {
-      onChange(fits.filter((fit) => fit.shape !== shape));
-    } else {
-      apply([...fits.map((fit) => fit.shape), shape], true);
+      remove(fits.filter((fit) => fit.shape !== shape));
+      return;
     }
+    applyCenters((centers) => onChange([...(draft?.source === source ? withCenters(centers) : fits), {
+      seriesId: curve.mapping.id, group: curve.mapping.groupCol >= 0 ? curve.name : undefined,
+      shape, baseline, count, centers, selectedRows: selectedRows ?? first?.selectedRows,
+    }]));
   };
+  const buttonClass = 'btn !px-1.5 aria-pressed:!border-accent aria-pressed:!text-accent aria-pressed:!bg-accent/10';
 
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-[1fr_4.5rem] gap-1.5">
-        <label>
-          <span className="label">{t('spectrum.baseline')}</span>
-          <select className="input" value={baseline}
-            onChange={(event) => setSelectedBaseline(event.target.value as SpectrumBaseline)}>
-            {spectrumBaselines.map((kind) => <option key={kind} value={kind}>{t(`spectrum.baselines.${kind}`)}</option>)}
-          </select>
-        </label>
-        <label>
-          <span className="label">{t('spectrum.count')}</span>
-          <select className="input" value={count} onChange={(event) => {
-            setSelectedCount(Number(event.target.value));
-            setInvalid(false);
-          }}>
-            {Array.from({ length: maxSpectrumPeaks }, (_, index) => <option key={index}>{index + 1}</option>)}
-          </select>
-        </label>
-      </div>
-      <fieldset>
-        <legend className="label">{t('spectrum.centers')}{unit ? ` · ${unit}` : ''}</legend>
-        <div className="grid grid-cols-2 gap-1.5">
-          {fields.map((value, index) => (
-            <label key={index} className="flex items-center gap-1.5 text-[11px]">
-              <span aria-hidden="true">{index + 1}</span>
-              <input className="input min-w-0" inputMode="decimal" value={value} aria-invalid={invalid}
-                aria-label={t('spectrum.centerFor', { index: index + 1 })} placeholder={t('style.auto')}
-                onChange={(event) => {
-                  setCenterInput(Array.from({ length: Math.max(count, centers.length) }, (_, i) =>
-                    i === index ? event.target.value : centers[i] ?? ''));
-                  setInvalid(false);
-                }} />
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {invalid && <p role="alert" className="text-[11px] text-red-500">{t('spectrum.centersError')}</p>}
       <div>
         <div className="label">{t('spectrum.shape')}</div>
         <div role="group" aria-label={t('spectrum.shape')} className="flex flex-wrap gap-1">
           {spectrumShapes.map((shape) => (
-            <button key={shape} className="btn !px-1.5 text-(--text-3) aria-pressed:!border-accent aria-pressed:!text-accent"
+            <button type="button" key={shape} className={buttonClass} title={t(`spectrum.shapes.${shape}`)}
+              aria-label={t(`spectrum.shapes.${shape}`)}
               aria-pressed={fits.some((fit) => fit.shape === shape)} onClick={() => toggle(shape)}>
-              {t(`spectrum.shapes.${shape}`)}
+              {t(`spectrum.short.${shape}`)}
             </button>
           ))}
         </div>
       </div>
-      {fits.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button className="btn" onClick={() => apply(fits.map((fit) => fit.shape))}>{t('spectrum.update')}</button>
-          <button className="btn" onClick={() => onChange([])}>{t('spectrum.clear')}</button>
+      <div className="flex items-center gap-2">
+        <span className="shrink-0 text-[11px] font-medium text-(--text-2)">{t('spectrum.count')}</span>
+        <div role="group" aria-label={t('spectrum.count')} className="flex flex-1 gap-1">
+          {Array.from({ length: maxSpectrumPeaks }, (_, i) => i + 1).map((n) => (
+            <button type="button" key={n} className={`${buttonClass} flex-1`}
+              aria-pressed={first ? fits.every((fit) => fit.count === n) : count === n}
+              onClick={() => { if (n !== count || fits.some((fit) => fit.count !== n)) changeCount(n); }}>{n}</button>
+          ))}
         </div>
+      </div>
+      {selectedRows && <p className="text-[11px] text-(--text-2)">{t('spectrum.selectedRows', { count: selectedRows.length })}</p>}
+      {!selectedRows && fits.some((fit) => fit.selectedRows) && (
+        <button type="button" className="btn" onClick={() =>
+          onChange(fits.map((fit) => fit.selectedRows ? { ...fit, selectedRows: undefined, adjustments: undefined } : fit))}>
+          {t('spectrum.fullRange')}
+        </button>
       )}
+      <details ref={advanced}>
+        <summary className="cursor-pointer text-[11px] font-medium text-(--text-2)">{t('spectrum.advanced')}</summary>
+        <div className="mt-2 space-y-2">
+          <label>
+            <span className="label">{t('spectrum.baseline')}</span>
+            <select className="input" aria-label={t('spectrum.baseline')} value={baseline} onChange={(event) => {
+              const next = event.target.value as SpectrumBaseline;
+              if (!first) setDefaults({ ...defaults, baseline: next });
+              else onChange(fits.map((fit) => (fit.baseline ?? 'linear') === next ? fit : {
+                ...fit, baseline: next, adjustments: undefined,
+              }));
+            }}>
+              {spectrumBaselines.map((kind) => <option key={kind} value={kind}>{t(`spectrum.baselines.${kind}`)}</option>)}
+            </select>
+          </label>
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            applyCenters((centers) => {
+              if (!first) setDefaults({ ...defaults, centers });
+              else onChange(withCenters(centers));
+            });
+          }}>
+            <fieldset>
+              <legend className="label">{t('spectrum.centers')}{unit ? ` · ${unit}` : ''}</legend>
+              <div className="grid grid-cols-2 gap-1.5">
+                {fields.map((value, index) => (
+                  <label key={index} className="flex items-center gap-1.5 text-[11px]">
+                    <span aria-hidden="true">{index + 1}</span>
+                    <input className="input min-w-0" inputMode="decimal" value={value} aria-invalid={invalid}
+                      aria-label={t('spectrum.centerFor', { index: index + 1 })} placeholder={t('style.auto')}
+                      onChange={(event) => {
+                        setDraft({ source, values: fields.map((text, i) => i === index ? event.target.value : text) });
+                        setInvalid(false);
+                      }} />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {invalid && <p role="alert" className="text-[11px] text-red-500">{t('spectrum.centersError')}</p>}
+            {draft?.source === source && <button type="submit" className="btn mt-1.5">{t('spectrum.applyCenters')}</button>}
+          </form>
+          <p className="text-[11px] text-(--text-2)">{t('spectrum.selectHint')}</p>
+          {fits.length > 1 && <button type="button" className="btn" onClick={() => remove([])}>{t('spectrum.clear')}</button>}
+        </div>
+      </details>
     </div>
   );
 }
@@ -125,7 +173,6 @@ function LogNormalParameters({ result, baseline, unit }: {
   const xValue = (value: number) => `${spectrumPositionNumber(value, unit)}${unit ? ` ${unit}` : ''}`;
   return (
     <div className="space-y-1.5">
-      <div className="font-semibold">{t('spectrum.parameters.title')}</div>
       <p className="font-mono">
         b₀ = {fitNumber(result.background.intercept, 4)}
         {(baseline ?? 'linear') === 'linear' && ` · b₁ = ${fitNumber(result.background.slope, 4)}`}
@@ -168,6 +215,7 @@ function SpectrumParameterEditor({ parameters, fit, unit, onApply }: {
   const changed = useRef(new Set<string>());
   const baseline = fit.baseline ?? 'linear';
   const extra = spectrumExtraParameter(fit.shape);
+  const mlj = parameters.mlj;
   const axisUnit = unit ? ` (${unit})` : '';
   const input = (name: string, label: string, value: number, position = false) => (
     <label className="min-w-0">
@@ -187,6 +235,10 @@ function SpectrumParameterEditor({ parameters, fit, unit, onApply }: {
         return text ? Number(text) : NaN;
       };
       const next: SpectrumParameters = {
+        mlj: mlj && {
+          amplitude: value('amplitude', mlj.amplitude), origin: value('origin', mlj.origin), sigma: value('sigma', mlj.sigma),
+          modes: mlj.modes.map((mode) => ({ energy: value('energy', mode.energy), strength: value('strength', mode.strength) })),
+        },
         peaks: parameters.peaks.map((peak, index) => ({
           center: value(`center-${index}`, peak.center), width: value(`width-${index}`, peak.width),
           height: value(`height-${index}`, peak.height), extra: extra ? value(`extra-${index}`, peak.extra ?? 0) : undefined,
@@ -204,7 +256,17 @@ function SpectrumParameterEditor({ parameters, fit, unit, onApply }: {
       {baseline !== 'zero' && <fieldset className="grid grid-cols-2 gap-1.5">
         <legend className="label">{t('spectrum.baseline')}</legend>
         {input('intercept', t('spectrum.parameters.intercept'), parameters.background.intercept)}
-        {baseline === 'linear' && input('slope', t('spectrum.parameters.slope'), parameters.background.slope)}
+        {baseline === 'linear' && input('slope', t('spectrum.parameters.slope') + (mlj ? ' (/eV)' : ''), parameters.background.slope)}
+      </fieldset>}
+      {mlj && <fieldset className="grid grid-cols-2 gap-1.5">
+        <legend className="label">{t('spectrum.shapes.mlj')}</legend>
+        {input('amplitude', t('spectrum.mlj.amplitude'), mlj.amplitude)}
+        {input('origin', t('spectrum.mlj.origin'), mlj.origin)}
+        {input('sigma', t('spectrum.mlj.sigma'), mlj.sigma)}
+        {mlj.modes[0] && <>
+          {input('energy', t('spectrum.mlj.energy'), mlj.modes[0].energy)}
+          {input('strength', t('spectrum.mlj.strength'), mlj.modes[0].strength)}
+        </>}
       </fieldset>}
       {parameters.peaks.map((peak, index) => (
         <fieldset key={index} className="grid grid-cols-2 gap-1.5">
@@ -217,7 +279,7 @@ function SpectrumParameterEditor({ parameters, fit, unit, onApply }: {
             peak.extra ?? 0, extra !== 'skew')}
         </fieldset>
       ))}
-      {invalid && <p role="alert" className="text-red-500">{t('spectrum.errors.parameters')}</p>}
+      {invalid && <p role="alert" className="text-red-500">{t(mlj ? 'spectrum.mlj.invalid' : 'spectrum.errors.parameters')}</p>}
       <button type="submit" className="btn-primary !py-1">{t('spectrum.parameters.apply')}</button>
     </form>
   );
@@ -235,19 +297,26 @@ function SpectrumResultCard({ name, fit, result, unit, adjustmentKey, onAdjust }
   const [editing, setEditing] = useState(false);
   const adjusted = fit.adjustments?.[adjustmentKey];
   const success = result && !('error' in result) ? result : undefined;
-  const editable = success ?? (result ? adjusted : undefined);
+  const editable = success ? { peaks: success.peaks, background: success.background, mlj: success.mlj?.values }
+    : result ? adjusted : undefined;
   return (
     <div className="space-y-1.5 rounded border border-(--border) p-1.5 text-[11px] text-(--text-2)">
       <p role="status"><strong>{name}</strong> · {t(`spectrum.shapes.${fit.shape}`)}
         {success ? ` · R² = ${fitNumber(success.r2, 4)}` : ''}
         {adjusted && ` · ${t('spectrum.parameters.adjusted')}`}
       </p>
+      {fit.selectedRows && <p>{t('spectrum.selectedRows', { count: fit.selectedRows.length })}</p>}
       {!result && <p role="status">{t('fit.calculating')}</p>}
-      {result && 'error' in result && <p role="status">{t(`spectrum.errors.${result.error}`)}</p>}
+      {result && 'error' in result && <p role="status">{t(result.error === 'mljEnergy' ? 'fit.mljEnergy' : `spectrum.errors.${result.error}`)}</p>}
       {success && (
         <>
           <p>{t('spectrum.resultHint', { count: success.count, baseline: t(`spectrum.baselines.${fit.baseline ?? 'linear'}`) })}</p>
-          {fit.shape === 'logNormal' ? <LogNormalParameters result={success} baseline={fit.baseline} unit={unit} /> : (
+          {success.mlj ? <ul className="space-y-0.5 font-mono">
+            {success.mlj.components.map(({ center, label }) => <li key={label}>
+              {label} · μ = {spectrumPositionNumber(center, 'eV')} eV
+              {unit === 'nm' && center > 0 && ` (${spectrumPositionNumber(hc / center, 'nm')} nm)`}
+            </li>)}
+          </ul> : (
             <table className="w-full text-left">
               <thead>
                 <tr>
@@ -265,6 +334,14 @@ function SpectrumResultCard({ name, fit, result, unit, adjustmentKey, onAdjust }
               </tbody>
             </table>
           )}
+          {(success.mlj || fit.shape === 'logNormal') && <details>
+            <summary className="cursor-pointer">{t('spectrum.parameters.title')}</summary>
+            {success.mlj ? <dl className="mt-1 grid grid-cols-2 gap-1 font-mono">
+              {success.mlj.parameters.map(({ symbol, value }) => <div key={symbol}>
+                <dt className="inline">{symbol}</dt><dd className="inline"> = {fitNumber(value, 5)}</dd>
+              </div>)}
+            </dl> : <LogNormalParameters result={success} baseline={fit.baseline} unit={unit} />}
+          </details>}
         </>
       )}
       <div className="flex flex-wrap gap-1.5">
@@ -274,7 +351,7 @@ function SpectrumResultCard({ name, fit, result, unit, adjustmentKey, onAdjust }
           {t('spectrum.parameters.reset')}
         </button>}
       </div>
-      {editing && editable && <SpectrumParameterEditor key={JSON.stringify([editable.background,
+      {editing && editable && <SpectrumParameterEditor key={JSON.stringify([editable.background, editable.mlj,
         editable.peaks.map(({ center, width, height, extra }) => [center, width, height, extra])])}
         parameters={editable} fit={fit} unit={unit} onApply={onAdjust} />}
     </div>
@@ -284,11 +361,11 @@ function SpectrumResultCard({ name, fit, result, unit, adjustmentKey, onAdjust }
 export function SpectrumPanel({ chart, datasets }: { chart: ChartConfig; datasets: Dataset[] }) {
   const { t } = useTranslation();
   const updateChart = useStore((state) => state.updateChart);
+  const selection = useStore((state) => state.dataSelection?.chartId === chart.id ? state.dataSelection : null);
   const open = chart.showSpectrumSettings ?? chart.showPeakPositions ?? false;
   const [target, setTarget] = useState<string>();
   const fits = activeSpectrumFits(chart);
-  const displayUnit = ({ mapping }: ResolvedSeries) => spectralSeriesUnit(chart,
-    datasets.find(({ id }) => id === mapping.datasetId)?.columns[mapping.xCol]);
+  const displayUnit = (series: ResolvedSeries) => spectralSeriesUnit(chart, series.xColumn);
   const curves = useMemo(() => {
     if (!open) return [];
     const ids = new Set(chart.series.map(({ datasetId }) => datasetId));
@@ -305,36 +382,38 @@ export function SpectrumPanel({ chart, datasets }: { chart: ChartConfig; dataset
   return (
     <section className="mx-3 my-2 space-y-2 rounded-lg border border-(--border) p-2.5">
       <div className="flex flex-wrap items-center justify-between gap-1">
+        <button className="btn !px-1.5" aria-expanded={open}
+          onClick={() => updateChart(chart.id, { showSpectrumSettings: !open })}>
+          {t('spectrum.fit')} {open ? '−' : '+'}
+        </button>
         <label className="flex items-center gap-1.5 text-[11px]">
           <input type="checkbox" checked={chart.showPeakPositions ?? false}
             onChange={(event) => updateChart(chart.id, { showPeakPositions: event.target.checked })} />
           {t('spectrum.markPeaks')}
         </label>
-        <button className="btn !px-1.5" aria-expanded={open}
-          onClick={() => updateChart(chart.id, { showSpectrumSettings: !open })}>
-          {t('spectrum.fit')} {open ? '−' : '+'}
-        </button>
       </div>
       {open && (
         <div className="space-y-2">
-          <label>
+          {curves.length !== 1 && <label>
             <span className="label">{t('spectrum.curve')}</span>
-            <select className="input" value={selected?.sid ?? ''} disabled={!curves.length}
+            <select className="input" aria-label={t('spectrum.curve')} value={selected?.sid ?? ''} disabled={!curves.length}
               onChange={(event) => setTarget(event.target.value)}>
               {!curves.length && <option value="">{t('spectrum.numericX')}</option>}
               {curves.map((curve) => (
                 <option key={curve.sid} value={curve.sid}>{curve.name}
                   {curves.some((other) => other.sid !== curve.sid && other.name === curve.name)
                     ? ` · ${datasets.find(({ id }) => id === curve.mapping.datasetId)?.name ?? ''}` : ''}
+                  {fits.some((fit) => isSpectrumTarget(fit, curve)) ? ' ✓' : ''}
                 </option>
               ))}
             </select>
-          </label>
+          </label>}
           {selected && <SpectrumSettings key={`${selected.sid}:${chart.spectralAxis?.direction ?? 'original'}`} curve={selected}
-            fits={selectedFits} unit={selectedUnit}
-            onChange={(next) => updateChart(chart.id, {
-              spectrumFits: [...fits.filter((fit) => !isSpectrumTarget(fit, selected)), ...next],
-            })} />}
+            fits={selectedFits} unit={selectedUnit} selectedRows={selection ? selection.rowsBySeries[selected.sid] ?? [] : undefined}
+            onChange={(next) => {
+              setTarget(selected.sid);
+              updateChart(chart.id, { spectrumFits: [...fits.filter((fit) => !isSpectrumTarget(fit, selected)), ...next] });
+            }} />}
           {fits.length > 0 && (
             <label className="flex items-center gap-1.5 text-[11px]">
               <input type="checkbox" checked={chart.showSpectrumComponents ?? fits.length === 1}
@@ -342,13 +421,12 @@ export function SpectrumPanel({ chart, datasets }: { chart: ChartConfig; dataset
               {t('spectrum.showComponents')}
             </label>
           )}
-          {fits.map((fit) => {
-            const fitted = curves.find((curve) => isSpectrumTarget(fit, curve));
-            if (!fitted) return null;
-            const adjustmentKey = spectrumAdjustmentKey(chart, fitted.mapping);
+          {selected && selectedFits.map((fit) => {
+            const adjustmentKey = spectrumAdjustmentKey(chart, selected.mapping,
+              fit.shape === 'mlj' ? mljFitAxis(chart, selected.xColumn) : undefined);
             return <SpectrumResultCard key={JSON.stringify([fit.seriesId, fit.group, fit.shape, adjustmentKey])}
-              name={fitted.name} fit={fit} unit={displayUnit(fitted)} adjustmentKey={adjustmentKey}
-              result={fitResults.spectrum(normalizedSeries(fitted), fit)}
+              name={selected.name} fit={fit} unit={selectedUnit} adjustmentKey={adjustmentKey}
+              result={fitResults.spectrum(normalizedSeries(selected), fit)}
               onAdjust={(parameters) => {
                 const adjustments = { ...fit.adjustments };
                 if (parameters) adjustments[adjustmentKey] = parameters;

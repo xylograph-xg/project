@@ -42,5 +42,8 @@ it('opens a temperature spectrum with an unlabeled wavelength column in peak fit
 
   useStore.getState().openLocalDataset({ ...dataset, id: 'temperature-decay', columns: ['Time (ns)', '77 K', '330k'] });
   expect(active().showPeakPositions).toBeFalsy();
-  expect(active().series[0].trendline).toBe('linear');
+  expect(active().series[0].trendline).toBe('none');
+  useStore.getState().updateSeries(active().id, active().series[0].id, { trendline: 'linear' });
+  useStore.getState().addSeries(active().id);
+  expect(active().series.map((series) => series.trendline)).toEqual(['linear', 'none']);
 });

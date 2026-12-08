@@ -1,6 +1,6 @@
 import type { ChartConfig, Dataset, SeriesMapping, SpectralAxisDirection, SpectralAxisPreference } from '../types';
-import { compatibleSpectralColumn, convertSpectralSeries, spectralColumnUnit } from './spectralAxis';
-import { datasetView } from './rowFilter';
+import { compatibleSpectralColumn, convertSpectralSeries, spectralDirections } from './spectralAxis';
+import { datasetView, viewSourceRows } from './rowFilter';
 
 export interface XYPoint {
   x: number | string;
@@ -9,6 +9,7 @@ export interface XYPoint {
   size?: number;
   /** original row index in the dataset — used for drag-editing */
   ri: number;
+  sourceRow?: number;
 }
 
 export interface ResolvedSeries {
@@ -17,6 +18,7 @@ export interface ResolvedSeries {
   name: string;
   points: XYPoint[];
   mapping: SeriesMapping;
+  xColumn?: string;
 }
 
 const resolvedDatasets = new WeakMap<Dataset, WeakMap<SeriesMapping, ResolvedSeries[]>>();
@@ -47,7 +49,7 @@ export function resolveSeries(mapping: SeriesMapping, datasets: Dataset[]): Reso
     if (data.size > 12 && oldest !== undefined) data.delete(oldest);
   }
   const series = groups.map(({ group, points }) => ({
-    mapping, points,
+    mapping, points, xColumn: ds.columns[xCol],
     sid: group === undefined ? `m:${mapping.id}` : `m:${mapping.id}:${group}`,
     name: group ?? (mapping.name || ds.columns[yCol] || 'Series'),
   }));
@@ -56,6 +58,7 @@ export function resolveSeries(mapping: SeriesMapping, datasets: Dataset[]): Reso
 }
 
 function resolveDataset(mapping: SeriesMapping, ds: Dataset) {
+  const sourceRows = viewSourceRows(ds);
   const indexed = ds.rows
     .map((r, idx) => ({ r, idx }));
   const mk = (rs: typeof indexed, group?: string) => ({
@@ -67,6 +70,7 @@ function resolveDataset(mapping: SeriesMapping, ds: Dataset) {
         if (x == null || (typeof x === 'number' && !Number.isFinite(x)) ||
             typeof y !== 'number' || !Number.isFinite(y)) return null;
         const p: XYPoint = { x, y, ri: idx };
+        if (sourceRows) p.sourceRow = sourceRows[idx];
         if (mapping.errCol >= 0 && typeof r[mapping.errCol] === 'number') {
           p.err = r[mapping.errCol] as number;
         }
@@ -112,42 +116,41 @@ export function resolveChartSeries(chart: Pick<ChartConfig, 'type' | 'series' | 
   });
 }
 
-export function spectralAxisSources(chart: Pick<ChartConfig, 'series'>, datasets: Dataset[]) {
+const spectralPointStats = new WeakMap<XYPoint[], { positive: boolean; skipped: number }>();
+
+function spectralStats(points: XYPoint[]) {
+  const cached = spectralPointStats.get(points);
+  if (cached) return cached;
+  const skipped = points.reduce((count, { x }) => count + Number(typeof x !== 'number' || x <= 0), 0);
+  const stats = { positive: skipped < points.length, skipped };
+  spectralPointStats.set(points, stats);
+  return stats;
+}
+
+export function spectralAxisOptions(chart: ChartConfig, datasets: Dataset[]) {
+  const directions: SpectralAxisDirection[] = [];
+  const active = chart.spectralAxis;
+  let preferred: SpectralAxisPreference | undefined = active;
+  let skipped = 0;
+  if (!supportsTrendline(chart.type) || !chart.series.length) return { directions, preferred, skipped };
+
+  const sourceLabel = active?.originalX.label ?? chart.xAxis.label;
   const ids = new Set(chart.series.map(({ datasetId }) => datasetId));
   const views = datasets.filter(({ id }) => ids.has(id)).map(datasetView);
-  return chart.series.map((mapping) => {
+  const sources = chart.series.map((mapping) => {
     const column = views.find(({ id }) => id === mapping.datasetId)?.columns[mapping.xCol];
-    let positive = false;
-    let skipped = 0;
-    for (const { points } of resolveSeries(mapping, views)) {
-      for (const { x } of points) {
-        if (typeof x === 'number' && x > 0) positive = true;
-        else skipped += 1;
-      }
-    }
-    return { column, positive, skipped };
+    const groups = resolveSeries(mapping, views).map(({ points }) => spectralStats(points));
+    skipped += groups.reduce((count, stats) => count + stats.skipped, 0);
+    return { column, positive: groups.some((stats) => stats.positive) };
   });
-}
-
-export function invalidSpectralSources(
-  sources: ReturnType<typeof spectralAxisSources>, direction: SpectralAxisDirection,
-) {
-  return sources.filter(({ column, positive }) => !column || !positive || !compatibleSpectralColumn(column, direction));
-}
-
-export function quickSpectralAxis(chart: ChartConfig, datasets: Dataset[]): SpectralAxisPreference | undefined {
-  if (!supportsTrendline(chart.type) || !chart.series.length) return;
-  const active = chart.spectralAxis;
-  if (active) return active;
-  const preference = chart.spectralAxisPreference;
-  const units = chart.series.map((mapping) => spectralColumnUnit(
-    datasets.find(({ id }) => id === mapping.datasetId)?.columns[mapping.xCol] ?? '',
-  )).filter((unit) => unit !== undefined);
-  const unit = units.length === 0 ? spectralColumnUnit(chart.xAxis.label)
-    : units.every((candidate) => candidate === units[0]) ? units[0] : undefined;
-  const inferred = unit === 'nm' ? 'wavelengthToEnergy' : unit === 'eV' ? 'energyToWavelength' : undefined;
-  if (!preference && !inferred) return;
-  const sources = spectralAxisSources(chart, datasets);
-  if (preference && !invalidSpectralSources(sources, preference.direction).length) return preference;
-  if (inferred && !invalidSpectralSources(sources, inferred).length) return { direction: inferred, density: false };
+  for (const direction of spectralDirections) {
+    if (compatibleSpectralColumn(sourceLabel, direction) && sources.every(({ column, positive }) =>
+      column && positive && compatibleSpectralColumn(column, direction))) directions.push(direction);
+  }
+  if (!preferred) {
+    const saved = chart.spectralAxisPreference;
+    if (saved && directions.includes(saved.direction)) preferred = saved;
+    else if (directions.length === 1) preferred = { direction: directions[0], density: false };
+  }
+  return { directions, preferred, skipped };
 }

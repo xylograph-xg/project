@@ -40,7 +40,11 @@ export function buildChartOption(
   const gridTop = Math.max(28, topOffset + (legendTop && style.showLegend ? 28 : 8));
   const gridBottom = style.showLegend && style.legendPosition === 'bottom' ? 58 : chart.xAxis.label ? 48 : 36;
   const scrollLegend = style.palette === 'temperature' || activeSpectrumFits(chart).length > 1 ||
-    chart.series.some((item) => selectedTrendlines(item).length > 1);
+    activeSpectrumFits(chart).some(({ shape }) => shape === 'mlj') ||
+    chart.series.some((item) => {
+      const methods = selectedTrendlines(item);
+      return methods.length > 1 || (chart.showMljComponents !== false && methods.some((kind) => kind === 'mljSingle' || kind === 'mljDouble'));
+    });
   const sideScrollableLegend = scrollLegend && style.legendPosition === 'right';
 
   const base: EChartsOption = {

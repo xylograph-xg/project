@@ -1,0 +1,91 @@
+{
+  "kind": "conditional_algebra",
+  "origin": "reasoning/explore.py",
+  "engine_sha256": "e5889f2c52b28505f453c36aa60075e0fb6c713e4b7db38454df591bf57fdfd0",
+  "snapshot": "b0b68139b41ae9dada73eefb05aeeb9b3eb74832d3350c78705c03f45d9e5528",
+  "premises": {
+    "polar-degree": "0bd1cc47dc95dbf3c2f8f3742f9c83c4208057ce9d5ffed167069418f782889b",
+    "polar-ratio": "172114a4ddbc07afcc85b38fb9edb4dc5a59429a84b3f299a1ad2f705d25e2c9"
+  },
+  "target": "rho",
+  "control": "ratio",
+  "right_limit_at": "1",
+  "scale": [
+    "channel_a",
+    "channel_b"
+  ],
+  "domain": "polarized-emission",
+  "conditions": [
+    "同一样品、波段、测量几何与通道标定，A、B 使用相同强度单位",
+    "按原页通道顺序；原文平行、垂直方向的文字排序存疑",
+    "两通道强度为正（选用原式的内域）"
+  ],
+  "candidates": [
+    {
+      "operation": "linear_elimination",
+      "eliminated": "channel_a",
+      "output": "rho",
+      "expression": "(ratio - 1)/(ratio + 1)",
+      "nonzero": [
+        "channel_b",
+        "channel_b*(ratio + 1)"
+      ],
+      "independent_inputs": [
+        "ratio"
+      ],
+      "partial_derivative": "2/(ratio + 1)**2",
+      "stationary_candidates": [],
+      "right_limit": "0"
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "channel_b",
+      "output": "rho",
+      "expression": "(ratio - 1)/(ratio + 1)",
+      "nonzero": [
+        "-ratio",
+        "channel_a*(ratio + 1)/ratio",
+        "channel_a/ratio"
+      ],
+      "independent_inputs": [
+        "ratio"
+      ],
+      "partial_derivative": "2/(ratio + 1)**2",
+      "stationary_candidates": [],
+      "right_limit": "0"
+    }
+  ],
+  "scale_invariance": {
+    "operation": "common_positive_scaling",
+    "inputs": [
+      "channel_a",
+      "channel_b"
+    ],
+    "unchanged_outputs": [
+      "ratio",
+      "rho"
+    ],
+    "failure_regime": "只给这些读数时，共同绝对尺度不可辨识；缩放前后均须满足原条件"
+  },
+  "jacobian": {
+    "outputs": [
+      "rho",
+      "ratio"
+    ],
+    "inputs": [
+      "channel_a",
+      "channel_b"
+    ],
+    "entries": [
+      [
+        "-(channel_a - channel_b)/(channel_a + channel_b)**2 + 1/(channel_a + channel_b)",
+        "-(channel_a - channel_b)/(channel_a + channel_b)**2 - 1/(channel_a + channel_b)"
+      ],
+      [
+        "1/channel_b",
+        "-channel_a/channel_b**2"
+      ]
+    ],
+    "generic_rank": 1
+  }
+}

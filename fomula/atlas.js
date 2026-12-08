@@ -41,6 +41,13 @@ function drawMap() {
   const m = activeModel;
   const symbolList = Object.entries(m.symbols).map(([s,def]) => `<dt>${esc(s)}</dt><dd>${esc(def)}</dd>`).join("");
   $("modelDetail").innerHTML = `<div class="detail"><div class="panel pad"><div class="eyebrow">${esc(m.area)} · ${{model:"模型语境",formula:"文献公式",derived:"本项目条件推论"}[kind]}</div><h2>${esc(kind === "derived" ? m.derived : kind === "model" ? m.model : m.title)}</h2>${equation(kind === "derived" ? m.result : m.latex)}<p>${esc(kind === "derived" ? m.reason : m.meaning)}</p><div class="experiment"><label for="ratio" id="experimentLabel"></label><input type="range" min="0" max="4" step=".01" value="1" id="ratio"><output id="value"></output></div><div class="actions">${pick(m.key)}<button id="ask">用示例问题探索 ↗</button></div></div><div class="panel pad"><div class="eyebrow">来源与边界</div><h3>适用条件</h3><p>${esc(m.domain)}</p><dl class="symbols">${symbolList}</dl>${cite(m.citation,m.page)}<div class="actions">${ref(m.crop,"核对公式裁图 ↗")}</div></div></div>`;
+  for (const research of Object.values(m).filter(item => item && typeof item === "object" && "entry" in item)) {
+    const details = $("modelDetail").querySelector(".panel:last-child");
+    details.insertAdjacentHTML("beforeend", `<h3>${esc(research.title)}</h3>
+      <p>${esc(research.quantity)}</p><p>${esc(research.domain)}</p><p>${esc(research.inference)}</p>
+      ${research.partition_inference ? `<p>${esc(research.partition_inference)}</p>` : ""}
+      <div class="actions">${ref(research.entry, "阅读研究稿 ↗")}${research.material_test ? ref(research.material_test.entry, "材料检验 ↗") : ""}${research.partition_entry ? ref(research.partition_entry, "相邻停留时间与三相位测量 ↗") : ""}${"index" in research ? ref(research.index, "复算与数据索引 ↗") : ""}</div>`);
+  }
   $("ratio").oninput = updateExperiment;
   updateExperiment();
   $("ask").onclick = () => {
@@ -96,7 +103,7 @@ function showLinks(id) {
   const overlapping = [];
   const terms = new Set(symbols(row));
   for (const other of db.rows) {
-    if (other.paper === row.paper) continue;
+    if (other.paper === row.paper || (db.papers[row.paper].sha && db.papers[other.paper].sha === db.papers[row.paper].sha)) continue;
     const shared = [...new Set(symbols(other).filter(s => terms.has(s)))];
     if (shared.length) overlapping.push({other,shared});
   }
@@ -114,10 +121,16 @@ function jump(id) {
   search();
   document.getElementById("formula-"+id)?.scrollIntoView({block:"center"});
 }
+function paperReview(paper) {
+  const topic = {title_supported:"题名支持 OLED 主题", needs_topic_review:"主题待复核"}[paper.topic_status] || "主题状态未知";
+  const training = {has_verified_latex:"有逐式核验回执", awaiting_scientific_review:"等待科学核验"}[paper.training_status] || "核验状态未知";
+  return [topic, training, paper.verified_count == null ? "" : "已核原式 " + paper.verified_count + " 条",
+    paper.failed_batches_at_export?.length ? "导出时异常批次 " + paper.failed_batches_at_export.join("、") : ""].filter(Boolean).join(" · ");
+}
 function showPaper() {
   if (!paperID) { $("record").innerHTML = '<p class="empty">没有匹配文献，可更换关键词或筛选条件。</p>'; return; }
   const p = db.papers[paperID], rows = visible.get(paperID);
-  $("record").innerHTML = `<div class="eyebrow">单篇导出 · 已检查 ${p.checked} / ${p.expected} 页</div><h3>${esc(p.title)}</h3><div class="actions">${ref(p.export,"查看上游导出 ↗")}</div><p class="muted">文献收录 ${p.count} 条公式</p>` +
+  $("record").innerHTML = `<div class="eyebrow">单篇导出 · 已检查 ${p.checked} / ${p.expected} 页</div><h3>${esc(p.title)}</h3><div class="actions">${ref(p.export,"查看上游导出 ↗")}</div><p class="muted">文献收录 ${p.count} 条公式 · ${esc(paperReview(p))}</p>` +
     (rows.length ? rows.map(r => `<div class="formula" id="formula-${esc(r.id)}"><div class="meta">PDF 第 ${esc(r.page)} 页 · ${esc(formulaLabel(r))} · ${esc(statusName(r.status))}</div><h3>${esc(r.title)}</h3>${equation(r.latex)}<p class="muted">变量　${esc(Array.isArray(r.variables) ? r.variables.join("，") : Object.entries(r.variables).map(([k,v]) => k+" · "+v).join("，")) || "未知"}</p><p class="notes">${esc(r.notes.join(" · "))}</p><div class="actions">${pick(r.id)}<button data-family-of="${esc(r.id)}">查看公式组</button>${ref(p.pdf && p.pdf+"#page="+r.page,"原文 ↗")}${ref(r.crop,"裁图 ↗")}<button data-links="${esc(r.id)}">查看跨文献关联</button></div><div id="links-${esc(r.id)}"></div></div>`).join("") : '<p class="empty">本次导出尚无公式。</p>');
 }
 function context(item) {
@@ -134,7 +147,7 @@ function context(item) {
   const group = familyOf.get(item.id);
   return [item.title, "公式组　" + group.title, "归组依据　" + (group.reason || "当前单条收录"), "转录　" + item.latex, "变量　" + JSON.stringify(item.variables),
       "适用条件　未知，须回原文核对", "转录状态　" + statusName(item.status),
-      "科学核验　" + (item.scientific ? "上游标记已核" : "未确认"), ...item.notes,
+      "论文导出　" + paperReview(p), "科学核验　" + (item.scientific ? "上游标记已核" : "未确认"), ...item.notes,
       "出处　"+p.title + (p.doi ? " | DOI " + p.doi : ""), "PDF 第 "+item.page+" 页，"+formulaLabel(item),
       "论文 "+item.paper+"，批次 "+item.batch, "PDF SHA-256　"+p.sha, "导出 SHA-256　"+p.fingerprint].join("\n");
 }

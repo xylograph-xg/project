@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { ActiveTrendlineKind, ChartConfig, SpectrumFitConfig } from '../../types';
+import { mljFitAxis } from '../../lib/spectralAxis';
 import { axisBounds } from '../../lib/axisBounds';
 import { reportError } from '../../lib/diagnostics';
 import type { FitRequest, FitResult } from '../../lib/fitJob';
@@ -65,8 +66,10 @@ function cachedJob(request: FitRequest): Job {
   const { chart, series } = request;
   const yAxis = series.mapping.y2 ? chart.y2Axis : chart.yAxis;
   const axis = (value: ChartConfig['xAxis']) => [value.scale, axisBounds(value)];
-  const method = request.type === 'trendline' ? request.kind : [request.config, spectrumAdjustmentKey(chart, series.mapping)];
-  const key = JSON.stringify([request.type, method, axis(chart.xAxis), axis(yAxis)]);
+  const isMlj = request.type === 'trendline' ? request.kind === 'mljSingle' || request.kind === 'mljDouble' : request.config.shape === 'mlj';
+  const mljAxis = isMlj ? mljFitAxis(chart, series.xColumn) : undefined;
+  const method = request.type === 'trendline' ? request.kind : [request.config, spectrumAdjustmentKey(chart, series.mapping, mljAxis)];
+  const key = JSON.stringify([request.type, method, mljAxis, axis(chart.xAxis), axis(yAxis)]);
   let jobs = cachedJobs.get(series.points);
   if (!jobs) {
     jobs = new Map();

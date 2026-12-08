@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>文献库</title>
+<meta name="reader-version" content="@READER_VERSION@"><title>文献库</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#252c2a;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:1rem;padding:.75rem 1.25rem;border-bottom:1px solid #d3d6d0;background:white;flex-wrap:wrap}h1{font-size:1.1rem;margin:0;color:#284936}
@@ -9,21 +9,28 @@ main{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr)}main.s
 section{display:flex;flex-direction:column;min-width:0;background:white}#original{border-right:1px solid #aab5aa}
 aside{display:flex;align-items:center;justify-content:space-between;background:#f5f6f3;padding:.3rem 1rem;font-size:.84rem}a{color:#245a40}iframe{flex:1;border:0;width:100%;min-height:0}p{padding:1rem;color:#536057}[hidden]{display:none!important}
 #editor{background:#f5f7f3;border-bottom:1px solid #bac7bc;padding:.7rem 1.25rem;max-height:55vh;overflow:auto}#editor label{display:block;margin:.3rem 0;font-weight:600}#editor input,#editor textarea{width:100%;box-sizing:border-box;font:inherit;padding:.4rem;border:1px solid #adb9ab;border-radius:.35rem}#draft{min-height:12vh;font:14px/1.5 monospace!important}#editor button,#edit{border:1px solid #90a08e;background:white}#actions{display:flex;gap:.5rem;align-items:center;margin-top:.4rem}#actions button:first-child{background:#28563e;color:white}#notes li{margin:.3rem 0}#notes button{margin-left:.5rem}#msg{color:#6d431e}
+#fullscreen,#leaveFullscreen{border:1px solid #90a08e;background:white}
+#leaveFullscreen{position:fixed;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));z-index:1;box-shadow:0 2px 8px #0002}
+.reading-full header,.reading-full #editor,.reading-full aside{display:none}
 </style>
 <header><h1>文献库</h1><select id="papers" aria-label="选择文献"><!-- PAPERS --></select>
-<nav aria-label="阅读模式"><button id="solo" type="button">仅精读</button><button id="both" type="button">原文对照</button></nav><button id="edit" hidden>开启编辑</button></header>
-<form id="editor" hidden><label for="alias">文献简称</label><input id="alias" required>
+<nav aria-label="阅读模式"><button id="solo" type="button">仅精读</button><button id="both" type="button">原文对照</button></nav><button id="fullscreen" type="button">全屏阅读</button><button id="edit" hidden>改名与编辑</button></header>
+<form id="editor" hidden><label for="alias">文献显示名</label><input id="alias" required>
+<label for="summaryText">我的小结</label><textarea id="summaryText" rows="3" placeholder="填写后显示在精读首页顶部"></textarea>
 <div id="contentEdit"><details><summary>修改精读正文（Markdown）</summary><textarea id="draft"></textarea></details>
 <details open><summary>批注</summary><ul id="notes"></ul><button type="button" id="capture">引用精读中选中的文字</button>
 <span id="quotation"></span><label for="note">批注内容</label><textarea id="note" rows="1"></textarea><button type="button" id="addNote">加入批注</button></details></div>
 <div id="actions"><button type="submit">保存并退出</button><button type="button" id="cancel">取消编辑</button><output id="msg" aria-live="polite"></output></div></form>
 <main id="panels"><section id="original"><aside>原文<a id="openPdf" target="_blank" rel="noopener">单独打开</a></aside><iframe id="pdf" title="原文"></iframe></section>
 <section><aside>精读<a id="package" download="data-package.zip">数据小包</a><a id="openReport" target="_blank" rel="noopener">单独打开</a></aside><iframe id="report" title="精读"></iframe><p id="empty"></p></section></main>
+<button id="leaveFullscreen" type="button" hidden>退出全屏</button>
 <script>
 const el = id => document.getElementById(id);
 const papers = el('papers');
 const state = new URLSearchParams(location.hash.slice(1));
-if (Array.from(papers.options).some(o => o.value === state.get('paper'))) papers.value = state.get('paper');
+const selected = Array.from(papers.options).find(o => o.dataset.key && o.dataset.key === state.get('id'))
+  || Array.from(papers.options).find(o => o.value === state.get('paper'));
+if (selected) papers.value = selected.value;
 let split = state.get('view') === 'split';
 function frame(id, url) {
   const node = el(id);
@@ -31,22 +38,48 @@ function frame(id, url) {
   if (!url) node.removeAttribute('src');
   node.hidden = !url;
 }
+function embeddedUrl(url) {
+  return /\.pdf(?:\?|$)/i.test(url) ? url+'#toolbar=0' : url;
+}
 function update() {
   const item = papers.selectedOptions[0];
-  const source = item?.value || '';
+  const source = item?.dataset.source || item?.value || '';
   const report = item?.dataset.report || '';
   el('panels').classList.toggle('split', split);
   el('original').hidden = !split;
   el('solo').setAttribute('aria-pressed', String(!split));
   el('both').setAttribute('aria-pressed', String(split));
-  frame('pdf', split && source); frame('report', report);
+  frame('pdf', split && embeddedUrl(source)); frame('report', embeddedUrl(report));
   el('package').hidden = !item?.dataset.package; el('package').href = item?.dataset.package || '';
   el('openPdf').hidden = !source; el('openPdf').href = source;
   el('openReport').hidden = !report; el('openReport').href = report;
   el('empty').hidden = !!report;
   el('empty').textContent = item ? (item.dataset.error || '这篇文献尚无精读稿。可切换到「原文对照」查看原文。') : '文献库中尚无原文。';
-  if (source) location.replace('#'+new URLSearchParams({paper:source,view:split?'split':'solo'}));
+  if (source) location.replace('#'+new URLSearchParams({paper:item.value,id:item.dataset.key,view:split?'split':'solo'}));
 }
+const root = document.documentElement;
+function setReadingFullscreen(active) {
+  root.classList.toggle('reading-full', active);
+  el('leaveFullscreen').hidden = !active;
+  (active ? el('leaveFullscreen') : el('fullscreen')).focus();
+}
+el('fullscreen').onclick = async () => {
+  try {
+    await root.requestFullscreen({navigationUI:'hide'});
+  } catch {
+    // Keep the reading panes maximized inside viewers that restrict native fullscreen.
+    setReadingFullscreen(true);
+  }
+};
+document.addEventListener('fullscreenchange', () => setReadingFullscreen(document.fullscreenElement === root));
+function leaveFullscreen() {
+  if (document.fullscreenElement === root) document.exitFullscreen();
+  else setReadingFullscreen(false);
+}
+el('leaveFullscreen').onclick = leaveFullscreen;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !el('leaveFullscreen').hidden) leaveFullscreen();
+});
 papers.onchange = update;
 el('solo').onclick = () => { split=false; update(); };
 el('both').onclick = () => { split=true; update(); };
@@ -54,6 +87,29 @@ update();
 const local = ['localhost','127.0.0.1'].includes(location.hostname) && location.port === '8770';
 el('edit').hidden = !local || !papers.length;
 let edition = null, notes = [], quote = '', busy = false;
+// Check the generated index even when a pinned tab stays open across publications.
+let checkingVersion = false;
+async function refreshIfUpdated() {
+  if (checkingVersion || document.hidden || papers.disabled) return;
+  checkingVersion = true;
+  try {
+    const response = await fetch(location.pathname, {cache:'no-store'});
+    if (!response.ok) return;
+    const html = await response.text();
+    const latest = html.match(/<meta name="reader-version" content="([a-f0-9]+)">/)?.[1];
+    if (papers.disabled || !latest || latest === document.querySelector('meta[name="reader-version"]').content) return;
+    const next = new URL(location.href);
+    next.searchParams.set('v', latest);
+    location.replace(next.href);
+  } catch {
+    // Keep the current reading position while offline.
+  } finally {
+    checkingVersion = false;
+  }
+}
+window.addEventListener('pageshow', refreshIfUpdated);
+document.addEventListener('visibilitychange', refreshIfUpdated);
+setInterval(refreshIfUpdated, 60000);
 const endpoint = 'http://'+location.hostname+':8771/edition';
 async function request(url, options) {
   const r = await fetch(url, options), data = await r.json();
@@ -79,7 +135,7 @@ el('edit').onclick=async()=>{
     edition=await request(endpoint+'?'+new URLSearchParams({source:decodeURIComponent(papers.value)}));
     if(edition.preview){el('report').setAttribute('sandbox','allow-same-origin');el('report').srcdoc=edition.preview;}
     notes=edition.notes.slice();quote='';el('note').value='';el('quotation').textContent='';
-    el('alias').value=edition.name;el('draft').value=edition.markdown||'';
+    el('summaryText').value=edition.summary||'';el('alias').value=edition.name;el('draft').value=edition.markdown||'';
     el('contentEdit').hidden=edition.markdown===null;listNotes();el('msg').textContent='';
     el('edit').hidden=true;el('editor').hidden=false;el('alias').focus();
   } catch(e){papers.disabled=false;alert('无法开启本地编辑：'+e.message)}
@@ -100,13 +156,14 @@ el('cancel').onclick=()=>{if(!busy)closeEditor()};
 el('editor').onsubmit=async e=>{
   e.preventDefault();if(busy || !edition)return;
   busy=true;takeNote();el('msg').textContent='正在保存并更新文件…';
-  const change={key:edition.key,revision:edition.revision,name:el('alias').value,notes};
+  const change={key:edition.key,source:edition.source,revision:edition.revision,name:el('alias').value,notes};
+  if(edition.summary!=null && edition.summary!==el('summaryText').value)change.summary=el('summaryText').value;
   if(edition.markdown!==null && edition.markdown!==el('draft').value)change.markdown=el('draft').value;
   const controls=Array.from(el('editor').querySelectorAll('button,input,textarea')); controls.forEach(n=>n.disabled=true);
   try{
     const saved=await request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(change)});
     const encoded=saved.source.split('/').map(encodeURIComponent).join('/');
-    location.replace('#'+new URLSearchParams({paper:encoded,view:split?'split':'solo'}));
+    location.replace('#'+new URLSearchParams({paper:encoded,id:edition.key,view:split?'split':'solo'}));
     location.reload();
   }catch(err){el('msg').textContent=err.message}
   finally{busy=false;controls.forEach(n=>n.disabled=false)}

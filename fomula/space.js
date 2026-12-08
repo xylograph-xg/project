@@ -20,7 +20,7 @@
   const topicID = t => key("topic",t);
   const familyID = f => key("family",f);
   const pendingDomain = domainID("待定位");
-  const types = {overview:"总览",all:"全库",domain:"领域",topic:"知识点",family:"公式组",relation:"推导步骤",route:"学习路线"};
+  const types = {overview:"总览",all:"全库",domain:"领域",topic:"知识点",subtopic:"专题",family:"公式组",relation:"推导步骤",route:"学习路线"};
   register(root,"overview","OLED",null,"#ebd7ac");
   register(all,"all","全库",null,"#ebd7ac");
   for (const [i,d] of domains.entries()) register(domainID(d),"domain",d,root,palette[i%palette.length]);
@@ -30,14 +30,20 @@
     register(topicID("pending"),"topic","待定位公式组",domainID("待定位"),"#abb9b1");
   }
   for (const f of db.families) {
-    const parent = topicID(knowledge.topic_of[f.id] || "pending");
+    let parent = topicID(knowledge.topic_of[f.id] || "pending");
+    const label = knowledge.subtopic_of[f.id];
+    if (label) {
+      const section = key("subtopic", parent + ":" + label);
+      if (!catalog.has(section)) register(section,"subtopic",label,parent,get(parent).color);
+      parent = section;
+    }
     register(familyID(f.id),"family",f.title,parent,get(parent).color,f);
   }
   for (const e of activeEdges) register(key("edge",e.id),"relation",e.title,null,"#f0ce7d",e);
   for (const r of routes.filter(r => r.available)) register(key("route",r.id),"route",r.title,null,"#90d1eb",r);
   const edgeFamilies = e => [...new Set(relationNames(e).map(a => familyID(knowledge.anchors[a].family)))];
   const related = id => activeEdges.filter(e => edgeFamilies(e).includes(id));
-  const radius = {overview:13,domain:11,topic:6,family:4,relation:7};
+  const radius = {overview:13,domain:11,topic:6,subtopic:5,family:4,relation:7};
   const corners = (i,n,r=1) => {
     const a = 2*Math.PI*i/n - Math.PI/2;
     return {x:r*Math.cos(a),y:r*.79*Math.sin(a),z:r*.30*Math.cos(2*a+.5)};
@@ -83,12 +89,16 @@
           const center = add(hub,offset);
           place(t,center,id===all ? 3.3 : 4,false); connect(d,t);
           if (id===all) kids(t).forEach((f,k,fs) => {
-            place(f,add(center,shell(k,fs.length,.112)),2); connect(t,f);
+            const pos = add(center,shell(k,fs.length,.112));
+            place(f,pos,2); connect(t,f);
+            kids(f).forEach((g,m,gs) => {
+              place(g,add(pos,shell(m,gs.length,.035)),1.5); connect(f,g);
+            });
           });
         });
       });
       priorLinks();
-    } else if (selected.type==="domain" || selected.type==="topic") {
+    } else if (selected.type==="domain" || selected.type==="topic" || selected.type==="subtopic") {
       place(id,origin,12,true);
       kids(id).forEach((child,i,ids) => {
         const small = ids.length<=12;
@@ -141,7 +151,7 @@
     const nodeList = (ids,counts=false) => '<div class="space-node-list">'+ids.map(s => {
       const t=get(s);
       const topicIDs=kids(s);
-      const detail = counts && t.type==="domain" ? `<small>${topicIDs.length} 个知识点 · ${topicIDs.reduce((sum,k)=>sum+kids(k).length,0)} 个公式组</small>` : "";
+      const detail = counts && t.type==="domain" ? `<small>${topicIDs.length} 个知识点 · ${topicIDs.reduce((sum,k)=>sum+(topicCounts.get(get(k).source?.id) || 0),0)} 个公式组</small>` : t.type==="subtopic" ? `<small>${kids(s).length} 个公式组</small>` : "";
       return `<button data-space-id="${esc(s)}">${colorDot(t.color)}<span>${esc(t.title)}${detail}</span><b aria-hidden="true">›</b></button>`;
     }).join("")+'</div>';
     let body = "";
@@ -149,9 +159,9 @@
       body = `<h2>研究领域</h2><p class="muted">选择领域，逐层查看知识点与公式。</p>${nodeList(kids(root).filter(d=>d!==pendingDomain),true)}
         ${knowledge.unassigned.length ? `<div class="pending-link">${button(topicID("pending"),"待定位公式组 · "+knowledge.unassigned.length)}</div>` : ""}
         <label for="spaceRoute">按推导顺序学习</label><select id="spaceRoute"><option value="">选择一条学习路线</option>${routes.filter(r => r.available).map(r => `<option value="${esc(key("route",r.id))}">${esc(r.title)}</option>`).join("")}</select>`;
-    } else if (n.type==="domain" || n.type==="topic") {
+    } else if (n.type==="domain" || n.type==="topic" || n.type==="subtopic") {
       body = `<small>${types[n.type]}</small><h2>${esc(n.title)}</h2>${n.source ? `<p>${esc(n.source.summary)}</p>` : ""}
-        <h3>${n.type==="domain" ? "知识点" : "公式组"} · ${kids(id).length}</h3>${nodeList(kids(id),n.type==="domain")}`;
+        <h3>${n.type==="domain" ? "知识点" : get(kids(id)[0])?.type==="subtopic" ? "专题" : "公式组"} · ${kids(id).length}</h3>${nodeList(kids(id),n.type==="domain")}`;
       if (n.type==="topic" && n.source) {
         const pre = n.source.prerequisites.map(topicID);
         if (pre.length) body += `<h3>建议先学</h3>${nodeList(pre)}`;
@@ -161,7 +171,7 @@
       body = `<small>公式组 · ${f.members.length} 条来源记录</small><h2>${esc(f.title)}</h2>${equation(row.latex)}
         <p>${esc(f.reason || "本组当前收录一条记录。")}</p>
         <button class="primary" data-family-of="${esc(f.members[0])}">查看原式与文献出处 ↗</button>
-        <h3>所属知识点</h3>${nodeList([n.parent])}`;
+        <h3>所属${types[get(n.parent).type]}</h3>${nodeList([n.parent])}`;
       const steps=related(id);
       body += steps.length ? `<h3>已整理的推导</h3>${nodeList(steps.map(e => key("edge",e.id)))}` : '<p class="muted">本组待补公式间的推导关系。</p>';
     } else if (n.type==="relation") {

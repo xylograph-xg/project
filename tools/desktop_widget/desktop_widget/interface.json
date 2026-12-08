@@ -13,8 +13,8 @@
   },
   "dependencies": ["core", "fetch", "oled_formulas"],
   "cli_modules": ["desktop_widget.snapshot", "desktop_widget.control"],
-  "state_contract": "snapshot [--panel] returns updated, rows, ended, commands, warnings and app. Reading status never requests a workflow change. Unknown App task counts are null.",
-  "side_effects": "P1 start/pause calls fetch.api. P5 start/pause invokes python -m oled_formulas. Publishing and launching workbench require explicit user action.",
+  "state_contract": "snapshot [--panel] returns updated, rows, ended, commands, warnings and app. Optional researchQuestions exposes the configured inbox and results paths. Reading status never requests a workflow change. Unknown App task counts are null.",
+  "side_effects": "Submitting a panel question writes one UUID.json in the configured inbox. P1 start/pause calls fetch.api. P5 start/pause invokes python -m oled_formulas. Publishing and launching workbench require explicit user action.",
   "runtime_activation": "Explicit controls only",
   "physical_source_root": "../tools/desktop_widget/desktop_widget",
   "workspace_project": "desktop_widget"

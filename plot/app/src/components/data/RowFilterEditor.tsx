@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AutoStartMode, Dataset, FilterOperator } from '../../types';
 import { useStore } from '../../store/useStore';
@@ -8,7 +8,7 @@ import { AutoStartSelect } from './AutoStartSelect';
 
 const operators: FilterOperator[] = ['equals', 'contains', 'gte', 'lte', 'empty'];
 
-export function RowFilterEditor({ dataset, count }: { dataset: Dataset; count: number }) {
+export function RowFilterEditor({ dataset, count, tableButton }: { dataset: Dataset; count: number; tableButton: ReactNode }) {
   const { t } = useTranslation();
   const setRowFilter = useStore((state) => state.setRowFilter);
   const activeY = useStore((state) => state.charts.find((chart) => chart.id === state.activeChartId)
@@ -47,8 +47,9 @@ export function RowFilterEditor({ dataset, count }: { dataset: Dataset; count: n
 
   return (
     <div className="shrink-0 px-3 pb-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <div className="flex flex-wrap gap-1.5">
+          {tableButton}
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('filter.title')}</button>
           <button className="btn" onClick={autoScan}>{t('autoStart.scan')}</button>
         </div>

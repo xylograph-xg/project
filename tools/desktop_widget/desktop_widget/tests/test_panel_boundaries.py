@@ -22,6 +22,33 @@ class PanelBoundaries(unittest.TestCase):
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(config.call_count, 2)
 
+    def test_active_workflows_reconciles_sending_rows_with_browser(self):
+        from contextlib import closing
+        from pathlib import Path
+        import sqlite3
+        from tempfile import TemporaryDirectory
+        from desktop_widget.snapshot import active_workflows
+
+        with TemporaryDirectory() as temp:
+            data = Path(temp)
+            cards = data / 'manual-cards'
+            cards.mkdir()
+            (data / 'formula-only-control.json').write_text(json.dumps({'folder':temp}))
+            with closing(sqlite3.connect(cards / 'queue.sqlite3')) as db, db:
+                db.execute('CREATE TABLE jobs(state)')
+                db.executemany('INSERT INTO jobs VALUES (?)', [('sending',), ('done',)])
+            with closing(sqlite3.connect(data / 'jobs.sqlite3')) as db, db:
+                db.execute('CREATE TABLE jobs(id,state)')
+                db.executemany('INSERT INTO jobs VALUES (?,?)', [
+                    ('oled-1-a','sending'), ('oled-2-b','sending'), ('oled-3-c','queued'), ('other','sending')])
+            with patch('oled_formulas.api.desktop_queue_directory', return_value=data):
+                self.assertEqual(active_workflows(data, 3), (1, 2))
+                self.assertEqual(active_workflows(data, 1), (None, None))
+                self.assertEqual(active_workflows(data, 0), (0, 0))
+                self.assertEqual(active_workflows(data, None), (None, None))
+                (cards / 'queue.sqlite3').unlink()
+                self.assertEqual(active_workflows(data, 2), (None, None))
+
     def test_health_requires_real_count(self):
         with patch('http.client.HTTPConnection') as factory, \
              patch('desktop_widget.app_windows.app_windows', return_value={'registered':2,'tabs':[]}):

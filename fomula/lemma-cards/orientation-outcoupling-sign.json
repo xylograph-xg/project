@@ -1,0 +1,38 @@
+{
+  "id": "orientation-outcoupling-sign",
+  "kind": "conditional_identifiability",
+  "record": "796aa683-c812-466b-95ce-166e61c8dab0/0",
+  "premises": {
+    "eqe-outcoupling": "f6c8217a02fc14a23fd8f78af0bce457ab80823cb7d104adbb2e7d2ae57c1544"
+  },
+  "source_snapshot": "4831b9f2502e18b2a40c6378c025d75b8a0af16e29e81990605ad133a1945fec",
+  "quantities": [
+    "EQE",
+    "iqe",
+    "eta_out"
+  ],
+  "assumptions": [
+    "固定器件光学结构、光谱和收集通道。h∈[0,1] 为水平取向分数。每个 h 下只有一个有效发光种群和单指数总寿命。每个产生的有效激子的外部光子产额 Y=EQE/C，形成比例 C 已知、恒定且正。",
+    "设 r=1/τ，s=rY，二者各自对 h 仿射。该条件可用中间取向点检验。两端均满足 0<sᵢ≤rᵢ。单种群竞争模型假设辐射率 r−b、非辐射率 b≥0，b 对取向恒定；收集率 s≤r−b。所有率用同一时间单位。",
+    "可行域仅由上述速率约束限定。特定光学堆栈若另有电磁约束，可进一步缩小可行域。"
+  ],
+  "conclusion": "B=minᵢ(rᵢ−sᵢ)，N(b)=s₁r₀−s₀r₁−b(s₁−s₀)。给定整条无噪声 τ(h)、Y(h)，相容模型的精确符号集合为 {sign(x): min(N(0),N(B))≤x≤max(N(0),N(B))}。两侧严格异号当且仅当 N(0)N(B)<0。等于零的端点包含平坦解，B=0 时只有一个解。",
+  "proof": "消元得 ηout=s/(r−b)。对给定 b，物理约束等价于 b∈[0,B]，因为 r−s 仿射且端点取最小值。反向构造辐射率 r−b 和收集概率 s/(r−b)，在整条曲线上均复现同一 τ 和 Y。求导得 N(b)/(r−b)²。分母严格正、分子对 b 仿射，因此两端穷尽可行方向。若 s₁≠s₀，翻转阈值为 (s₁r₀−s₀r₁)/(s₁−s₀)。",
+  "counterexample": "取 r=2+2h、s=1/2+7h/10。b=0、4/7、3/2 给出同一 τ 和 Y，对应出光效率递增、恒定、递减。去掉仿射条件，r=2、s=1+h(1−h)、b=0 时，两端相等而中间存在峰值。",
+  "solver": "../reasoning/orientation_identifiability.py",
+  "solver_sha256": "5b16f6518c5b5bd98e1c94927adb6b7f67a4927e124223ea44cf2a2728b6c898",
+  "prior_art": {
+    "date": "2026-12-06",
+    "queries": [
+      "OLED dipole orientation intrinsic radiative quantum efficiency lifetime nonradiative decay rate outcoupling efficiency determination horizontal dipole orientation identification optical model lifetime measurement Frischeisen Furno",
+      "OLED emitter orientation outcoupling derivative sign identifiability unknown nonradiative rate lifetime external quantum yield monotonicity threshold"
+    ],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S1566119912004284",
+      "https://doi.org/10.1063/1.3653475",
+      "https://doi.org/10.1002/adma.202100677"
+    ],
+    "verdict": "已有研究结合光学环境、取向、辐射率和寿命提取参数，综述已有出光功率比。此次定向检索未定位到仅凭两条观测曲线求全部相容斜率符号的端点判据。其代数是线性分式求导与区间可行性的直接推论；优先权未知。"
+  },
+  "latex_sha256": "f54c3761f2c57858df7cc67d1e59d85dc7d362ede903cd8d65afe99fc17a9e9c"
+}

@@ -1,5 +1,7 @@
 import type { FitModelKind } from '../types';
 import { fitShape, leastSquares } from './fitLeastSquares';
+import type { MljFitAxis } from './spectralAxis';
+import { fitMlj, type MljComponent } from './mlj';
 import { linearRegression } from './stats';
 
 type FitGroup = 'polynomial' | 'exponentials' | 'transforms' | 'peaks' | 'sigmoid' | 'periodic';
@@ -30,6 +32,8 @@ export const fitModels: Record<FitModelKind, Model> = {
   lorentzian: { group: 'peaks', minimum: 4 },
   logistic: { group: 'sigmoid', minimum: 4 },
   hill: { group: 'sigmoid', minimum: 4, domain: 'nonnegative' },
+  mljSingle: { group: 'peaks', minimum: 5, domain: 'positive' },
+  mljDouble: { group: 'peaks', minimum: 7, domain: 'positive' },
   sinusoidal: { group: 'periodic', minimum: 5 },
 };
 
@@ -61,6 +65,7 @@ interface FitEquation {
 
 export interface CurveFit extends FitEquation {
   r2: number | null;
+  sampleComponents?: (xs: number[]) => MljComponent[];
 }
 
 interface FitData {
@@ -296,6 +301,7 @@ function sinusoidal(data: FitData): FitEquation | undefined {
 
 export function fitCurve(
   kind: FitModelKind, xs: number[], ys: number[], optimization?: { xs: number[]; ys: number[] },
+  mljAxis?: MljFitAxis,
 ): CurveFit | undefined {
   if (xs.length !== ys.length || xs.length < fitModels[kind].minimum) return;
   const baseline = kind !== 'power' && kind !== 'exponential' && kind !== 'doubleExponential';
@@ -323,6 +329,8 @@ export function fitCurve(
       case 'doubleExponential': case 'doubleExponentialDecay':
         return doubleExponential(data, kind === 'doubleExponentialDecay');
       case 'gaussian': case 'lorentzian': case 'logistic': case 'hill': return peakOrSigmoid(data, kind);
+      case 'mljSingle': case 'mljDouble':
+        return fitMlj(data.xs, optimization?.ys ?? ys, kind === 'mljDouble', undefined, mljAxis);
       case 'sinusoidal': return sinusoidal(data);
     }
   })();

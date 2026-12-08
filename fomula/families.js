@@ -9,7 +9,7 @@ for (const family of db.families) {
     const row = entries.get(id);
     const paper = row.citation || db.papers[row.paper];
     familyOf.set(id, family);
-    papers.add(row.paper);
+    papers.add(paper.sha || row.paper);
     terms.push(row.paper, paper.title, paper.doi, row.title, row.latex, JSON.stringify(row.variables || row.symbols));
   }
   paperCounts.set(family.id, papers.size);
@@ -26,9 +26,18 @@ function filterFamilies() {
   const filter = $("familyFilter").value;
   $("topicScope").hidden = !scopedTopic;
   $("topicScope").querySelector("span").textContent = db.knowledge.topics[scopedTopic]?.title || "待定位";
+  const picker = $("subtopicFilter");
+  if (picker.dataset.topic !== scopedTopic) {
+    const labels = new Set(db.families.filter(f => scopedTopic && db.knowledge.topic_of[f.id] === scopedTopic)
+      .map(f => db.knowledge.subtopic_of[f.id]).filter(Boolean));
+    picker.innerHTML = '<option value="">全部专题</option>' + [...labels].map(label =>
+      `<option value="${esc(label)}">${esc(label)}</option>`).join("");
+    picker.hidden = !labels.size;
+    picker.dataset.topic = scopedTopic;
+  }
   const method = $("methodFilter").value;
   $("methodQuestion").textContent = db.knowledge.methods[method]?.question || "";
-  filteredFamilies = db.families.filter(f => (!method || db.knowledge.method_of[f.id]?.[method]) && (!scopedTopic || (db.knowledge.topic_of[f.id] || "pending") === scopedTopic) && searchText.get(f.id).includes(query) &&
+  filteredFamilies = db.families.filter(f => (!picker.value || db.knowledge.subtopic_of[f.id] === picker.value) && (!method || db.knowledge.method_of[f.id]?.[method]) && (!scopedTopic || (db.knowledge.topic_of[f.id] || "pending") === scopedTopic) && searchText.get(f.id).includes(query) &&
     (filter !== "merged" || f.members.length > 1) && (filter !== "cross" || paperCounts.get(f.id) > 1));
   familyPage = 0;
   showFamilyPage();
@@ -43,7 +52,7 @@ function showFamilyPage(preferred) {
   $("familyPage").textContent = pages ? (familyPage + 1) + " / " + pages : "0 / 0";
   $("familyPrev").disabled = familyPage === 0;
   $("familyNext").disabled = familyPage + 1 >= pages;
-  $("familyList").innerHTML = current.map(f => `<button class="item ${f === selectedFamily ? "active" : ""}" data-family="${esc(f.id)}" aria-pressed="${f === selectedFamily}">${esc(f.title)}<small>${f.members.length} 条记录 · ${paperCounts.get(f.id)} 篇文献</small></button>`).join("");
+  $("familyList").innerHTML = current.map(f => `<button class="item ${f === selectedFamily ? "active" : ""}" data-family="${esc(f.id)}" aria-pressed="${f === selectedFamily}">${esc(f.title)}<small>${f.members.length} 条记录 · ${paperCounts.get(f.id)} 份来源 PDF</small></button>`).join("");
   showFamily();
 }
 
@@ -80,7 +89,7 @@ function openFamily(id) {
   $("topicScope").hidden = true;
   $("methodFilter").value = "";
   $("methodQuestion").textContent = "";
-  filteredFamilies = db.families;
+  filterFamilies();
   familyPage = Math.floor(db.families.indexOf(f) / familyPageSize);
   showFamilyPage(f.id);
   $("familyDetail").scrollIntoView({block:"start"});
@@ -100,6 +109,7 @@ document.addEventListener("click", event => {
   }
 });
 $("familyQuery").oninput = filterFamilies;
+$("subtopicFilter").onchange = filterFamilies;
 $("familyFilter").onchange = filterFamilies;
 $("familyPrev").onclick = () => { familyPage--; showFamilyPage(); };
 $("familyNext").onclick = () => { familyPage++; showFamilyPage(); };

@@ -9,7 +9,7 @@ import type { ActiveTrendlineKind, AutoStartMode, ChartType, RowFilter } from '.
 import { DefaultTemplate } from './DefaultTemplate';
 import { chartPreset, presetIds, type PresetId } from '../../lib/chartPresets';
 import { supportsTrendline } from '../../lib/xySeries';
-import { spectralColumnUnit } from '../../lib/spectralAxis';
+import { spectralSeriesUnit } from '../../lib/spectralAxis';
 import { defaultPlateauPoints, minPlateauPoints, maxPlateauPoints, scanRowFilter, validPlateauPoints } from '../../lib/autoStart';
 import { AutoStartSelect } from '../data/AutoStartSelect';
 import { SpectrumPanel } from './SpectrumPanel';
@@ -19,7 +19,7 @@ import { CurveVisibility } from './CurveVisibility';
 import { selectedTrendlines, setTrendline, trendlineSelection } from '../../lib/trendlineSelection';
 
 const quickTypes = ['scatter', 'line', 'bar'] as const;
-const quickFits = ['linear', 'exponentialDecay', 'doubleExponentialDecay'] as const;
+const commonPresets = ['spectrum', 'decay'] as const;
 const quickButton = 'btn min-w-0 flex-1 !px-1 whitespace-nowrap aria-pressed:!border-accent aria-pressed:!text-accent disabled:opacity-50';
 
 const CHART_TYPES: { type: ChartType; icon: string }[] = [
@@ -39,7 +39,7 @@ const CHART_TYPES: { type: ChartType; icon: string }[] = [
   { type: 'polar', icon: 'M12 12m-8 0a8 8 0 1016 0 8 8 0 10-16 0M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0M12 4v16' },
 ];
 
-export function ChartTab() {
+export function ChartTab({ onOpenFit }: { onOpenFit: () => void }) {
   const { t } = useTranslation();
   const datasets = useStore((s) => s.datasets);
   const charts = useStore((s) => s.charts);
@@ -56,7 +56,6 @@ export function ChartTab() {
 
   const activeDatasetId = useStore((s) => s.activeDatasetId);
   const template = useStore((s) => s.defaultTemplate);
-  const [preset, setPreset] = useState<PresetId | ''>('');
   const [presetScan, setPresetScan] = useState<AutoStartMode | ''>('');
   const [presetPoints, setPresetPoints] = useState<string>();
   const [presetStatus, setPresetStatus] = useState<{ chartId: string; message: string }>();
@@ -64,10 +63,14 @@ export function ChartTab() {
 
   if (!chart) return null;
   const fitEnabled = supportsTrendline(chart.type) && chart.series.length > 0;
-  const xUnit = spectralColumnUnit(chart.xAxis.label);
-  const spectrumFirst = xUnit === 'nm' || xUnit === 'eV';
+  const units = chart.series.map((mapping) => spectralSeriesUnit(chart,
+    datasets.find(({ id }) => id === mapping.datasetId)?.columns[mapping.xCol]));
+  const spectrumFirst = Boolean(units.length && units[0] && units.every((unit) => unit === units[0]));
   const spectrumPanel = fitEnabled && <SpectrumPanel key={chart.id} chart={chart} datasets={datasets} />;
-  const activeFits = [...new Set(chart.series.flatMap(selectedTrendlines))];
+  const perSeries = chart.series.map(selectedTrendlines);
+  const usedFits = [...new Set(perSeries.flat())];
+  const activeFits = usedFits.filter((kind) => perSeries.every((methods) => methods.includes(kind)));
+  const mixedFits = usedFits.filter((kind) => !activeFits.includes(kind));
   const toggleFit = (kind: ActiveTrendlineKind) => updateChart(chart.id, {
     series: chart.series.map((item) => ({
       ...item, ...trendlineSelection(setTrendline(selectedTrendlines(item), kind, !activeFits.includes(kind))),
@@ -75,8 +78,8 @@ export function ChartTab() {
   });
   const plateauPoints = presetPoints ?? String(template?.plateauPoints ?? defaultPlateauPoints);
   const validScan = !presetScan || validPlateauPoints(Number(plateauPoints));
-  const applyPreset = () => {
-    if (!preset || !validScan) return;
+  const applyPreset = (preset: PresetId) => {
+    if (!validScan) return;
     const sources = new Set(chart.series.map(({ datasetId }) => datasetId));
     if (sources.size === 0 && activeDatasetId) sources.add(activeDatasetId);
     const selected = datasets.filter(({ id }) => sources.has(id));
@@ -102,36 +105,35 @@ export function ChartTab() {
 
   return (
     <div className="space-y-1 pb-4">
+      <section className="px-3 pt-3 pb-1">
+        <h2 className="label">{t('quick.preset')}</h2>
+        <div className="flex gap-1.5">
+          {commonPresets.map((id) => <button key={id} type="button" className="btn min-w-0 flex-1 !px-1"
+            disabled={!validScan || !datasets.length} title={t(`quick.presets.${id}`)}
+            onClick={() => applyPreset(id)}>{t(`quick.shortcuts.${id}`)}</button>)}
+          <select className="btn w-14 shrink-0 !px-1" value="" aria-label={t('quick.morePresets')}
+            disabled={!validScan || !datasets.length} onChange={(event) => applyPreset(event.target.value as PresetId)}>
+            <option disabled value="">{t('quick.more')}</option>
+            {presetIds.filter((id) => !commonPresets.some((common) => common === id)).map((id) =>
+              <option key={id} value={id}>{t(`quick.presets.${id}`)}</option>)}
+          </select>
+        </div>
+        <details className="mt-1.5">
+          <summary className="cursor-pointer text-[11px] text-(--text-2)">{t('template.presetScan')}
+            {presetScan && ` · ${t(`autoStart.${presetScan}`)}`}</summary>
+          <div className="mt-1 flex gap-1.5">
+            <AutoStartSelect value={presetScan} onChange={setPresetScan} allowNone />
+            {presetScan && <input className="input !w-14" type="number" min={minPlateauPoints} max={maxPlateauPoints}
+              aria-label={t('autoStart.plateauPoints')} title={t('autoStart.plateauPoints')}
+              value={plateauPoints} onChange={(event) => setPresetPoints(event.target.value)} />}
+          </div>
+        </details>
+        {!validScan && <p role="alert" className="text-[11px] text-red-500">{t('autoStart.invalidPoints', { min: minPlateauPoints, max: maxPlateauPoints })}</p>}
+        {presetStatus?.chartId === chart.id && <p role="status" className="mt-1 text-[11px] text-(--text-2)">{presetStatus.message}</p>}
+      </section>
       {spectrumFirst && spectrumPanel}
       <div className="section-title">{t('quick.title')}</div>
       <div className="mx-3 space-y-2.5 rounded-lg border border-(--border) p-2.5">
-        <div>
-          <label className="label" htmlFor="chart-preset">{t('quick.preset')}</label>
-          <div className="flex gap-1.5">
-            <select id="chart-preset" className="input min-w-0" value={preset} onChange={(event) => {
-              setPreset(event.target.value as PresetId | '');
-              setPresetStatus(undefined);
-            }}>
-              <option value="">{t('quick.choosePreset')}</option>
-              {presetIds.map((id) => <option key={id} value={id}>{t(`quick.presets.${id}`)}</option>)}
-            </select>
-            <button className="btn shrink-0 disabled:opacity-50" disabled={!preset || !validScan} onClick={applyPreset}>{t('quick.apply')}</button>
-          </div>
-          {preset && (
-            <div className="mt-1.5">
-              <span className="label">{t('template.presetScan')}</span>
-              <div className="flex gap-1.5">
-                <AutoStartSelect value={presetScan} onChange={setPresetScan} allowNone />
-                {presetScan && <input className="input !w-14" type="number" min={minPlateauPoints} max={maxPlateauPoints}
-                  aria-label={t('autoStart.plateauPoints')} title={t('autoStart.plateauPoints')}
-                  value={plateauPoints} onChange={(event) => setPresetPoints(event.target.value)} />}
-              </div>
-              {!validScan && <p role="alert" className="mt-1 text-[11px] text-red-500">{t('autoStart.invalidPoints', { min: minPlateauPoints, max: maxPlateauPoints })}</p>}
-            </div>
-          )}
-          {presetStatus?.chartId === chart.id && <p role="status" className="mt-1 text-[11px] text-(--text-2)">{presetStatus.message}</p>}
-        </div>
-
         <div>
           <span className="label">{t('chart.type')}</span>
           <div className="flex gap-1">
@@ -171,9 +173,13 @@ export function ChartTab() {
         )}
 
         <div>
-          <span className="label">{t(chart.series.length > 1 ? 'quick.fitAll' : 'fit.title')}</span>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="label !mb-0">{t(chart.series.length > 1 ? 'quick.fitAll' : 'fit.title')}</span>
+            {fitEnabled && usedFits.length > 0 && <button className="cursor-pointer text-[11px] text-accent"
+              onClick={onOpenFit}>{t('quick.fitResults')} →</button>}
+          </div>
           <FitMethodSelect key={chart.id} label={t('fit.title')} active={activeFits} onToggle={toggleFit}
-            favorites={quickFits} disabled={!fitEnabled} />
+            mixed={mixedFits} spectral={spectrumFirst} disabled={!fitEnabled} />
         </div>
 
         {(fitEnabled || chart.type === 'bar' || chart.type === 'barh') &&
@@ -194,44 +200,47 @@ export function ChartTab() {
 
       {!spectrumFirst && spectrumPanel}
 
-      <div className="section-title">{t('chart.title')}</div>
-      <div className="px-3 space-y-2">
-        <input
-          className="input"
-          placeholder={t('chart.title')}
-          value={chart.title}
-          onChange={(e) => updateChart(chart.id, { title: e.target.value })}
-        />
-        <input
-          className="input"
-          placeholder={t('chart.subtitle')}
-          value={chart.subtitle}
-          onChange={(e) => updateChart(chart.id, { subtitle: e.target.value })}
-        />
-      </div>
+      <details className="mt-2">
+        <summary className="cursor-pointer px-3 py-2 text-xs font-medium">{t('quick.titleAndSeries')}</summary>
+        <div className="section-title">{t('chart.title')}</div>
+        <div className="px-3 space-y-2">
+          <input
+            className="input"
+            placeholder={t('chart.title')}
+            value={chart.title}
+            onChange={(e) => updateChart(chart.id, { title: e.target.value })}
+          />
+          <input
+            className="input"
+            placeholder={t('chart.subtitle')}
+            value={chart.subtitle}
+            onChange={(e) => updateChart(chart.id, { subtitle: e.target.value })}
+          />
+        </div>
 
-      <div className="section-title">{t('chart.series')}</div>
-      <div className="px-3 space-y-2">
-        {datasets.length === 0 ? (
-          <div className="text-[11px] py-2" style={{ color: 'var(--text-3)' }}>
-            {t('chart.needData')}
-          </div>
-        ) : (
-          <>
-            {chart.series.length === 0 && (
-              <div className="text-[11px]" style={{ color: 'var(--text-3)' }}>
-                {t('chart.noSeries')}
-              </div>
-            )}
-            {chart.series.map((m) => (
-              <SeriesEditor key={m.id} chartId={chart.id} mapping={m} />
-            ))}
-            <button className="btn w-full" onClick={() => addSeries(chart.id)}>
-              + {t('chart.addSeries')}
-            </button>
-          </>
-        )}
-      </div>
+        <div className="section-title">{t('chart.series')}</div>
+        <div className="px-3 space-y-2">
+          {datasets.length === 0 ? (
+            <div className="text-[11px] py-2" style={{ color: 'var(--text-3)' }}>
+              {t('chart.needData')}
+            </div>
+          ) : (
+            <>
+              {chart.series.length === 0 && (
+                <div className="text-[11px]" style={{ color: 'var(--text-3)' }}>
+                  {t('chart.noSeries')}
+                </div>
+              )}
+              {chart.series.map((m) => (
+                <SeriesEditor key={m.id} chartId={chart.id} mapping={m} />
+              ))}
+              <button className="btn w-full" onClick={() => addSeries(chart.id)}>
+                + {t('chart.addSeries')}
+              </button>
+            </>
+          )}
+        </div>
+      </details>
       <details className="mt-3">
         <summary className="cursor-pointer px-3 py-2 text-xs font-medium">{t('quick.layoutAndDefaults')}</summary>
         <div className="section-title">{t('chart.panels')}</div>

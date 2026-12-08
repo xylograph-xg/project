@@ -13,17 +13,37 @@ export function spectralOutputUnit(direction: SpectralAxisDirection): SpectralUn
 }
 
 export function spectralColumnUnit(column: string): SpectralUnit | 'unsupported' | undefined {
-  const key = column.trim().toLowerCase();
-  if (/(?:^|[^a-z])(?:kev|mev|[µμu]m|pm|å|ns|ms|hz)(?:[^a-z]|$)|时间|延迟|(?:^|[^a-z])(?:time|delay)(?:[^a-z]|$)/i.test(key)) {
+  const key = column.normalize('NFKC').trim().toLowerCase();
+  // A named physical quantity can carry a different unit, e.g. wavelength (µm).
+  const otherUnit = /(?:^|[^a-z])(?:kev|mev|j|m|mm|[μu]m|pm|cm|å|angstroms?|ps|ns|[μu]s|ms|s|sec|seconds?|minutes?|min|[kmgt]?hz|kelvin|k)(?:[^a-z]|$)/;
+  const otherAxis = /时间|延迟|温度|频率|波数|(?:^|[^a-z])(?:time|delay(?:time|start|end)?|temperature|frequency|wavenumber|t)(?:[^a-z]|$)/;
+  if (otherUnit.test(key) || otherAxis.test(key)) {
     return 'unsupported';
   }
   if (/wavelength|波长|lambda|λ|(?:^|[^a-z])nm(?:[^a-z]|$)/i.test(key)) return 'nm';
   if (/energy|能量|(?:^|[^a-z])ev(?:[^a-z]|$)/i.test(key)) return 'eV';
 }
 
-export function spectralSeriesUnit(chart: Pick<ChartConfig, 'xAxis' | 'spectralAxis'>, column?: string): SpectralUnit | undefined {
+export function spectralFitUnit(chart: Pick<ChartConfig, 'xAxis' | 'spectralAxis' | 'spectralAxisPreference'>, column?: string) {
   if (chart.spectralAxis) return spectralOutputUnit(chart.spectralAxis.direction);
   const unit = spectralColumnUnit(column ?? '') ?? spectralColumnUnit(chart.xAxis.label);
+  if (unit || !chart.spectralAxisPreference) return unit;
+  return chart.spectralAxisPreference.direction === 'wavelengthToEnergy' ? 'nm' : 'eV';
+}
+
+export type MljFitAxis = 'eV' | 'nm' | 'nmDensity';
+
+export function mljFitAxis(chart: ChartConfig, column?: string): MljFitAxis | 'unsupported' {
+  const unit = spectralFitUnit(chart, column);
+  if (unit === 'unsupported') return unit;
+  if (unit !== 'nm') return 'eV';
+  const density = chart.spectralAxis?.density ?? (chart.spectralAxisPreference?.direction === 'wavelengthToEnergy' &&
+    chart.spectralAxisPreference.density);
+  return density ? 'nmDensity' : 'nm';
+}
+
+export function spectralSeriesUnit(chart: Pick<ChartConfig, 'xAxis' | 'spectralAxis' | 'spectralAxisPreference'>, column?: string): SpectralUnit | undefined {
+  const unit = spectralFitUnit(chart, column);
   return unit === 'unsupported' ? undefined : unit;
 }
 

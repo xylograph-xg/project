@@ -1,4 +1,0 @@
-interface:
-  display_name: "物理论文可行性判断"
-  short_description: "逐项对照论文主张与已有证据，给出主图计划及继续、缩题或停止的依据。"
-  default_prompt: "使用 $physics-paper-assessment，评估现有证据能支撑的论文主张，指出最关键的缺口与下一步投入。"

@@ -27,6 +27,7 @@ function NumberField({
       <div className="flex items-center gap-2">
         <input
           type="range"
+          aria-label={label}
           className="flex-1 accent-(--color-accent)"
           min={min}
           max={max}
@@ -68,13 +69,14 @@ function AxisEditor({
       </div>
       <div>
         <span className="label">{t('style.axisLabel')}</span>
-        <input className="input" value={axis.label} onChange={(e) => onChange({ label: e.target.value })} />
+        <input className="input" aria-label={t('style.axisLabel')} value={axis.label} onChange={(e) => onChange({ label: e.target.value })} />
       </div>
       <div className="grid grid-cols-3 gap-2">
         <div>
           <span className="label">{t('style.scale')}</span>
           <select
             className="input"
+            aria-label={t('style.scale')}
             value={axis.scale}
             onChange={(e) => onChange({ scale: e.target.value as AxisConfig['scale'] })}
           >
@@ -90,6 +92,7 @@ function AxisEditor({
           <span className="label">{t('style.tickFormat')}</span>
           <select
             className="input"
+            aria-label={t('style.tickFormat')}
             value={axis.tickFormat}
             onChange={(e) => onChange({ tickFormat: e.target.value as TickFormat })}
           >
@@ -105,6 +108,7 @@ function AxisEditor({
           <span className="label">{t('style.labelRotate')}</span>
           <select
             className="input"
+            aria-label={t('style.labelRotate')}
             value={axis.labelRotate}
             onChange={(e) => onChange({ labelRotate: Number(e.target.value) })}
           >
@@ -143,6 +147,7 @@ export function StyleTab() {
         {THEMES.map((th) => (
           <button
             key={th.id}
+            aria-pressed={chart.style.theme === th.id}
             className="flex items-center gap-2 rounded-md px-2 py-1.5 cursor-pointer border transition-colors"
             style={{
               borderColor: chart.style.theme === th.id ? 'var(--color-accent)' : 'var(--border)',
@@ -169,6 +174,7 @@ export function StyleTab() {
         {PALETTES.map((p) => (
           <button
             key={p.id}
+            aria-pressed={chart.style.palette === p.id}
             className="w-full flex items-center gap-2 rounded-md px-2 py-1.5 cursor-pointer border transition-colors"
             style={{
               borderColor: chart.style.palette === p.id ? 'var(--color-accent)' : 'var(--border)',
@@ -195,7 +201,7 @@ export function StyleTab() {
       <div className="px-3 space-y-2.5">
         <div>
           <span className="label">{t('style.font')}</span>
-          <select className="input" value={chart.style.fontFamily} onChange={(e) => st({ fontFamily: e.target.value })}>
+          <select className="input" aria-label={t('style.font')} value={chart.style.fontFamily} onChange={(e) => st({ fontFamily: e.target.value })}>
             {FONT_OPTIONS.map((f) => (
               <option key={f} value={f}>
                 {f}
@@ -253,6 +259,7 @@ export function StyleTab() {
             <span className="label">{t('style.legendPos')}</span>
             <select
               className="input"
+              aria-label={t('style.legendPos')}
               value={chart.style.legendPosition}
               onChange={(e) => st({ legendPosition: e.target.value as ChartStyle['legendPosition'] })}
             >

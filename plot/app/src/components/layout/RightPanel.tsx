@@ -43,7 +43,7 @@ export function RightPanel() {
         ))}
       </div>
       <div className="flex-1 overflow-y-auto">
-        {current === 'chart' && <ChartTab />}
+        {current === 'chart' && <ChartTab onOpenFit={() => setTab('fit')} />}
         {current === 'fit' && <FitTab />}
         {current === 'style' && <StyleTab />}
         {current === 'annotate' && <AnnotateTab />}

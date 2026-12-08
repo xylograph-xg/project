@@ -35,6 +35,7 @@ export const zh = {
     language: '切换语言（中文 / English）', theme: '切换主题', title: '个人作图工具箱', subtitle: '本地数据作图', undo: '撤销', redo: '重做' },
   mode: { chart: '图表', canvas: '画布' },
   data: {
+    table: '数据表', tableFor: '{{name}} 数据表', columnName: '第 {{column}} 列的名称', cell: '第 {{row}} 行 · {{column}}',
     addRow: '加行',
     addCol: '加列',
     delRow: '删除选中行',
@@ -75,6 +76,7 @@ export const zh = {
     },
   },
   fit: {
+    lifetime: '衰减寿命',
     calculating: '正在计算拟合…',
     residuals: '残差', residualHint: '残差 = 实测值 − 拟合值',
     none: '不拟合', addModel: '添加拟合模型',
@@ -94,7 +96,10 @@ export const zh = {
       polynomial: '多项式', exponentials: '指数', transforms: '常用变换',
       peaks: '峰形', sigmoid: 'S 形与饱和', periodic: '周期函数', smoothing: '平滑',
     },
+    showMljComponents: '显示 MLJ 振动态组分',
+    mljEnergy: 'MLJ 适用于波长 (nm) 或光子能量 (eV)。请检查横轴数据列与单位。',
     models: {
+      mljSingle: 'MLJ 发射谱（单振动模态）', mljDouble: 'MLJ 发射谱（双振动模态）',
       linear: '线性拟合', quadratic: '二次多项式', cubic: '三次多项式',
       quartic: '四次多项式', quintic: '五次多项式', exponential: '单指数（无基线）',
       exponentialGrowth: '指数增长（含基线）', exponentialDecay: '指数衰减（含基线）',
@@ -127,10 +132,12 @@ export const zh = {
   },
   quick: {
     title: '常用设置', preset: '作图模板', choosePreset: '选择模板', apply: '应用',
+    fitResults: '查看结果', shortcuts: { spectrum: '磷光光谱', decay: '余辉衰减' }, more: '更多', morePresets: '更多作图模板',
+    titleAndSeries: '标题与数据列', mixedModel: '{{name}} · 部分系列已启用，点击应用到全部系列',
     moreCharts: '更多图表类型', moreFits: '更多拟合模型', mixedFit: '各系列分别设置',
     fitAll: '拟合 · 全部系列', current: '当前为 {{name}}', applied: '已应用「{{name}}」',
     scanResult: '巡点成功 {{found}} / {{total}} 个数据源',
-    fitShort: { linear: '线性', exponentialDecay: '单指数', doubleExponentialDecay: '双指数' },
+    fitShort: { mljSingle: 'MLJ 单模态', mljDouble: 'MLJ 双模态', linear: '线性', exponentialDecay: '单指数', doubleExponentialDecay: '双指数' },
     layoutAndDefaults: '拼版与自定义默认模板',
     presets: {
       scatter: '散点与线性拟合', decay: '余辉衰减 · 半对数', spectrum: '磷光光谱',
@@ -138,7 +145,7 @@ export const zh = {
     },
     errors: {
       scatter: '请先打开数据。', decay: '需要时间列，以及计数列或温度系列列。',
-      spectrum: '需要波长列，以及强度列或温度系列列。', ratio: '需要延迟时间列和蓝绿比列。',
+      spectrum: '请指定波长或能量 X 列和信号 Y 列。X 列无单位时，可在主图上方选择 nm ↔ eV 的换算方向。', ratio: '需要延迟时间列和蓝绿比列。',
       arrhenius: '需要已换算的倒温度列和 ln R 或 ln I 列。',
       power: '需要时间列，以及计数列或温度系列列。',
       windows: '数据包含多个延迟窗口。请先通过行筛选选定一个窗口。',
@@ -148,12 +155,18 @@ export const zh = {
   spectrum: {
     markPeaks: '标注光谱峰位', fit: '光谱分峰', curve: '光谱曲线', shape: '峰形', count: '峰数',
     baseline: '基线', baselines: { constant: '常数基线', linear: '线性基线', zero: '固定零基线' },
-    shapes: { gaussian: '高斯', lorentzian: '洛伦兹', voigt: 'Voigt 卷积', logNormal: '对数正态峰', splitGaussian: '双侧高斯峰' },
-    short: { gaussian: '高斯', lorentzian: '洛伦兹', voigt: 'Voigt', logNormal: '对数正态', splitGaussian: '双侧高斯' },
+    shapes: { mlj: 'MLJ 发射谱', gaussian: '高斯', lorentzian: '洛伦兹', voigt: 'Voigt 卷积', logNormal: '对数正态峰', splitGaussian: '双侧高斯峰' },
+    short: { mlj: 'MLJ', gaussian: '高斯', lorentzian: '洛伦兹', voigt: 'Voigt', logNormal: '对数正态', splitGaussian: '双侧高斯' },
     centers: '初始峰位', centerFor: '第 {{index}} 峰的初始峰位',
+    advanced: '基线与初始峰位', fullRange: '使用轴范围内全部点', applyCenters: '应用峰位',
     centersError: '请给每个峰填写一个数值，或全部留空使用自动峰位。',
     numericX: '需要数值横轴', update: '更新所选拟合', clear: '清除分峰', showComponents: '显示分峰曲线',
     total: '{{shape}} 总拟合', component: '分峰 {{index}}', peak: '峰', center: '峰位', height: '峰高',
+    mlj: {
+      amplitude: '振幅 A', origin: '零振动跃迁 E₀ (eV)', sigma: '共享展宽 σ (eV)',
+      energy: '振动能量 ℏω (eV)', strength: 'Huang–Rhys 因子 S',
+      invalid: '请填写有限数值。能量和展宽须大于零，振幅和 S 须大于或等于零。',
+    },
     logNormal: {
       center: '拟合中心 x_c', shift: '偏移位置 x₀', width: '宽度 w', skew: '偏斜 s', amplitude: '峰高 A',
     },
@@ -162,6 +175,7 @@ export const zh = {
       intercept: '截距 b₀', slope: '斜率 b₁', skew: '偏斜 s', lorentzWidth: '洛伦兹半宽 γ',
       leftWidth: '左侧宽度', rightWidth: '右侧宽度',
     },
+    selectHint: '主图拖框可限定光谱分峰的取点。MLJ 的峰数包含 v = 0。', selectedRows: '框选了当前曲线的 {{count}} 个点',
     resultHint: '{{count}} 个数据点 · {{baseline}}',
     errors: {
       tooFew: '当前范围内有效波长点过少。请扩大范围或减少峰数。',

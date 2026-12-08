@@ -1,0 +1,488 @@
+{
+  "quantities": {
+    "channel_a": {
+      "quantity": "channel_a",
+      "dimension": "W/m**2",
+      "entity_level": "detected optical channel",
+      "aliases": [
+        "I_{\\parallel}"
+      ]
+    },
+    "channel_b": {
+      "quantity": "channel_b",
+      "dimension": "W/m**2",
+      "entity_level": "detected optical channel",
+      "aliases": [
+        "I_{+}"
+      ]
+    },
+    "rho": {
+      "quantity": "rho",
+      "dimension": "1",
+      "entity_level": "polarization readout",
+      "aliases": [
+        "\\rho"
+      ]
+    },
+    "ratio": {
+      "quantity": "ratio",
+      "dimension": "1",
+      "entity_level": "polarization readout",
+      "aliases": [
+        "N"
+      ]
+    },
+    "slope": {
+      "quantity": "slope",
+      "dimension": "V/m",
+      "entity_level": "device layer",
+      "aliases": [
+        "m_{GSP}"
+      ]
+    },
+    "charge": {
+      "quantity": "charge",
+      "dimension": "C/m**2",
+      "entity_level": "device layer",
+      "aliases": [
+        "\\sigma_{if}"
+      ]
+    },
+    "v_inj": {
+      "quantity": "v_inj",
+      "dimension": "V",
+      "entity_level": "device layer",
+      "aliases": [
+        "V_{inj}"
+      ]
+    },
+    "v_th": {
+      "quantity": "v_th",
+      "dimension": "V",
+      "entity_level": "device layer",
+      "aliases": [
+        "V_{th}"
+      ]
+    },
+    "thickness": {
+      "quantity": "thickness",
+      "dimension": "m",
+      "entity_level": "device layer",
+      "aliases": [
+        "d_{SOP}"
+      ]
+    },
+    "epsilon_r": {
+      "quantity": "epsilon_r",
+      "dimension": "1",
+      "entity_level": "device layer",
+      "aliases": [
+        "\\epsilon_r"
+      ]
+    },
+    "epsilon_0": {
+      "quantity": "epsilon_0",
+      "dimension": "F/m",
+      "entity_level": "physical constant",
+      "aliases": [
+        "\\epsilon_0"
+      ]
+    },
+    "tau": {
+      "quantity": "tau",
+      "dimension": "s",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "\\tau"
+      ]
+    },
+    "tau_0": {
+      "quantity": "tau_0",
+      "dimension": "s",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "\\tau_0"
+      ]
+    },
+    "intensity": {
+      "quantity": "intensity",
+      "dimension": "W/m**2",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "I"
+      ]
+    },
+    "intensity_0": {
+      "quantity": "intensity_0",
+      "dimension": "W/m**2",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "I_0"
+      ]
+    },
+    "oxygen": {
+      "quantity": "oxygen",
+      "dimension": "mol/m**3",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "[O_2]"
+      ]
+    },
+    "k_sv": {
+      "quantity": "k_sv",
+      "dimension": "m**3/mol",
+      "entity_level": "homogeneous emitter ensemble",
+      "aliases": [
+        "K_{\\mathrm{SV}}"
+      ]
+    },
+    "cis_gap": {
+      "quantity": "cis_gap",
+      "dimension": "eV",
+      "entity_level": "molecular frontier-orbital CIS model",
+      "aliases": [
+        "\\Delta E_{ST}^{\\mathrm{CIS}}"
+      ]
+    },
+    "exchange_hl": {
+      "quantity": "exchange_hl",
+      "dimension": "eV",
+      "entity_level": "molecular frontier-orbital CIS model",
+      "aliases": [
+        "K_{HL}"
+      ]
+    },
+    "cis_singlet": {
+      "quantity": "cis_singlet",
+      "dimension": "eV",
+      "entity_level": "molecular frontier-orbital CIS model",
+      "aliases": [
+        "E_S^{\\mathrm{CIS}}"
+      ]
+    },
+    "cis_triplet": {
+      "quantity": "cis_triplet",
+      "dimension": "eV",
+      "entity_level": "molecular frontier-orbital CIS model",
+      "aliases": [
+        "E_T^{\\mathrm{CIS}}"
+      ]
+    },
+    "EQE": {
+      "quantity": "EQE",
+      "dimension": "1",
+      "entity_level": "device",
+      "aliases": [
+        "EQE",
+        "\\mathrm{EQE}"
+      ]
+    },
+    "iqe": {
+      "quantity": "iqe",
+      "dimension": "1",
+      "entity_level": "device",
+      "aliases": [
+        "IQE",
+        "\\eta_{\\mathrm{int}}",
+        "\\mathrm{IQE}"
+      ]
+    },
+    "eta_out": {
+      "quantity": "eta_out",
+      "dimension": "1",
+      "entity_level": "optical outcoupling",
+      "aliases": [
+        "\\eta_{\\mathrm{out}}",
+        "\\eta_{\\mathrm{OC}}"
+      ]
+    },
+    "charge_balance": {
+      "quantity": "charge_balance",
+      "dimension": "1",
+      "entity_level": "carrier recombination",
+      "aliases": [
+        "\\gamma"
+      ]
+    },
+    "counted_exciton_yield": {
+      "quantity": "counted_exciton_yield",
+      "dimension": "1",
+      "entity_level": "exciton formation per injected pair",
+      "aliases": [
+        "\\gamma"
+      ]
+    },
+    "spin_fraction": {
+      "quantity": "spin_fraction",
+      "dimension": "1",
+      "entity_level": "exciton spin population",
+      "aliases": [
+        "\\chi"
+      ]
+    },
+    "plqy": {
+      "quantity": "plqy",
+      "dimension": "1",
+      "entity_level": "emitting ensemble",
+      "aliases": [
+        "\\Phi_{\\mathrm{PL}}"
+      ]
+    },
+    "eta_rad": {
+      "quantity": "eta_rad",
+      "dimension": "1",
+      "entity_level": "counted exciton population",
+      "aliases": [
+        "\\eta_{\\mathrm{rad}}"
+      ]
+    },
+    "k_risc": {
+      "quantity": "k_risc",
+      "dimension": "1/s",
+      "entity_level": "excited-state population",
+      "aliases": [
+        "k_{\\mathrm{RISC}}",
+        "k_{RISC}",
+        "k_RISC",
+        "k_{rISC}",
+        "k_{\\mathrm{rISC}}"
+      ]
+    }
+  },
+  "signatures": {
+    "polar-degree": {
+      "paper": "adc174a0-2467-4976-929f-a9091c768d15",
+      "pdf_sha256": "07df4e77ae943de7561bf88b54214b2eeee0a9e538856d90db6e7ecc4e23349e",
+      "page": 5,
+      "label": "(1)",
+      "latex_sha256": "7943d1018e364b9eac33455cb913425973a20eb71026e878b0b52ba66a20f118",
+      "domain": "polarized-emission",
+      "sympy_expr": "(channel_a-channel_b)/(channel_a+channel_b)",
+      "output": "rho",
+      "inputs": [
+        "channel_a",
+        "channel_b"
+      ],
+      "conditions": [
+        "同一样品、波段、测量几何与通道标定，A、B 使用相同强度单位",
+        "按原页通道顺序；原文平行、垂直方向的文字排序存疑",
+        "两通道强度为正（选用原式的内域）"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-170001/polar.png",
+      "evidence_sha256": "f511d3702bbc98044294d33487d9db341179f84902ca71c0f8179e070ac92f71"
+    },
+    "polar-ratio": {
+      "paper": "adc174a0-2467-4976-929f-a9091c768d15",
+      "pdf_sha256": "07df4e77ae943de7561bf88b54214b2eeee0a9e538856d90db6e7ecc4e23349e",
+      "page": 5,
+      "label": "(2)",
+      "latex_sha256": "21ee5cd9a5c730f5b6a31dd04a141631cc6b5e59f8892e4cf1a48d032f97f837",
+      "domain": "polarized-emission",
+      "sympy_expr": "channel_a/channel_b",
+      "output": "ratio",
+      "inputs": [
+        "channel_a",
+        "channel_b"
+      ],
+      "conditions": [
+        "同一样品、波段、测量几何与通道标定，A、B 使用相同强度单位",
+        "按原页通道顺序；原文平行、垂直方向的文字排序存疑",
+        "两通道强度为正（选用原式的内域）"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-170001/polar.png",
+      "evidence_sha256": "f511d3702bbc98044294d33487d9db341179f84902ca71c0f8179e070ac92f71"
+    },
+    "gsp-slope": {
+      "paper": "3e37f053-8498-47ba-810a-c0e23865cc4f",
+      "pdf_sha256": "8422c75ed0049a2798419664539823138a360143e86bbb103b93e9f1d20fa7db",
+      "page": 6,
+      "label": "(1)",
+      "latex_sha256": "74648258aef627d8d637686cf15927490b42bae3b9ac11dea71389272cbe55fa",
+      "domain": "oxd7-cv",
+      "sympy_expr": "(v_inj-v_th)/thickness",
+      "output": "slope",
+      "inputs": [
+        "v_inj",
+        "v_th",
+        "thickness"
+      ],
+      "conditions": [
+        "同一 OXD-7 层、参考电压与极性约定",
+        "厚度和介电常数为正；属于 C–V 推断的表观量"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-170001/old6.png",
+      "evidence_sha256": "57eb857af4ebc80146ecc699e114ef85804417ff72c5b4f2d45f1ce5c7cab284"
+    },
+    "interface-charge": {
+      "paper": "3e37f053-8498-47ba-810a-c0e23865cc4f",
+      "pdf_sha256": "8422c75ed0049a2798419664539823138a360143e86bbb103b93e9f1d20fa7db",
+      "page": 6,
+      "label": "(2)",
+      "latex_sha256": "400391c6eb61bcd373428bb8da779b04a2bf720a10e89f62ae4275fca422a21d",
+      "domain": "oxd7-cv",
+      "sympy_expr": "epsilon_r*epsilon_0*(v_th-v_inj)/thickness",
+      "output": "charge",
+      "inputs": [
+        "epsilon_r",
+        "epsilon_0",
+        "v_inj",
+        "v_th",
+        "thickness"
+      ],
+      "conditions": [
+        "同一 OXD-7 层、参考电压与极性约定",
+        "厚度和介电常数为正；属于 C–V 推断的表观量"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-170001/old6.png",
+      "evidence_sha256": "57eb857af4ebc80146ecc699e114ef85804417ff72c5b4f2d45f1ce5c7cab284"
+    },
+    "sv-lifetime": {
+      "paper": "a8368ff3-0a5c-47c1-a28a-68e5752ef1d8",
+      "pdf_sha256": "db19663e72237311f27677e939b9cd585451b8de53e89508492d1d8b259e0fc8",
+      "page": 8,
+      "label": "(2)",
+      "latex_sha256": "32ac5ce9888e82d9f1d00fa02716f47e9077ff560f4d77a59c5adfab7dbf718e",
+      "domain": "dynamic-oxygen-quenching",
+      "sympy_expr": "tau_0/(1+k_sv*oxygen)",
+      "output": "tau",
+      "inputs": [
+        "tau_0",
+        "k_sv",
+        "oxygen"
+      ],
+      "conditions": [
+        "单一均匀环境、纯动态猝灭、相同激发与收光条件",
+        "无氧基准为正，氧浓度与猝灭常数非负；浓度单位须配套"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-085457/p8.png",
+      "evidence_sha256": "6416a98e8c8276ec412c32ec3627130a1c148b033e31a3ba04df168445cae670"
+    },
+    "sv-intensity": {
+      "paper": "a8368ff3-0a5c-47c1-a28a-68e5752ef1d8",
+      "pdf_sha256": "db19663e72237311f27677e939b9cd585451b8de53e89508492d1d8b259e0fc8",
+      "page": 8,
+      "label": "(2)",
+      "latex_sha256": "32ac5ce9888e82d9f1d00fa02716f47e9077ff560f4d77a59c5adfab7dbf718e",
+      "domain": "dynamic-oxygen-quenching",
+      "sympy_expr": "intensity_0/(1+k_sv*oxygen)",
+      "output": "intensity",
+      "inputs": [
+        "intensity_0",
+        "k_sv",
+        "oxygen"
+      ],
+      "conditions": [
+        "单一均匀环境、纯动态猝灭、相同激发与收光条件",
+        "无氧基准为正，氧浓度与猝灭常数非负；浓度单位须配套"
+      ],
+      "evidence": "../../process/fomula/research/review-20261206-085457/p8.png",
+      "evidence_sha256": "6416a98e8c8276ec412c32ec3627130a1c148b033e31a3ba04df168445cae670"
+    },
+    "cis-exchange-gap": {
+      "paper": "806ae8a7-0fd8-426c-adab-f343042d1bf0",
+      "pdf_sha256": "d9c4e9e4eabf29e41ddce255c998e7cde2032b239bd5efb2623d521604805538",
+      "page": 6,
+      "label": "8",
+      "latex_sha256": "a955626e08e551750923fecd04b26d4cad12a16c2c3fffd8dba428ba73d1dd31",
+      "domain": "frontier-cis",
+      "output": "cis_gap",
+      "inputs": [
+        "exchange_hl"
+      ],
+      "sympy_expr": "2*exchange_hl",
+      "conditions": [
+        "仅限该文前线轨道单激发 CIS 模型，能隙取单重态减三重态；能量统一用 eV"
+      ],
+      "evidence": "../../process/fomula/research/review-20261205-005220/p6.png",
+      "evidence_sha256": "5a08530507ecb96ac939cd1603225abe277491ab45396f687f8a1a9bc126a130"
+    },
+    "cis-state-gap": {
+      "paper": "806ae8a7-0fd8-426c-adab-f343042d1bf0",
+      "pdf_sha256": "d9c4e9e4eabf29e41ddce255c998e7cde2032b239bd5efb2623d521604805538",
+      "page": 6,
+      "label": "8",
+      "latex_sha256": "a955626e08e551750923fecd04b26d4cad12a16c2c3fffd8dba428ba73d1dd31",
+      "domain": "frontier-cis",
+      "output": "cis_gap",
+      "inputs": [
+        "cis_singlet",
+        "cis_triplet"
+      ],
+      "sympy_expr": "cis_singlet-cis_triplet",
+      "conditions": [
+        "仅限该文前线轨道单激发 CIS 模型，能隙取单重态减三重态；能量统一用 eV"
+      ],
+      "evidence": "../../process/fomula/research/review-20261205-005220/p6.png",
+      "evidence_sha256": "5a08530507ecb96ac939cd1603225abe277491ab45396f687f8a1a9bc126a130"
+    },
+    "iqe-balance": {
+      "paper": "39001de8-9e50-486e-b615-c45767e02bb6",
+      "pdf_sha256": "1c0c72f9831accdb5eacb82f11a48848077b556872191c1cf61a75e8ea943ec4",
+      "page": 22,
+      "label": "1",
+      "latex_sha256": "46643b15f5f4b42b4008f3b87431b0e0264162694cdd7c094211e069dd43de0a",
+      "output": "iqe",
+      "inputs": [
+        "charge_balance",
+        "spin_fraction",
+        "plqy"
+      ],
+      "sympy_expr": "charge_balance*spin_fraction*plqy",
+      "domain": "oled-photon-budget",
+      "conditions": [
+        "同一器件、同一工作点、同一注入电荷对及光子统计口径；跨文献复用的是关系，样品参数须分别测量",
+        "按原文将电荷平衡、自旋份额和发光产率分开计数"
+      ],
+      "evidence": "../../process/fomula/research/review-20261204-085040/p22.png",
+      "evidence_sha256": "5c364d68987bd250350e71f704204bf54c280a70b51f887b138fa56b9a1ba530"
+    },
+    "eqe-outcoupling": {
+      "paper": "796aa683-c812-466b-95ce-166e61c8dab0",
+      "pdf_sha256": "7286289036e7a1d0d5c6e791fe85fcca013ca659519062e42929bb69012de409",
+      "page": 5,
+      "label": "(1)",
+      "latex_sha256": "f54c3761f2c57858df7cc67d1e59d85dc7d362ede903cd8d65afe99fc17a9e9c",
+      "output": "EQE",
+      "inputs": [
+        "iqe",
+        "eta_out"
+      ],
+      "sympy_expr": "iqe*eta_out",
+      "domain": "oled-photon-budget",
+      "conditions": [
+        "同一器件、同一工作点、同一注入电荷对及光子统计口径；跨文献复用的是关系，样品参数须分别测量"
+      ],
+      "evidence": "../../process/fomula/research/review-20261204-165045/p5.png",
+      "evidence_sha256": "30ff143b874cc6b78d66e63a1b86cd5ab6176b76d0d690eea79ef0936b00971d"
+    },
+    "eqe-counted-excitons": {
+      "paper": "796aa683-c812-466b-95ce-166e61c8dab0",
+      "pdf_sha256": "7286289036e7a1d0d5c6e791fe85fcca013ca659519062e42929bb69012de409",
+      "page": 5,
+      "label": "(1)",
+      "latex_sha256": "f54c3761f2c57858df7cc67d1e59d85dc7d362ede903cd8d65afe99fc17a9e9c",
+      "output": "EQE",
+      "inputs": [
+        "counted_exciton_yield",
+        "eta_rad",
+        "eta_out"
+      ],
+      "sympy_expr": "counted_exciton_yield*eta_rad*eta_out",
+      "domain": "oled-photon-budget",
+      "conditions": [
+        "同一器件、同一工作点、同一注入电荷对及光子统计口径；跨文献复用的是关系，样品参数须分别测量",
+        "形成产额按原文选定的激子计数，传统荧光仅计单重态"
+      ],
+      "evidence": "../../process/fomula/research/review-20261204-165045/p5.png",
+      "evidence_sha256": "30ff143b874cc6b78d66e63a1b86cd5ab6176b76d0d690eea79ef0936b00971d"
+    }
+  },
+  "source_aliases": {
+    "39001de8-9e50-486e-b615-c45767e02bb6": {
+      "\\gamma": "charge_balance"
+    },
+    "796aa683-c812-466b-95ce-166e61c8dab0": {
+      "\\gamma": "counted_exciton_yield"
+    }
+  }
+}

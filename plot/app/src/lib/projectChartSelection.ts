@@ -26,11 +26,12 @@ export function projectChartSelection(inst: ECharts, grid: SelectionRect, area: 
   const rect = { x: grid.x + area.x * grid.width, y: grid.y + area.y * grid.height,
     width: area.width * grid.width, height: area.height * grid.height };
   const points: SelectedMeasurement[] = [];
+  const rowsBySeries: Record<string, number[]> = {};
   const model = (inst as unknown as ProjectionModel).getModel();
   const horizontal = type === 'barh';
   const bar = horizontal || type === 'bar';
   const sourceRows = new Map<string, number[]>();
-  for (const { name, index, points: measurementsForSeries, datasetId } of measurements) {
+  for (const { sid, name, index, points: measurementsForSeries, datasetId } of measurements) {
     if (legend[name] === false) continue;
     const series = model?.getSeriesByIndex(index);
     const coordinates = series?.coordinateSystem;
@@ -49,8 +50,10 @@ export function projectChartSelection(inst: ECharts, grid: SelectionRect, area: 
       const [px, py] = bounds ? [bounds.x + (horizontal ? bounds.width : bounds.width / 2),
         bounds.y + (horizontal ? bounds.height / 2 : bounds.height)] : coordinates.dataToPoint(coord);
       if (!containsPoint(rect, px, py)) continue;
-      points.push({ x, y, row: rows?.[row] ?? row, series: name, datasetId });
+      const sourceRow = rows?.[row] ?? row;
+      points.push({ x, y, row: sourceRow, series: name, datasetId });
+      if (sid) (rowsBySeries[sid] ??= []).push(sourceRow);
     }
   }
-  return { rect, points };
+  return { rect, points, rowsBySeries };
 }

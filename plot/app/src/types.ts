@@ -55,13 +55,13 @@ export type FitModelKind =
   | 'linear' | 'quadratic' | 'cubic' | 'quartic' | 'quintic'
   | 'exponential' | 'exponentialGrowth' | 'exponentialDecay' | 'doubleExponential' | 'doubleExponentialDecay'
   | 'logarithmic' | 'power' | 'squareRoot' | 'reciprocal'
-  | 'gaussian' | 'lorentzian' | 'logistic' | 'hill' | 'sinusoidal';
+  | 'gaussian' | 'lorentzian' | 'logistic' | 'hill' | 'sinusoidal' | 'mljSingle' | 'mljDouble';
 export type TrendlineKind = 'none' | 'movingAverage' | FitModelKind;
 export type ActiveTrendlineKind = Exclude<TrendlineKind, 'none'>;
 export type ErrorDisplay = 'bars' | 'band';
 export type NormalizationKind = 'none' | 'max' | 'peak' | 'first' | 'minMax' | 'zScore';
 
-export type SpectrumShape = 'gaussian' | 'lorentzian' | 'voigt' | 'logNormal' | 'splitGaussian';
+export type SpectrumShape = 'gaussian' | 'lorentzian' | 'voigt' | 'logNormal' | 'splitGaussian' | 'mlj';
 export type SpectrumBaseline = 'constant' | 'linear' | 'zero';
 export type SpectralAxisDirection = 'wavelengthToEnergy' | 'energyToWavelength';
 export interface SpectrumPeakParameters {
@@ -70,7 +70,14 @@ export interface SpectrumPeakParameters {
   height: number;
   extra?: number;
 }
+export interface MljParameters {
+  amplitude: number;
+  origin: number;
+  sigma: number;
+  modes: { energy: number; strength: number }[];
+}
 export interface SpectrumParameters {
+  mlj?: MljParameters;
   peaks: SpectrumPeakParameters[];
   background: { intercept: number; slope: number };
 }
@@ -81,6 +88,7 @@ export interface SpectrumFitConfig {
   baseline?: SpectrumBaseline;
   count: number;
   centers?: number[];
+  selectedRows?: number[]; // Original dataset row indices captured by a chart selection.
   adjustments?: Record<string, SpectrumParameters>;
 }
 
@@ -174,6 +182,7 @@ export interface ChartConfig {
   showPeakPositions?: boolean;
   showSpectrumSettings?: boolean;
   showSpectrumComponents?: boolean;
+  showMljComponents?: boolean;
   spectrumFits?: SpectrumFitConfig[];
   spectralAxis?: SpectralAxisConfig;
   spectralAxisPreference?: SpectralAxisPreference;

@@ -4,7 +4,20 @@
     "domain": "物质与激发态",
     "title": "电子结构与自旋",
     "summary": "从基函数、对称性和哈密顿量得到电子态和能级。先明确基底、归一化与近似。",
-    "prerequisites": []
+    "prerequisites": [],
+    "subtopic_patterns": {
+      "自旋轨道耦合与磁相互作用": "自旋[–—轨道-]*轨道耦合|spin.orbit|超精细|hyperfine|zeeman|塞曼|磁场|零场",
+      "电子振动耦合与声子": "声子|振动|phonon|vibron|huang.rhys|黄昆|franck|herzberg|holstein|born.oppenheimer|玻恩",
+      "组态相互作用与多体算法": "组态相互作用|\\bci[sd]?\\b|dmrg|vqd|量子比特|qubit|hedin|格林函数|密度矩阵重整化",
+      "光学跃迁与发射强度": "跃迁偶极|跃迁矩|振子强度|吸收强度|发射强度|emission|absorption|transition dipole|光学跃迁|极化激元",
+      "自旋态与多重度": "自旋|spin|triplet|singlet|单重|三重|五重|磁量子|two.atom",
+      "共轭体系与格点模型": "hückel|huckel|ppp|pariser|紧束缚|hubbard|交替烃|格点|共轭|tight.binding",
+      "分子轨道与电子结构计算": "轨道|orbital|homo|lumo|fock|kohn|dft|泛函|roothaan|lcao|scf|基函数|gto",
+      "激子与电荷转移态": "激子|exciton|frenkel|电荷转移|极化子|polaron",
+      "库仑作用与电子积分": "库仑|coulomb|交换积分|电子积分|电子排斥|静电|多极",
+      "量子态与边界条件": "波函数|本征|薛定谔|schr.dinger|势阱|边界|归一化|量子态|正交|基底|密度矩阵",
+      "算符与微扰展开": "算符|哈密顿|hamiltonian|微扰|perturb|矩阵元|对称|operator"
+    }
   },
   {
     "id": "rates",
@@ -13,7 +26,12 @@
     "summary": "一个激发态可通过多个通道离开。速率具有时间倒数单位，通道概率取决于竞争速率。",
     "prerequisites": [
       "quantum"
-    ]
+    ],
+    "subtopic_patterns": {
+      "发光产率与分支": "产率|量子效率|yield|plqy|分支",
+      "寿命与衰减拟合": "寿命|衰减|lifetime|decay|指数",
+      "辐射与非辐射速率": "辐射|radiative|跃迁速率"
+    }
   },
   {
     "id": "kinetics",
@@ -23,7 +41,13 @@
     "prerequisites": [
       "rates",
       "thermal"
-    ]
+    ],
+    "subtopic_patterns": {
+      "系间窜越与热激活": "窜越|risc|intersystem|arrhenius|活化",
+      "激子碰撞与湮灭": "湮灭|annihilation|tta",
+      "态布居与时间演化": "布居|population|衰减|寿命|瞬态|动力学",
+      "发光分支与产率": "荧光|磷光|产率|yield|效率"
+    }
   },
   {
     "id": "transfer",
@@ -32,7 +56,12 @@
     "summary": "辨认供体、受体和距离依赖，区分 Förster 偶极耦合与 Dexter 交换机制。",
     "prerequisites": [
       "rates"
-    ]
+    ],
+    "subtopic_patterns": {
+      "共振与交换能量转移": "f.rster|forster|dexter|fret|共振|交换",
+      "猝灭与寿命测量": "猝灭|quench|stern|寿命",
+      "转移速率与效率": "速率|效率|rate|efficiency"
+    }
   },
   {
     "id": "excitons",
@@ -42,6 +71,22 @@
     "prerequisites": [
       "rates",
       "math"
+    ],
+    "subtopic_patterns": {
+      "激子扩散与空间分布": "扩散|diffusion|空间|分布",
+      "激子碰撞与损失": "湮灭|猝灭|annihilation|quench",
+      "激子形成与束缚": "形成|结合|束缚|binding|生成"
+    }
+  },
+  {
+    "id": "exciton-energy",
+    "domain": "物质与激发态",
+    "title": "激子能量分布与非平衡热化",
+    "summary": "区分可用态、活激子与发光光子，检验有限寿命、选择性损失和空间邻域对能量分布的影响。",
+    "prerequisites": [
+      "thermal",
+      "excitons",
+      "transfer"
     ]
   },
   {
@@ -51,7 +96,13 @@
     "summary": "把漂移速度和电场相联系，识别迁移率对温度、场强与材料结构的依赖。",
     "prerequisites": [
       "thermal"
-    ]
+    ],
+    "subtopic_patterns": {
+      "跳跃输运与无序": "跳跃|hopping|无序|高斯|gaussian",
+      "渡越时间与迁移率测量": "渡越|飞行时间|tof|time.of.flight|瞬态",
+      "场依赖与热激活": "场依赖|电场|温度|热激活|poole|场强",
+      "扩散与迁移率": "扩散|einstein|爱因斯坦"
+    }
   },
   {
     "id": "transport",
@@ -61,7 +112,13 @@
     "prerequisites": [
       "mobility",
       "fields"
-    ]
+    ],
+    "subtopic_patterns": {
+      "空间电荷与电流限制": "空间电荷|sclc|space.charge|mott",
+      "漂移、扩散与连续性": "漂移|扩散|连续性|drift|diffusion",
+      "复合与载流子平衡": "复合|recombination|平衡|产生率",
+      "电导与电流读数": "电导|电流|conduct|current"
+    }
   },
   {
     "id": "contacts",
@@ -89,7 +146,12 @@
     "summary": "从电流、节点电荷和电容得到瞬态响应，明确测量带宽及工作点。",
     "prerequisites": [
       "transport"
-    ]
+    ],
+    "subtopic_patterns": {
+      "阻抗与频率响应": "阻抗|impedance|谐振|频率|电抗",
+      "电容与充放电": "电容|capacit|充电|放电",
+      "电压、电流与功耗": "电压|电流|功率|电阻|voltage|current"
+    }
   },
   {
     "id": "transistor",
@@ -116,7 +178,12 @@
     "domain": "电磁场与出光",
     "title": "电磁场与本构关系",
     "summary": "先写场方程，再指定介质的介电和磁响应。张量、本构近似与单位制会改变表达形式。",
-    "prerequisites": []
+    "prerequisites": [],
+    "subtopic_patterns": {
+      "电荷与静电势": "电荷|电势|泊松|高斯|poisson|势能",
+      "介电响应与极化": "介电|极化|位移|dielectric",
+      "电磁场与边界": "电场|磁场|边界|maxwell|麦克斯韦"
+    }
   },
   {
     "id": "waves",
@@ -125,7 +192,12 @@
     "summary": "用波矢分解、色散和界面相位条件判断传播方向与倏逝区。",
     "prerequisites": [
       "fields"
-    ]
+    ],
+    "subtopic_patterns": {
+      "波导与传播模式": "波导|waveguide|模式|导模",
+      "折射与界面传播": "折射|snell|全反射|临界角",
+      "波矢与色散": "色散|波矢|波数|dispersion|波长"
+    }
   },
   {
     "id": "dipole",
@@ -135,7 +207,12 @@
     "prerequisites": [
       "fields",
       "waves"
-    ]
+    ],
+    "subtopic_patterns": {
+      "偶极取向与分布": "取向|水平|垂直|orientation|分布",
+      "辐射功率与增强": "功率|增强|purcell|辐射率",
+      "偶极矩与场": "偶极矩|电场|dipole moment"
+    }
   },
   {
     "id": "stack",
@@ -144,7 +221,12 @@
     "summary": "利用界面连续性连接各层的入射和出射振幅，求多次反射和腔共振。",
     "prerequisites": [
       "waves"
-    ]
+    ],
+    "subtopic_patterns": {
+      "反射、透射与界面": "反射|透射|fresnel|菲涅耳|透过",
+      "微腔共振与干涉": "微腔|谐振|共振|干涉|cavity|腔长",
+      "多层膜与传递矩阵": "矩阵|多层|matrix|膜系"
+    }
   },
   {
     "id": "extraction",
@@ -181,7 +263,12 @@
     "domain": "光学计量与性能",
     "title": "光谱与能量标定",
     "summary": "通过谱形、峰位和仪器响应约束跃迁能量；保留波长域与能量域的区别。",
-    "prerequisites": []
+    "prerequisites": [],
+    "subtopic_patterns": {
+      "光电子谱与能级": "光电子|功函数|能级|photoelectron|结合能",
+      "吸收与光学带隙": "吸收|带隙|tauc|absorption",
+      "发射谱与线形": "发射|谱线|线形|带宽|峰位|光谱峰|emission"
+    }
   },
   {
     "id": "photometry",
@@ -190,7 +277,12 @@
     "summary": "把辐射功率按角度、面积、波长及人眼响应加权，区分 W、lm 和 cd。",
     "prerequisites": [
       "spectroscopy"
-    ]
+    ],
+    "subtopic_patterns": {
+      "光通量与辐射通量": "通量|flux|流明",
+      "亮度与照度": "亮度|照度|luminance|illuminance",
+      "光谱加权与光效": "光谱|视见|光效|发光效率|efficacy"
+    }
   },
   {
     "id": "color",
@@ -210,7 +302,12 @@
       "rates",
       "extraction",
       "photometry"
-    ]
+    ],
+    "subtopic_patterns": {
+      "量子效率与损失通道": "量子效率|eqe|iqe|quantum efficiency",
+      "功率与电流效率": "功率|电流效率|power|current efficiency",
+      "光耦出与电荷平衡": "耦出|取出|电荷平衡|outcoupling"
+    }
   },
   {
     "id": "aging",
@@ -259,7 +356,12 @@
     "summary": "梳理位移、应变、接触力与传感读数之间的转换，保留几何假设。",
     "prerequisites": [
       "math"
-    ]
+    ],
+    "subtopic_patterns": {
+      "应力应变与材料模量": "应力|应变|模量|stress|strain|modulus",
+      "弯曲与曲率": "弯曲|曲率|bending|半径",
+      "压痕与断裂": "压痕|硬度|断裂|indentation|fracture"
+    }
   },
   {
     "id": "imaging",

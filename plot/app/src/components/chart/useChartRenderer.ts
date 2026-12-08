@@ -7,6 +7,7 @@ import { chartPlotRect, projectChartSelection } from '../../lib/projectChartSele
 import { chartSvgRenderers, renderChartSvg } from '../../lib/chartSvg';
 import type { FitResidualSeries, ResidualPlot } from '../../lib/residuals';
 import { datasetView } from '../../lib/rowFilter';
+import { isSpectrumTarget } from '../../lib/spectrum';
 import { trendlineLabel } from '../../lib/trendlineSelection';
 import { resolveChartSeries, supportsTrendline } from '../../lib/xySeries';
 import type { ChartConfig, Dataset } from '../../types';
@@ -154,12 +155,21 @@ export function useChartRenderer(chart: ChartConfig, datasets: Dataset[], onResi
     const saveSelection = (grid: SelectionRect, area: SelectionRect) => {
       const projected = projectChartSelection(inst, grid, area, measurements, datasets, state.selected, chart.type);
       useStore.getState().setDataSelection({ chartId: chart.id, area, ...projected });
+      return projected.rowsBySeries;
     };
     state.select = (rect) => {
       const grid = chartPlotRect(inst);
       if (!grid || !grid.width || !grid.height) return;
-      saveSelection(grid, { x: (rect.x - grid.x) / grid.width, y: (rect.y - grid.y) / grid.height,
+      const rowsBySeries = saveSelection(grid, { x: (rect.x - grid.x) / grid.width, y: (rect.y - grid.y) / grid.height,
         width: rect.width / grid.width, height: rect.height / grid.height });
+      // Only an explicit drag changes the fit. Canvas resizes and redraws also reproject the overlay.
+      if (chart.spectrumFits?.length) {
+        const spectrumFits = chart.spectrumFits.map((fit) => {
+          const target = raw.find((curve) => isSpectrumTarget(fit, curve));
+          return target ? { ...fit, selectedRows: rowsBySeries[target.sid] ?? [], adjustments: undefined } : fit;
+        });
+        useStore.getState().updateChart(chart.id, { spectrumFits });
+      }
     };
     state.update = () => {
       onResiduals(projectResiduals(inst, residuals.filter(({ name }) => state.selected[name] !== false), chart.xAxis.scale === 'log'));
@@ -170,7 +180,7 @@ export function useChartRenderer(chart: ChartConfig, datasets: Dataset[], onResi
       else setDataSelection(null);
     };
     state.update();
-  }, [chart.id, chart.type, chart.xAxis.scale, computation, datasets, fits.pending, onResiduals]);
+  }, [chart.id, chart.type, chart.xAxis.scale, chart.spectrumFits, raw, computation, datasets, fits.pending, onResiduals]);
 
   return { ref, instRef, selectRectangle: (rect: SelectionRect) => current.current.select?.(rect) };
 }

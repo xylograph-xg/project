@@ -4,6 +4,36 @@
     "meaning": "两类衰减通道竞争时，辐射跃迁在总衰减速率中的占比决定发光量子效率。",
     "domain": "两类速率非负、单位相同且总和大于零。讨论速率比时另要求辐射速率大于零。",
     "symbols": {"κᵣ": "辐射衰减速率（时间⁻¹）", "κₙᵣ": "总非辐射衰减速率（时间⁻¹）", "Φ": "发光量子效率（无量纲）"},
+    "related_research": {
+      "title": "NPB 的三重态碰撞发光产额",
+      "source_records": ["30ae3dfe-446c-4869-91b4-c932d3ac25d0/27", "30ae3dfe-446c-4869-91b4-c932d3ac25d0/30"],
+      "quantity": "η 为每次反应碰撞的平均荧光光子数。PH 正比于三重态布居，DF 正比于 η 乘以反应通量。",
+      "domain": "单体损失率和辐射率 r 恒定，共同初态与已标定的时间门、光谱响应。将 c 的变化归于 η 时还需约束反应净损失数 m。",
+      "inference": "固定串入与时变 η 可给出完全相同的门平均。校准首门子带可区分给定效应量。三门加权读数约束 c=mr/η；固定 r、允许 m 在 1 到 2 时，c 跨度大于 2 才足以要求 η 改变。",
+      "entry": "../../process/fomula/research/exciton-return-disorder/结果总览.md"
+    },
+    "population_statistics": {
+      "title": "有限寿命激子布居的热能下界与发光产额",
+      "source_route": "exciton-energy-statistics",
+      "quantity": "μ 为存活者平均激发能。每激子平均寿命为各微态期望停留时间之和，发光产额为这些停留时间按辐射率加权之和。",
+      "domain": "稀薄、时不变且可逆的内部跃迁。热能宽度界另要求正则热制备与按状态无关年龄取样。寿命与产额的稳态分区界允许各态具有不同的固定正损失。",
+      "inference": "若可达真能量全宽为 W，制备与浴的逆温差为 ε>0，小温跳时低于热均能的最大幅度以前导项 ε³W⁴/1024 受限。已知热直方图与源时可计算更紧的分配界。光子读出需要态分辨辐射权重。",
+      "entry": "../../process/fomula/research/exciton-loss-clock/report.md",
+      "material_test": {
+        "observable": "全寿命损失事件均能、有限门存活粒子均能或有符号差吸收，各用相应的抽样分母。",
+        "inference": "辐射事件份额为 α 且损失前能量支撑宽 W 时，仅缺失无光支路均能就使总事件均能的识别区间宽 (1−α)W。双泵三门线性读出可用转换矩阵检验二维递推，门增益曲率需独立标定。",
+        "domain": "事件式要求每个形成的激发仅有一次终止、辐射事件份额可信且亮事件粒子均能已标定。递推式要求固定制备及读出、各列内同形等距门和可逆的首门矩阵。",
+        "entry": "../../process/fomula/research/exciton-loss-clock/material-checkpoint.md"
+      }
+    },
+    "gated_emission": {
+      "title": "多态网络的指定发光窗寿命与删态",
+      "quantity": "各箱净光子数先取对数，在指定箱中心上等权回归；寿命为衰减斜率绝对值的倒数。",
+      "domain": "线性瞬态、固定初态与探测通道、正净光子箱及衰减斜率。局部时钟界限于一次终止、单个隐藏态和已计入仪器核的吸收型有限马尔可夫链。",
+      "inference": "保留经隐藏态的分支可精确保留终点概率，其累计停留控制窗内时间偏差。模型内通过的删减还需独立约束完整模型与样品的窗内差异。",
+      "entry": "../../process/fomula/research/triplet-ptz-vibronics/morning-20261203/decision-table.md",
+      "index": "../../process/fomula/research/triplet-ptz-vibronics/morning-20261203/reverse-index.json"
+    },
     "derived": "速率比与效率", "result": "\\Phi=(1+r)^{-1},\\quad r=\\kappa_{nr}/\\kappa_r",
     "reason": "将分子和分母同时除以辐射速率，可见同比例放大两种速率会保留效率。仅测量效率无法分别识别两个速率。",
     "question": "要分别确定两种衰减速率，除量子效率外还需测量什么？推导可辨识条件，并给出一个无法区分的参数对。"
@@ -22,6 +52,16 @@
     "meaning": "论文在 MEH-PPV 器件模型中，用场强平方根的指数函数描述空穴迁移率。",
     "domain": "场强取非负幅值，特征场强为正且同单位。取对数要求零场迁移率为正；比较不同场强时固定温度及模型参数。",
     "symbols": {"μₚ": "空穴迁移率", "μ(E=0)": "同温度下的零场空穴迁移率", "E": "场强幅值", "E₀": "特征场强"},
+    "round_trip_transport": {
+      "title": "可逆跳跃网络的完整往返计时",
+      "quantity": "T 为从集合 A 交替首次到 B 再首次回到任一 A 的时间，k 为两个集合外的微态数。方向读数可另由有符号位移得到。",
+      "domain": "有限连通时齐连续时间链、正节点质量、对称边导通。方差结论要求自然平稳交替入态、无死亡和完整试验。真实投影、制备及右删失需单独建模。",
+      "inference": "平稳单圈的方差比至少 1/3+1/[6(k+1)²]，可取等。以同样 k+1 代入单圈双权重式有四态精确反例；连续多圈总时长变换的渐近主根恢复此锐界。此项检验的是详细平衡网络。",
+      "entry": "../../process/fomula/research/two-boundary-paper/COMMUTE_PAPER.md",
+      "partition_entry": "../../process/fomula/research/two-boundary-partitions/PAPER.md",
+      "partition_inference": "当两集合覆盖全部微态，平稳跨界时相邻两段时长的协方差绝对值至多为两个边际超额方差几何平均的一半。超额方差为方差减均值平方。时间离散采样时可用配对变换的矩阵条件。",
+      "index": "../../process/fomula/research/two-boundary-paper/reverse-index.json"
+    },
     "derived": "场强平方根标度", "result": "\\ln\\!\\left(\\mu_p/\\mu_{E=0}\\right)=\\sqrt{E/E_0}",
     "reason": "同温度下将迁移率除以零场值再取对数。若模型成立，结果与场强平方根成正比，斜率为特征场强平方根的倒数。",
     "question": "没有零场测量时，能否从两个非零场强的迁移率同时估计零场迁移率与 E₀？给出成立条件和检验模型所需的额外观测。"

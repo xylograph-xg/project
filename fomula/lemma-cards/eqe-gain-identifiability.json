@@ -1,0 +1,33 @@
+{
+  "id": "eqe-gain-identifiability",
+  "kind": "tight_bound_and_counterexample",
+  "record": "796aa683-c812-466b-95ce-166e61c8dab0/0",
+  "premises": {
+    "eqe-outcoupling": "f6c8217a02fc14a23fd8f78af0bce457ab80823cb7d104adbb2e7d2ae57c1544"
+  },
+  "source_snapshot": "8e8f46c98aaba4e57dc9b3b3450619f5e956dc381976980011b8dbe7069f0f9e",
+  "quantities": [
+    "EQE",
+    "iqe",
+    "eta_out"
+  ],
+  "assumptions": [
+    "相同光子统计口径，两次测量各满足 E=I·O，0<I,O≤1；E 已知且无测量误差。",
+    "r=O2/O1 落在已知正闭区间 [L,U]；未施加额外器件结构约束。"
+  ],
+  "conclusion": "令 a=max(L,E2), b=min(U,1/E1), R=E2/E1。a>b 时无解，否则 I2/I1 的紧区间为 [R/b,R/a]。仅当 b<R 才能断定严格增加，仅当 a>R 才能断定严格下降。",
+  "proof": "O1 必须在 [max(E1,E2/r), min(1,1/r)] 内，该区间非空恰当 E2≤r≤1/E1。取下端构成每个可行 r 的见证，I2/I1=R/r。",
+  "counterexample": "E1=1/10、E2=1/5、r∈[1,3] 时，IQE 比值遍历 [2/3,2]。同一组 EQE 可由内部效率增加、不变、下降分别产生。",
+  "solver": "../reasoning/eqe_gain.py",
+  "solver_sha256": "adc827e2c004b5e300edab8f8665bf5da9338186071e67f057f2442ba552260e",
+  "prior_art": {
+    "date": "2026-12-06",
+    "query": "OLED external quantum efficiency internal quantum efficiency outcoupling efficiency cannot distinguish origin EQE improvement optical modelling emitter orientation internal quantum efficiency Zang 2021",
+    "sources": [
+      "https://doi.org/10.1038/s41377-021-00559-w",
+      "https://doi.org/10.1088/2515-7647/ac6ea4"
+    ],
+    "verdict": "乘积关系已有报道。区间来自正数比值和概率上限的直接消元；本次检索未判定该区间写法的首报。"
+  },
+  "latex_sha256": "f54c3761f2c57858df7cc67d1e59d85dc7d362ede903cd8d65afe99fc17a9e9c"
+}

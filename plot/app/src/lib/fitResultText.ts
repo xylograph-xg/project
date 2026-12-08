@@ -13,6 +13,12 @@ export function spectrumPositionNumber(value: number, unit?: SpectralUnit): stri
 
 export const fitParameterNumber = (symbol: string, value: number) => fitNumber(value, symbol.startsWith('x') ? 12 : 5);
 
+export function decayLifetimes(fit: Result, unit: string): string {
+  return fit.parameters.filter(({ symbol, value }) =>
+    ['k', 'k₁', 'k₂'].includes(symbol) && value > 0 && Number.isFinite(1 / value))
+    .map(({ symbol, value }) => `${symbol.replace('k', 'τ')} = ${fitNumber(1 / value, 5)} ${unit}`).join(' · ');
+}
+
 export function linearEquation(fit: Result): string {
   const { value: slope } = fit.parameters[0];
   const { value: intercept } = fit.parameters[1];

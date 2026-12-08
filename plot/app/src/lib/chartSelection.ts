@@ -15,6 +15,7 @@ export interface Measurement {
 }
 
 export interface MeasurementSeries {
+  sid?: string;
   index: number;
   name: string;
   datasetId: string;
@@ -31,6 +32,7 @@ export interface ChartSelection {
   area: SelectionRect;
   rect: SelectionRect;
   points: SelectedMeasurement[];
+  rowsBySeries: Record<string, number[]>;
 }
 
 export function supportsChartSelection(type: ChartType): boolean {

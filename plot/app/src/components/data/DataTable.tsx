@@ -5,7 +5,7 @@ import { useStore } from '../../store/useStore';
 import { parseCell } from '../../lib/parse';
 import type { Dataset } from '../../types';
 
-export function DataTable({ dataset, rowIndices }: { dataset: Dataset; rowIndices: number[] }) {
+export function DataTable({ dataset, rowIndices, id }: { dataset: Dataset; rowIndices: number[]; id?: string }) {
   const { t } = useTranslation();
   const updateCell = useStore((s) => s.updateCell);
   const updateColumnName = useStore((s) => s.updateColumnName);
@@ -82,7 +82,7 @@ export function DataTable({ dataset, rowIndices }: { dataset: Dataset; rowIndice
         )}
       </div>
       <div ref={scroll} className="flex-1 overflow-auto px-1 pb-1">
-        <table className="table-fixed border-collapse w-full text-[11px]"
+        <table id={id} aria-label={t('data.tableFor', { name: dataset.name })} className="table-fixed border-collapse w-full text-[11px]"
           style={{ minWidth: 32 + dataset.columns.length * 64 }} aria-rowcount={rowIndices.length + 1}>
           <colgroup>
             <col style={{ width: 32 }} />
@@ -109,6 +109,7 @@ export function DataTable({ dataset, rowIndices }: { dataset: Dataset; rowIndice
                     <input
                       className="w-full px-1.5 py-1 font-semibold text-[11px] bg-transparent outline-none text-center min-w-0"
                       style={{ color: 'var(--text-1)' }}
+                      aria-label={t('data.columnName', { column: ci + 1 })}
                       defaultValue={c}
                       key={`${dataset.id}-${ci}-${c}`}
                       onFocus={() => setSelectedCol(ci)}
@@ -156,6 +157,7 @@ export function DataTable({ dataset, rowIndices }: { dataset: Dataset; rowIndice
                         color: typeof cell === 'number' ? 'var(--text-1)' : 'var(--color-accent)',
                         textAlign: typeof cell === 'number' ? 'right' : 'left',
                       }}
+                      aria-label={t('data.cell', { row: ri + 1, column: dataset.columns[ci] })}
                       value={draft?.row === ri && draft.column === ci ? draft.value : String(cell ?? '')}
                       onFocus={(event) => setDraft({ row: ri, column: ci, value: event.target.value })}
                       onChange={(event) => setDraft({ row: ri, column: ci, value: event.target.value })}

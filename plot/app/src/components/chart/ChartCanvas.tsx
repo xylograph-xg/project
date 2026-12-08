@@ -58,7 +58,7 @@ export function ChartCanvas() {
   const rows = figureView === 'single' ? 1 : layout.rows;
   const cellW = Math.floor(W / cols);
   const cellH = Math.floor(H / rows);
-  const residualRows = Array.from({ length: rows }, (_, row) => visibleCharts.slice(row * cols, (row + 1) * cols)
+  const residualRows = Array.from({ length: Math.ceil(visibleCharts.length / cols) }, (_, row) => visibleCharts.slice(row * cols, (row + 1) * cols)
     .map((chart, col) => ({ chart, index: row * cols + col, plot: residuals[chart.id] })))
     .filter((row) => row.some(({ plot }) => plot));
   const displayHeight = H + residualRows.length * residualStripHeight;

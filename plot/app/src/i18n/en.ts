@@ -35,6 +35,7 @@ export const en = {
     language: 'Switch language (中文 / English)', theme: 'Switch theme', title: 'SciPlot', subtitle: 'Publication-Quality Plotting', undo: 'Undo', redo: 'Redo' },
   mode: { chart: 'Charts', canvas: 'Canvas' },
   data: {
+    table: 'Data table', tableFor: '{{name}} data table', columnName: 'Column {{column}} name', cell: 'Row {{row}} · {{column}}',
     addRow: 'Add Row',
     addCol: 'Add Col',
     delRow: 'Delete Selected Row',
@@ -76,6 +77,7 @@ export const en = {
     },
   },
   fit: {
+    lifetime: 'Decay lifetime',
     calculating: 'Calculating fit…',
     residuals: 'Residuals', residualHint: 'Residual = measured value − fitted value',
     none: 'No fit', addModel: 'Add fit model',
@@ -96,7 +98,10 @@ export const en = {
       polynomial: 'Polynomial', exponentials: 'Exponential', transforms: 'Common transforms',
       peaks: 'Peak profiles', sigmoid: 'Sigmoid and saturation', periodic: 'Periodic', smoothing: 'Smoothing',
     },
+    showMljComponents: 'Show MLJ vibronic components',
+    mljEnergy: 'MLJ fits wavelength (nm) or photon energy (eV). Check the X column and its unit.',
     models: {
+      mljSingle: 'MLJ emission (one mode)', mljDouble: 'MLJ emission (two modes)',
       linear: 'Linear Fit', quadratic: 'Quadratic', cubic: 'Cubic', quartic: 'Quartic',
       quintic: 'Quintic', exponential: 'Single exponential (no baseline)',
       exponentialGrowth: 'Exponential growth (with baseline)', exponentialDecay: 'Exponential decay (with baseline)',
@@ -129,10 +134,12 @@ export const en = {
   },
   quick: {
     title: 'Quick settings', preset: 'Plot preset', choosePreset: 'Choose a preset', apply: 'Apply',
+    fitResults: 'View results', shortcuts: { spectrum: 'Phosphorescence', decay: 'Afterglow' }, more: 'More', morePresets: 'More plot presets',
+    titleAndSeries: 'Titles and data columns', mixedModel: '{{name}} · Active on some series. Click to apply to all.',
     moreCharts: 'More chart types', moreFits: 'More fit models', mixedFit: 'Per-series settings',
     fitAll: 'Fit all series', current: 'Current: {{name}}', applied: 'Applied {{name}}',
     scanResult: 'Start detected in {{found}} / {{total}} sources',
-    fitShort: { linear: 'Linear', exponentialDecay: 'Exp.', doubleExponentialDecay: 'Double exp.' },
+    fitShort: { mljSingle: 'MLJ · 1 mode', mljDouble: 'MLJ · 2 modes', linear: 'Linear', exponentialDecay: 'Exp.', doubleExponentialDecay: 'Double exp.' },
     layoutAndDefaults: 'Layout and custom defaults',
     presets: {
       scatter: 'Scatter and linear fit', decay: 'Afterglow · Semi-log', spectrum: 'Phosphorescence spectrum',
@@ -140,7 +147,7 @@ export const en = {
     },
     errors: {
       scatter: 'Open a dataset first.', decay: 'A time column and counts or temperature series are required.',
-      spectrum: 'A wavelength column and intensity or temperature series are required.',
+      spectrum: 'Choose wavelength or energy for X and a signal for Y. For unlabelled X, choose the nm ↔ eV direction above the plot.',
       ratio: 'A delay column and blue/green ratio are required.', arrhenius: 'Prepared reciprocal temperature and ln R or ln I columns are required.',
       power: 'A time column and counts or temperature series are required.',
       windows: 'Select one delay window using the row filter.',
@@ -150,12 +157,18 @@ export const en = {
   spectrum: {
     markPeaks: 'Label spectral peaks', fit: 'Peak fitting', curve: 'Spectrum', shape: 'Peak shape', count: 'Peaks',
     baseline: 'Baseline', baselines: { constant: 'Constant baseline', linear: 'Linear baseline', zero: 'Fixed zero baseline' },
-    shapes: { gaussian: 'Gaussian', lorentzian: 'Lorentzian', voigt: 'Voigt convolution', logNormal: 'Log-normal peak', splitGaussian: 'Split Gaussian peak' },
-    short: { gaussian: 'Gaussian', lorentzian: 'Lorentzian', voigt: 'Voigt', logNormal: 'Log-normal', splitGaussian: 'Split Gaussian' },
+    shapes: { mlj: 'MLJ emission', gaussian: 'Gaussian', lorentzian: 'Lorentzian', voigt: 'Voigt convolution', logNormal: 'Log-normal peak', splitGaussian: 'Split Gaussian peak' },
+    short: { mlj: 'MLJ', gaussian: 'Gaussian', lorentzian: 'Lorentzian', voigt: 'Voigt', logNormal: 'Log-normal', splitGaussian: 'Split Gaussian' },
     centers: 'Initial centers', centerFor: 'Initial center for peak {{index}}',
+    advanced: 'Baseline and initial centers', fullRange: 'Use all points in axis range', applyCenters: 'Apply centers',
     centersError: 'Enter a number for each peak, or leave all fields blank for automatic centers.',
     numericX: 'Numeric X required', update: 'Update fits', clear: 'Clear fits', showComponents: 'Show components',
     total: '{{shape}} sum', component: 'Peak {{index}}', peak: 'Peak', center: 'Center', height: 'Height',
+    mlj: {
+      amplitude: 'Amplitude A', origin: '0–0 energy E₀ (eV)', sigma: 'Shared width σ (eV)',
+      energy: 'Vibrational energy ℏω (eV)', strength: 'Huang–Rhys factor S',
+      invalid: 'Enter finite values. Energies and width must be positive. Amplitude and S must be nonnegative.',
+    },
     logNormal: {
       center: 'Fit center x_c', shift: 'Shift x₀', width: 'Width w', skew: 'Skew s', amplitude: 'Height A',
     },
@@ -164,6 +177,7 @@ export const en = {
       intercept: 'Intercept b₀', slope: 'Slope b₁', skew: 'Skew s', lorentzWidth: 'Lorentzian half-width γ',
       leftWidth: 'Left width', rightWidth: 'Right width',
     },
+    selectHint: 'Drag a box on the chart to fit the enclosed measurements. The MLJ peak count includes v = 0.', selectedRows: 'Box selection · {{count}} points from this curve',
     resultHint: '{{count}} points · {{baseline}}',
     errors: {
       tooFew: 'Too few wavelengths in range. Widen the range or reduce the peak count.',

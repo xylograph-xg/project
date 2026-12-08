@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 
 from families import group_end, notation
+from trust import page_conflict
 
 
 def check_topics(topics):
@@ -30,55 +31,113 @@ GREEK = set(r"\alpha \beta \gamma \delta \epsilon \varepsilon \eta \theta \kappa
 
 
 def indexed_symbols(tokens):
-    """Only full indexed symbols; bypass other script arguments and qualified states."""
+    """TeX quantity candidates, retaining qualifiers and walking function arguments."""
     found = set()
     pos = 0
     while pos < len(tokens):
-        base = tokens[pos]
-        if base in {"_", "^"} and pos + 1 < len(tokens):
-            if tokens[pos + 1] == "{":
-                end = group_end(tokens, pos + 1)
-                if end is None:
-                    break
-                pos = end + 1
-            else:
-                pos += 2
-            continue
         start = pos
+        base = tokens[pos]
         pos += 1
-        if not (base in GREEK or re.fullmatch("[a-zA-Z]", base)):
+        if base in (r"\sum", r"\prod") and tokens[pos:pos+2] == ["_", "{"]:
+            end = group_end(tokens, pos+1)
+            if end is not None and tokens[pos+3:pos+4] == ["="]:
+                bound = tokens[pos+2]
+                found.update(indexed_symbols(tokens[pos+4:end]))
+                pos = end+1
+                if tokens[pos:pos+1] == ["^"] and pos+1 < len(tokens):
+                    upper = pos+1
+                    end = group_end(tokens,upper) if tokens[upper]=="{" else upper
+                    if end is not None:
+                        found.update(indexed_symbols(tokens[upper:end+1]))
+                        pos = end+1
+                start_body = pos
+                depth = 0
+                while pos < len(tokens):
+                    t = tokens[pos]
+                    if not depth and t in ("+", "-", "=", ",", "}", ")"):
+                        break
+                    depth += (t in ("{","(")) - (t in ("}",")"))
+                    pos += 1
+                found.update(indexed_symbols(tokens[start_body:pos]) - {(bound,)})
+                continue
+        if base == r"\frac" and tokens[pos:pos+1] == ["{"]:
+            mid = group_end(tokens, pos)
+            if mid is not None and tokens[mid+1:mid+2] == ["{"]:
+                end = group_end(tokens, mid+1)
+                if end is not None:
+                    num, den = tokens[pos+1:mid], tokens[mid+2:end]
+                    if num[:1] in (["d"], [r"\partial"]) and num[:1] == den[:1] and len(num)>1 and len(den)>1:
+                        found.add(tuple(tokens[start:end+1]))
+                        found.update(indexed_symbols(num[1:]))
+                        found.update(indexed_symbols(den[1:]))
+                        pos = end+1
+                        continue
+        if not (base in GREEK or re.fullmatch("[a-zA-Z]", base) or
+                re.fullmatch(r"\\(?:mathrm|mathbf|mathcal)\{[a-zA-Z]+\}", base)):
             continue
-        if tokens[pos:pos+1] != ["_"] or pos + 1 >= len(tokens):
-            continue
-        end = group_end(tokens, pos+1) if tokens[pos+1] == "{" else pos+1
-        if end is None:
-            break
-        pos = end + 1
-        if tokens[pos:pos+1] not in (["^"], ["("], ["'"], ["_"]):
-            found.add(tuple(tokens[start:pos]))
+        while pos < len(tokens):
+            if tokens[pos] == "'":
+                pos += 1
+            elif tokens[pos] in ("_", "^") and pos+1 < len(tokens):
+                arg = pos + 1
+                end = group_end(tokens, arg) if tokens[arg] == "{" else arg
+                if end is None: break
+                # Numeric powers operate on the variable; state superscripts qualify it.
+                if tokens[pos] == "^" and "".join(tokens[arg:end+1]).strip("{}").isdigit():
+                    found.add(tuple(tokens[start:pos]))
+                pos = end+1
+            else:
+                break
+        if tokens[pos:pos+1] == ["("]:
+            depth = 1
+            end = pos+1
+            while end < len(tokens) and depth:
+                depth += (tokens[end] == "(") - (tokens[end] == ")")
+                end += 1
+            if not depth:
+                found.update(indexed_symbols(tokens[pos+1:end-1]))
+                pos = end
+        found.add(tuple(tokens[start:pos]))
     return found
 
 
-def quantity_leads(rows, families):
-    outputs = defaultdict(list)
-    uses = []
+def quantity_leads(rows):
+    """Inverted postings keep common letters linear in corpus size."""
+    definitions, uses = defaultdict(list), defaultdict(list)
     for row in rows:
         tokens = notation(row["latex"])
-        if tokens.count("=") != 1 or any(t.startswith(r"\begin") for t in tokens):
-            continue
-        pivot = tokens.index("=")
-        lhs = tuple(tokens[:pivot])
-        if lhs in indexed_symbols(list(lhs)):
-            outputs[row["paper"], lhs].append(row)
-        uses.append((row, indexed_symbols(tokens[pivot+1:])))
-    result = []
-    for row, symbols in uses:
+        parts = [[]]
+        depth = 0
+        for token in tokens:
+            if token == "=" and not depth:
+                parts.append([])
+            else:
+                parts[-1].append(token)
+            depth = max(0, depth + (token in ("{", "(")) - (token in ("}", ")")))
+        lhs = tuple(parts[0])
+        defined = len(parts)>1 and lhs in indexed_symbols(parts[0])
+        if defined:
+            definitions["".join(lhs)].append(row["id"])
+        symbols = set()
+        for part in parts[int(defined):]:
+            symbols.update(indexed_symbols(part))
         for symbol in sorted(symbols):
-            for src in outputs[row["paper"], symbol]:
-                if families[src["id"]] == families[row["id"]] or abs(src["page"] - row["page"]) > 3:
-                    continue
-                result.append(dict(source=src["id"], target=row["id"], symbol="".join(symbol)))
-    return result
+            uses["".join(symbol)].append(row["id"])
+    return dict(definitions=dict(definitions), uses=dict(uses))
+
+
+def family_leads(graph, members):
+    index = graph.get("symbol_index")
+    if index is None:
+        return [e for e in graph["leads"] if e["source"] in members or e["target"] in members]
+    found = []
+    for symbol, defs in index["definitions"].items():
+        users = index["uses"].get(symbol, [])
+        for source in members.intersection(defs):
+            found.extend(dict(source=source,target=t,symbol=symbol) for t in users if t not in members)
+        for target in members.intersection(users):
+            found.extend(dict(source=s,target=target,symbol=symbol) for s in defs if s not in members)
+    return found
 
 
 def make_knowledge(data, topics, assignments, plan, methods):
@@ -91,12 +150,15 @@ def make_knowledge(data, topics, assignments, plan, methods):
         for member in members:
             if member in topic_of:
                 raise ValueError("公式组重复定位：" + member)
-            if member in by_family:
-                topic_of[member] = key
+            if member not in by_family:
+                raise ValueError(f"知识点 {key} 引用失效公式组：{member}")
+            topic_of[member] = key
     unassigned = sorted(set(by_family) - set(topic_of))
     family_of = {source: f["id"] for f in data["families"] for source in f["members"]}
     records = defaultdict(list)
     for row in data["rows"]:
+        if page_conflict(row):
+            continue
         sha = hashlib.sha256(row["latex"].encode()).hexdigest()
         records[row["paper"], row["page"], data["papers"][row["paper"]]["sha"], sha].append(row["id"])
     anchors = {}
@@ -130,6 +192,14 @@ def make_knowledge(data, topics, assignments, plan, methods):
         for mid, markers in method_tokens.items():
             if markers & tokens:
                 method_of[family_of[source]].setdefault(mid, []).append(source)
-    return dict(schema=1, methods={m["id"]:m for m in methods}, method_of=dict(method_of), topics=by_topic, topic_of=topic_of, unassigned=unassigned,
+    subtopic_of = {}
+    patterns = {key: [(label, re.compile(pattern, re.I)) for label, pattern in
+                      topic.get("subtopic_patterns", {}).items()] for key, topic in by_topic.items()}
+    for family, key in topic_of.items():
+        if patterns[key]:
+            title = by_family[family]["title"]
+            subtopic_of[family] = next((label for label, pattern in patterns[key] if pattern.search(title)),
+                                       "其他公式")
+    return dict(subtopic_of=subtopic_of, schema=1, methods={m["id"]:m for m in methods}, method_of=dict(method_of), topics=by_topic, topic_of=topic_of, unassigned=unassigned,
                 anchors=anchors, unavailable=unavailable, relations=relations, routes=routes,
-                leads=quantity_leads(data["rows"], family_of))
+                leads=[], symbol_index=quantity_leads(data["rows"]))

@@ -10,10 +10,12 @@ import { useStore } from '../../store/useStore';
 import type { TrendlineResult } from '../../lib/trendline';
 import { openFitWindow } from '../../lib/fitWindows';
 import { axisBounds } from '../../lib/axisBounds';
-import { fitNumber, fitParameterNumber, linearEquation } from '../../lib/fitResultText';
+import { decayLifetimes, fitNumber, fitParameterNumber, linearEquation } from '../../lib/fitResultText';
 import type { ActiveTrendlineKind, ChartConfig, Dataset } from '../../types';
 import { selectedTrendlines, setTrendline, trendlineLabel, trendlineSelection } from '../../lib/trendlineSelection';
 
+import { decayTimeUnit } from '../../lib/chartPresets';
+import { spectralSeriesUnit } from '../../lib/spectralAxis';
 import { FitMethodSelect } from './FitMethodSelect';
 import { SpectrumPanel } from './SpectrumPanel';
 
@@ -40,6 +42,13 @@ export function FitTab() {
           });
       }}>{t('fit.openWindow')}</button>}
       {openFailed && <p role="alert" className="text-xs text-red-500">{t('fit.windowError')}</p>}
+      {chart.series.some((item) => selectedTrendlines(item).some((kind) => kind === 'mljSingle' || kind === 'mljDouble')) && (
+        <label className="flex items-center gap-1.5 text-xs">
+          <input type="checkbox" checked={chart.showMljComponents ?? true}
+            onChange={(event) => useStore.getState().updateChart(chart.id, { showMljComponents: event.target.checked })} />
+          {t('fit.showMljComponents')}
+        </label>
+      )}
       <SpectrumPanel key={chart.id} chart={chart} datasets={datasets} />
     </>
   )} />;
@@ -81,6 +90,7 @@ export function FitControls({ chart, datasets, onModel, toolbar }: {
         const label = mapping.name || dataset.columns[mapping.yCol] || dataset.name;
         const groups = resolved.filter((item) => item.mapping.id === mapping.id);
         const methods = selectedTrendlines(mapping);
+        const timeUnit = !chart.spectralAxis && decayTimeUnit(dataset.columns[mapping.xCol] ?? '');
         const yBounds = axisBounds(mapping.y2 ? chart.y2Axis : chart.yAxis);
         const hasLimits = [xBounds.min, xBounds.max, yBounds.min, yBounds.max].some((bound) => bound !== undefined);
         return (
@@ -96,6 +106,7 @@ export function FitControls({ chart, datasets, onModel, toolbar }: {
               <p className="text-[11px] text-(--text-2)">{t('style.invalidBounds')}</p>
             )}
             <FitMethodSelect label={t('fit.methodFor', { name: label })} active={methods}
+              spectral={Boolean(spectralSeriesUnit(chart, dataset.columns[mapping.xCol]))}
               onToggle={(method) => onModel(mapping.id, method)} />
             {!categoryX && methods.map((kind) => (
               <div key={kind} className="space-y-1 text-[11px] text-(--text-2)">
@@ -105,11 +116,14 @@ export function FitControls({ chart, datasets, onModel, toolbar }: {
                   const result: TrendlineResult | undefined = fitResults.trendline(normalizedSeries(group), kind);
                   if (!result) return <p key={group.sid} role="status">{t('fit.calculating')}</p>;
                   const fit = result.fit;
+                  const lifetimes = fit && timeUnit && (kind === 'exponentialDecay' || kind === 'doubleExponentialDecay')
+                    ? decayLifetimes(fit, timeUnit) : '';
                   const domain = isFitModel(kind) ? fitModels[kind].domain : undefined;
                   return (
                     <div key={group.sid} className="rounded bg-(--bg-subtle) px-2 py-1.5">
                       {mapping.groupCol >= 0 && <div className="font-medium">{group.name}</div>}
                       <div>{t('fit.points', { count: result.count })}</div>
+                      {lifetimes && <p className="font-semibold text-(--text-1)">{t('fit.lifetime')} · {lifetimes}</p>}
                       {domain && result.excluded > 0 && <div>{t(`fit.domain.${domain}`, { count: result.excluded })}</div>}
                       {fit && (
                         <>

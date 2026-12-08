@@ -11,8 +11,10 @@
 ## Python 声明
 
 - `match_pdf(path, papers)` — [reading/batch_import.py:7](reading/batch_import.py#L7)
-- `is_reading_asset(path, root)` — [reading/library_index.py:12](reading/library_index.py#L12)
-- `rebuild(folder, items=…, *, jobs=…)` — [reading/library_index.py:19](reading/library_index.py#L19)
+- `supplement_key(path)` — [reading/library_index.py:20](reading/library_index.py#L20)
+- `is_reading_asset(path, root)` — [reading/library_index.py:32](reading/library_index.py#L32)
+- `versioned_url(url, path)` — [reading/library_index.py:40](reading/library_index.py#L40)
+- `rebuild(folder, items=…, *, jobs=…)` — [reading/library_index.py:45](reading/library_index.py#L45)
 - `page(catalog, *, tab=…, query=…, limit=…, offset=…, channel=…)` — [reading/library_page.py:6](reading/library_page.py#L6)
 - `OperationalHandler.handleError(self, record)` — [reading/log_output.py:9](reading/log_output.py#L9)
 - `LogStream.__init__(self, handler)` — [reading/log_output.py:15](reading/log_output.py#L15)
@@ -21,10 +23,10 @@
 - `LogStream.isatty(self)` — [reading/log_output.py:22](reading/log_output.py#L22)
 - `run_logged()` — [reading/log_output.py:25](reading/log_output.py#L25)
 - `spawn_logged(args, path, **kwargs)` — [reading/log_output.py:40](reading/log_output.py#L40)
-- `install(catalog)` — [reading/manual_literature.py:15](reading/manual_literature.py#L15)
-- `inspect_file(path)` — [reading/manual_literature.py:70](reading/manual_literature.py#L70)
-- `import_selected_pdf(catalog, config, path)` — [reading/manual_literature.py:287](reading/manual_literature.py#L287)
-- `run_once(catalog, config)` — [reading/manual_literature.py:293](reading/manual_literature.py#L293)
+- `install(catalog)` — [reading/manual_literature.py:16](reading/manual_literature.py#L16)
+- `inspect_file(path)` — [reading/manual_literature.py:71](reading/manual_literature.py#L71)
+- `import_selected_pdf(catalog, config, path)` — [reading/manual_literature.py:288](reading/manual_literature.py#L288)
+- `run_once(catalog, config)` — [reading/manual_literature.py:294](reading/manual_literature.py#L294)
 - `install(catalog)` — [reading/reading_library.py:10](reading/reading_library.py#L10)
 - `ensure_installed(catalog)` — [reading/reading_library.py:25](reading/reading_library.py#L25)
 - `reading(catalog, pid)` — [reading/reading_library.py:33](reading/reading_library.py#L33)
@@ -99,16 +101,16 @@
 
 ```json
 {
-  "README.md": "a24ed09e5a09a10475d16f047788e8a405a40d456960c5c76de4e9d69d6c153d",
-  "reading/README.md": "f06f7c0914d05c04f03b2fd17d25aba9a47085a3ba8685b7e9f7c914300213e7",
+  "README.md": "d9a5c487e5cbb0bd6dda9ee96107e5c369d8d77bfafeac7cf4093e24084869cb",
+  "reading/README.md": "d47967c209b779f09289cf4fd6cb3dba724b039364892c22a7652a9d30ffffe9",
   "reading/__init__.py": "660f469dc0b0e26ec14bd132f69b9cb2d19e0cc35d6a0b83f380ddeb2979e72b",
   "reading/api.py": "47b873bd46e0ff58f3c8db5a662df88f0216335e1caee3fbae44858a1a2927b6",
   "reading/batch_import.py": "8b02073098a0c40e029d51ef0f9a07b04268e2105be6af886bf1101209868c62",
-  "reading/interface.json": "7cf520bfed6a4075428566e0be2312674e88b71f8628b1bd2b5dbae7590bccc6",
-  "reading/library_index.py": "e99ca2bffc7d81da74026c3a81d40b961d880e58e956695b27a94775b6b0d7a3",
+  "reading/interface.json": "5316e87838c87313e0f66e5c02d5e90d7a01496a9efb4bbf7d2f13e008315e20",
+  "reading/library_index.py": "8d8607f9d248f4c6a782e7478780e192b940a078d08b4dd678bb7a3a1f9cc4d8",
   "reading/library_page.py": "54f96c8a9bb411946decb95c57adb5e3e9ec5d5384e450fa73717ba18cfc3b22",
   "reading/log_output.py": "bd91adc293e817d58e964115b28c747dbe4d36ad3fb132e33d2ab13153c81728",
-  "reading/manual_literature.py": "e659744037aed6ff855a82cbd32f208dc9cf0d9e723f0b29ffc5ebab894c5273",
+  "reading/manual_literature.py": "5dadba6eec4af06c5bad53387b093156ccd80b094e5edae021802d05ad68e18f",
   "reading/pyproject.toml": "359ebf900916e4ec71f556c590d3a1630c81ff3a67ea00f350338ed4ef5061d6",
   "reading/reading_library.py": "f692f6d1352ccd28dc66d2ca0f008de0debbeb0e33457f7b864ab2c58a54de6d",
   "reading/storage.py": "d934e84e0e08a2d52bf0ff21c0e4ce6afc85d2475680ea3b8eb6aae0abc131ee",

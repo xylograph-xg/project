@@ -13,7 +13,8 @@
       "guide_path": "../tools/oled-formulas/README.md",
       "integration": "只读消费按篇导出文件（v3）",
       "used_by": [
-        "build.py"
+        "build.py",
+        "study.py"
       ],
       "status": "source_inspected",
       "verified_at": null,

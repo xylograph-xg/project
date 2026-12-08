@@ -6,6 +6,7 @@ const paddedInteger = /^[+-]?0[0-9]+$/;
 const delimiters = [',', '\t', ';', '|'];
 const scanParameters = new Set(['labels', 'type', 'start', 'stop', 'step', 'fixed/offset']);
 const scanHeaderLimit = 128;
+const spcTitle = /^\s*"?[^\r\n]+\.spc\s*-\s*RawData"?\s*$/i;
 
 let counter = 0;
 export function uid(prefix = 'id'): string {
@@ -48,11 +49,15 @@ function scanPreamble(grid: unknown[][]): { start: number; columns: [string, str
   }
 }
 
+function integerIdentifier(value: string): boolean {
+  return paddedInteger.test(value) || (/^[+-]?\d{16,}$/.test(value) && !Number.isSafeInteger(Number(value)));
+}
+
 export function parseCell(value: unknown, asText = false): CellValue {
   if (value == null) return null;
   const text = String(value).trim();
   if (text === '') return null;
-  if (asText || (typeof value === 'string' && paddedInteger.test(text))) return text;
+  if (asText || (typeof value === 'string' && integerIdentifier(text))) return text;
   if (typeof value === 'number') return value;
   const number = Number(text);
   return Number.isFinite(number) ? number : text;
@@ -80,8 +85,10 @@ export function toImportTable(
     body.push({ row, index });
     for (let column = 0; column < row.length; column += 1) {
       if (textColumns.has(column)) continue;
-      const value = formatted?.(index, column) ?? row[column];
-      if (typeof value === 'string' && paddedInteger.test(value.trim())) textColumns.add(column);
+      const raw = row[column];
+      const display = formatted?.(index, column);
+      if ((typeof raw === 'string' && integerIdentifier(raw.trim())) ||
+          (typeof display === 'string' && paddedInteger.test(display.trim()))) textColumns.add(column);
     }
   }
   const columns = Array.from({ length: width }, (_, column) =>
@@ -111,7 +118,10 @@ export function datasetFromTable(table: ImportTable, id: string): Dataset {
 }
 
 export function inspectDelimitedText(text: string, name: string, firstRowHeader: boolean): ImportTable {
-  let result = Papa.parse<string[]>(text, { delimitersToGuess: delimiters });
+  // Empty trailing records distort Papa's delimiter guess for short two-column files.
+  // Detect with blank lines ignored, then parse the original text to retain preamble row numbers.
+  const preview = Papa.parse<string[]>(text, { delimitersToGuess: delimiters, skipEmptyLines: true, preview: 10 });
+  let result = Papa.parse<string[]>(text, { delimiter: preview.meta.delimiter });
   // Uneven parameter rows can confuse delimiter guessing before it reaches the measurements.
   const prefix = text.slice(0, 32_768);
   if (/^\s*"?x\s*axis"?\s*[,\t;|]/im.test(prefix) &&
@@ -122,6 +132,11 @@ export function inspectDelimitedText(text: string, name: string, firstRowHeader:
   }
   const brokenQuote = result.errors.find((error) => error.type === 'Quotes');
   if (brokenQuote) throw new Error(brokenQuote.message);
+  const [title, header, first] = result.data;
+  if (title?.length === 1 && spcTitle.test(title[0]) && header?.length >= 2 &&
+    header.slice(0, 2).every((cell) => nonempty(cell) && !numeric(cell)) && numeric(first?.[0]) && numeric(first?.[1])) {
+    return { ...toImportTable(name, result.data.slice(1), true), fixedHeader: true, skippedPreambleRows: 1 };
+  }
   return toImportTable(name, result.data, firstRowHeader);
 }
 
@@ -163,17 +178,31 @@ export async function inspectFile(
         const sheet = workbook.Sheets[sheetName];
         const grid = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: null });
         const origin = XLSX.utils.decode_range(sheet['!ref'] ?? 'A1').s;
-        const formatted = (row: number, column: number) => {
+        const cellAt = (row: number, column: number) => {
           const r = row + origin.r;
           const c = column + origin.c;
-          return (sheet['!data'] ? sheet['!data'][r]?.[c] : sheet[XLSX.utils.encode_cell({ r, c })])?.w;
+          return sheet['!data'] ? sheet['!data'][r]?.[c] : sheet[XLSX.utils.encode_cell({ r, c })];
         };
-        return { ...toImportTable(name, grid, firstRowHeader, formatted), sheet: sheetName };
+        // Some readers retain date formats that make sheet_to_json return JS Dates.
+        // Keep the workbook's numeric serial, including its native epoch and fractional day.
+        for (const [r, row] of grid.entries()) {
+          for (const [c, value] of row.entries()) {
+            if (value instanceof Date) row[c] = cellAt(r, c)?.v ?? value;
+          }
+        }
+        return { ...toImportTable(name, grid, firstRowHeader, (r, c) => cellAt(r, c)?.w), sheet: sheetName };
       };
       return { name, sheet: sheetName, read };
     });
   }
-  const text = 'buffer' in file ? new TextDecoder().decode(file.buffer) : await file.text();
+  const buffer = 'buffer' in file ? file.buffer : await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  const bom = bytes[0] * 256 + bytes[1];
+  const encoding = bom === 0xfffe ? 'utf-16le' : bom === 0xfeff ? 'utf-16be' : 'utf-8';
+  let text = new TextDecoder(encoding).decode(buffer);
+  if (encoding === 'utf-8' && text.includes('\uFFFD') && spcTitle.test(text.split(/\r?\n/, 1)[0])) {
+    text = new TextDecoder('gb18030').decode(buffer);
+  }
   const read = () => ext === 'json' ? inspectJson(text, baseName, firstRowHeader) : inspectDelimitedText(text, baseName, firstRowHeader);
   return [{ name: baseName, read }];
 }

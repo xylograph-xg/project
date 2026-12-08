@@ -15,7 +15,10 @@
     "batch_import__match_pdf": "reading.batch_import:match_pdf",
     "library_page__page": "reading.library_page:page",
     "manual_literature__import_selected_pdf": "reading.manual_literature:import_selected_pdf",
-    "library_index__rebuild": "reading.library_index:rebuild"
+    "library_index__rebuild": "reading.library_index:rebuild",
+    "library_index__is_reading_asset": "reading.library_index:is_reading_asset",
+    "library_index__supplement_key": "reading.library_index:supplement_key",
+    "storage__move_verified": "reading.storage:move_verified"
   },
   "dependencies": [
     "core",
@@ -82,6 +85,18 @@
     "library_index__rebuild": {
       "implementation": "reading.library_index:rebuild",
       "signature": "rebuild(folder, items=(), *, jobs=None)"
+    },
+    "library_index__is_reading_asset": {
+      "implementation": "reading.library_index:is_reading_asset",
+      "signature": "(path, root)"
+    },
+    "library_index__supplement_key": {
+      "implementation": "reading.library_index:supplement_key",
+      "signature": "(path)"
+    },
+    "storage__move_verified": {
+      "implementation": "reading.storage:move_verified",
+      "signature": "(source, library, expected, guard)"
     }
   }
 }

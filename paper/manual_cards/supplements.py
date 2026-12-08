@@ -109,12 +109,15 @@ def plan(folder,parts):
     receipt=folder/'supplements.json'
     entries=json.loads(receipt.read_text()).get('files',[]) if receipt.is_file() else []
     planned=list(parts)
+    names = {p.get('supplement') for p in parts}
+    frozen_hashes = {e.get('sha256') for e in entries if e['name'] in names}
     for e in entries:
-        if e.get('status')!='已保存' or any(p.get('supplement')==e['name'] for p in planned):
+        if e.get('status')!='已保存' or e['sha256'] in frozen_hashes:
             continue
         raw=folder/'supplements'/e['name']
         if raw.suffix.lower() not in ('.pdf','.docx'):
             continue
+        frozen_hashes.add(e['sha256'])
         target=folder/'si-parts'/e['sha256']
         target.mkdir(parents=True,exist_ok=True)
         cached=target/'parts.json'
@@ -156,10 +159,16 @@ def has_new_files(folder,library):
 
 
 def prepare_job(paper):
-    from . import api,edition,library
-    import sqlite3
+    from . import api,edition
     key,old=api.plan(paper)
     folder=api.ROOT/key
+    with edition.lock(folder/'prepare.lock'):
+        return _prepare_job(key,old,folder,paper)
+
+
+def _prepare_job(key,old,folder,paper):
+    import sqlite3
+    from . import api,edition,library
     root=library.library_root()
     with api.database(api.ROOT) as db:
         job=db.execute('SELECT state,title,step FROM jobs WHERE key=?',(key,)).fetchone()

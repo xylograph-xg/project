@@ -1,0 +1,33 @@
+{
+  "id": "orientation-calibration-drift",
+  "kind": "sharp_endpoint_design",
+  "record": "796aa683-c812-466b-95ce-166e61c8dab0/0",
+  "premises": {
+    "eqe-outcoupling": "f6c8217a02fc14a23fd8f78af0bce457ab80823cb7d104adbb2e7d2ae57c1544"
+  },
+  "source_snapshot": "fd0158ba2c5a6ec0846f2cdcb4c1f3ec422918c489fd7ad1d4ebdc7177604c9b",
+  "quantities": [
+    "EQE",
+    "iqe",
+    "eta_out"
+  ],
+  "assumptions": [
+    "固定器件光学结构、光谱和收集通道。h∈[0,1] 为水平取向分数。每个 h 下只有一个有效发光种群和单指数总寿命。每个产生的有效激子的外部光子产额 Y=EQE/C，形成比例 C 已知、恒定且正。",
+    "精确 r=1/τ 和 s=rY 仿射，端点 0<sᵢ≤rᵢ。在同一有效种群上独立标定 h 点辐射分支概率 q∈[qL,qU]。暗速率满足 0≤b(x)≤r(x)−s(x)，且 |b(x)−b(y)|≤D|x−y|，D 是给定物理上界。"
+  ],
+  "conclusion": "记 H=[r(h)(1−qU), min(r(h)(1−qL),r(h)−s(h))]。H 空则无解。令 H=[L,U]。端点暗率 xᵢ 的可行集恰为 0≤xᵢ≤rᵢ−sᵢ、L−D|i−h|≤xᵢ≤U+D|i−h|、|x₁−x₀|≤D 的交集。该多边形上 s₁(r₀−x₀)−s₀(r₁−x₁) 的符号集合给出全部相容的两端出光效率排序。D>0 时只判端点。",
+  "proof": "两端约束与标定点的三个闭区间两两相交即可共同取值，三点间分段线性插值满足变动率界和仿射的物理上限。两端效率差的分母严格正，分子为线性函数，其极值在可行顶点达到。固定两种常数暗率假设时，一个标定点能保证区分二者恰当其对称绝对误差小于 |b₁−b₀|/(2r(h))。",
+  "counterexample": "r=(2,4)，s=(1/2,6/5)，h=0 处 q=3/4 无标定误差。D=0 时端点递增；D=1/10 时可持平；D=1/5 时存在相反排序，两个可达见证的末端暗率为 3/10 与 7/10。",
+  "solver": "../reasoning/orientation_calibration.py",
+  "solver_sha256": "58030a2917c2e10d56f5e8cfcb24cd61b953d94ed5561fcc254374c4d283b46d",
+  "prior_art": {
+    "date": "2026-12-06",
+    "query": "OLED dipole orientation intrinsic radiative quantum efficiency lifetime calibration nonradiative rate drift partial identification bounded error light outcoupling measurement orientation phosphorescent Schmidt radiative quantum efficiency OLED",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S1566119912004284",
+      "https://doi.org/10.1063/1.3653475"
+    ],
+    "verdict": "已有工作利用取向及腔环境建模提取寿命和辐射效率。本次未检出单点带误差标定加漂移上界的端点全可行域判据。区间交与线性规划为一般数学结果；优先权未知。"
+  },
+  "latex_sha256": "f54c3761f2c57858df7cc67d1e59d85dc7d362ede903cd8d65afe99fc17a9e9c"
+}

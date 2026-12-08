@@ -63,10 +63,21 @@ def edited_markdown(folder,edition,published):
     return markdown
 
 
+def with_summary(body, summary):
+    if not summary:
+        return body
+    section = '<section aria-label="小结"><h2>小结</h2><p>' + html.escape(summary).replace('\n','<br>') + '</p></section>'
+    return re.sub(r'(<main\b[^>]*>|<body\b[^>]*>(?!.*<main\b))', lambda m: m[0] + section,
+                  body, count=1, flags=re.I | re.S)
+
+
 def reading_html(folder, title, parts, original, collection, edition):
     existing = folder/'report.html'
     markdown = edited_markdown(folder,edition,len(parts))
-    body = existing.read_text() if markdown is None and existing.is_file() and not any(p.get('supplement') for p in parts) else render(folder,title,markdown)
+    use_existing = (markdown is None and existing.is_file() and
+                    existing.stat().st_mtime_ns >= (folder/'report.md').stat().st_mtime_ns and
+                    not any(p.get('supplement') for p in parts))
+    body = existing.read_text() if use_existing else render(folder,title,markdown)
     pdf_url = quote(os.path.relpath(original,collection))
     links = {'source.pdf': pdf_url}
     links.update({p['file']:f"{pdf_url}#page={p['first']}" for p in parts if p['file']!='source.pdf'})
@@ -76,9 +87,13 @@ def reading_html(folder, title, parts, original, collection, edition):
             if full.lower().endswith('.docx'):
                 full += '.pdf'
             links[p['file']] = quote(full)+f"#page={p['first']}"
+    for p in parts:
+        target = links[p['file']].split('#')[0]
+        pattern = r'href="' + re.escape(p['file']) + r'#page=(\d+)"'
+        body = re.sub(pattern, lambda m: f'href="{target}#page={p["first"] + int(m[1]) - 1}"', body)
     for name,url in links.items():
         body = body.replace(f'href="{name}"',f'href="{url}"')
     for name,mime in [('data.csv','text/csv;charset=utf-8'),('data-package.zip','application/zip')]:
         content = base64.b64encode((folder/name).read_bytes()).decode()
         body = body.replace(f'href="{name}"',f'download="{name}" href="data:{mime};base64,{content}"')
-    return body
+    return with_summary(body, edition.get('summary',''))

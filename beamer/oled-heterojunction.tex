@@ -1,0 +1,138 @@
+% 课程提交文件 ../../data/博一/异质结/多功能层OLED中的载流子限制与复合区调控-课程报告.docx
+% 课程提交文件 ../../data/博一/异质结/多功能层OLED异质结-课程汇报.pptx
+% 配套课程报告修订版 ../../process/beamer/oled-heterojunction/多功能层OLED中的载流子限制与复合区调控-课程报告（修订版）.docx
+% 配套课程报告前版 ../../process/beamer/oled-heterojunction/多功能层OLED中的载流子限制与复合区调控-课程报告.docx
+% 第三版输出 ../../process/beamer/oled-heterojunction/compact/，原图见下方 graphicspath；PPT 备注取自本文件的 %!note 行。
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{tikz,booktabs}
+\usetikzlibrary{arrows.meta}
+\usetheme{YanYuan}
+\graphicspath{{../../process/beamer/oled-heterojunction/revision/}}
+\title{多功能层 OLED 中的载流子限制与复合区调控}
+\subtitle{更换电子阻挡层，为什么会改变空穴注入？}
+\author{肖严浩}
+\institute{半导体异质结物理\quad 课程汇报\\北京大学物理学院}
+\date{}
+\titlegraphic{\includegraphics[width=4.5cm]{assets/pku-h-logo.png}}
+\definecolor{cold}{HTML}{225B7F}
+\definecolor{hot}{HTML}{982F34}
+\definecolor{green}{HTML}{25665A}
+\newcommand{\shin}[1]{\YanYuanCitation{1}{\href{https://doi.org/10.1080/15980316.2023.2285732}{J. Shin 与 J. Y. Lee，\textit{J. Inf. Disp.} 25, 251–260 (2024)，#1。}}}
+\newcommand{\snip}[1]{{\small\color{YanGray}#1}}
+% 两页保持层序与几何位置一致；参数 1 表示空穴路径，2 表示电子路径。
+\newcommand{\carrierstack}[1]{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\name/\role/\thickn/\col in {0/ITO/阳极/120/gray,1/HIL/空穴注入/10/hot,2/HTL/空穴传输/60/hot,3/EBL/电子阻挡/20/hot,4/EML/发光/30/green,5/ETL/电子传输/35/cold,6/Liq/电子注入/1.5/cold,7/Al/阴极/200/gray}{
+\pgfmathtruncatemacro{\active}{(#1==1 && \i<=4)||(#1==2 && \i>=4)}
+\ifnum\active=1 \colorlet{cell}{\col}\colorlet{labelink}{black}\else\colorlet{cell}{gray!45}\colorlet{labelink}{black!55}\fi
+\fill[cell!14] (1.71*\i,0) rectangle +(1.65,1.25);
+\node[font=\bfseries\small,text=labelink] at (1.71*\i+.825,.98){\name};
+\node[text=labelink] at (1.71*\i+.825,.61){\role};
+\node[font=\footnotesize,text=labelink] at (1.71*\i+.825,.22){\thickn\ nm};}
+\ifnum#1=1
+\draw[-{Stealth},hot,thick] (.82,1.48)--(7.66,1.48) node[midway,above]{空穴从阳极进入发光层};
+\else
+\draw[-{Stealth},cold,thick] (12.80,1.48)--(7.66,1.48) node[midway,above]{电子从阴极进入发光层};
+\fi
+\end{tikzpicture}
+\end{center}}
+\begin{document}
+\YanYuanTitleFrame
+%!note 0:00–0:20｜今天讲一只六功能层的红色磷光 OLED。先从两个电极各走一遍，看看电子和空穴怎样到达同一个发光层，再问一个设计问题：换掉发光层左侧的电子阻挡材料，为什么连空穴电流和高亮度效率都会变？
+\section{六层器件}
+\begin{frame}[label=holes]{从阳极出发：空穴如何穿过三层有机膜？}
+\carrierstack{1}
+\small
+\textbf{HIL 接收空穴。}\quad ITO 是透明阳极。贴近它的 BCFN 掺入 NDP-9，改善电极接触，使空穴更容易进入有机膜。\par\smallskip
+\textbf{HTL 输送空穴。}\quad 未掺杂的 BCFN 把空穴送到发光层前的阻挡层。\par\smallskip
+\textbf{EBL 选择载流子。}\quad 它让空穴进入发光层，同时阻碍电子向阳极侧泄漏。\par\smallskip
+\shin{图 1 与实验方法；层宽示意，厚度标于各层下方}
+\end{frame}
+%!note 0:20–1:35｜先沿红箭头走一遍。最左是透明导电的 ITO，接电源正极。正向偏压下，电子从有机材料转移到阳极，等效于向有机层注入空穴。紧贴电极的是十纳米厚的空穴注入层。它用 NDP-9 掺杂 BCFN，改善电极与有机材料的接触。下一层仍用 BCFN，但不掺杂，厚六十纳米，任务是把已经注入的空穴送过这段距离。看这两层之间的边界：同样以 BCFN 为基础，贴电极的一层负责注入，后面较厚的一层承担膜内输运。最后到二十纳米厚的电子阻挡层。空穴必须从这里进入发光层；从反方向到达的电子应尽量留在发光层。这一层需要同时满足两个能级条件。
+\begin{frame}[label=electrons]{从阴极出发：电子在哪里与空穴相遇并发光？}
+\carrierstack{2}
+\small
+\textbf{Liq 和 ETL 接力。}\quad Al 阴极提供电子；1.5 nm 的 Liq 改善电子注入，三嗪类电子传输层再把电子送入发光层。\par\smallskip
+\textbf{EML 把电能转成光。}\quad 空穴型和电子型主体各占主体的一半，两种载流子在层内复合。激发的铱客体回到基态时发出红光。\par\smallskip
+\textbf{实验只换 EBL。}\quad 三只器件的发光层都厚 30 nm，铱客体浓度均为 5 wt\%。\par\smallskip
+\shin{图 1；A、B、C 为三种电子阻挡材料}
+\end{frame}
+%!note 1:35–2:45｜现在保持左右方向不变，从右端看。金属铝阴极提供电子，但金属与有机半导体的接触会影响电子进入器件的难易。紧靠铝的是一点五纳米厚的 Liq，它在接触处帮助注入；厚三十五纳米的电子传输层随后把电子运到发光层。对照上一页，注入和输运的分工在两侧都存在。中间绿色区域是三十纳米的混合主体发光层。两种主体分别帮助输运空穴和电子，复合产生的激发可以传递给铱客体，客体也可以俘获载流子形成激发态。铱客体的辐射跃迁产生红色磷光。接下来的比较固定这层的厚度、主体配比和掺杂浓度，只换它左边的阻挡材料。
+\section{界面输运}
+\begin{frame}[label=levels]{同一个界面，对电子和空穴有两道不同的能级台阶}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.50\textwidth}
+\centering
+\begin{tikzpicture}[x=.95cm,y=.77cm,font=\footnotesize]
+\fill[hot!6] (.45,.2) rectangle (3.45,3.75);
+\fill[green!8] (3.47,.2) rectangle (6.48,3.75);
+\node at (1.95,4.00){两种 EBL};\node at (4.98,4.00){发光层双主体};
+\draw[-{Stealth},YanGray] (.33,.2)--(.33,3.75);
+\foreach \x/\mat/\topn/\botn/\valtop/\valbot in
+ {1.21/A/3.10/.92/-2.48/-5.46,2.70/C/3.18/.86/-2.37/-5.54,4.22/空穴型/3.04/.88/-2.56/-5.52,5.71/电子型/2.72/.23/-3.00/-6.42}{
+ \draw[cold,very thick] (\x-.57,\topn)--(\x+.57,\topn);
+ \draw[hot,very thick] (\x-.57,\botn)--(\x+.57,\botn);
+ \node[above,cold] at (\x,\topn){$\valtop$};
+ \node[above,hot] at (\x,\botn){$\valbot$};
+ \node at (\x,1.95){\mat};}
+\end{tikzpicture}\par
+\snip{蓝线 LUMO，红线 HOMO（eV）。}
+\end{column}
+\begin{column}{.46\textwidth}
+\textbf{电子从发光层向左。}\par
+从电子型主体到 EBL，LUMO 上台阶。A 为 0.52 eV，C 为 0.63 eV。\par\medskip
+\textbf{空穴从 EBL 向右。}\par
+到空穴型主体，A 的 HOMO 比主体浅 0.06 eV；C 已比主体深 0.02 eV。C 更利于空穴注入。
+\end{column}\end{columns}
+\medskip\shin{图 1b；据原图重绘；能级差用于判断趋势，实际注入还受界面偶极和电场影响}
+\end{frame}
+%!note 2:45–3:40｜第三章讨论能带偏移，这里用有机材料的前线轨道作相似的能量比较。能级越接近零，电子能量越高。电子沿电子型主体到达界面时，向左进入 A 需要上升零点五二电子伏，进入 C 上升更多。再把目光移到 红色 HOMO 线，沿空穴向右的方向看：A 比空穴型主体浅零点零六电子伏，C 比它深零点零二。对空穴来说，A 的不利台阶在 C 上消失。注意这只是静态能级差，不能把几百分之一电子伏直接当作工作器件的实测激活能。更有说服力的预测是，在排除电子参与后，C 仍应更容易把空穴送入同一个发光层。
+\begin{frame}[label=hod]{加入发光层后，单空穴器件的电流才明显分开}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering\includegraphics[height=3.75cm]{hod.png}
+\end{column}
+\begin{column}{.48\textwidth}
+\small\textbf{实心点：不含发光层。}\quad A、B、C 的电流曲线接近。\par\medskip
+\textbf{空心点：加入相同发光层。}\quad 同一电压下 $J_C>J_B>J_A$，支持 C 更利于空穴跨界注入的预测。
+\end{column}\end{columns}
+\medskip\shin{原图 4b，裁取单空穴器件的实测曲线；迁移率见图 4a}
+\end{frame}
+%!note 3:40–4:30｜这一页检验的是两种解释：C 导电更好，是因为空穴在阻挡层内部跑得快，还是因为空穴更容易跨进发光层？横轴是外加电压，纵轴是电流密度。先看左侧实心点，同组器件中三条线接近；阻抗谱独立提取的迁移率也接近。再看右侧空心点，此时包含相同的发光层，固定电压向上读，绿线 C 最高，黑线 A 最低。应当在实心组内和空心组内分别比较三种材料。两组测试结构的厚度、层序也有变化，不能把实心曲线到空心曲线的整体位移全算成一个界面的势垒。这个实验检验了空穴输运，还需要独立证据确定复合发生在哪一段。
+\section{复合区与滚降}
+\begin{frame}[label=zone]{固定 30 nm 发光层，用掺杂厚度估计复合区}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering\includegraphics[height=3.67cm]{scan.png}
+\end{column}
+\begin{column}{.48\textwidth}
+\small 从阻挡层界面向内掺杂 $d$ nm，其余 $30-d$ nm 保留相同主体。用全层掺杂的效率曲线作参照。\par\medskip
+\textbf{读 C 器件的高亮度端。}\quad 当 $d$ 增至约 12 nm，曲线已接近全掺杂参照。\par\smallskip
+同一判据估计有效复合区约为\\
+\textbf{A 10 nm\qquad B 11 nm\qquad C 12 nm}。
+\end{column}\end{columns}
+\medskip\shin{原图 7c，厚度扫描见图 6、7 和表 2；数值为间接估计}
+\end{frame}
+%!note 4:30–5:35｜把发光层分成掺杂和未掺杂两段，两段主体一样，厚度合计始终三十纳米。先让靠界面的八纳米含铱客体，再依次试九、十、十一、十二纳米，同时保留三十纳米全掺杂参照。请看图的右边：高亮度时，八纳米黑线明显低于参照；随着掺杂范围扩大，到十二纳米已经接近参照。用同样判据，三种阻挡层得到大约十、十一、十二纳米。这里得到的是有效范围，有限的厚度步长、客体俘获和激子迁移都可能影响读数。我们能有把握地讲变化方向，不能把这些数值理解成显微镜直接拍到的边界。｜备查：Soman 等（2025）用空间探针区分单重态和三重态发光范围，https://doi.org/10.1016/j.physb.2024.416835 。
+\begin{frame}[label=performance]{在相同高亮度下，C 器件效率更高、早期衰减更慢}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.47\textwidth}
+\centering\includegraphics[height=3.46cm]{life.png}
+\end{column}
+\begin{column}{.50\textwidth}
+\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+ & A & B & C\\\midrule
+外量子效率（\%） & 20.16 & 21.79 & 22.41\\
+电流效率滚降（\%） & 14.3 & 8.8 & 7.2\\
+$LT_{97}$（h） & 23 & 76 & 110\\\bottomrule
+\end{tabular}\par\smallskip\raggedright\snip{效率指标在 3000 cd/m$^2$ 下比较；寿命为从该初始亮度恒流驱动至 97\% 的时间。}
+\end{column}\end{columns}
+\medskip\small 同样多的激子分布在更宽的区域，相遇并湮灭的机会就会降低。这可以解释 C 在高亮度下较小的效率滚降。\par\smallskip
+\shin{原图 5d 与表 1；滚降按电流效率相对峰值的降幅计算}
+\end{frame}
+%!note 5:35–7:00｜回到整只 OLED。三种阻挡材料的性能都在每平方米三千坎德拉下比较。先看滚降：A 的电流效率比自身峰值低百分之十四点三，C 只低百分之七点二。这个差异与前一页的厚度扫描一致。如果同样多的激子分散在更宽的区域，局部三重态密度会下降，两两相遇并湮灭的机会也减少。再读左图，纵轴只从百分之一百画到九十七。C 用一百一十小时才降到这个值，A 是二十三小时，它们测的是早期亮度衰减。最后沿器件再走一次：两侧注入层帮助电荷进入有机膜，传输层把它们送到中间，发光层中形成的激发最终由铱客体发光。夹在空穴传输层与发光层之间的电子阻挡层，同时控制电子泄漏和空穴进入，因此换这一个界面就能改变复合区和高亮度效率。谢谢大家。｜备查：Trindade 等（2023）讨论易退化界面的位置，https://doi.org/10.1038/s41467-023-43840-9 。Li 等（2021）讨论发光深度对出光效率的影响，https://doi.org/10.1002/adom.202001812 。
+\YanYuanClosingOptions
+\end{document}

@@ -1,13 +1,15 @@
 """Snapshot contract exercised with catalog and App receipts in a private directory."""
 from contextlib import closing
+import fcntl
 import json
+import os
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from desktop_widget.snapshot import snapshot
+from desktop_widget.snapshot import cli_rows, snapshot
 
 
 class PanelSnapshotTest(unittest.TestCase):
@@ -76,11 +78,12 @@ class PanelSnapshotTest(unittest.TestCase):
         observer = self.enterContext(patch('oled_formulas.api.owner_status', return_value=status))
         def formula():
             return next(r for r in snapshot(self.root)['rows'] if r['label'] == 'P5')
-        self.assertEqual(formula()['state'], '处理批次')
+        self.assertEqual(formula()['state'], '运行中')
         self.assertIn('数量待观测', formula()['detail'])
         with closing(sqlite3.connect(output / 'queue.sqlite3')) as db:
-            db.executescript("CREATE TABLE batches(state); INSERT INTO batches VALUES ('app_queued'),('done'),('held');")
-        self.assertIn('待处理 1 批 · 已归档 1 批 · 待核对 1 批 · 处理批号 7', formula()['detail'])
+            db.executescript("CREATE TABLE batches(state); INSERT INTO batches VALUES ('app_queued'),('app_prepared'),('publishing'),('done'),('held');")
+        self.assertEqual(formula()['queuedBatches'], 1)
+        self.assertIn('排队 1 批 · 已备料 1 批（含处理中） · 归档中 1 批 · 已归档 1 批 · 待核对 1 批 · 处理批号 7', formula()['detail'])
         self.app.update(formulaAppOnline=False, formulaAppTurns=None)
         self.assertIn('App 未就绪', formula()['detail'])
         status.update(state='offline', pid=None)
@@ -100,3 +103,29 @@ class PanelSnapshotTest(unittest.TestCase):
         self.assertEqual(value['app'], self.app)
         self.assertIsNone(next(r['fetchRunning'] for r in value['rows'] if 'fetchRunning' in r))
         self.assertIn('读取失败', value['warnings'][0])
+
+    def test_desktop_job_counts_only_the_live_registered_turn(self):
+        task = dict(id='01', title='研究', result='report.md', receipt='receipt.txt',
+                    executionMode='desktop-thread', session='research', desktopTurn='stage')
+        (self.root / 'task-status.json').write_text(json.dumps({'tasks': [task]}))
+        locks = self.root / 'thread-writer-locks'
+        locks.mkdir()
+
+        def running():
+            rows = []
+            cli_rows(self.root, '科研', rows, [], [])
+            return rows[-1]['cliRunning']
+
+        with patch.dict(os.environ, CODEX_HOME=str(self.root)), closing(
+                sqlite3.connect(self.root / 'thread_history_1.sqlite')) as db:
+            db.execute('CREATE TABLE thread_turns(thread_id, turn_id, rollout_ordinal, status)')
+            db.execute("INSERT INTO thread_turns VALUES ('research', 'stage', 1, 'inProgress')")
+            db.commit()
+            with (locks / 'research.lock').open('w') as writer:
+                self.assertEqual(running(), 0)
+                fcntl.flock(writer, fcntl.LOCK_EX)
+                self.assertEqual(running(), 1)
+                db.execute("UPDATE thread_turns SET status = 'completed'")
+                db.execute("INSERT INTO thread_turns VALUES ('research', 'hourly', 2, 'inProgress')")
+                db.commit()
+                self.assertEqual(running(), 0)

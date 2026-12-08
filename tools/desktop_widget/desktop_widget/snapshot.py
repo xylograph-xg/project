@@ -1,8 +1,11 @@
 """Read the registered host workflows and observe the live App once per snapshot."""
 from core.api import paths__workspace_root as _workspace_root
+import fcntl
 import json
 import os
 import sqlite3
+import subprocess
+import sys
 import time
 from contextlib import closing
 from datetime import datetime
@@ -26,13 +29,23 @@ def alive(pid):
     except OSError:return False
 
 
-def projects(root):
+def projects(root, config=None):
     config_path = Path(root) / 'config/task_panel_projects.json'
-    configured = read(config_path).get('projects')
+    configured = (config if config is not None else read(config_path)).get('projects')
     if configured:
         entries = [dict(p, root=str((config_path.parent / p['root']).resolve())) for p in configured]
         return [p for p in entries if Path(p['root']).is_dir()]
     return [{'name':'paper','root':str(root),'adapter':'paper'}]
+
+
+def formula_new_count(script):
+    try:
+        reply = subprocess.run([sys.executable, '-B', str(script), 'new-count'],
+                               capture_output=True, check=True, timeout=5)
+        count = json.loads(reply.stdout)['newCount']
+        return count if type(count) is int and count >= 0 else None
+    except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+        return None
 
 
 def command_files(root, *, paper=True):
@@ -58,15 +71,34 @@ def row(id,group,label,title,state,detail='',**kw):
     value.update(kw);return value
 
 
-def db_rows(path,sql):
+def db_rows(path,sql,params=()):
     if not Path(path).is_file():return []
     try:
         with closing(sqlite3.connect('file:'+quote(str(Path(path).resolve()))+'?mode=ro',uri=True,timeout=.3)) as db:
-            db.row_factory=sqlite3.Row;return [dict(r) for r in db.execute(sql)]
+            db.row_factory=sqlite3.Row;return [dict(r) for r in db.execute(sql,params)]
     except (OSError,sqlite3.Error):return []
 
 
-def app_status():
+def active_workflows(data, active_turns):
+    """Match the two producers' in-flight counts to the live browser sample."""
+    if active_turns is None:
+        return None, None
+    if active_turns == 0:
+        return 0, 0
+    request = read(data / 'formula-only-control.json')
+    folder = request.get('folder') if isinstance(request, dict) else None
+    if not isinstance(folder, str) or not NativePath(folder).is_absolute():
+        return None, None
+    from oled_formulas.api import desktop_queue_directory
+    formula_db = desktop_queue_directory(folder) / 'jobs.sqlite3'
+    formulas = db_rows(formula_db, "SELECT count(*) AS n FROM jobs WHERE state='sending' AND id GLOB 'oled-[0-9]*'")
+    readings = db_rows(data / 'manual-cards/queue.sqlite3', "SELECT count(*) AS n FROM jobs WHERE state='sending'")
+    if readings and formulas and readings[0]['n'] + formulas[0]['n'] == active_turns:
+        return readings[0]['n'], formulas[0]['n']
+    return None, None
+
+
+def app_status(history=None):
     import http.client
     from desktop_widget.app_windows import app_windows
     conn = http.client.HTTPConnection('127.0.0.1',17841,timeout=.6)
@@ -84,7 +116,13 @@ def app_status():
         pass
     finally:
         conn.close()
-    return dict(formulaAppOnline=online, formulaAppTurns=active_turns, formulaAppWindows=app_windows())
+    windows = app_windows() if history is None else app_windows(history)
+    config = panel_config(ROOT)
+    data = Path(config.get('catalog_path') or ROOT / 'data/catalog.sqlite3').parent
+    reading, formula = active_workflows(data, active_turns)
+    return dict(formulaAppOnline=online, formulaAppTurns=active_turns,
+                readingTurns=reading, formulaTurns=formula,
+                formulaAppWindows=windows, webSampledAt=time.time())
 
 
 def formula_row(config, data, observation):
@@ -112,15 +150,18 @@ def formula_row(config, data, observation):
     elif enabled is False and owner == 'running':
         state = '正在暂停'
     elif active_receipt and owner == 'running':
-        state = {'dispatching':'处理批次', 'waiting_app':'等待 App', 'waiting_channel':'等待通道',
+        state = {'waiting_app':'等待 App', 'waiting_channel':'等待通道',
                  'finished':'队列已处理'}.get(receipt.get('state'), state)
     counts = db_rows(output / 'queue.sqlite3', """
-        SELECT count(CASE WHEN state IN ('app_queued','app_prepared') THEN 1 END) AS waiting,
+        SELECT count(CASE WHEN state='app_queued' THEN 1 END) AS queued,
+               count(CASE WHEN state='app_prepared' THEN 1 END) AS prepared,
+               count(CASE WHEN state='publishing' THEN 1 END) AS publishing,
                count(CASE WHEN state='done' THEN 1 END) AS done,
                count(CASE WHEN state IN ('review','held') THEN 1 END) AS held FROM batches""")
     detail = '队列数量待观测'
     if counts:
-        detail = '待处理 {waiting} 批 · 已归档 {done} 批 · 待核对 {held} 批'.format(**counts[0])
+        detail = ('排队 {queued} 批 · 已备料 {prepared} 批（含处理中）'
+                  ' · 归档中 {publishing} 批 · 已归档 {done} 批 · 待核对 {held} 批').format(**counts[0])
     if active_receipt and receipt.get('batches'):
         detail += ' · 处理批号 ' + '、'.join(map(str, receipt['batches']))
     if active_receipt and receipt.get('reason'):
@@ -128,7 +169,7 @@ def formula_row(config, data, observation):
     if not observation['formulaAppOnline']:
         detail += ' · App 未就绪'
     return row(path, 'paper · 公式整理', 'P5', '公式整理', state, detail, formulaEnabled=enabled,
-               resultPath=str(output))
+               queuedBatches=counts[0]["queued"] if counts else None, resultPath=str(output))
 
 
 def manual_rows(catalog):
@@ -261,15 +302,99 @@ def question_rows(root,rows,ended,warnings):
         (ended if complete else rows).append(item)
 
 
+def desktop_turn_running(task):
+    session = task.get('session')
+    turn = task.get('desktopTurn')
+    if not session or not turn or NativePath(session).name != session:
+        return False
+    home = NativePath(os.environ.get('CODEX_HOME') or NativePath.home() / '.codex')
+    latest = db_rows(home / 'thread_history_1.sqlite',
+                     'SELECT turn_id, status FROM thread_turns WHERE thread_id = ? '
+                     'ORDER BY rollout_ordinal DESC LIMIT 1', (session,))
+    if not latest or latest[0] != {'turn_id': turn, 'status': 'inProgress'}:
+        return False
+    # An interrupted writer may leave an unfinished turn in history.
+    try:
+        with (home / 'thread-writer-locks' / (session + '.lock')).open('rb') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+    except OSError:
+        pass
+    return False
+
+
+def cli_rows(folder, group, rows, ended, warnings):
+    manifest = read(folder / 'task-status.json')
+    tasks = manifest.get('tasks') if isinstance(manifest, dict) else None
+    if not isinstance(tasks, list):
+        warnings.append(f'{group}：无法读取任务登记')
+        return
+    counts = dict(running=0, delivered=0, queued=0, unknown=0)
+    for task in tasks:
+        try:
+            result = (folder / task['result']).resolve()
+            receipt = folder / task['receipt']
+            delivered = (result.is_file() and result.stat().st_size > 0
+                         and receipt.is_file() and result.name in receipt.read_text())
+            pid = task.get('pid')
+            identity = None
+            if not delivered and alive(pid):
+                process = subprocess.run(['ps', '-p', str(pid), '-o', 'lstart=,comm='],
+                                         capture_output=True, text=True, timeout=2,
+                                         env=dict(os.environ, LC_ALL='C'))
+                identity = ' '.join(process.stdout.split())
+            detail = task.get('detail', '')
+            if delivered:
+                state, key = '已交付', 'delivered'
+            elif task.get('executionMode') == 'desktop-thread' and desktop_turn_running(task):
+                state, key = '运行中', 'running'
+                detail += ' · 桌面原会话'
+            elif identity and identity == task.get('processIdentity') and task.get('executionMode') != 'desktop-thread':
+                state, key = '运行中', 'running'
+                detail += f' · PID {pid}'
+            elif task.get('queued') is True:
+                state, key = '待办', 'queued'
+            else:
+                state, key = '待核对', 'unknown'
+            counts[key] += 1
+            card = row(str(folder / str(task['id'])), group, str(task['id']), task['title'],
+                       state, detail, resultPath=str(result) if delivered else None)
+            (ended if delivered else rows).append(card)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            warnings.append(f'{group}：一条任务记录需要核对')
+            counts['unknown'] += 1
+    rows.append(row(folder, group, '本批次', '科研 CLI 任务', '总览',
+                    '窗口未观测 · 运行 {running} · 待办 {queued} · 已交付 {delivered} · 待核对 {unknown}'.format(**counts),
+                    cliRunning=counts['running'], cliQueued=counts['queued']))
+
+
 def snapshot(root=ROOT,question_root=None,*,panel=False):
     root=Path(root);rows,ended,warnings,commands=[],[],[],[]
+    folders = []
     observation = app_status()
-    entries=projects(root)
+    config_path = root / 'config/task_panel_projects.json'
+    config = read(config_path)
+    entries = projects(root, config)
     if question_root:entries.append({'name':'question','root':str(question_root),'adapter':'question'})
     for project in entries:
         path=Path(project['root']);adapter=project.get('adapter','generic')
         if adapter=='paper':
+            if project.get('formula_study'):
+                script = (root / 'config/task_panel_projects.json').parent / project['formula_study']
+                observation['formulaNewCount'] = formula_new_count(script.resolve())
             paper_rows(path,rows,ended,warnings,observation)
+        elif adapter == 'codex_cli':
+            cli_rows(path, project['name'], rows, ended, warnings)
+            config_dir = (root / 'config/task_panel_projects.json').parent
+            for label, relative in project.get('folders', {}).items():
+                target = (config_dir / relative).resolve()
+                if target.is_dir():
+                    folders.append(dict(group=project['name'], label=label, path=str(target)))
+                else:
+                    warnings.append(f'{label}：目录不存在')
+            continue
         elif adapter=='question':question_rows(path,rows,ended,warnings)
         else:
             state=read(path/'task-status.json')
@@ -279,8 +404,16 @@ def snapshot(root=ROOT,question_root=None,*,panel=False):
         for command in command_files(path, paper=adapter == 'paper'):
             command['relativePath']=project['name']+' / '+command['relativePath'];commands.append(command)
     ended.sort(key=lambda item: item.get('endedAt') or '', reverse=True)
-    return dict(updated=time.time(), commands=commands, rows=rows, ended=ended,
-                warnings=warnings, app=observation)
+    value = dict(updated=time.time(), commands=commands, rows=rows, ended=ended,
+                 warnings=warnings, app=observation)
+    questions = config.get('researchQuestions', {})
+    if isinstance(questions, dict) and all(isinstance(questions.get(key), str) and questions[key].strip()
+                                           for key in ('inbox', 'results')):
+        value['researchQuestions'] = {key: str((config_path.parent / questions[key]).resolve())
+                                      for key in ('inbox', 'results')}
+    if folders:
+        value["folders"] = folders
+    return value
 
 
 if __name__ == '__main__':

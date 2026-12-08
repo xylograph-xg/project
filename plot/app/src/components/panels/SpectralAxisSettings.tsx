@@ -1,61 +1,51 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ChartConfig, Dataset, SpectralAxisDirection } from '../../types';
 import { useStore } from '../../store/useStore';
-import { spectralAxisPatch, spectralDirections } from '../../lib/spectralAxis';
-import { invalidSpectralSources, spectralAxisSources } from '../../lib/xySeries';
+import { spectralAxisPatch } from '../../lib/spectralAxis';
+import { spectralAxisOptions } from '../../lib/xySeries';
 
 export function SpectralAxisSettings({ chart, datasets }: { chart: ChartConfig; datasets: Dataset[] }) {
   const { t } = useTranslation();
-  const [chosenDirection, setDirection] = useState<SpectralAxisDirection | ''>();
-  const [chosenDensity, setDensity] = useState<boolean>();
+  const { directions, preferred, skipped } = useMemo(() => spectralAxisOptions(chart, datasets), [chart, datasets]);
   const active = chart.spectralAxis;
-  const direction = chosenDirection ?? active?.direction ?? '';
-  const preference = chart.spectralAxisPreference ?? active;
-  const density = chosenDensity ?? (preference?.direction === direction ? preference.density : false);
-  const changed = direction !== (active?.direction ?? '') || (direction && density !== active?.density);
-  const { series } = chart;
-  const sources = useMemo(() => direction ? spectralAxisSources({ series }, datasets) : [], [direction, series, datasets]);
-  const bad = direction ? invalidSpectralSources(sources, direction).map(({ column }) => column || t('chart.rowIndex')) : [];
-  const skipped = sources.reduce((count, source) => count + source.skipped, 0);
+  if (!directions.length && !active) return null;
+  const apply = (direction?: SpectralAxisDirection, density = false) => useStore.getState().updateChart(chart.id,
+    spectralAxisPatch(chart, direction, density, direction ? t(`spectralAxis.labels.${direction}`) : ''));
+
+  const setDensity = (density: boolean) => {
+    if (active) apply(active.direction, density);
+    else if (preferred) useStore.getState().updateChart(chart.id, {
+      spectralAxisPreference: { direction: preferred.direction, density },
+    });
+  };
 
   return (
     <details className="space-y-1.5">
       <summary className="cursor-pointer text-[11px] text-(--text-2)">{t('spectralAxis.mode')}</summary>
-      <label>
-        <select className="input" aria-label={t('spectralAxis.mode')} value={direction}
-          onChange={(event) => setDirection(event.target.value as SpectralAxisDirection | '')}>
-          <option value="">{t('spectralAxis.original')}</option>
-          {spectralDirections.map((item) => (
-            <option key={item} value={item}>{t(`spectralAxis.directions.${item}`)}</option>
-          ))}
-        </select>
-      </label>
-      {direction && (
+      <select className="input" aria-label={t('spectralAxis.mode')} value={active?.direction ?? ''}
+        onChange={(event) => {
+          const direction = directions.find((item) => item === event.target.value);
+          apply(direction, preferred?.direction === direction && preferred?.density);
+        }}>
+        <option value="">{t('spectralAxis.original')}</option>
+        {active && !directions.includes(active.direction) &&
+          <option value={active.direction} disabled>{t(`spectralAxis.directions.${active.direction}`)}</option>}
+        {directions.map((direction) => <option key={direction} value={direction}>
+          {t(`spectralAxis.directions.${direction}`)}
+        </option>)}
+      </select>
+      {preferred && (
         <>
           <label className="flex items-center gap-1.5 text-xs">
-            <input type="checkbox" checked={density} onChange={(event) => setDensity(event.target.checked)} />
+            <input type="checkbox" checked={preferred.density}
+              onChange={(event) => setDensity(event.target.checked)} />
             {t('spectralAxis.convertDensity')}
           </label>
-          <p className="text-[11px] text-(--text-2)">{t(density ? 'spectralAxis.densityHint' : 'spectralAxis.axisOnlyHint')}</p>
+          <p className="text-[11px] text-(--text-2)">{t(preferred.density ? 'spectralAxis.densityHint' : 'spectralAxis.axisOnlyHint')}</p>
+          {active && skipped > 0 && <p className="text-[11px] text-(--text-2)">{t('spectralAxis.skipped', { count: skipped })}</p>}
         </>
       )}
-      {bad.length > 0 && <p role="alert" className="text-[11px] text-red-500">
-        {t('spectralAxis.invalid', { names: [...new Set(bad)].join(', ') })}
-      </p>}
-      {skipped > 0 && !bad.length && <p className="text-[11px] text-(--text-2)">{t('spectralAxis.skipped', { count: skipped })}</p>}
-      <button className="btn-primary w-full disabled:opacity-50" disabled={!changed || bad.length > 0}
-        onClick={() => {
-          useStore.getState().updateChart(chart.id, spectralAxisPatch(chart, direction || undefined, density,
-            direction ? t(`spectralAxis.labels.${direction}`) : ''));
-          setDirection(undefined);
-          setDensity(undefined);
-        }}>
-        {t('quick.apply')}
-      </button>
-      {active && <p role="status" className="text-[11px] text-(--text-2)">
-        {t(`spectralAxis.directions.${active.direction}`)} · {t(active.density ? 'spectralAxis.convertDensity' : 'spectralAxis.axisOnly')}
-      </p>}
     </details>
   );
 }

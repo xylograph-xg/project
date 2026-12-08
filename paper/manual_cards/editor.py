@@ -1,31 +1,41 @@
 """Loopback-only reading editor. The LAN reader remains static and read-only."""
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+import shutil
 import sqlite3
+import tempfile
 from urllib.parse import parse_qs, urlsplit
 
 from . import api, edition, materials
-from .library import library_root, edited_markdown, render
+from .library import library_root, edited_markdown, render, with_summary
 
 PORT = 8771
 HOSTS = {f'{h}:{PORT}' for h in ('localhost','127.0.0.1')}
 ORIGINS = {f'http://{h}:8770' for h in ('localhost','127.0.0.1')}
 
 
+def original_path(relative):
+    library = library_root()
+    path = library/relative
+    file = path.resolve()
+    if (not file.is_relative_to(library) or path.is_symlink() or not file.is_file()
+            or file.suffix.lower()!='.pdf' or any(s.startswith('.') or s in ('手选精读','补充材料')
+                for s in file.relative_to(library).parts)
+            or (file.parent!=library and file.name==file.parent.name+'1.pdf')):
+        raise ValueError('原文已移动，请刷新列表')
+    return file
+
+
 def lookup(relative):
     library = library_root()
-    file = (library/relative).resolve()
-    if (not file.is_relative_to(library) or library/'手选精读' in file.parents
-            or file.suffix.lower()!='.pdf' or not file.is_file()):
-        raise ValueError('原文已移动，请刷新列表')
+    file = original_path(relative)
     sha = materials.digest(file)
-    with sqlite3.connect(api.CATALOG.as_uri()+'?mode=ro',uri=True) as db:
+    with closing(sqlite3.connect(api.CATALOG.as_uri()+'?mode=ro',uri=True)) as db:
         paper = db.execute('SELECT paper_id FROM manual_seed_roots WHERE input_hash=?',(sha,)).fetchone()
-    if not paper:
-        raise ValueError('原文尚未登记为手选，请先导入')
-    key,_ = api.plan(paper[0])
+    key = api.plan(paper[0])[0] if paper else sha
     folder = api.ROOT/key
     record = edition.state(folder)
     ready = (folder/'library-result').is_file()
@@ -33,10 +43,11 @@ def lookup(relative):
     if ready and markdown is None:
         markdown = (folder/'report.md').read_text()
     name=record.get('name',file.stem)
-    preview=render(folder,name,markdown) if ready else None
+    summary = record.get('summary','')
+    preview=with_summary(render(folder,name,markdown), summary) if ready else None
     if preview and record['notes']:
         preview=edition.annotated(preview,record['notes'])
-    return dict(key=key,name=name,preview=preview,revision=record['revision'],notes=record['notes'],
+    return dict(key=key,source=file.relative_to(library).as_posix(),name=name,summary=summary,preview=preview,revision=record['revision'],notes=record['notes'],
                 markdown=markdown if ready else None)
 
 
@@ -47,13 +58,41 @@ def save(data):
     with api.database(api.ROOT) as db:
         job = db.execute('SELECT title,parts FROM jobs WHERE key=?',(key,)).fetchone()
     if not job:
-        raise ValueError('找不到此篇文献')
-    folder = api.ROOT/key
+        # Originals without a catalog identity can be renamed and annotated locally.
+        # Intake adopts the same edition if the document is registered later.
+        with edition.lock(api.ROOT/'intake.lock'):
+            original = original_path(data['source'])
+            if materials.digest(original)!=key:
+                raise ValueError('原文已变化，请刷新列表')
+            with closing(sqlite3.connect(api.CATALOG.as_uri()+'?mode=ro',uri=True)) as catalog:
+                if catalog.execute('SELECT 1 FROM manual_seed_roots WHERE input_hash=?',(key,)).fetchone():
+                    raise ValueError('原文已完成登记，请刷新列表')
+            folder = api.ROOT/key
+            if not folder.is_dir():
+                with tempfile.TemporaryDirectory(dir=api.ROOT) as tmp:
+                    stage = Path(tmp)/'draft'
+                    stage.mkdir()
+                    shutil.copyfile(original,stage/'source.pdf')
+                    if materials.digest(stage/'source.pdf')!=key:
+                        raise ValueError('保存期间原文发生变化')
+                    materials.write(stage/'edition.json',json.dumps(dict(original=original.relative_to(library_root()).as_posix(),
+                                    revision=0,notes=[]),ensure_ascii=False))
+                    stage.rename(folder)
+            return save_edition(folder,original.stem,[],data)
+    return save_edition(api.ROOT/key,job['title'],json.loads(job['parts']),data)
+
+
+def save_edition(folder,title,parts,data):
     current=edition.state(folder)
-    parts=json.loads(job['parts'])
     published=current.get('published_parts',len(parts))
     parts=parts[:published]
-    changes = dict(name=edition.valid_name(data['name']))
+    name = edition.valid_name(data['name'])
+    changes = {'name':name} if name!=current.get('name') else {}
+    if 'summary' in data:
+        summary = data['summary']
+        if not isinstance(summary,str):
+            raise ValueError('小结须为文本')
+        changes['summary'] = summary.strip()
     if 'markdown' in data:
         if not (folder/'library-result').is_file() or not isinstance(data['markdown'],str) or not data['markdown'].strip():
             raise ValueError('精读正文不能为空')
@@ -67,7 +106,7 @@ def save(data):
     if type(data['revision']) is not int:
         raise ValueError('缺少当前版本')
     library = library_root()
-    edition.publish(folder,job['title'],parts,library,changes,data['revision'])
+    edition.publish(folder,title,parts,library,changes,data['revision'])
     saved = edition.state(folder)
     return dict(source=saved['original'],revision=saved['revision'])
 

@@ -1,5 +1,6 @@
 """Observe Codex Web GPT task tabs using its local launcher register and events."""
 import json
+import os
 import re
 import subprocess
 import time
@@ -12,9 +13,11 @@ LOG_TAIL = 1024 * 1024
 FRESH_SECONDS = 60
 STAGES = {'browser_page': '打开任务页', 'new_chat_preparation': '准备临时聊天',
           'effort_selection': '设置模型强度', 'prompt_attachment': '准备提示',
-          'file_attachment': '上传附件', 'send': '发送中'}
-CHECKPOINTS = {'send-accepted': '已发送，等待回答', 'response-visible': '已看到回答',
-               'response-stalled-60s': '等待回答（曾连续 60 秒无变化）', 'turn-completed': '收取回答'}
+          'file_attachment': '上传附件中', 'send': '发送中'}
+CHECKPOINTS = {'file-attachment-complete': '附件已就绪，等待发送', 'send-ready': '等待发送',
+               'send-accepted': '已发送，等待回答', 'response-visible': '回答已出现，读取中',
+               'response-stalled-60s': '等待回答',
+               'turn-completed': '已提取最终回答'}
 ISSUES = {'tab_renderer_gone': '页面进程已退出', 'tab_navigation_failed': '页面导航失败',
           'turn_authentication_blocked': '等待登录', 'tab_unresponsive': '页面无响应',
           'orphan_turn_expired': '任务心跳超时'}
@@ -26,35 +29,69 @@ GENERATING = re.compile(r'browser turn ([\w-]+) submission accepted evidence=gen
 BROKER = re.compile(r'broker trace=([\w-]+) (queued|delivered|completed) call=([\w-]+)\b')
 
 
-def log_tail(path):
-    # The launcher rotates to .1. Read at most one MiB, including across rotation.
-    parts = []
-    remaining = LOG_TAIL
-    for source in (path, path.with_suffix('.jsonl.1')):
+class LogCursor:
+    """Read complete new lines; rebuild from the bounded tail on rotation or truncation."""
+    def __init__(self):
+        self.file_id = None
+        self.offset = 0
+        self.partial = b''
+
+    def read(self, path):
         try:
-            with source.open('rb') as stream:
-                end = stream.seek(0, 2)
-                start = max(0, end - remaining)
+            with path.open('rb') as stream:
+                stat = os.fstat(stream.fileno())
+                identity = (stat.st_dev, stat.st_ino)
+                size = stat.st_size
+                reset = identity != self.file_id or not 0 <= size - self.offset <= LOG_TAIL
+                start = max(0, size - LOG_TAIL) if reset else self.offset
                 stream.seek(start)
-                data = stream.read(end - start)
+                data = stream.read(size - start)
         except FileNotFoundError:
+            reset = self.file_id is not None
+            self.__init__()
+            return b'', reset
+        self.file_id, self.offset = identity, start + len(data)
+        if not data and not reset:
+            return b'', False
+        if reset:
+            self.partial = b''
+            if start:
+                data = data.partition(b'\n')[2]
+            elif len(data) < LOG_TAIL:
+                try:
+                    with path.with_suffix('.jsonl.1').open('rb') as previous:
+                        end = previous.seek(0, 2)
+                        pos = max(0, end - (LOG_TAIL - len(data)))
+                        previous.seek(pos)
+                        prefix = previous.read(end - pos)
+                    if pos:
+                        prefix = prefix.partition(b'\n')[2]
+                    data = prefix.rpartition(b'\n')[0] + b'\n' + data
+                except FileNotFoundError:
+                    pass
+        complete, _, self.partial = (self.partial + data).rpartition(b'\n')
+        return complete, reset
+
+
+def log_records(block):
+    for line in block.splitlines():
+        try:
+            value = json.loads(line)
+        except (UnicodeDecodeError, ValueError):
             continue
-        parts.append(data.partition(b'\n')[2] if start else data)
-        remaining -= len(data)
-        if not remaining:
-            break
-    for part in reversed(parts):
-        for line in part.splitlines():
-            try:
-                value = json.loads(line)
-            except (UnicodeDecodeError, ValueError):
-                continue
-            if isinstance(value, dict):
-                yield value
+        if isinstance(value, dict):
+            yield value
 
 
-def observed_tabs(events, launched, now):
-    tabs, by_trace = {}, {}
+def log_tail(path):
+    block, _ = LogCursor().read(path)
+    return log_records(block)
+
+
+def observed_tabs(events, launched, now, *, tabs=None):
+    if tabs is None:
+        tabs = {}
+    by_trace = {tab['trace']: key for key, tab in tabs.items()}
     for record in events:
         try:
             stamp = datetime.fromisoformat(record['at'].replace('Z', '+00:00')).timestamp()
@@ -77,6 +114,7 @@ def observed_tabs(events, launched, now):
                                 issue='', terminal=False, approval=False, calls={}, phase_at=stamp)
             by_trace[trace] = tab_id
             continue
+        sent = False
         phase = None
         broker = None
         if event == 'runtime.daemon_stdout':
@@ -92,6 +130,7 @@ def observed_tabs(events, launched, now):
             elif checkpoint:
                 trace, name = checkpoint.groups()
                 phase = CHECKPOINTS.get(name)
+                sent = name == 'send-accepted'
             elif broker:
                 trace = broker[1]
             else:
@@ -116,7 +155,8 @@ def observed_tabs(events, launched, now):
             elif status == 'aborted':
                 tab['phase'] = '任务已中止'
             elif status == 'completed' or not tab['terminal']:
-                tab['phase'] = '任务已完成'
+                tab['phase'] = ('已提取最终回答' if tab['phase'] == '已提取最终回答'
+                                else '任务已完成')
             if tab['phase'] != '任务失败':
                 tab['issue'] = ''
             tab['terminal'] = True
@@ -137,9 +177,14 @@ def observed_tabs(events, launched, now):
                 tab['calls'].pop(broker[3], None)
             else:
                 tab['calls'][broker[3]] = broker[2]
-            tab['phase'] = '等待回答'
+            # Tool execution can interleave with reading the answer. Restore the
+            # last observed browser stage when the final outstanding call ends.
+            if tab['phase'] in ('准备任务页', *STAGES.values(), '等待发送', '附件已就绪，等待发送'):
+                tab['phase'] = '等待回答'
         elif phase:
             tab['phase'], tab['phase_at'] = phase, stamp
+            if sent:
+                tab.setdefault('sent_at', stamp)
         elif event != 'turn_heartbeat':
             continue
         tab['at'] = stamp
@@ -160,12 +205,13 @@ def observed_tabs(events, launched, now):
             state = tab['issue'] or state
         if now - tab['at'] > FRESH_SECONDS and not tab['terminal']:
             state = '待观测'
-        result.append(dict(id=tab['id'], state=state, terminal=tab['terminal'],
+        healthy = not (tab['terminal'] or tab['issue'] or tab['approval']) and now - tab['at'] <= FRESH_SECONDS
+        result.append(dict(id=tab['id'], state=state, healthy=healthy, terminal=tab['terminal'], sentAt=tab.get('sent_at'),
                            checked=datetime.fromtimestamp(tab['at'], ZoneInfo('Asia/Shanghai')).strftime('%H:%M:%S')))
     return result
 
 
-def app_windows():
+def app_windows(history=None):
     home = Path.home()
     register = home / '.codex-chatgpt-web/runtime/launcher-browser.json'
     logs = home / 'Library/Application Support/Codex Web GPT/logs/launcher.jsonl'
@@ -189,7 +235,11 @@ def app_windows():
         if not marker or '/Codex Web GPT.app/Contents/MacOS/' not in proc.stdout:
             return {}
         launched = datetime.strptime(started.strip(), '%a %b %d %H:%M:%S %Y').replace(tzinfo=timezone.utc).timestamp()
-        tabs = observed_tabs(log_tail(logs), launched, time.time())
+        now = time.time()
+        if history is None:
+            tabs = observed_tabs(log_tail(logs), launched, now)
+        else:
+            tabs = history.snapshot(logs, launched, now)
         # Registration may change during sampling, e.g. as one turn replaces another.
         after = json.loads(register.read_bytes())
         if after.get('pid') != descriptor['pid'] or after.get('surfaceTargets') != targets or after.get('idleTabCount',0) != idle:

@@ -50,6 +50,7 @@ export function AnnotationToolbar({ chartActions }: { chartActions?: ReactNode }
       className="flex items-center gap-0.5 px-2 py-1 border-b shrink-0 overflow-x-auto whitespace-nowrap"
       style={{ background: 'var(--bg-panel)', borderColor: 'var(--border)' }}
     >
+      {chartActions && <div className="mr-1.5 flex shrink-0 items-center gap-1.5 border-r border-(--border) pr-2">{chartActions}</div>}
       {tools.map(({ id, label }) => (
         <button
           key={id}
@@ -77,7 +78,6 @@ export function AnnotationToolbar({ chartActions }: { chartActions?: ReactNode }
         </button>
       )}
       <div className="flex-1" />
-      {chartActions}
       {selectedId && (
         <button className="btn !py-1 text-[11px] shrink-0 whitespace-nowrap" onClick={() => removeAnnotation(selectedId)}>
           {t('annotate.deleteSel')}

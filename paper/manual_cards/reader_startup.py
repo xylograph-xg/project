@@ -29,6 +29,7 @@ def config():
               'ServerTokens Prod', 'ServerSignature Off', 'StartServers 1', 'ServerLimit 2', 'ThreadsPerChild 16',
               'MaxRequestWorkers 32', 'MinSpareThreads 1', 'MaxSpareThreads 32', 'TypesConfig /dev/null',
               'AddType text/html .html', 'AddType application/pdf .pdf', 'AddType application/zip .zip', 'AddDefaultCharset UTF-8',
+              'Header always set Cache-Control "no-cache, must-revalidate"', 'FileETag INode MTime Size',
               'Header always set X-Content-Type-Options nosniff', 'Header always set Referrer-Policy same-origin',
               'DirectoryIndex disabled', f'DocumentRoot "{library}"',
               '<Directory />', 'AllowOverride None', 'Options None', 'Require all denied', '</Directory>',

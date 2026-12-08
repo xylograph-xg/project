@@ -1,4 +1,8 @@
 {
+  "researchQuestions": {
+    "inbox": "../../../../process/reasoning/research/面板提问",
+    "results": "../../../../process/reasoning/research/关键结论与下一步/OLED 科研结果清单.md"
+  },
   "projects": [
     {
       "name": "lifelog",
@@ -13,12 +17,22 @@
     {
       "name": "paper",
       "root": "../../../paper",
-      "adapter": "paper"
+      "adapter": "paper",
+      "formula_study": "../../../fomula/study.py"
     },
     {
       "name": "question",
       "root": "../../../question",
       "adapter": "question"
+    },
+    {
+      "name": "Codex CLI 科研",
+      "root": "../../../../process/reasoning/cli-batch-20261203",
+      "adapter": "codex_cli",
+      "folders": {
+        "待发给 Gemini": "../../../../process/reasoning/research/待发给 Gemini",
+        "关键结论与下一步": "../../../../process/reasoning/research/关键结论与下一步"
+      }
     }
   ]
 }

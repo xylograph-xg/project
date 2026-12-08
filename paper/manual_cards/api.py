@@ -17,7 +17,7 @@ from . import library, materials
 
 CATALOG = (Path(__file__).resolve().parents[1] / 'infrastructure/data/catalog.sqlite3').resolve()
 ROOT = CATALOG.parent / 'manual-cards'
-LABELS = dict(awaiting_si='已排队 · 核对补充材料', prepared='已备料', ready='等待制卡', queued='等待制卡', sending='正在制卡', done='已完成', review='需核对')
+LABELS = dict(awaiting_si='已排队 · 核对补充材料', prepared='已备料', ready='等待制卡', queued='等待制卡', sending='正在制卡', done='已完成', review='等待自动续投')
 ZONE = ZoneInfo('Asia/Shanghai')
 
 
@@ -29,6 +29,8 @@ def database(root):
         db.execute("""CREATE TABLE IF NOT EXISTS jobs (key TEXT PRIMARY KEY, paper TEXT, title TEXT, parts TEXT,
                       step INTEGER DEFAULT 0, state TEXT, ticket INTEGER, detail TEXT DEFAULT '')""")
         db.execute("CREATE TABLE IF NOT EXISTS quota (id INTEGER PRIMARY KEY CHECK(id=1), reset REAL, detail TEXT)")
+        db.execute("""CREATE TABLE IF NOT EXISTS retries (
+                      key TEXT PRIMARY KEY, failures INTEGER NOT NULL, retry_at REAL NOT NULL)""")
         with db:
             yield db
 
@@ -41,8 +43,11 @@ def plan(paper, catalog=CATALOG, root=ROOT):
         raise ValueError('这篇文献未登记为手选原件')
     title, source, fingerprint, asset = row
     key = hashlib.sha256((paper+'|'+fingerprint).encode()).hexdigest()
-    folder = root/key
     with database(root) as db:
+        # Retain the editable local edition of a previously unregistered original.
+        if (root/fingerprint/'edition.json').is_file() and not (root/key).exists():
+            key = fingerprint
+        folder = root/key
         item = db.execute('SELECT parts FROM jobs WHERE key=?',(key,)).fetchone()
         if item:
             return key,json.loads(item[0])
@@ -58,6 +63,14 @@ def plan(paper, catalog=CATALOG, root=ROOT):
             db.execute('BEGIN IMMEDIATE')
             if not folder.exists():
                 stage.rename(folder)
+            elif key == fingerprint:
+                # A reader-only edition already has the original; add its prepared segments.
+                for part in parts:
+                    target = folder/part['file']
+                    if not target.exists():
+                        (stage/part['file']).rename(target)
+                    elif materials.digest(target)!=part['sha256']:
+                        raise ValueError('已有分段与本次原文不一致')
             db.execute("INSERT OR IGNORE INTO jobs(key,paper,title,parts,state) VALUES(?,?,?,?,'prepared')",
                        (key,paper,title or paper,json.dumps(parts)))
     return key,parts
@@ -148,7 +161,7 @@ def snapshot(catalog=CATALOG):
             from .supplements import has_new_files
             if has_new_files(root/r['key'],library.library_root()):
                 state,action = '已收到新补件','plan'
-        if r and r['state'] in ('ready','queued') and q:
+        if r and r['state'] in ('ready','queued') and q and not detail.startswith('自动续投'):
             state = '等待 Extra High 制卡'
             detail = '下次检查 Pro '+dt.datetime.fromtimestamp(q[0],ZONE).strftime('%m-%d %H:%M 上海时间') if q[0] else q[1]
             action = None if q[0] else 'recheck'
@@ -201,16 +214,17 @@ def run(root=ROOT):
                 pass
             else:
                 db.execute("UPDATE jobs SET state='queued' WHERE state='ready'")
-                db.execute("UPDATE jobs SET state='review',detail='执行中断，先核对已有回执' WHERE state='sending'")
+                db.execute("UPDATE jobs SET state='queued' WHERE state IN ('sending','review')")
                 db.commit()
         binding = root.parent/'formula-only-control.json'
         directory = desktop_queue_directory(Path(json.loads(binding.read_text())['folder'])) if binding.exists() else root/'client'
-        client = Client(directory, timeout=1800)
+        # Non-streaming HTTP also covers upload, active generation and result delivery.
+        client = Client(directory, timeout=3600)
         marker = directory/'priority-document.wait'
         with ThreadPoolExecutor(max_workers=5) as pool:
             running = set()
             while True:
-                ready = db.execute("select count(*) from jobs where state='queued'").fetchone()[0]
+                ready = db.execute("SELECT count(*) " + ELIGIBLE, (time.time(),)).fetchone()[0]
                 if not ready and not running:
                     marker.unlink(missing_ok=True)
                     return
@@ -240,18 +254,45 @@ def run(root=ROOT):
                     time.sleep(1)
 
 
+ELIGIBLE = """FROM jobs LEFT JOIN retries USING(key)
+              WHERE jobs.state='queued' AND coalesce(retries.retry_at, 0) <= ?"""
+
+
 def dispatch_next(root, client, directory):
     with slot(directory) as acquired:
         if not acquired:
             return 'busy'
         with database(root) as db:
             db.execute('BEGIN IMMEDIATE')
-            item = db.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY ticket LIMIT 1").fetchone()
+            item = db.execute("SELECT jobs.* " + ELIGIBLE + " ORDER BY ticket LIMIT 1", (time.time(),)).fetchone()
             if not item:
                 return
             db.execute("UPDATE jobs SET state='sending' WHERE key=?",(item['key'],))
             db.commit()
             return execute(db,item,root,client)
+
+
+def recovered_receipt(path, fingerprint, summary):
+    """Replay a validated answer after interruption or a failed local publication."""
+    if not path.is_file():
+        return None
+    try:
+        receipt = json.loads(path.read_text())
+        if receipt.get('input_sha256', fingerprint) != fingerprint:
+            raise ValueError('冻结输入已更换')
+        # Older queues retained the previous synthesis in this numbered slot
+        # when a new supplement was appended. It belongs to the old plan.
+        archived = path.with_name(f'receipt-summary-after-{int(path.stem.split("-")[1])-1}.json')
+        if not summary and archived.is_file() and archived.read_bytes() == path.read_bytes():
+            raise ValueError('旧综合轮')
+        if receipt['state'] != 'answered':
+            raise ValueError('回答未收齐')
+        materials.validate(receipt['answer'], summary)
+        return receipt
+    except (ValueError, TypeError, KeyError, AttributeError):
+        # Keep incomplete or displaced originals for provenance.
+        path.rename(path.with_name(f'{path.stem}-previous-{time.time_ns()}.json'))
+        return None
 
 
 def execute(db, item, root, client, *, output_library=None):
@@ -265,17 +306,27 @@ def execute(db, item, root, client, *, output_library=None):
         if pdf and materials.digest(pdf)!=parts[step]['sha256']:
             raise ValueError('待发送 PDF 指纹已变化')
         prompt = materials.prompt(parts,step,folder)
-        profile = 'xhigh' if pending_quota(db) else 'pro'
-        label = 'Sol Extra High' if profile == 'xhigh' else 'Pro'
-        db.execute("UPDATE jobs SET state='sending',detail=? WHERE key=?",(label,key))
-        db.commit()
-        receipt = client.document_turn(prompt,pdf,profile=profile)
-        outcome = receipt['state']
-        if outcome=='effort_wait' and profile=='xhigh':
-            # The bridge has explicitly reported the unsent Extra High turn.
-            db.execute("UPDATE jobs SET detail='Sol High' WHERE key=?",(key,))
+        fingerprint = hashlib.sha256(json.dumps(
+            [prompt, None if summary else parts[step]['sha256']], ensure_ascii=False).encode()).hexdigest()
+        saved = folder/f'receipt-{step+1}.json'
+        receipt = recovered_receipt(saved, fingerprint, summary)
+        if receipt is None:
+            profile = 'xhigh' if pending_quota(db) else 'pro'
+            label = 'Sol Extra High' if profile == 'xhigh' else 'Pro'
+            db.execute("UPDATE jobs SET state='sending',detail=? WHERE key=?",(label,key))
             db.commit()
-            receipt = client.document_turn(prompt,pdf,profile='high')
+            receipt = client.document_turn(prompt,pdf,profile=profile)
+            outcome = receipt['state']
+            if outcome=='effort_wait' and profile=='xhigh':
+                # The bridge has explicitly reported the unsent Extra High turn.
+                db.execute("UPDATE jobs SET detail='Sol High' WHERE key=?",(key,))
+                db.commit()
+                receipt = client.document_turn(prompt,pdf,profile='high')
+                outcome = receipt['state']
+            if outcome == 'answered':
+                receipt['input_sha256'] = fingerprint
+                materials.write(saved, json.dumps(receipt, ensure_ascii=False))
+        else:
             outcome = receipt['state']
         if outcome=='pro_wait':
             detail = receipt['detail']
@@ -284,16 +335,21 @@ def execute(db, item, root, client, *, output_library=None):
         elif receipt['state']=='unavailable':
             db.execute("UPDATE jobs SET state='queued',detail='等待桌面接收端恢复接单' WHERE key=?",(key,))
         else:
-            materials.write(folder/f'receipt-{step+1}.json',json.dumps(receipt,ensure_ascii=False))
             result = materials.validate(receipt['answer'],summary)
             materials.write(folder/f'result-{step+1}.json',json.dumps(result,ensure_ascii=False))
             done = step+1 == len(parts)+int(len(parts)>=4)
             if done:
                 materials.publish(folder,item['title'],parts)
                 library.deliver(folder,item['title'],parts,output_library)
+            db.execute('DELETE FROM retries WHERE key=?',(key,))
             db.execute("""UPDATE jobs SET state=?,step=step+1,ticket=(SELECT max(ticket)+1 FROM jobs),detail=''
                           WHERE key=?""",('done' if done else 'queued',key))
     except Exception as exc:
-        db.execute("UPDATE jobs SET state='review',detail=? WHERE key=?",(str(exc)[:500],key))
+        previous = db.execute('SELECT failures FROM retries WHERE key=?', (key,)).fetchone()
+        failures = 1 + (previous[0] if previous else 0)
+        delay = min(600, 30 * 2 ** min(failures-1, 5))
+        db.execute('INSERT OR REPLACE INTO retries VALUES(?,?,?)',(key,failures,time.time()+delay))
+        db.execute("""UPDATE jobs SET state='queued',detail=?,ticket=(SELECT max(ticket)+1 FROM jobs)
+                      WHERE key=?""", (f'自动续投 · 第 {step+1} 轮 · {delay} 秒后重试 · {exc}'[:500],key))
     db.commit()
     return outcome

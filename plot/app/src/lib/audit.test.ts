@@ -17,9 +17,10 @@ import { datasetView } from './rowFilter';
 import { hc, spectralAxisPatch } from './spectralAxis';
 import { calculateSpectrum, fitSpectrum, spectrumAdjustmentKey, spectrumPeaks } from './spectrum';
 import { extent, histogram, linearRegression, pearson } from './stats';
+import { resolveChartSeries } from './xySeries';
 import { calculateTrendline } from './trendline';
 
-const functions: Record<FitModelKind, (x: number) => number> = {
+const functions: Record<Exclude<FitModelKind, 'mljSingle' | 'mljDouble'>, (x: number) => number> = {
   linear: (x) => 2 * x + 3,
   quadratic: (x) => x ** 2 - x + 2,
   cubic: (x) => x ** 3 - x ** 2 + x,
@@ -57,6 +58,166 @@ describe('Numerical fits', () => {
     expect(fit?.predict(3.7)).toBeCloseTo(fn(3.7), 1);
   });
 
+  it.each([false, true])('recovers MLJ vibronic energies and strengths (two modes: %s)', (double) => {
+    const points = Array.from({ length: 161 }, (_, ri) => {
+      const x = 2 + ri * 0.004;
+      let y = 0;
+      let p = Math.exp(-0.8);
+      for (let v = 0; v <= 20; v++) {
+        let q = double ? Math.exp(-0.55) : 1;
+        for (let w = 0; w <= (double ? 20 : 0); w++) {
+          const z = (2.53 - v * 0.09 - w * 0.205 - x) / 0.014;
+          y += 3.4 * x ** 3 * p * q * Math.exp(-z * z / 2);
+          q *= 0.55 / (w + 1);
+        }
+        p *= 0.8 / (v + 1);
+      }
+      return { x, y, ri };
+    });
+    const series = { sid: 's', mapping: defaultSeries('d'), name: 'PL', points, xColumn: 'E (eV)' };
+    const chart = defaultChart();
+    const kind: FitModelKind = double ? 'mljDouble' : 'mljSingle';
+    const result = calculateTrendline(chart, series, kind);
+    expect(result.residuals).toHaveLength(points.length);
+    expect(result.fit?.r2).toBeGreaterThan(0.99999);
+    const expected = [3.4, 2.53, 0.014, 0.09, 0.8, ...(double ? [0.205, 0.55] : [])];
+    expected.forEach((value, index) => expect(result.fit?.parameters[index].value).toBeCloseTo(value, 3));
+    expect(calculateTrendline(chart, { ...series, xColumn: 'Time (ms)' }, kind).error).toBe('mljEnergy');
+    const wavelengthChart = { ...chart, spectralAxisPreference: { direction: 'wavelengthToEnergy' as const, density: double } };
+    const wavelengths = points.map(({ x, y, ri }) => ({ x: hc / x, y: double ? y * x * x / hc : y, ri }));
+    const onWavelength = calculateTrendline(wavelengthChart, { ...series, points: wavelengths, xColumn: 'λ (nm)' }, kind);
+    expected.forEach((value, i) => expect(onWavelength.fit?.parameters[i].value).toBeCloseTo(value, 3));
+    expect(onWavelength.residuals.map(([x]) => x)).toEqual(wavelengths.map(({ x }) => x));
+    expect(onWavelength.fit?.r2).toBeGreaterThan(0.99999);
+    const wavelengthSums = new Map<number, number>();
+    for (const component of onWavelength.components ?? []) {
+      for (const [x, y] of component.points) wavelengthSums.set(x, (wavelengthSums.get(x) ?? 0) + y);
+    }
+    for (const [x, y] of onWavelength.points) expect(wavelengthSums.get(x) ?? 0).toBeCloseTo(y!, 10);
+    const sums = new Map<number, number>();
+    const components = result.components ?? [];
+    for (const { points } of components) {
+      for (const [x, y] of points) sums.set(x, (sums.get(x) ?? 0) + y);
+    }
+    for (const [x, total] of result.points) expect(sums.get(x) ?? 0).toBeCloseTo(total!, 10);
+    const mixed = components.find(({ label }) => label === (double ? '(v₁,v₂) = (1,1)' : 'v = 1'));
+    const energy = 2.53 - 0.09 - (double ? 0.205 : 0);
+    const nearest = mixed?.points.reduce((a, b) => Math.abs(a[0] - energy) < Math.abs(b[0] - energy) ? a : b);
+    if (!nearest) throw new Error('Missing transition');
+    const [x, intensity] = nearest;
+    const weight = 0.8 * Math.exp(-0.8) * (double ? 0.55 * Math.exp(-0.55) : 1);
+    expect(intensity).toBeCloseTo(3.4 * x ** 3 * weight * Math.exp(-0.5 * ((x - energy) / 0.014) ** 2), 3);
+
+    const dataset = { id: 'd', name: 'PL', columns: ['E (eV)', 'PL'], rows: points.map(({ x, y }) => [x, y]) };
+    const plotted = { ...chart, series: [{ ...series.mapping, trendline: kind, y2: true }] };
+    const options = buildChartOption(plotted, [dataset]);
+    const curves = Array.isArray(options.series) ? options.series : [];
+    expect(curves.filter((line) => String(line.id).startsWith('mlj-component:'))).toHaveLength(components.length);
+    expect(curves.find((line) => line.name === mixed?.label)).toMatchObject({ yAxisIndex: 1, type: 'line' });
+    expect(buildChartOption({ ...plotted, showMljComponents: false }, [dataset]).series).toHaveLength(2);
+  });
+
+  it.each([1, 3, 5])('fits exactly %i vibronic peaks on the boxed source rows', (count) => {
+    const rows = Array.from({ length: 201 }, (_, row) => {
+      const energy = 1.92 + row * 0.004;
+      let sum = 0, weight = Math.exp(-1.3);
+      for (let v = 0; v < count; v++) {
+        const z = (energy - 2.53 + 0.09 * v) / 0.017;
+        sum += 3.4 * energy ** 3 * weight * Math.exp(-0.5 * z * z);
+        weight *= 1.3 / (v + 1);
+      }
+      return [energy, sum + 0.4 + 0.2 * energy + (row === 120 ? 500 : 0)];
+    });
+    const dataset = { id: 'd', name: 'PL', columns: ['E (eV)', 'PL'], rows, rowFilter: { first: 5 } };
+    const chart = { ...defaultChart(), series: [defaultSeries('d')] };
+    const [series] = resolveChartSeries(chart, [datasetView(dataset)]);
+    const selectedRows = rows.flatMap((_, row) => row > 39 && row < 174 && row !== 120 ? [row] : []);
+    const config = { seriesId: series.mapping.id, shape: 'mlj' as const, count, baseline: 'linear' as const,
+      centers: Array.from({ length: count }, (_, v) => 2.53 - v * 0.09), selectedRows };
+    const result = calculateSpectrum(chart, series, config);
+    if ('error' in result) throw Error(result.error);
+    expect(result.count).toBe(selectedRows.length);
+    expect(result.residuals.map(([x]) => x)).toEqual(selectedRows.map((row) => rows[row][0]));
+    expect(result.r2).toBeGreaterThan(0.99999);
+    expect(result.mlj?.components.map((component) => component.label)).toEqual(Array.from({ length: count }, (_, v) => `v = ${v}`));
+    result.mlj?.components.forEach(({ center }, v) => expect(center).toBeCloseTo(2.53 - v * 0.09, 4));
+    expect(result.background.slope).toBeCloseTo(0.2, 3);
+    if (count === 3) {
+      const wavelengthData = { ...dataset, columns: ['波长 (nm)', 'PL'], rows: rows.map(([e, y]) => [hc / e, y]) };
+      const [wavelengthSeries] = resolveChartSeries(chart, [datasetView(wavelengthData)]);
+      const inNm = calculateSpectrum(chart, wavelengthSeries, { ...config, centers: config.centers.map((e) => hc / e) });
+      if ('error' in inNm) throw Error(inNm.error);
+      expect(inNm.mlj?.values.origin).toBeCloseTo(2.53, 4);
+      expect(inNm.r2).toBeGreaterThan(0.99999);
+      expect(inNm.residuals.map(([x]) => x)).toEqual(selectedRows.map((row) => wavelengthData.rows[row][0]).reverse());
+    }
+    expect(calculateSpectrum(chart, series, { ...config, selectedRows: [] })).toEqual({ error: 'tooFew' });
+  });
+
+  it('applies MLJ parameter edits on the selected rows and reloads the same component curves', () => {
+    const mapping = defaultSeries('d');
+    const chart = { ...defaultChart(), series: [mapping] };
+    const key = spectrumAdjustmentKey(chart, mapping);
+    const selectedRows = [1, 2, 3, 4, 5, 6];
+    const points = Array.from({ length: 8 }, (_, ri) => ({ x: 2.1 + ri * 0.05, y: ri + 1, ri }));
+    const series = { sid: 's', mapping, name: 'PL', points };
+    const mlj = { amplitude: 1.8, origin: 2.36, sigma: 0.045, modes: [{ energy: 0.08, strength: 0.7 }] };
+    const parameters = { peaks: [], mlj, background: { intercept: 0.5, slope: -0.1 } };
+    const fit = { seriesId: mapping.id, shape: 'mlj' as const, count: 3, baseline: 'linear' as const,
+      selectedRows, adjustments: { [key]: parameters } };
+    const saved = parseProject(JSON.stringify({ app: 'sciplot', version: 3, datasets: [], charts: [{ ...chart, spectrumFits: [fit] }] }));
+    const result = calculateSpectrum(chart, series, saved.charts[0].spectrumFits![0]);
+    if ('error' in result || !result.mlj) throw Error('Missing adjusted MLJ fit');
+    const component = (x: number, v: number) => 1.8 * x ** 3 * Math.exp(-0.7) * [1, 0.7, 0.7 ** 2 / 2][v] *
+      Math.exp(-0.5 * ((x - 2.36 + v * 0.08) / 0.045) ** 2);
+    const total = (x: number) => 0.5 - 0.1 * x + [0, 1, 2].reduce((sum, v) => sum + component(x, v), 0);
+    expect(result.mlj.values).toEqual(mlj);
+    result.mlj.components.forEach(({ center, points }, v) => {
+      expect(center).toBeCloseTo(2.36 - v * 0.08, 12);
+      const [x, y] = points[Math.floor(points.length / 2)];
+      expect(y).toBeCloseTo(component(x, v), 10);
+    });
+    expect(result.count).toBe(selectedRows.length);
+    for (const [x, y] of result.total) expect(y).toBeCloseTo(total(x), 10);
+    const mean = 4.5;
+    let sse = 0, sst = 0;
+    for (const row of selectedRows) {
+      const { x, y } = points[row];
+      const difference = y - total(x);
+      expect(result.residuals[row - 1]).toEqual([x, expect.closeTo(difference, 10)]);
+      sse += difference ** 2;
+      sst += (y - mean) ** 2;
+    }
+    expect(result.r2).toBeCloseTo(1 - sse / sst, 9);
+    expect(fitSpectrum(points, fit, false, { ...parameters, mlj: { ...mlj, sigma: 0 } })).toEqual({ error: 'parameters' });
+  });
+
+  it('retains manual MLJ edits and legacy eV-view adjustments across axis-only switches', () => {
+    const mapping = defaultSeries('d');
+    const chart = { ...defaultChart(), series: [mapping] };
+    const dataset = { id: 'd', name: 'PL', columns: ['Wavelength (nm)', 'PL'],
+      rows: Array.from({ length: 24 }, (_, i) => [480 + 2 * i, i + 1]) };
+    const energyChart = { ...chart, ...spectralAxisPatch(chart, 'wavelengthToEnergy', false, 'eV') };
+    const oldKey = spectrumAdjustmentKey(energyChart, mapping);
+    expect(spectrumAdjustmentKey(chart, mapping, 'nm')).toBe(oldKey);
+    expect(spectrumAdjustmentKey(energyChart, mapping, 'eV')).toBe(oldKey);
+    expect(spectrumAdjustmentKey(chart, mapping, 'nmDensity')).not.toBe(oldKey);
+    const mlj = { amplitude: 2.2, origin: 2.51, sigma: 0.03, modes: [] };
+    const manual = { peaks: [], mlj, background: { intercept: 0, slope: 0 } };
+    const fit = { seriesId: mapping.id, shape: 'mlj' as const, count: 1, baseline: 'zero' as const,
+      adjustments: { [oldKey]: manual } };
+    const byNm = calculateSpectrum(chart, resolveChartSeries(chart, [dataset])[0], fit);
+    const byEv = calculateSpectrum(energyChart, resolveChartSeries(energyChart, [dataset])[0], fit);
+    if ('error' in byNm || 'error' in byEv) throw Error('Expected manual MLJ fits in nm and eV');
+    expect(byNm.mlj?.values).toEqual(mlj);
+    expect(byEv.mlj?.values).toEqual(mlj);
+    const inEnergyOrder = byNm.residuals.map(([nm, dy]) => [hc / nm, dy]).reverse();
+    expect(byEv.residuals).toEqual(inEnergyOrder);
+
+    const wavelengthChart = { ...chart, ...spectralAxisPatch(chart, 'energyToWavelength', false, 'nm') };
+    expect(spectrumAdjustmentKey(wavelengthChart, mapping, 'nm')).toBe(spectrumAdjustmentKey(chart, mapping));
+  });
+
   it('fits a Gaussian spectral peak and calculates all residuals', () => {
     const points = Array.from({ length: 1201 }, (_, index) => ({ x: 0.2 + index / 150, y: 0 }));
     points.forEach((point) => { point.y = functions.gaussian(point.x); });
@@ -79,6 +240,22 @@ describe('Numerical fits', () => {
     expect(centers).toHaveLength(2);
     expect(Math.abs(centers[0] - 445)).toBeLessThanOrEqual(1);
     expect(Math.abs(centers[1] - 535)).toBeLessThanOrEqual(1);
+  });
+
+  it('retains a manually selected weak peak beside an asymmetric dominant band', () => {
+    const points = Array.from({ length: 1201 }, (_, index) => {
+      const x = 380 + index / 5;
+      const gaussian = (center: number, width: number) => Math.exp(-0.5 * ((x - center) / width) ** 2);
+      return { x, y: gaussian(445, 10) + 0.32 * gaussian(460, 20) + 0.045 * gaussian(535, 4) };
+    });
+    const fit = fitSpectrum(points, { seriesId: 's', shape: 'gaussian', count: 2,
+      centers: [533, 447], baseline: 'zero' }, false);
+    if ('error' in fit) throw new Error(fit.error);
+    const [main, secondary] = fit.peaks;
+    expect(Math.abs(main.center - 447)).toBeLessThan(3);
+    expect(Math.abs(secondary.center - 535)).toBeLessThan(1);
+    expect(secondary.height).toBeCloseTo(0.045, 2);
+    expect(secondary.width).toBeCloseTo(4, 0);
   });
 
   it('reports log-normal parameters and marks each center in its component color', () => {
@@ -188,6 +365,17 @@ describe('Import and chart regression checks', () => {
     }
   });
 
+  it('imports the wavelength header below a Chinese SPC RawData title', async () => {
+    const ascii = new TextEncoder();
+    const bytes = Uint8Array.from([...ascii.encode('"scan.spc - RawData"\r\n"'),
+      0xb2, 0xa8, 0xb3, 0xa4, ...ascii.encode('(nm)","'), 0xce, 0xfc, 0xca, 0xd5, 0xd6, 0xb5,
+      ...ascii.encode('"\r\n230.00,-0.06792\r\n230.50,-0.06232')]);
+    const [sheet] = await inspectFile({ name: 'scan.txt', buffer: bytes.buffer }, true);
+    const dataset = datasetFromTable(sheet.read(), 'd');
+    expect(dataset.columns).toEqual(['波长(nm)', '吸收值']);
+    expect(dataset.rows).toEqual([[230, -0.06792], [230.5, -0.06232]]);
+  });
+
   it('preserves text identifiers and recognizes an instrument preamble', () => {
     expect(parseCell(' 001 ')).toBe('001');
     expect(parseCell('1.25e2')).toBe(125);
@@ -225,6 +413,25 @@ describe('Import and chart regression checks', () => {
     expect(Number(converted.xAxis.min)).toBeCloseTo(hc / 700, 12);
     converted.xAxis.max = Number(converted.xAxis.max).toFixed(15);
     expect(spectralAxisPatch(converted).xAxis).toMatchObject({ label: 'nm', min: '400.0', max: '700.00' });
+  });
+
+  it('applies common presets to native energy spectra and manually mapped sample signals', () => {
+    const mapping = { ...defaultSeries('sample'), yCol: 2 };
+    const chart = { ...defaultChart(), series: [mapping] };
+    const data = { id: 'sample', name: 'sample', columns: ['Photon energy [eV]', 'Background', 'Film A'],
+      rows: [[2.1, 0.1, 3], [2.2, 0.2, 4], [2.3, 0.3, 2]] };
+    const preset = (kind: 'spectrum' | 'decay', columns: string[]) =>
+      chartPreset(kind, chart, [{ ...data, columns }], defaultSeries);
+    expect(preset('spectrum', data.columns)).toMatchObject({ showSpectrumSettings: true,
+      xAxis: { label: 'Photon energy [eV]' }, series: [{ id: mapping.id, yCol: 2, normalization: 'max' }] });
+    expect(preset('decay', ['Delay time [ms]', 'Background', 'Film A'])).toMatchObject({
+      yAxis: { scale: 'log' }, series: [{ id: mapping.id, yCol: 2, trendline: 'none' }] });
+    expect(preset('spectrum', ['Time (s)', 'Background', 'Film A'])).toBe('columns');
+    const unitless = { ...data, columns: ['X', 'Background', 'Film A'] };
+    expect(chartPreset('spectrum', chart, [unitless], defaultSeries)).toBe('columns');
+    const declared = { ...chart, ...spectralAxisPatch(chart, 'wavelengthToEnergy', false, 'E (eV)') };
+    expect(chartPreset('spectrum', declared, [unitless], defaultSeries)).toMatchObject({
+      xAxis: { label: 'λ (nm)' }, series: [{ id: mapping.id, xCol: 0, yCol: 2 }], spectralAxis: undefined });
   });
 
   it('starts phosphorescence spectra as normalized scatter plots and hides groups without removing their mappings', () => {

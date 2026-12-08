@@ -1,4 +1,0 @@
-interface:
-  display_name: "最小理论验证"
-  short_description: "用解析边界、文献基线与竞争模型开展最小验证，明确哪些结论可由数据支持。"
-  default_prompt: "使用 $physics-model-pilot，对这个物理假设做最小验证，报告基线、反例及尚缺的独立观测。"

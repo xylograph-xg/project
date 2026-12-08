@@ -1,33 +1,45 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ChartConfig } from '../../types';
+import type { ChartConfig, SpectralAxisDirection } from '../../types';
 import { useStore } from '../../store/useStore';
 import { spectralAxisPatch, spectralOutputUnit } from '../../lib/spectralAxis';
-import { quickSpectralAxis } from '../../lib/xySeries';
+import { spectralAxisOptions } from '../../lib/xySeries';
 
 export function SpectralAxisToggle({ chart }: { chart?: ChartConfig }) {
   const { t } = useTranslation();
   const datasets = useStore((state) => state.datasets);
-  const selection = useMemo(() => chart && quickSpectralAxis(chart, datasets), [chart, datasets]);
-  if (!chart || !selection) return null;
+  const options = useMemo(() => chart && spectralAxisOptions(chart, datasets), [chart, datasets]);
+  if (!chart || !options) return null;
+  const { preferred, directions } = options;
+  const apply = (direction?: SpectralAxisDirection) => useStore.getState().updateChart(chart.id,
+    spectralAxisPatch(chart, direction, preferred?.density, direction ? t(`spectralAxis.labels.${direction}`) : ''));
 
-  const converted = Boolean(chart.spectralAxis);
-  const output = spectralOutputUnit(selection.direction);
+  if (!preferred) {
+    if (!directions.length) return null;
+    return (
+      <select className="btn shrink-0 !py-1 text-[11px]" aria-label={t('spectralAxis.quickSwitch')} value=""
+        onChange={(event) => {
+          const direction = directions.find((item) => item === event.target.value);
+          if (direction) apply(direction);
+        }}>
+        <option disabled value="">nm ↔ eV</option>
+        {directions.map((direction) => <option key={direction} value={direction}>
+          {t(`spectralAxis.directions.${direction}`)}
+        </option>)}
+      </select>
+    );
+  }
+
+  const output = spectralOutputUnit(preferred.direction);
   const input = output === 'eV' ? 'nm' : 'eV';
-  const shown = converted ? output : input;
-  const next = converted ? input : output;
+  const shown = chart.spectralAxis ? output : input;
+  const next = chart.spectralAxis ? input : output;
   return (
-    <button type="button" aria-label={t('spectralAxis.quickSwitch')} aria-pressed={converted}
+    <button type="button" aria-label={t('spectralAxis.switchTo', { unit: next })}
       title={t('spectralAxis.switchTo', { unit: next })}
-      className="btn flex shrink-0 items-center gap-1.5 whitespace-nowrap !py-1 text-[11px] aria-pressed:!border-accent"
-      onClick={() => {
-        const direction = converted ? undefined : selection.direction;
-        useStore.getState().updateChart(chart.id, spectralAxisPatch(chart, direction, selection.density,
-          direction ? t(`spectralAxis.labels.${direction}`) : ''));
-      }}>
-      <span className={shown === 'nm' ? 'font-semibold text-accent' : 'text-(--text-3)'}>nm</span>
-      <span aria-hidden="true">↔</span>
-      <span className={shown === 'eV' ? 'font-semibold text-accent' : 'text-(--text-3)'}>eV</span>
+      className="btn shrink-0 whitespace-nowrap !py-1 text-[11px]"
+      onClick={() => apply(chart.spectralAxis ? undefined : preferred.direction)}>
+      {shown} → {next}
     </button>
   );
 }

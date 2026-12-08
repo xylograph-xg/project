@@ -1,6 +1,6 @@
 import unittest
 
-from families import make_families, signature
+from families import make_families, signature, source_key
 
 
 class FormulaFamilies(unittest.TestCase):
@@ -20,6 +20,33 @@ class FormulaFamilies(unittest.TestCase):
                     (r"x=\mathbf{E}",r"x=E"), (r"x_i=2y_i",r"x_j=y_j")]:
             with self.subTest(a=a):
                 self.assertNotEqual(signature(a)[0], signature(b)[0])
+
+    def test_same_notation_distinct_mechanisms(self):
+        rows = [dict(id=title, paper="p", latex="x=y", title=title) for title in ("Förster", "Dexter")]
+        group, = make_families(rows, [], {"p": {"sha": "v1"}}, [])
+        self.assertEqual(set(group["members"]), {"Förster", "Dexter"})
+        self.assertIn("多个物理主题", group["title"])
+        stale = dict(sources=[dict(paper="p", pdf_sha256="v0", latex_sha256="old")])
+        with self.assertRaisesRegex(ValueError, "未命中"):
+            make_families(rows, [], {"p": {"sha": "v1"}}, [stale])
+
+    def test_rule_does_not_approve_unlisted_transcription_of_model(self):
+        model = dict(key="model", paper="p", citation={"sha":"s"}, latex="a=b", title="yield")
+        row = dict(id="row", paper="p", latex="a = b", title="yield")
+        def ref(formula):
+            paper, sha, latex = source_key("p", "s", formula)
+            return dict(paper=paper, pdf_sha256=sha, latex_sha256=latex)
+        rule = dict(key="yield", reason="known", title="yield", sources=[ref(model["latex"])])
+        with self.assertRaisesRegex(ValueError, "未声明成员"):
+            make_families([row], [model], {"p":{"sha":"s"}}, [rule])
+        rule["sources"].append(ref(row["latex"]))
+        family, = make_families([row], [model], {"p":{"sha":"s"}}, [rule])
+        self.assertCountEqual(family["members"], ["row", "model"])
+        with self.assertRaisesRegex(ValueError, "重复引用"):
+            make_families([row], [model], {"p":{"sha":"s"}}, [rule, rule])
+        other = dict(rule, key="other", sources=[rule["sources"].pop()])
+        with self.assertRaisesRegex(ValueError, "不兼容"):
+            make_families([row], [model], {"p":{"sha":"s"}}, [rule, other])
 
     def test_cross_paper_identity_and_conflict(self):
         papers = {pid:{"sha":pid} for pid in ("a","b","c","d")}

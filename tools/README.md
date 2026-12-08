@@ -5,9 +5,9 @@
 | 工具 | 用途 |
 | --- | --- |
 | [literature_explorer](literature_explorer/README.md) | 按主题发现文献，筛选候选并扩展引文。支持 Python 和 CLI。 |
-| [paper_workbench](paper_workbench/README.md) | 导入手选文献，生成原文与精读对照索引。 |
+| [paper_workbench](paper_workbench/README.md) | 导入手选文献，生成原文与精读对照索引、全屏阅读、改名、首页小结编辑及版本刷新。 支持出版商题名与手选补件识别。 |
 | [codex_web_client](codex_web_client/README.md) | 通过持久队列向 Codex Web GPT 提交任务，按批号收取回答并核对结果，支持并行位置独立退避。 |
-| [desktop_widget](desktop_widget/README.md) | 查看任务状态、队列、project 总大小及超过 3 MB 的项目和工具，读取 JSON 快照，或发布 project 公开源码。 |
+| [desktop_widget](desktop_widget/README.md) | 提交研究问题并查看结果清单、打开科研咨询与结论目录、查看科研 CLI 及原桌面会话的运行与交付数、菜单栏的正常网页和科研 CLI 运行数、精读与公式运行数、新增公式数及 Web 阶段和队列、project 总大小及超过 3 MB 的项目和工具，读取 JSON 快照，或发布 project 公开源码。 |
 | [read](read/README.md) | 从 PDF 解析分页文本、图式证据和逐字引文。 |
 | [visual_panel](visual_panel/README.md) | Plot 与 Beamer 共用的工作区、画布缩放及自动适配。 |
 | [fetchpdf](fetchpdf/README.md) | 按 DOI 下载公开原文，保存固定上游版本及许可证。 |

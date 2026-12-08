@@ -1,0 +1,101 @@
+{
+  "kind": "conditional_algebra",
+  "origin": "reasoning/explore.py",
+  "engine_sha256": "e5889f2c52b28505f453c36aa60075e0fb6c713e4b7db38454df591bf57fdfd0",
+  "snapshot": "1b7d7cabd58de9d4ae694f88064cf2a75a0c05b045ac27ba34e264807449b03b",
+  "premises": {
+    "gsp-slope": "bec43fa16f4ef3459a158e773f04c7859935e1a88128df25e2f6853c8ca051ec",
+    "interface-charge": "80a72404496243f207b2fdba0457e46ee8306bdc0144184a3dc3b9bb23d62ac5"
+  },
+  "target": "charge",
+  "control": "slope",
+  "right_limit_at": null,
+  "scale": [],
+  "domain": "oxd7-cv",
+  "conditions": [
+    "同一 OXD-7 层、参考电压与极性约定",
+    "厚度和介电常数为正；属于 C–V 推断的表观量"
+  ],
+  "candidates": [
+    {
+      "operation": "linear_elimination",
+      "eliminated": "thickness",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "(v_inj - v_th)/slope",
+        "-slope"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "v_inj",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "thickness"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "v_th",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "thickness"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    }
+  ],
+  "scale_invariance": null,
+  "jacobian": {
+    "outputs": [
+      "slope",
+      "charge"
+    ],
+    "inputs": [
+      "epsilon_0",
+      "epsilon_r",
+      "thickness",
+      "v_inj",
+      "v_th"
+    ],
+    "entries": [
+      [
+        "0",
+        "0",
+        "-(v_inj - v_th)/thickness**2",
+        "1/thickness",
+        "-1/thickness"
+      ],
+      [
+        "epsilon_r*(-v_inj + v_th)/thickness",
+        "epsilon_0*(-v_inj + v_th)/thickness",
+        "-epsilon_0*epsilon_r*(-v_inj + v_th)/thickness**2",
+        "-epsilon_0*epsilon_r/thickness",
+        "epsilon_0*epsilon_r/thickness"
+      ]
+    ],
+    "generic_rank": 2
+  }
+}

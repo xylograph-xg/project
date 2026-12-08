@@ -220,6 +220,11 @@
         "paper": "74b923ba-153f-461f-ac46-d3d1967cea43",
         "pdf_sha256": "3c1e670b64a566b935dfe5c4adb2e4adfc826a283b7e83e3d4962c0a66ca59ec",
         "latex_sha256": "b24c4b5d5082bcd9a146983243fb9935c51cdc996da0725eb64d6e1d5a4d394b"
+      },
+      {
+        "paper": "74b923ba-153f-461f-ac46-d3d1967cea43",
+        "pdf_sha256": "3c1e670b64a566b935dfe5c4adb2e4adfc826a283b7e83e3d4962c0a66ca59ec",
+        "latex_sha256": "553d1af293487126233aecfcb1ff4f9d98bcc125a078523853356fda58dfb3bf"
       }
     ]
   },

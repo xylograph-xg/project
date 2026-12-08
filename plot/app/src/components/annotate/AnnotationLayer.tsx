@@ -213,7 +213,9 @@ export function AnnotationLayer({
           />
         ))}
         {drawing && (
-          <Shape a={drawing} w={width} h={height} selected={false} selectable={false} />
+          <g data-export-ignore="">
+            <Shape a={drawing} w={width} h={height} selected={false} selectable={false} />
+          </g>
         )}
       </svg>
       {editing && (
@@ -405,7 +407,7 @@ function Shape({ a, w, h, selected, selectable, onPointerDown, onDoubleClick, on
     <g>
       {body}
       {selected && (
-        <g>
+        <g data-export-ignore="">
           {/* selection outline for point-anchored shapes */}
           {a.kind === 'text' && (
             <rect

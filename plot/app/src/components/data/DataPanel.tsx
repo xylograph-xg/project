@@ -9,6 +9,7 @@ import { workspaceTree, type FolderSnapshot, type LocalFile } from '../../lib/lo
 import { visibleRowIndices } from '../../lib/rowFilter';
 import { supportsTrendline } from '../../lib/xySeries';
 import type { Dataset, ProjectFile } from '../../types';
+import { DataTable } from './DataTable';
 import { RowFilterEditor } from './RowFilterEditor';
 import { SelectionPanel } from './SelectionPanel';
 import { WorkspaceTree } from './WorkspaceTree';
@@ -73,6 +74,7 @@ export function DataPanel() {
   const [snapshot, setSnapshot] = useState<FolderSnapshot>({ root: null, files: [], skipped: 0 });
   const [opened, setOpened] = useState<OpenFile | null>(null);
   const [selected, setSelected] = useState<'chart' | SavedFigure | null>(null);
+  const [tableOpen, setTableOpen] = useState(false);
   const [merging, setMerging] = useState(false);
   const [mergeIds, setMergeIds] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState('');
@@ -439,7 +441,18 @@ export function DataPanel() {
           </div>
         </div>
       )}
-      {dataset && showDataset && <RowFilterEditor key={'filter:' + dataset.id} dataset={dataset} count={rowIndices.length} />}
+      {dataset && showDataset && <>
+        <RowFilterEditor key={'filter:' + dataset.id} dataset={dataset} count={rowIndices.length} tableButton={
+          <button type="button" className="btn aria-expanded:!border-accent aria-expanded:!text-accent"
+            aria-expanded={tableOpen && !dataSelection} aria-controls="workspace-data-table"
+            onClick={() => {
+              if (dataSelection) useStore.getState().setDataSelection(null);
+              setTableOpen(dataSelection ? true : !tableOpen);
+            }}>{t('data.table')}</button>
+        } />
+        {tableOpen && !dataSelection && <DataTable key={dataset.id} id="workspace-data-table"
+          dataset={dataset} rowIndices={rowIndices} />}
+      </>}
       {dataSelection && (!selected || selected === 'chart') &&
         <SelectionPanel key={dataSelection.chartId} selection={dataSelection} datasets={datasets} />}
     </div>

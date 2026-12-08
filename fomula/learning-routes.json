@@ -90,6 +90,24 @@
       "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
       "latex_sha256": "94ddd57d51816e58a449e86545863127746477e24a23299101e02205df742cb5"
     },
+    "slr-direct": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 105,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "38b2f39ad317f4a4ad4f2d1f85e2a7cb4db4150ed767be7ff7138a99a8133cc6"
+    },
+    "slr-orbach-low": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 105,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "f8710398307c1db9bd45dd62d4f409fc16f94c1033213f5bed0901c7e88e1cbf"
+    },
+    "slr-raman": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 105,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "f399ccf5a006478febb5309464722a3bd114e55f30a3ddb25125c3ea3e007faa"
+    },
     "triplet": {
       "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
       "page": 3,
@@ -305,6 +323,288 @@
       "page": 69,
       "pdf_sha256": "2e0565dd44b206a5f86da2d4c827e9fbf19c5596870c53875d6ac348b5f72c29",
       "latex_sha256": "a38f2f064ea48886d78af83be134273387fa7f70a358cd78ca8f3f3569038cdf"
+    },
+    "nguyen-forster-rate": {
+      "paper": "2e3fa5e0-8c56-4c71-b0d4-37e199ba0b14",
+      "page": 28,
+      "pdf_sha256": "b2516582026ac39ab6bc13ea6593295d0e28681058b013250a4dae88e70828a0",
+      "latex_sha256": "41349c0a1382c5c38739434b62fab7da94f2cae466e07c3d3350057a898c6ef6"
+    },
+    "nguyen-forster-efficiency": {
+      "paper": "2e3fa5e0-8c56-4c71-b0d4-37e199ba0b14",
+      "page": 28,
+      "pdf_sha256": "b2516582026ac39ab6bc13ea6593295d0e28681058b013250a4dae88e70828a0",
+      "latex_sha256": "380dc45d91f5391e2fed6da4a33c259337ce13dcd5f83fdf1b2e15da1eaed196"
+    },
+    "nguyen-dexter-rate": {
+      "paper": "2e3fa5e0-8c56-4c71-b0d4-37e199ba0b14",
+      "page": 28,
+      "pdf_sha256": "b2516582026ac39ab6bc13ea6593295d0e28681058b013250a4dae88e70828a0",
+      "latex_sha256": "ce2daf9b41eea1be0716e6b2215809b5efdbe615b7e2990911ec3d6906393b81"
+    },
+    "ct-yield-total": {
+      "paper": "37aadc70-dc74-4154-b177-b3504134bbd5",
+      "page": 142,
+      "pdf_sha256": "22ccb3e3b63d697bca3daa408d23129303b1d4f65d3b0d514d0ead56b5e67903",
+      "latex_sha256": "147dd3dfc17adadcc28dbde4958ddfb4510998d1a153f9dcd67eb4800db35836"
+    },
+    "ct-band-ratio": {
+      "paper": "37aadc70-dc74-4154-b177-b3504134bbd5",
+      "page": 142,
+      "pdf_sha256": "22ccb3e3b63d697bca3daa408d23129303b1d4f65d3b0d514d0ead56b5e67903",
+      "latex_sha256": "806ebb67960238fa58a9ed92bc8aa8a05ad2417f6e87839b11047b905c016ce8"
+    },
+    "ct-yield-given-branch": {
+      "paper": "37aadc70-dc74-4154-b177-b3504134bbd5",
+      "page": 241,
+      "pdf_sha256": "22ccb3e3b63d697bca3daa408d23129303b1d4f65d3b0d514d0ead56b5e67903",
+      "latex_sha256": "a9caebe039515556c8d224c9c8349177a8a39cdcb0556289ed34eb3c234b9dda"
+    },
+    "tadf-alpha-yield": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 13,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "0fe62bf1d60520435aa082d241b49c257f7dd6a88a75cc23afdf59f981d56e19"
+    },
+    "tadf-el-pl-general": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 13,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "7891b462efe279327ebf9c05ca0d6e40f9a74ef0b0400368f66d66ef2e69b4e7"
+    },
+    "tadf-el-pl-dark-triplet": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 13,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "e23db05decf69f6594dba0ad2b93e8503344752c15ada027db06ab57aeaef384"
+    },
+    "micro-fluor-trace": {
+      "paper": "4d878786-8567-447c-96d7-6e45203b1b8c",
+      "page": 41,
+      "pdf_sha256": "7ba78844e6bba5b0463d9ea1827dbd12d758706b96443842c64423e21982bb85",
+      "latex_sha256": "0d71200b5153d625b193987cf243347aeb36e31da7fb61623ba7d4eb33946ae0"
+    },
+    "micro-fluor-tau": {
+      "paper": "4d878786-8567-447c-96d7-6e45203b1b8c",
+      "page": 41,
+      "pdf_sha256": "7ba78844e6bba5b0463d9ea1827dbd12d758706b96443842c64423e21982bb85",
+      "latex_sha256": "9cef52ec2a6be032de8f3006f126b508e3ac1479ad56a7ae3cfb03930d322290"
+    },
+    "micro-fluor-eta": {
+      "paper": "4d878786-8567-447c-96d7-6e45203b1b8c",
+      "page": 41,
+      "pdf_sha256": "7ba78844e6bba5b0463d9ea1827dbd12d758706b96443842c64423e21982bb85",
+      "latex_sha256": "1bfe4f23e8dd1b9a00a9549cf1f18c9e2dfcb861ceeb1a8a709835ad7efda7af"
+    },
+    "cone-2": {
+      "paper": "5af878a6-3aba-4e1a-a0ac-c5d779759d8b",
+      "page": 41,
+      "pdf_sha256": "d8b88d61dc8832d42efaab1a7571c13c193014badfbe5611705031715e46d3e6",
+      "latex_sha256": "f5d3965bcfe3003a3ae972b59174431b36f64495e239a416280744a36aec3cca"
+    },
+    "cone-3": {
+      "paper": "5af878a6-3aba-4e1a-a0ac-c5d779759d8b",
+      "page": 42,
+      "pdf_sha256": "d8b88d61dc8832d42efaab1a7571c13c193014badfbe5611705031715e46d3e6",
+      "latex_sha256": "cd2b958e2111bdffe7843bf952b691ef3c41892934befd64536dd45c69fea763"
+    },
+    "cone-4": {
+      "paper": "5af878a6-3aba-4e1a-a0ac-c5d779759d8b",
+      "page": 42,
+      "pdf_sha256": "d8b88d61dc8832d42efaab1a7571c13c193014badfbe5611705031715e46d3e6",
+      "latex_sha256": "c0bd3b1e831e1760c73e546a69567d0bac26d224579efc4ccd63910947759358"
+    },
+    "cone-5": {
+      "paper": "5af878a6-3aba-4e1a-a0ac-c5d779759d8b",
+      "page": 42,
+      "pdf_sha256": "d8b88d61dc8832d42efaab1a7571c13c193014badfbe5611705031715e46d3e6",
+      "latex_sha256": "c4ac7f9accc43a1bbfd6253e47f3184f39c97eea16421052099e2be0e9019a5a"
+    },
+    "cone-6": {
+      "paper": "5af878a6-3aba-4e1a-a0ac-c5d779759d8b",
+      "page": 42,
+      "pdf_sha256": "d8b88d61dc8832d42efaab1a7571c13c193014badfbe5611705031715e46d3e6",
+      "latex_sha256": "68323574fec569c4a3b01f04f44b99417a0ee2319f1169f54e5c8547bbbb1da2"
+    },
+    "soc-direct": {
+      "paper": "2ee8861e-52b0-453f-99ed-87fc225c97d8",
+      "page": 7,
+      "pdf_sha256": "a807af59eb3a5fd75af08476819ff724edd3fe481b4aee72f85ad47dc35722d6",
+      "latex_sha256": "d509432040d3ab5bf618b9dd880af284db04545089cb71fb6bf97443416561bd"
+    },
+    "soc-vibration": {
+      "paper": "2ee8861e-52b0-453f-99ed-87fc225c97d8",
+      "page": 7,
+      "pdf_sha256": "a807af59eb3a5fd75af08476819ff724edd3fe481b4aee72f85ad47dc35722d6",
+      "latex_sha256": "bba2e2925914be802390807b52edf00b176c6ad0cb09fedf9d30588731b7ad73"
+    },
+    "soc-mediated": {
+      "paper": "2ee8861e-52b0-453f-99ed-87fc225c97d8",
+      "page": 7,
+      "pdf_sha256": "a807af59eb3a5fd75af08476819ff724edd3fe481b4aee72f85ad47dc35722d6",
+      "latex_sha256": "d2b4bca3836cf81dce9189ca6e2ad37abb6f544dbd94531840c20e0b9b754fc6"
+    },
+    "marcus-spin-rate": {
+      "paper": "bae121cc-acdf-4b56-9ae5-b152c3844ea6",
+      "page": 5,
+      "pdf_sha256": "c4967cd0a4fe74a78cff1c2e4f50bf71f0f3fe918dc035327628a526b8d0957a",
+      "latex_sha256": "08ecf39d1d4129586565eca206345432017898b2946357353383745f4e2c2ea5"
+    },
+    "barrier-temperature": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 4,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "d460104b5a327fc7485a0104d74d913fcf66e7372f7379cb8b92c6b8136b9fa7"
+    },
+    "risc-two-singlet": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 3,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "7f34efeb2f4dc3abfbbd3c0fbc87d4f2ed8a393552b96db345b989cdb1dd27ff"
+    },
+    "risc-two-triplet": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 3,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "410c2cc0b8f704c2abd59a1f1eb20bd5a44f6cfa67841793d4159b3a30c8247e"
+    },
+    "risc-two-pl": {
+      "paper": "49965fbd-4038-450c-bee4-0c1a8265b1be",
+      "page": 3,
+      "pdf_sha256": "c0d597aad8c6247ef3a0dda5b0ee70b96565dbe58401e8b47c08174adb67c4c0",
+      "latex_sha256": "9aea06a1cfee3e520582ec3a095260a9a2cba34e831f4cbd669e61a2d14a84e7"
+    },
+    "tmcz-relative-yield": {
+      "paper": "4c047299-301d-4805-8eeb-46695faf2c2e",
+      "page": 7,
+      "pdf_sha256": "a71849e4a6fc8db5cb2dfac025d9930b99b9b22bbabef683db1a066d0287c3ac",
+      "latex_sha256": "348120cea74aef0ee7b452a388744967c64bffde87da67ef0c31f0f24b434844"
+    },
+    "ta-beer-lambert": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 35,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "1348d64da892315f44cebff0bc1144bb94947361fe6bf9cc09b3e51c7b19e67c"
+    },
+    "band-photon-energy": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 29,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "556fb17eeb70add42edcfb171275838d4891ee2a2a3f4a609ea0d8d7059d8a52"
+    },
+    "band-gaussian": {
+      "paper": "276981ad-7b30-4b25-b72b-53b96a25f4db",
+      "page": 7,
+      "pdf_sha256": "854b1810f2c81aa821f79b0bec9b72f343be342ebcd23e761a1aeb8504b52e37",
+      "latex_sha256": "e2b5004202b0b602e299ad2cf727635a647fedf9247dfb25d9af284a7a00b290"
+    },
+    "band-photons-per-nm": {
+      "paper": "276981ad-7b30-4b25-b72b-53b96a25f4db",
+      "page": 8,
+      "pdf_sha256": "854b1810f2c81aa821f79b0bec9b72f343be342ebcd23e761a1aeb8504b52e37",
+      "latex_sha256": "e263c1be69e22003c8399eea9d589e45eecf8d39fbf879b932262a874670104c"
+    },
+    "band-cavity-lorentz": {
+      "paper": "276981ad-7b30-4b25-b72b-53b96a25f4db",
+      "page": 8,
+      "pdf_sha256": "854b1810f2c81aa821f79b0bec9b72f343be342ebcd23e761a1aeb8504b52e37",
+      "latex_sha256": "2caf957489e1b9e48c464e1d78ec9e604d6485ce996da1b8bffb076e789ca325"
+    },
+    "band-hr": {
+      "paper": "37aadc70-dc74-4154-b177-b3504134bbd5",
+      "page": 34,
+      "pdf_sha256": "22ccb3e3b63d697bca3daa408d23129303b1d4f65d3b0d514d0ead56b5e67903",
+      "latex_sha256": "b40ac4adcde05d308e56804fe2ef3f985420a838c36f009fa82f46105bb2e643"
+    },
+    "band-fc-sum": {
+      "paper": "dde162b5-b7c1-48a3-996a-1dc9945c5d5d",
+      "page": 7,
+      "pdf_sha256": "c101804d1daf9fbf76537ee95901ef3da7fb0f18657db5048f586e7be7f85b35",
+      "latex_sha256": "e3347ed485015d765fd209e395be5964339f6d77bab06e7955d6c1063e232911"
+    },
+    "energy-dos": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 48,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "9cc9ba075ab455d02b1c5560e1202a39d0ede30442089e31f9f0bfd8763b61e1"
+    },
+    "energy-triplet-loss": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 48,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "486221b84345a23ffab1d40c854b3d7005f747019df3e53b789d92daa3418964"
+    },
+    "energy-tail-peak": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 50,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "6c17f0203dbc76587e7b0321d3ec036ba79eccedd5933f41d66506aff51bf941"
+    },
+    "energy-state-loss": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 109,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "4662cd1f2dbfb9cb334f674380392dd38526534c551d94bc82be5595b5e66922"
+    },
+    "energy-state-thermal": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 109,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "a1b1a35872d7d51660e56760277d4f4cdf7f06b30df2afafde80f0f497ce5322"
+    },
+    "energy-source": {
+      "paper": "30ae3dfe-446c-4869-91b4-c932d3ac25d0",
+      "page": 135,
+      "pdf_sha256": "5e7847284e726c42dc71a9d206398c7d48328f981cf7d2ccbac6ccc04f2672a7",
+      "latex_sha256": "c178fc6724db57e6a38335bc6ccd04b72557605fe33041fcadd70710a94011b7"
+    },
+    "thermal-vibronic-sum": {
+      "paper": "13d0514f-288d-41cc-882e-ad01de8f110b",
+      "page": 2,
+      "pdf_sha256": "830d5df9bb6066854ed1788e76decd564c80313fdf7768cd4a520b2b370bc123",
+      "latex_sha256": "ccc7ce25fbc5e2cee782eee50bb55640ba616aa5abbde0b26979dc481178852b"
+    },
+    "zno-cie-x": {
+      "paper": "5d7440f1-8436-4850-9e10-9b3dab395997",
+      "page": 153,
+      "pdf_sha256": "2ec53646c7dab227f753c75d9c0fc86cc2f48a8bc868fd59898707b74dae43cf",
+      "latex_sha256": "1b5cde4501d1bc8c94da228d59e3b220a8c2a611b180942bb82cadbe786776d2"
+    },
+    "zno-cie-y": {
+      "paper": "5d7440f1-8436-4850-9e10-9b3dab395997",
+      "page": 153,
+      "pdf_sha256": "2ec53646c7dab227f753c75d9c0fc86cc2f48a8bc868fd59898707b74dae43cf",
+      "latex_sha256": "a9bd60c8f9e193c90194bc4520cc25bf6a2e84831459ba04064d3cf5de18cb3e"
+    },
+    "gsp-film-x": {
+      "paper": "666244a7-f10d-4457-818a-d8b7c34af7e5",
+      "page": 3,
+      "pdf_sha256": "33b04a13846ff55dc91314a7dca05309b2c82023529a398984586d400c75dd90",
+      "latex_sha256": "0eb1521e92540ab34c95484258ba02c0c8519de6b37116651aaa7c0b7ff23a4a"
+    },
+    "gsp-film-y": {
+      "paper": "666244a7-f10d-4457-818a-d8b7c34af7e5",
+      "page": 3,
+      "pdf_sha256": "33b04a13846ff55dc91314a7dca05309b2c82023529a398984586d400c75dd90",
+      "latex_sha256": "1383bcba789c89cc7b1c477d2d34f3b9e13f02ddc090273ee5146ed3ae4cadb9"
+    },
+    "flux-radiation-efficacy": {
+      "paper": "16f7cd49-2d81-4e6a-a384-6da9cba4fc98",
+      "page": 75,
+      "pdf_sha256": "323c1c1be572b4204221b3730e1c5f7fd70c1bd319842d187f6933f4f45d6eed",
+      "latex_sha256": "ce651ebc9114d479c46c454e4f3312f00c4cd7e1b4ecd06aa2adf7c6af4ec848"
+    },
+    "flux-df-pf-integrals": {
+      "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+      "page": 72,
+      "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+      "latex_sha256": "494ad8b5f2bdbe93e2e17e695325b5dbe2f118749e58354d30cc021f1b2390fe"
+    },
+    "flux-df-pf-exponential": {
+      "paper": "0a6a783f-ded0-46c6-b518-f48d8cfdf29a",
+      "page": 77,
+      "pdf_sha256": "691c998e31ee202a8309aae720651723ff998089f070c3c59cb60ad9af81758c",
+      "latex_sha256": "4c700c2a0d0657302d713394e359a8cdb5d3631652651b987d8bce04864f6807"
     }
   },
   "relations": [
@@ -319,6 +619,100 @@
       "operation": "以同一发光态的两通道分支比代替四因子模型中的光致发光量子产率。",
       "conditions": "低激发密度，忽略额外淬灭与态间循环；两篇采用相容的产率定义，γ、ηᵣ、ηout 分别取器件条件下的值。",
       "result": "\\mathrm{EQE}=\\gamma\\eta_r\\eta_{out}\\,k_r/(k_r+k_{nr})"
+    },
+    {
+      "id": "energy-lifetime-gap",
+      "title": "哪些弛豫模态在持续注入下仍然存在？",
+      "type": "本项目条件推导与已有定理的应用",
+      "inputs": [
+        "energy-source",
+        "energy-triplet-loss"
+      ],
+      "output": "energy-state-thermal",
+      "operation": "将弱激发的一阶模型推广到微态生成矩阵。对共同损失率 κ 的指数年龄分布积分，第 m 个偏离热分布的注入模态缩减为原振幅的 κ/(κ+λₘ)。",
+      "conditions": "有限连通、时不变且满足详细平衡的内核，列向量布居；g 是最小正弛豫率，范数平方为各态偏差平方除以平衡概率之和。",
+      "result": "\\|p_*-\\pi\\|_{\\pi^{-1}}\\leq\\frac{\\kappa}{\\kappa+g}\\|q-\\pi\\|_{\\pi^{-1}}",
+      "reference": {
+        "label": "Rose 等，式（18）及混合重置分布",
+        "href": "https://arxiv.org/pdf/1806.01298"
+      }
+    },
+    {
+      "id": "energy-survival-bound",
+      "title": "单靠高能激子优先消失，平均能量最多下降多少？",
+      "type": "本项目条件推导与已有定理的应用",
+      "inputs": [
+        "energy-triplet-loss",
+        "energy-state-loss"
+      ],
+      "output": "energy-dos",
+      "operation": "脉冲后保留初态的最低 S 分位质量，得到所有能量选择性损失模型中最低的存活均值。初始布居为高斯时上限只依赖 S 和初始标准差。",
+      "conditions": "无后续生成，存活者能量固定，S 为同群粒子数比。Φ、φ 为标准正态分布和密度。DOS 宽度代替初始布居宽度须独立验证。",
+      "result": "\\mu_0-\\mu_t\\leq\\sigma_0\\,\\phi(\\Phi^{-1}(S))/S",
+      "reference": {
+        "label": "Lieb 与 Loss，Analysis，定理 1.14",
+        "href": "https://bookstore.ams.org/gsm-14-r"
+      }
+    },
+    {
+      "id": "energy-cold-peak",
+      "title": "热布居下同一孤立发光带的冷峰能否更蓝？",
+      "type": "本项目条件推导与已有定理的应用",
+      "inputs": [
+        "energy-state-thermal",
+        "energy-dos"
+      ],
+      "output": "energy-tail-peak",
+      "operation": "对光子能量 y、逆温度 β 求对数光子谱的混合导数。固定高斯条件线型使冷/热谱比随能量不增，从而约束两温同一带的全局峰序。低温渐近尾部原式用来对照非平衡解释。",
+      "conditions": "同一态能与任意固定非负辐射权重，固定能量偏移、共同高斯展宽 w>0，唯一全局峰。原文拟合分峰可能受振动带重叠影响。",
+      "result": "\\partial_\\beta\\partial_y\\log I_\\beta(y)=-\\mathrm{Var}(E\\mid y,\\beta)/w^2\\leq0",
+      "reference": {
+        "label": "Jankus，图 6.10–6.12",
+        "href": "https://etheses.durham.ac.uk/id/eprint/495/"
+      }
+    },
+    {
+      "id": "energy-hidden-sites",
+      "title": "仅知道能量分箱能把下一瞬间的通量限定多窄？",
+      "type": "本项目条件推导与已有定理的应用",
+      "inputs": [
+        "energy-dos",
+        "energy-source"
+      ],
+      "output": "energy-tail-peak",
+      "operation": "令 hⱼ 为以微态 j 出发时目标能区概率的初始导数。在每个已知质量 Pᵦ 的能箱内分别取 h 的最大与最小值，端点可由不同空间初态实现。",
+      "conditions": "已知有限微态生成矩阵及能箱质量，允许箱内布居任意；这里比较瞬时净流率。尾部峰位另外还依赖观测核。",
+      "result": "\\mathrm{width}(\\dot P_A)=\\sum_b P_b(\\max_{j\\in b}h_j-\\min_{j\\in b}h_j)",
+      "reference": {
+        "label": "Erreygers 与 De Bock，分箱速率的下包络",
+        "href": "https://users.ugent.be/~aerreyge/article/2019ijar/"
+      }
+    },
+    {
+      "id": "ct-formation-interval",
+      "inputs": [
+        "ct-yield-total",
+        "ct-band-ratio"
+      ],
+      "output": "ct-yield-given-branch",
+      "type": "本项目条件推论 · 已有一般定理",
+      "title": "一份发光谱能把链间形成比例限定到哪里？",
+      "operation": "用绝对光致发光量子产率 Φ 乘以校正后的光子积分份额，得到链内带 A 与链间带 B 的分产率。若链间形成比例为 p，两个通道的有效发光产率分别为 a、b，则 A=(1−p)a，B=pb。把所有未发光激发分配给任一通道，均可达到相应端点。",
+      "conditions": "两支穷尽激发，一阶衰减，上转换可忽略，每个激发至多发出一个光子。0≤a,b≤1，端点处无布居的通道可取任意产率。Manski 缺失二元结果界覆盖此区间。",
+      "result": "B\\le p\\le 1-A,\\qquad (1-A)-B=1-\\Phi"
+    },
+    {
+      "id": "ct-yield-intercepts",
+      "inputs": [
+        "ct-yield-total",
+        "ct-band-ratio"
+      ],
+      "output": "ct-yield-given-branch",
+      "type": "本项目条件推论 · 二端元线性混合",
+      "title": "两次改变形成比例能否分别解出两个通道的产率？",
+      "operation": "在条件 i 测得 Aᵢ、Bᵢ。消去 pᵢ 后各点落在 A/a+B/b=1 上，轴截距即两通道产率。令 D=A₁B₂−A₂B₁，解出截距后由 Bᵢ/b 恢复 pᵢ。第三点偏离同一直线可排除共享产率模型。",
+      "conditions": "两条件光子标定一致，a、b 跨条件恒定且为正，两次形成比例不同。对非负读数还需检验截距均在 (0,1]。精确读数下成立，点相近时误差会放大。",
+      "result": "a=\\frac{D}{B_2-B_1},\\qquad b=\\frac{D}{A_1-A_2},\\qquad p_i=B_i/b"
     },
     {
       "id": "escape-eqe",
@@ -430,6 +824,159 @@
       "operation": "单重态与总三重态导数相加，ISC 和 RISC 的内部通量分别相消。",
       "conditions": "两式用同一体积、布居及时间单位；采用原式没有外部泵浦，若有泵浦需另加入源项。",
       "result": "\\dot S+\\dot T=-(k_r^S+k_{nr}^S)S-(k_r^T+k_{nr}^T)T"
+    },
+    {
+      "id": "soc-three-terms",
+      "inputs": [
+        "soc-direct",
+        "soc-vibration"
+      ],
+      "output": "soc-mediated",
+      "type": "文献原式合读",
+      "title": "把三项耦合接回完整表达式",
+      "operation": "令 M 为 ¹CT 与 ³LE 的直接 SOC 矩阵元，V 为 ³LE 与 ³CT 的振动耦合矩阵元。原刊将同一展开的三行依次标为式 (1)–(3)。Qα 是与导数配套的简正坐标，各项均有能量量纲。",
+      "conditions": "作者针对供受体 CT/LE 基底，每种机制只保留首个非零项。近简并到微扰失效时须重新处理态混合；从矩阵元算速率还需合适的振动态与能量匹配。",
+      "result": "H_{\\rm SO}^{\\rm eff}=M+\\sum_\\alpha(\\partial M/\\partial Q_\\alpha)Q_\\alpha+\\frac{M V}{E_{^{1}\\!CT}-E_{^{3}\\!LE}}",
+      "reference": {
+        "label": "期刊正文式 (1)–(3)，PDF 第 7 页",
+        "href": "https://doi.org/10.1038/s41467-021-24612-9"
+      }
+    },
+    {
+      "id": "triplet-flux-average",
+      "inputs": [
+        "total",
+        "triplet"
+      ],
+      "output": "singlet",
+      "type": "多态动力学求和",
+      "title": "哪些三重态真正向单重态供给激子",
+      "operation": "对选定单重态集合逐条相加一阶返回通量，再除以总三重态数。pᵢ 是同时刻的三重态布居分数，kᵢⱼ 的单位为 s⁻¹。两条独立的非相干初态通道即使回到同一末态，也各按自身布居计数。",
+      "conditions": "总三重态布居大于零，使用非相干一阶布居动力学。初态选择、温度、注入或有限交换都可改变 pᵢ；当权重随时间变化时该比值也可随时间变化。",
+      "result": "k_{\\rm eff}(t)=\\frac{J_{T\\to S}(t)}{\\sum_i N_{T_i}(t)}=\\sum_i p_i(t)\\sum_{j\\in S}k_{T_i\\to S_j}",
+      "reference": {
+        "label": "KinLuv 五态速率矩阵，对应衰减求解器",
+        "href": "https://github.com/stevenuoa/KinLuv/blob/8bcfc658509025888d16501f743c5c964ec44f91/kinluv/states5/s5decay_solver.py"
+      }
+    },
+    {
+      "id": "marcus-spin-plot",
+      "inputs": [
+        "barrier-temperature"
+      ],
+      "output": "marcus-spin-rate",
+      "type": "已报道公式",
+      "title": "让温度作图与 Marcus 速率的前因子一致",
+      "operation": "由高温经典 Marcus 速率乘以 √T 再取自然对数。用相同单位或固定参考量取对数，截距吸收参考单位。Tsuchiya 等补充式 (4) 给出此式，Jung 等正文式 (12) 给出等价速率式。",
+      "conditions": "弱耦合、经典高温近似。直线解释还要求态对、电子耦合、重组能与势垒在拟合温区近似不变。温度变化的势垒会进入斜率。",
+      "result": "\\ln(k\\sqrt T)=C-\\frac{E_a}{k_{\\rm B}T}",
+      "reference": {
+        "label": "Tsuchiya 等，补充式 (4)，PDF 第 3 页",
+        "href": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-025-59910-z/MediaObjects/41467_2025_59910_MOESM1_ESM.pdf#page=3"
+      }
+    },
+    {
+      "id": "triplet-local-slope",
+      "inputs": [
+        "ratio",
+        "thermal-gap",
+        "total"
+      ],
+      "output": "singlet",
+      "type": "本项目条件推导",
+      "title": "定量分开通道斜率和参与布居的贡献",
+      "operation": "定义 β=1/(kBT)，并对每个正速率定义局部斜率 Eₓ=−∂ln kₓ/∂β。仅 LE 回流时有效速率为 f 乘以 LE 通道速率。对乘积求对数导数即可，f 是 LE 布居分数，Δ=E(³CT)−E(³LE)。",
+      "conditions": "两个三重态快速热平衡，两态等简并，只有 LE 返回；能隙对温度可微。比较的是对同一总布居定义的通量速率。延迟 PL 寿命还取决于单重态回收和损失。",
+      "result": "E_{\\rm eff}=E_{\\rm LE}-(1-f)\\left(\\Delta-T\\frac{d\\Delta}{dT}\\right),\\quad f=\\frac{1}{1+e^{-\\Delta/(k_{\\rm B}T)}}",
+      "reference": {
+        "label": "Tsuchiya 等，等简并模型式 (1)–(4)、(6)",
+        "href": "https://doi.org/10.1038/s41467-025-59910-z"
+      }
+    },
+    {
+      "id": "risc-loss-interval",
+      "inputs": [
+        "risc-two-singlet",
+        "risc-two-triplet"
+      ],
+      "output": "risc-two-pl",
+      "type": "已报道可辨识关系的区间写法",
+      "title": "由 PL 的形状和产率约束 RISC",
+      "operation": "将双指数振幅归一化为 u、v（快、慢），拟合速率记为 p>d。令 a=up+vd，b=vp+ud，c=uv(p−d)²，kᵣ=Φ/(u/p+v/d)。特征方程给出 kISC kRISC=c，非负单、三重态损失分别给出下、上界。两端及中间各值都能重现同一条曲线与产率。",
+      "conditions": "单重态脉冲初态，低注入，一个发光单重态和一个合并三重态，恒定一阶速率，荧光只来自单重态。u,v>0，u+v=1，a>kᵣ，PLQY 与衰减属于同一条件。合并态的速率适用于此光学模型。",
+      "result": "\\frac{c}{a-k_r}\\leq k_{\\rm RISC}\\leq b,\\qquad k_{\\rm ISC}=c/k_{\\rm RISC}",
+      "reference": {
+        "label": "2025 年 Advanced Science 原文式 (7)–(9) 与图 2",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12463001/"
+      }
+    },
+    {
+      "id": "risc-yield-threshold",
+      "title": "冷却趋势能容忍多大的产率下调",
+      "type": "本项目阈值推导",
+      "inputs": [
+        "risc-two-pl",
+        "risc-two-triplet"
+      ],
+      "output": "tmcz-relative-yield",
+      "operation": "令冷端与暖端分别为 c、h。I=u/p+v/d 是归一化曲线的时间积分，a、b、c₀ 分别为单态总退出率、三态总退出率及 ISC·RISC。解冷端下界等于暖端上界 bₕ 的方程；超过临界产率时，所有允许的损失分配都给出冷端速率较大。",
+      "conditions": "同窗双指数的形状固定，两温度均满足前一步假设。产率在 (0,1]，超出物理区间的交点需按端点解释。",
+      "result": "\\Phi_{c}^{*}=I_c\\!\\left(a_c-\\frac{c_{0,c}}{b_h}\\right),\\qquad L_c>b_h\\iff\\Phi_c>\\Phi_{c}^{*}",
+      "reference": {
+        "label": "补表 4、5 与温度标定式 (8)",
+        "href": "https://doi.org/10.1038/s41467-025-59910-z"
+      }
+    },
+    {
+      "id": "risc-box-threshold",
+      "title": "在给定误差范围内找使趋势消失的最小偏差",
+      "type": "本项目误差传播",
+      "inputs": [
+        "tmcz-relative-yield",
+        "risc-two-pl"
+      ],
+      "output": "risc-two-triplet",
+      "operation": "令 v 为归一化慢振幅，u=1−v，X=uv(p−d)²/(pd)。下界 bX/(X+1−Φ) 随 p、v、Φ 增大。固定这三者时，1/L 是 d 的凸函数，故冷端只要检查两端的 d；暖端上界可全取最大。相同绝对产率因子在两温度共用。",
+      "conditions": "p>d>0，v<1/2 对整个盒子成立；快率 p、慢率 d、慢快振幅比 v/u 各自在给定相对区间内独立变化。p、d 单位为 s⁻¹，Φ 为荧光产率。",
+      "result": "L_{\\min}=\\min_{d\\in\\{d_-,d_+\\}} L(p_-,d,v_-,\\Phi_-),\\quad U_{\\max}=v_+p_++(1-v_+)d_+",
+      "reference": {
+        "label": "两态参数不可辨识性的文献基线，式 (7)–(9)",
+        "href": "https://doi.org/10.1002/advs.202505338"
+      }
+    },
+    {
+      "id": "triplet-hidden-exchange",
+      "title": "为何相同的 PL 可以隐藏很慢或很快的态间交换",
+      "type": "本项目构造反例",
+      "inputs": [
+        "singlet",
+        "total"
+      ],
+      "output": "triplet",
+      "operation": "将两三重态离开三重态集合的速率都设为 b。L 以 b 返回 S，C 以 b 损失。ISC 按 f:1−f 分流至 L、C，交换 C→L=fγ、L→C=(1−f)γ。单重态脉冲初始时，两个三重态比例始终保持平衡注入比，整个发光响应与 γ 无关。",
+      "conditions": "线性同质动力学，f=kRISC/b 且 0<f<1，无初始三重态。条件用于构造等价模型；选择性制备会破坏这一初始条件。",
+      "result": "L=fT,\\quad C=(1-f)T,\\quad \\dot T=k_{\\rm ISC}S-bT,\\qquad J_{T\\to S}=bfT",
+      "reference": {
+        "label": "动力学合并的一般背景；此处是指定初态的构造",
+        "href": "https://www.sciencedirect.com/science/article/pii/0009250989850146"
+      }
+    },
+    {
+      "id": "triplet-preparation-gates",
+      "title": "用两个时间权重检验暗态是否先经过同一个回流态",
+      "type": "本项目条件推导",
+      "inputs": [
+        "total",
+        "triplet"
+      ],
+      "output": "singlet",
+      "operation": "在同一样品分别制备纯 L、纯 C。每个初始三重态的荧光记为 Iᵢ(t)，Fᵢ(s) 为按 exp(−st) 加权后的时间积分。R=F_C(0)/F_L(0)，Z(s)=F_C(s)/(R F_L(s))。C 首次到 L 的等待密度为 u·exp[−(u+ℓ)t]。第一组权重估计总退出率 h=u+ℓ 与 u=Rh，第二组检验形状。",
+      "conditions": "C 只到 L 或损失，两通道恒定；无直接单重态污染。积分覆盖全响应、样品和探测核相同、入射形成时间已匹配或经独立校准。每激子面积比还需初始数和通道效率标定；有限交换要求 0<Z(s)<1。",
+      "result": "Z(s)=\\frac{h}{h+s},\\quad h=\\frac{sZ(s)}{1-Z(s)},\\quad Z(2s)=\\frac{Z(s)}{2-Z(s)}",
+      "reference": {
+        "label": "供受体荧光卷积的相关先例",
+        "href": "https://doi.org/10.1088/2050-6120/2/3/035001"
+      }
     },
     {
       "id": "project-h",
@@ -741,6 +1288,815 @@
       "operation": "令 λᵢ=Cᵢ+kᵢ，a≤Cᵢ≤b。从总率跨度至多扣除 b−a。给定任意 λ_min≥a 的总率谱，取 kᵢ=max(λ_min−a,λᵢ−b)，再取 Cᵢ=λᵢ−kᵢ，即达到下界且所有门读数不变。无群级本底约束时，取公共 k₀≤λ_min 即能消去额外率差异。",
       "conditions": "速率单位一致、非负。本底的范围须适用于每一群；不同浓度对照的整体寿命范围不能直接替代。尾门推论只需慢干扰非负、非增且衰减不快于 b；快率下界须超过 b。",
       "result": "\\inf_{\\{C_i\\in[a,b]\\}}\\operatorname{diam}(k)=\\max\\{0,\\operatorname{diam}(\\lambda)-(b-a)\\}"
+    },
+    {
+      "id": "distance-area-transform",
+      "inputs": [
+        "nguyen-forster-rate",
+        "nguyen-forster-efficiency",
+        "donor-trace"
+      ],
+      "output": "area-lifetime",
+      "type": "本项目条件推论",
+      "title": "把距离的六次方引入面积",
+      "operation": "各距离同时乘 s，令 x=s⁶，uᵢ=C/kᵢ(1)。积分各群的指数项，再除以无转移对照面积。",
+      "conditions": "共同本底率 C 和固定初始振幅。求和仅计有额外 Förster 速率的群。",
+      "result": "D(x)=1-C\\tau(x)=\\sum_i\\frac{w_i}{1+xu_i}"
+    },
+    {
+      "id": "distance-weight-bound",
+      "inputs": [
+        "nguyen-forster-efficiency",
+        "area-lifetime"
+      ],
+      "output": "nguyen-forster-rate",
+      "type": "本项目条件推论",
+      "title": "用两次面积给参与权重设可达下界",
+      "operation": "x=1,c，c>1。对活跃群的效率分布应用 Jensen 不等式；所有活跃群取同一速率比时等号成立。",
+      "conditions": "D₁、D₂ 均为正且相容。单速率比假设下 W 等于下界，u=(D₁−D₂)/(cD₂−D₁)。",
+      "result": "W\\ge\\frac{(c-1)D_1D_2}{cD_2-D_1}"
+    },
+    {
+      "id": "distance-curvature",
+      "inputs": [
+        "nguyen-forster-rate",
+        "nguyen-forster-efficiency"
+      ],
+      "output": "area-lifetime",
+      "type": "本项目条件推论",
+      "title": "用第三个尺度检验速率比是否相同",
+      "operation": "令 H=1/D，以各群对 D(x) 的贡献占比 πᵢ 加权。求两次导数得到负方差。",
+      "conditions": "固定距离分布按同一比例缩放。严格凹对应活跃群的 u 存在差异；凸违背此模型。",
+      "result": "H^{\\prime\\prime}(x)=-\\frac{2}{D(x)}\\operatorname{Var}_{\\pi_x}\\!\\left(\\frac{u}{1+xu}\\right)"
+    },
+    {
+      "id": "distance-dexter-curvature",
+      "inputs": [
+        "nguyen-forster-efficiency",
+        "nguyen-dexter-rate"
+      ],
+      "output": "area-lifetime",
+      "type": "本项目条件推论",
+      "title": "指数距离律何时会给出相反曲率？",
+      "operation": "对单距离 Dexter 取 β=2R/L，求 H 对 x=s⁶ 的二阶导数。",
+      "conditions": "单活跃群、A、L、本底和权重恒定。βs>5 给出凸性；βs<5 可与 Förster 混合的曲率同号。",
+      "result": "H_D^{\\prime\\prime}(x)=\\frac{C\\beta e^{\\beta s}(\\beta s-5)}{36AWs^{11}}"
+    },
+    {
+      "id": "distance-area-weights",
+      "inputs": [
+        "nguyen-forster-rate",
+        "donor-trace"
+      ],
+      "output": "area-lifetime",
+      "type": "本项目条件推论",
+      "title": "解除共同供体寿命假设后，下界属于谁？",
+      "operation": "把混合面积除以同群权重的对照面积。参与权重下界 B 此时适用于归一的 wᵢ/Cᵢ。用 W=Σ活跃 bᵢCᵢ / Σ全部 bᵢCᵢ 转回初始振幅。",
+      "conditions": "各群本底在条件间固定、0<a≤Cᵢ≤b。活跃本底取 a、其余取 b 时界可达。",
+      "result": "W_{\\rm initial}\\ge\\frac{aB}{aB+b(1-B)}"
+    },
+    {
+      "id": "tadf-el-pl-partition",
+      "inputs": [
+        "tadf-alpha-yield",
+        "tadf-el-pl-general"
+      ],
+      "output": "tadf-el-pl-dark-triplet",
+      "type": "文献已报道 · 式（37）至（39）",
+      "title": "从光、电激发的产率比求三重态返回概率",
+      "operation": "用相同材料速率分别计算纯单重态初始激发和单重态生成份额为 α 时的内禀发光产率，取比值 β。令三重态辐射速率为零，由式（39）解出一次进入三重态后经 RISC 返回的概率 p。",
+      "conditions": "线性三能级稳态，同一组速率，忽略双分子损失。三重态仅有 RISC 和非辐射两条出口且总速率为正。ΦPL>0，0≤α<1，EL 产率按已形成的激子计，已校正出光和电荷平衡。",
+      "result": "\\beta=\\alpha+(1-\\alpha)p,\\qquad p=\\frac{\\beta-\\alpha}{1-\\alpha}=\\frac{k_{\\mathrm{RISC}}}{k_{\\mathrm{RISC}}+k_{\\mathrm{nr}}^T}"
+    },
+    {
+      "id": "micro-fluor-branch-check",
+      "inputs": [
+        "micro-fluor-trace",
+        "micro-fluor-tau"
+      ],
+      "output": "micro-fluor-eta",
+      "type": "原页交叉验证",
+      "title": "用同篇的寿命与产率式复算速率",
+      "conditions": "单一发光态、一级辐射及总非辐射损失、无回填；绝对产率与寿命在同一条件测得。",
+      "operation": "从单指数曲线取寿命，由式（1.18）取得总速率，再用式（1.19）的荧光分支比分配两项速率。",
+      "result": "k_r=\\eta/\\tau,\\quad k_{nr}=(1-\\eta)/\\tau"
+    },
+    {
+      "id": "lambert-cone-integral",
+      "inputs": [
+        "cone-2",
+        "cone-3",
+        "cone-4",
+        "cone-5"
+      ],
+      "output": "cone-6",
+      "type": "原页积分",
+      "title": "由数值孔径求收光比例",
+      "conditions": "法线方向收集、方位对称、单侧朗伯发射、物方折射率均匀、锥内无损且无渐晕。",
+      "operation": "将 cosθ sinθ 在收光半角内的积分除以在整个发射半球上的积分，再代入 NA=n sinθ。",
+      "result": "P_{\\rm cone}/P_{\\rm hemi}=\\sin^2\\theta=(\\mathrm{NA}/n)^2"
+    },
+    {
+      "id": "ta-projected-shape",
+      "title": "有静态吸收和倾斜背景时，一个固定谱形允许多高的秩？",
+      "type": "从吸收线性与矩阵投影推导",
+      "inputs": [
+        "ta-beer-lambert"
+      ],
+      "output": "ta-beer-lambert",
+      "operation": "按延迟排成行、按波段排成列。模型 Yᵢⱼ=Bⱼ+aᵢSⱼ+uᵢ+vᵢxⱼ，xⱼ 为中心化的波长。Pₜ 左乘扣逐列时间均值，Pλ 右乘扣每行在常量及 x 上的投影，仅剩两个向量的外积。",
+      "conditions": "低激发、线性响应、固定谱形。同一组波长在每一延迟均有读数。至少三个延迟和四个不同波段才可能检出第二个独立方向。",
+      "result": "\\operatorname{rank}(P_t Y P_\\lambda)\\leq 1,\\qquad n_t\\geq3,\\quad n_\\lambda\\geq4\\ \\text{(test)}",
+      "reference": {
+        "label": "van Stokkum 等，时间分辨光谱的全局与目标分析",
+        "href": "https://doi.org/10.1016/j.bbabio.2004.04.011"
+      }
+    },
+    {
+      "id": "ta-three-spectra",
+      "title": "用三张光谱求固定谱形所需的最小读数误差",
+      "type": "本项目条件推导与读图复算",
+      "inputs": [
+        "ta-beer-lambert"
+      ],
+      "output": "ta-beer-lambert",
+      "operation": "将振幅居中的谱 m 与另两谱 l、r 的凸组合相减。静态吸收消去，余项至多为波长的一次函数。固定误差倍率后用线性可行性检验求 θ、b、d，逐一试三种振幅次序。",
+      "conditions": "θ 在 [0,1]，e 为各读数给定的绝对误差上界，ρ 为无量纲共同倍率。各波段有独立的有界扰动；相关系统误差须另建模。",
+      "result": "|Y_{mj}-\\theta Y_{lj}-(1-\\theta)Y_{rj}-b-d x_j|\\leq\\rho[e_{mj}+\\theta e_{lj}+(1-\\theta)e_{rj}]",
+      "reference": {
+        "label": "Tsuchiya 等，补图 10 的公开谱图与样品条件",
+        "href": "https://doi.org/10.1038/s41467-025-59910-z"
+      }
+    },
+    {
+      "id": "ta-shared-modes",
+      "title": "用扣除线性背景的吸收对比检验两条发光寿命",
+      "type": "线性两态动力学的观测推论",
+      "inputs": [
+        "ta-beer-lambert",
+        "risc-two-singlet",
+        "risc-two-triplet"
+      ],
+      "output": "risc-two-pl",
+      "operation": "在三个实测波长构造权重，使权重和及其波长加权和均为零。用 PL 的两个衰减常数固定指数，仅用早期吸收数据约束截距和两个带符号的振幅，再计算晚期预测区间。",
+      "conditions": "两模态不同且可对角化，线性响应、脉冲结束后、相同动力学及观测截面。允许每波段静态偏置。跨浓度或温度使用同一速率需要另行核实。",
+      "result": "C(t)=\\sum_j w_jY_j(t)=C_0+C_p e^{-pt}+C_d e^{-dt},\\quad \\sum_j w_j=\\sum_j w_j\\lambda_j=0",
+      "reference": {
+        "label": "时间分辨吸收的全局指数拟合与信号来源",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2744833/"
+      }
+    },
+    {
+      "id": "band-density-axis",
+      "title": "同一光子数在 nm 与 eV 两种分箱中的密度",
+      "type": "已报道的换元关系",
+      "inputs": [
+        "band-photon-energy"
+      ],
+      "output": "band-photons-per-nm",
+      "operation": "对同一物理波段守恒光子数，按能量升序取绝对雅可比。若起点是辐射功率谱，每个波长先除以单光子能量；分箱的总计数应先按箱宽求密度。",
+      "conditions": "真空波长 λ>0。qλ 和 qE 分别是每 nm 与每 eV 的光子数密度；hc 取 eV·nm。谱形比较需要一致的响应校正及观测窗口。",
+      "result": "q_E(E)=q_\\lambda(hc/E)\\frac{hc}{E^2}=q_\\lambda(\\lambda)\\frac{\\lambda^2}{hc}",
+      "reference": {
+        "label": "Mooney 与 Kambhampati，2013；另有 2014 年更正",
+        "href": "https://doi.org/10.1021/jz401508t"
+      }
+    },
+    {
+      "id": "band-gaussian-axis-mode",
+      "title": "波长轴高斯换轴后的峰位",
+      "type": "密度换元的高斯特例，本项目演算",
+      "inputs": [
+        "band-gaussian",
+        "band-photons-per-nm"
+      ],
+      "output": "band-photon-energy",
+      "operation": "将标准差为 σ 的波长高斯乘 λ²，令其对数导数为零。原式（5）的 ΔX=√2 σ。λ* 是能量密度峰对应的波长。",
+      "conditions": "单带、零背景、在波长轴上近似连续的光子谱密度。σ>0 且窗口包含新峰。实测肩峰与未知响应会改变预测。",
+      "result": "\\lambda_* = (\\lambda_0+\\sqrt{\\lambda_0^2+8\\sigma^2})/2,\\qquad E_{\\rm peak}=hc/\\lambda_*",
+      "reference": {
+        "label": "密度换轴与发射峰变动的文献先例",
+        "href": "https://doi.org/10.1021/jz401508t"
+      }
+    },
+    {
+      "id": "band-lorentz-reciprocal",
+      "title": "洛伦兹谱密度在倒数换轴下的中心和半宽",
+      "inputs": [
+        "band-cavity-lorentz",
+        "band-photons-per-nm"
+      ],
+      "output": "band-photon-energy",
+      "type": "Cauchy 族倒数封闭性的光谱参数化",
+      "conditions": "同一守恒测度的每 nm 与每 eV 谱密度，λ 和 E 正且 λE=C。原谱为峰高 A、中心 μ、半高半宽 γ 的洛伦兹；比较同一物理窗口，使用匹配的参数范围与计数权重。",
+      "operation": "将 λ=C/E 代入谱形，再乘 C/E²；把关于 E 的二次分母配方，得到新中心、半高半宽及峰值。",
+      "result": "\\mu_E=\\frac{C\\mu}{\\mu^2+\\gamma^2},\\quad\\gamma_E=\\frac{C\\gamma}{\\mu^2+\\gamma^2},\\quad A_E=\\frac{A(\\mu^2+\\gamma^2)}{C}",
+      "reference": {
+        "label": "McCullagh，Conditional inference and Cauchy models，Möbius 换元封闭性",
+        "href": "https://doi.org/10.1093/biomet/79.2.247"
+      }
+    },
+    {
+      "id": "band-lognormal-reciprocal",
+      "title": "常规对数正态带的对数坐标反射",
+      "inputs": [
+        "band-photon-energy"
+      ],
+      "output": "band-photons-per-nm",
+      "type": "对数正态定义与正态变量反射的直接推论",
+      "conditions": "零平移的两参数对数正态形状；物理坐标为正，参考尺度满足 E_ref λ_ref=hc。各轴归一及观测窗作同一变换。任意平移的经验对数正态需另行检查。",
+      "operation": "写 x=λ/λ_ref、y=E/E_ref。由 xy=1 得 log y=−log x，故对数均值反号、标准差不变。同一物理箱的积分光子数不变。",
+      "result": "\\log x\\sim\\mathcal N(m,\\sigma^2)\\quad\\Longrightarrow\\quad\\log y\\sim\\mathcal N(-m,\\sigma^2)",
+      "reference": {
+        "label": "NIST/SEMATECH e-Handbook，1.3.6.6.9 对数正态分布定义，位置参数取零",
+        "href": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm"
+      }
+    },
+    {
+      "id": "band-equal-width-wings",
+      "title": "相同半高全宽下比较高斯与洛伦兹的翼部",
+      "type": "库内两原式统一宽度后的特例",
+      "inputs": [
+        "band-gaussian"
+      ],
+      "output": "band-cavity-lorentz",
+      "operation": "将两条曲线分别除以峰值，统一中心和半高全宽 W。在距中心一个 W 处，高斯降至 1/16，洛伦兹仍为 1/5。原文分别用于发射或吸收包络及腔模。",
+      "conditions": "相同自变量、已扣除背景、单个对称峰。仪器展宽、重叠峰、腔内光学传递及检测噪声都能改变翼部。",
+      "result": "u=(x-x_0)/W,\\quad G=2^{-4u^2},\\quad L=(1+4u^2)^{-1}",
+      "reference": {
+        "label": "有机激光二极管模型，式（5）、（11）",
+        "href": "https://doi.org/10.1016/j.orgel.2023.106852"
+      }
+    },
+    {
+      "id": "band-asymmetric-log",
+      "title": "荧光不对称对数正态带与高斯极限",
+      "type": "已报道的经验线型，条件变体",
+      "inputs": [
+        "band-gaussian",
+        "band-photon-energy"
+      ],
+      "output": "band-photons-per-nm",
+      "operation": "Caarls 等式（1）在波数轴定义峰高 A、峰位 x₀、半高全宽 W 和不对称度 ρ。将高斯横坐标换成下面的对数坐标，ρ→1 给出对称高斯。采用 nm 横轴重拟合时，须另行报告该经验模型的坐标。",
+      "conditions": "A>0，W>0，ρ>0。对数的自变量须为正，支持外取零。这是峰高参数化的经验带形。换能量密度时另用雅可比。",
+      "result": "I=A\\exp\\!\\left[-\\ln2\\left(\\frac{\\ln[1+(\\rho-\\rho^{-1})(x-x_0)/W]}{\\ln\\rho}\\right)^2\\right]",
+      "reference": {
+        "label": "Caarls 等，Deconvolution algorithm，式（1）",
+        "href": "https://doi.org/10.1007/s10895-009-0536-1"
+      }
+    },
+    {
+      "id": "band-vibronic-area",
+      "title": "由两条已分辨振动带的面积估计 Huang–Rhys 因子",
+      "type": "振动级进的单模特例，本项目整理",
+      "inputs": [
+        "band-fc-sum"
+      ],
+      "output": "band-hr",
+      "operation": "对 0–1 和 0–0 两带的光子谱在一致坐标上积分，消去共同振子强度和 exp(−S)。E₁、E₀ 为两条发射带的光子能量，n₁、n₀ 为相应折射率。",
+      "conditions": "单个独立位移谐振模、初始振动态为 0、Condon 近似。各带可分离且带内光学前因子近似常数，或已逐点校正；出光及探测响应已校正。多模重叠时一个面积比不足以恢复所有 S。",
+      "result": "S=\\frac{A_{0-1}}{A_{0-0}}\\left(\\frac{n_0 E_0}{n_1 E_1}\\right)^3",
+      "reference": {
+        "label": "薄膜 PL 的光学前因子、干涉及自吸收，式（2）",
+        "href": "https://doi.org/10.1002/adom.202001997"
+      }
+    },
+    {
+      "id": "triplet-spectrum-similarity",
+      "title": "多条未标定吸收谱仍可对应两组正速率",
+      "type": "本项目条件推导",
+      "inputs": [
+        "ta-beer-lambert",
+        "singlet",
+        "triplet"
+      ],
+      "output": "triplet",
+      "operation": "取列和为一、只混合两个隐含三重态的可逆变换 H。同步变换速率矩阵 K 及探测截面 C，保持纯单重态初值。变换后的所有速率及损失需非负。",
+      "conditions": "低激发线性动力学。谱截面及 ISC 分流未知，态的独立指纹、拓扑零或外加速率律可能破除此等价。",
+      "result": "K'=HKH^{-1},\\quad C'=CH^{-1},\\quad C'e^{K't}e_S=Ce^{Kt}e_S",
+      "reference": {
+        "label": "可逆激发态模型中的相似变换先例",
+        "href": "https://doi.org/10.1063/1.481431"
+      }
+    },
+    {
+      "id": "triplet-calibrated-trajectories",
+      "title": "已标定的态谱何时允许从一次激发恢复速率？",
+      "type": "本项目条件推导",
+      "inputs": [
+        "ta-beer-lambert",
+        "triplet"
+      ],
+      "output": "singlet",
+      "operation": "按已知满列秩截面将发光/吸收信号还原到三态布居。列 Xⱼ 是每个指数权重下的布居时间积分，x₀ 为已知初态。若三列积分独立，直接解 K。",
+      "conditions": "全部线性响应、共用时钟、探测和粒子标度已校准，扣背景，全时间响应。谱可分还要求这次激发访问足够多的动力学方向。",
+      "result": "KX_j=s_j X_j-x_0,\\qquad K=(X\\operatorname{diag}(s_j)-x_0{\\bf 1}^{\\mathsf T})X^{-1}",
+      "reference": {
+        "label": "单条状态轨迹的线性系统可辨识性",
+        "href": "https://doi.org/10.1137/130937913"
+      }
+    },
+    {
+      "id": "triplet-preparation-inverse",
+      "title": "用三种制备的加权发光求两个回流率、双向交换和两个损失率",
+      "type": "本项目条件推导",
+      "inputs": [
+        "singlet",
+        "triplet"
+      ],
+      "output": "risc-two-pl",
+      "operation": "Fᵢ 是各纯初态单位初始粒子所发荧光的 Laplace 积分。定义行向量 g=(F₁,F₂)/Fₛ，r=(r₁,r₂)，M 是含总流出的三重态子矩阵。取三个不同权重 s₀,s₁,s₂。A 的行是 gⱼ−g₀，B 的行是 sⱼgⱼ−s₀g₀（j=1,2）。消去未知的单重态损失与 ISC 分流。",
+      "conditions": "三种瞬时制备只改变初值，光来自 S；已知可逆混合与初始相对数亦可。响应核相同或已校准。r 与 rM 线性独立且 sI−M 可逆。",
+      "result": "g(s)=r(sI-M)^{-1},\\quad M=A^{-1}B,\\qquad r=g_0(s_0I-M)",
+      "reference": {
+        "label": "由有限传递函数样本恢复状态模型的一般方法",
+        "href": "https://doi.org/10.1016/j.laa.2007.03.008"
+      }
+    },
+    {
+      "id": "triplet-curvature-sign",
+      "title": "用选择性三重态制备的发光检验是否有离开该态的交换",
+      "type": "本项目条件推导",
+      "inputs": [
+        "singlet",
+        "triplet"
+      ],
+      "output": "risc-two-pl",
+      "operation": "记 qᵢ=1/gᵢ，Nᵢ=gᵢ det(sI−M)，Ω=det([r;rM])。对三个不同权重作二阶差商。u 为 1→2，v 为 2→1。两条差商均可分辨时，双向交换模型要求异号；只测一个纯初态也可据曲率排除该态零交换。",
+      "conditions": "均匀、稳定、两三重态常速率，三个正响应读数，已知纯制备和单重态参照，背景与注入核已处理。每种制备的未知正常数增益保留符号。Ω=0 时，存在交换也可无曲率。",
+      "result": "q_1[a,b,c]=-\\frac{u\\Omega}{N_1(a)N_1(b)N_1(c)},\\qquad q_2[a,b,c]=\\frac{v\\Omega}{N_2(a)N_2(b)N_2(c)}",
+      "reference": {
+        "label": "激发态光物理中的可观测性背景；差商为本轮推导",
+        "href": "https://doi.org/10.1021/jp710050e"
+      }
+    },
+    {
+      "id": "triplet-curvature-precision",
+      "title": "判断三点曲率能否超过读数误差",
+      "type": "本项目条件推导",
+      "inputs": [
+        "risc-two-pl",
+        "triplet"
+      ],
+      "output": "singlet",
+      "operation": "以 a、c 处倒数读数线性插值得到中间预测 q̄。三个原始比值都允许 (1±ε) 倍变化，求中点倒数区间与端点插值区间刚好接触的 ε。OQAO(mes)₂ 的应用采用补表 S2 中心值。",
+      "conditions": "a<b<c，q 为正值。独立逐点相对误差框，常数乘法标度消去。该值对三点共线为精确门槛，达到门槛后能否实现非负动力学还要回代。",
+      "result": "\\bar q=\\frac{(c-b)q_a+(b-a)q_c}{c-a},\\qquad \\epsilon_*=\\frac{|q_b-\\bar q|}{q_b+\\bar q}",
+      "reference": {
+        "label": "OQAO(mes)₂，补充式 S7、表 S2–S4 与测量边界",
+        "href": "https://doi.org/10.1039/D4SC03649B"
+      }
+    },
+    {
+      "id": "triplet-temperature-attribution",
+      "title": "两个温度的有效返回率差有多少来自布居变化？",
+      "type": "加权速率差的既有恒等式在三重态通量中的应用",
+      "inputs": [
+        "triplet",
+        "total"
+      ],
+      "output": "singlet",
+      "operation": "在相同延迟和制备下，按共同的物理态标签配对两个温度。p 为归一化三重态布居，r 为各态返回单重态的速率，横线取两温算术平均。展开两温的通量速率之差，得到布居项与通道项。",
+      "conditions": "两条件下总三重态布居为正、态定义一致、布居和通道率可独立约束。宏观发光寿命还受 ISC、损失与再循环影响。该算术分解描述两端的变化，不直接识别其因果来源。",
+      "result": "\\Delta k_{\\rm eff}=\\sum_i\\bar r_i\\,\\Delta p_i+\\sum_i\\bar p_i\\,\\Delta r_i",
+      "reference": {
+        "label": "Kitagawa，对加权速率差的对称分解",
+        "href": "https://doi.org/10.1080/01621459.1955.10501299"
+      }
+    },
+    {
+      "id": "flux-calibration-radius",
+      "title": "有限通量参比给目标积分的最坏误差",
+      "type": "已报道最优恢复定理的有限维无穷范数特例",
+      "inputs": [
+        "band-photons-per-nm"
+      ],
+      "output": "flux-radiation-efficacy",
+      "operation": "将目标和参比按相同波段积分。q 为目标读数向量，S 的每行是一支参比。先移除标称权重给出的已知中心项，再取参比绝对读数的线性组合估计剩余积分。",
+      "conditions": "目标总量与参比总量都是同一未知带权重的线性函数，每个权重相对其标称值的绝对误差至多 δ，参比总量独立有界误差至多 ε。光子计数、辐射功率和光通量须按实际测度分别定义。",
+      "result": "E_* = \\min_{c}\\left(\\delta\\,\\|q-S^{\\mathsf T}c\\|_1+\\epsilon\\,\\|c\\|_1\\right)",
+      "reference": {
+        "label": "Ettehad 与 Foucart，定理 4、式（43）与（44），取 V={0}、p=∞",
+        "href": "https://doi.org/10.1137/20M1328476"
+      }
+    },
+    {
+      "id": "flux-gate-fraction",
+      "title": "校准误差下的晚门光子占比",
+      "type": "已报道的线性分式规划用于同光路两个时间门",
+      "inputs": [
+        "band-photons-per-nm"
+      ],
+      "output": "flux-df-pf-integrals",
+      "operation": "同一套逐波长逆响应同时校正早门 A 和晚门 B，在所有与参比相容的正响应上取端点。",
+      "conditions": "两门互斥、已知相对采集增益及背景，A+B 在窗内校正通量严格为正。各门若独立归一，需另有原始总计数之比。",
+      "result": "F=\\frac{B^{\\mathsf T}w}{(A+B)^{\\mathsf T}w},\\quad F\\ge f\\ \\Longleftrightarrow\\ [B-f(A+B)]^{\\mathsf T}w\\ge0",
+      "reference": {
+        "label": "Charnes 与 Cooper，Programming with linear fractional functionals，1962",
+        "href": "https://doi.org/10.1002/nav.3800090303"
+      }
+    },
+    {
+      "id": "flux-gate-mixture",
+      "title": "晚门读数约束窗内延迟通道的光子份额",
+      "type": "两类混合概率的已知反演用于有限时间窗",
+      "inputs": [
+        "flux-df-pf-integrals"
+      ],
+      "output": "flux-df-pf-exponential",
+      "operation": "先按同一总观察窗归一，再独立确定瞬时和延迟两类光子落入所选晚门的概率 u 和 v。有限窗的通过概率可由相应指数积分或已含仪器响应的实测模板得到。",
+      "conditions": "两类光子完备、贡献非负、分母使用同一观察窗，u 与 v 已标定且不同。对多个时间门，模板参数及总观察窗内的 P 必须共用。",
+      "result": "F=u(1-P)+vP,\\qquad P=\\frac{F-u}{v-u}",
+      "reference": {
+        "label": "Rogan 与 Gladen，二分类读数的混合反演，1978",
+        "href": "https://doi.org/10.1093/oxfordjournals.aje.a112510"
+      }
+    },
+    {
+      "id": "flux-angular-photons",
+      "inputs": [
+        "photons"
+      ],
+      "output": "cone-3",
+      "title": "从逐角辐射谱计算半球光子率",
+      "type": "Archer 等，非朗伯 OLED 光子角分布的已报道关系",
+      "conditions": "S(λ,θ) 为每单位波长每立体角的谱辐射强度，已校准到共同强度尺度。单侧半球轴对称或使用方位平均，积分使用同一波长窗。",
+      "operation": "每个角度先乘 λ/(hc) 并积分成光子辐射强度，除以正视强度，再以 sinθ 的立体角权重积分。K 是相对于等正视光子强度朗伯源的通量修正因子。",
+      "result": "F_E(\\theta)=\\frac{\\int \\lambda S(\\lambda,\\theta)\\,d\\lambda}{\\int\\lambda S(\\lambda,0)\\,d\\lambda},\\qquad K=2\\int_0^{\\pi/2}F_E(\\theta)\\sin\\theta\\,d\\theta",
+      "reference": {
+        "label": "Archer 等，式（3）、（4），Advanced Optical Materials 2021",
+        "href": "https://doi.org/10.1002/adom.202000838"
+      }
+    },
+    {
+      "id": "band-extra-mass",
+      "title": "已知参考谱能解释的最大窗内份额",
+      "type": "已报道最大混合比例定理的离散波段形式",
+      "inputs": [
+        "band-photons-per-nm"
+      ],
+      "output": "ct-band-ratio",
+      "operation": "在同一探测窗口积分为非负波段质量，并各自归一。p 是可复用的参考谱，q 是待解释的目标谱。主成分在每一带的贡献都不能超过观测。取所有非空参考带中最小的 qᵢ/pᵢ，得到可包含的最大参考份额。",
+      "conditions": "两谱按相同物理量、波段与光学响应记录。另一种成分允许是任意非负归一谱。探测份额可任取下界至 1，转成激子布居需要另有辐射率和响应标定。",
+      "result": "f_{\\min}=1-\\min_{i:p_i>0}\\frac{q_i}{p_i},\\qquad q=(1-f)p+f h",
+      "reference": {
+        "label": "Blanchard、Lee 与 Scott，2010，命题 5 及其证明，页 3001",
+        "href": "https://jmlr.org/papers/volume11/blanchard10a/blanchard10a.pdf"
+      }
+    },
+    {
+      "id": "band-log-quantiles",
+      "title": "同一谱质量的中心 50% 对数宽度",
+      "type": "分位数换元的光谱特例",
+      "inputs": [
+        "band-photons-per-nm"
+      ],
+      "output": "band-photon-energy",
+      "operation": "由归一化谱面积取波长的第 25、75 百分位。E=hc/λ 颠倒次序，且等能量区间与原波长区间包含相同谱质量。两个端点互换后，对数比值保持。",
+      "conditions": "正波长、非负可积谱、两分位处连续且唯一。两轴使用相同物理波段、纵轴测量量和正确雅可比；波长轴光子计数与能量轴辐射功率对应不同测度。",
+      "result": "B_{50}=\\ln\\frac{Q_\\lambda(0.75)}{Q_\\lambda(0.25)}=\\ln\\frac{Q_E(0.75)}{Q_E(0.25)}",
+      "reference": {
+        "label": "Hosseini，Quantiles Equivariance，连续递减变换",
+        "href": "https://arxiv.org/abs/1004.0533"
+      }
+    },
+    {
+      "id": "band-missing-tail-width",
+      "title": "由谱窗外的通量上限给全谱宽度设界",
+      "type": "缺失数据分位数界的双尾光谱特例",
+      "inputs": [
+        "band-photon-energy"
+      ],
+      "output": "band-photons-per-nm",
+      "operation": "Q 是已测窗口归一化的波长分位数。令 t 为两侧缺失通量之和除以窗内通量，z 为蓝侧缺失通量除以窗内通量。将全谱两个分位在窗内的位置写成同一组 t、z，分别取宽度最小和最大值。",
+      "conditions": "总缺失比例至多 ε<1/4，缺失全部位于所测窗口两侧。窗内谱质量分布已知，四分位附近可逆。取值相容于数据时两材料区间严格分离即可保证排序。",
+      "result": "B_{50}(t,z)=\\ln\\frac{Q(0.75(1+t)-z)}{Q(0.25(1+t)-z)},\\quad 0\\le z\\le t\\le\\frac{\\epsilon}{1-\\epsilon}",
+      "reference": {
+        "label": "Stoye，缺失数据下的分位数宽度和比值识别域",
+        "href": "https://doi.org/10.3982/QE24"
+      }
+    },
+    {
+      "id": "quench-chain-fraction",
+      "title": "单重态脉冲发光能识别链式交换的哪些组合？",
+      "inputs": [
+        "singlet",
+        "triplet"
+      ],
+      "output": "risc-two-pl",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "S 与早态 E 以 i、r 往返，E 与晚态 L 以 u、v 往返；a、B、C 为三态总退出率。以单位 S 脉冲、S 布居初值归一，在 Laplace 域依次消去 L 与 E。逐层作多项式长除即可还原 a、ir、B、uv、C。",
+      "conditions": "稳定常系数链，ir 和 uv 均正，理想可分辨全时间响应。共同猝灭只增加相应的对角损失。",
+      "result": "F_S(s)=\\left(s+a-\\frac{ir}{s+B-\\dfrac{uv}{s+C}}\\right)^{-1}",
+      "reference": {
+        "label": "首室激发、首室检测的链式系统区间可辨识性",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/10998486/"
+      }
+    },
+    {
+      "id": "quench-late-scale",
+      "title": "增加氧猝灭条件时，哪种交换参数变化仍不可见？",
+      "inputs": [
+        "singlet",
+        "triplet",
+        "ta-beer-lambert"
+      ],
+      "output": "triplet",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "保持单重态与早态布居不变，令 L′=dL、u′=du、v′=v/d，并用各态损失补偿其总退出率。此变换与任意对角猝灭矩阵可交换。晚态吸收分量按自身峰值归一时其比例消去。",
+      "conditions": "固定 B=r+u+ℓE 与 C=v+ℓL、r 和 ISC。纯 S 初始、无直接 S↔L。独立测得的相对布居标尺会限制 d。",
+      "result": "\\ell'_E=B-r-du,\\qquad \\ell'_L=C-v/d,\\qquad \\frac{v}{C}\\le d\\le\\frac{B-r}{u}",
+      "reference": {
+        "label": "线性动力学中隐藏尺度的重新参数化先例",
+        "href": "https://arxiv.org/abs/1305.5768"
+      }
+    },
+    {
+      "id": "quench-yield-bounds",
+      "title": "晚三重态损失能从归一化光谱约束到什么程度？",
+      "inputs": [
+        "triplet",
+        "total"
+      ],
+      "output": "singlet",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "从单位 L 开始，先以概率 v/C 进入 E，再经历与 E 制备相同的下游发光历程。沿正速率等价族变化 d，晚态制备产额相对早态的比值为 v/(dC)。以损失非负为端点。",
+      "conditions": "无 L 直接发光及返回 S，无激子相互作用，全时间光子产额。区间条件于固定的光学不变量和 r，不含采样、模型或拟合的不确定度。",
+      "result": "\\frac{\\Phi_L}{\\Phi_E}\\in\\left[\\frac{uv}{(B-r)C},1\\right],\\quad u'\\in\\left[\\frac{uv}{C},B-r\\right]",
+      "reference": {
+        "label": "OQAO(mes)₂ 补式 S7、补表 S2 与 S4",
+        "href": "https://doi.org/10.1039/D4SC03649B"
+      }
+    },
+    {
+      "id": "quench-disable-exchange",
+      "title": "沿光学等价族关闭早到晚交换，增益是否唯一？",
+      "inputs": [
+        "triplet",
+        "singlet"
+      ],
+      "output": "risc-two-pl",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "在各成员内仅将 E→L 设为零，保留该成员的所有其它速率。比较单位纯 E 初态的积分光子数；变换前的分子固定，关闭路径后的总退出随 d 变化。",
+      "conditions": "同一 S↔E↔L 模型，基态损失非负。描述模型干预，真实材料改造仍可能同时改变别的通道。",
+      "result": "\\frac{\\Phi_E^{(u'=0)}}{\\Phi_E}=\\frac{B-uv/C-ir/a}{B-du-ir/a}",
+      "reference": {
+        "label": "论文补图 S35 和补表 S4 的关闭通道算例",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11318651/"
+      }
+    },
+    {
+      "id": "quench-window-calibration",
+      "title": "有限时间窗内如何分开相对截面和交换速率？",
+      "inputs": [
+        "ta-beer-lambert",
+        "triplet"
+      ],
+      "output": "triplet",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "测得 E、L 的分解信号 e、l，取 c 为晚态相对早态的读出增益。将晚态方程在每个窗内积分，用独立时间窗估计 cu 和 C；已知一个相对增益 c 后即可还原 u，继而由 uv 得 v。",
+      "conditions": "两个分解信号有独立但随时间固定的标度，背景已扣、探测响应已匹配。不同窗口的积分设计矩阵须列满秩，弱晚态信号与基线误差可使其不稳定。",
+      "result": "l(t_b)-l(t_a)=cu\\int_{t_a}^{t_b}e(t)\\,dt-C\\int_{t_a}^{t_b}l(t)\\,dt",
+      "reference": {
+        "label": "常微分方程积分识别及误差处理",
+        "href": "https://doi.org/10.1007/s11538-023-01208-6"
+      }
+    },
+    {
+      "id": "quench-equilibrium-calibration",
+      "title": "独立测得交换平衡比后可恢复哪些方向速率？",
+      "inputs": [
+        "triplet",
+        "thermal-gap"
+      ],
+      "output": "total",
+      "type": "本项目条件推导与文献模型复算",
+      "operation": "在局部详细平衡下，独立的态自由能差（已含简并贡献）给出 K=u/v。结合光学给出的 w=uv 取正根。瞬态受持续注入和损失，瞬态布居比一般随时间变化。",
+      "conditions": "两方向均正，同温同介质，有独立平衡量或交换比。光谱垂直能隙与脉冲后的晚早态峰值比需另证才能替代自由能差或 K。",
+      "result": "u=\\sqrt{wK},\\quad v=\\sqrt{w/K},\\quad F_E-F_L=k_{\\rm B}T\\ln K",
+      "reference": {
+        "label": "热激活发光分子中能量与动力学关系的实验例证",
+        "href": "https://doi.org/10.1038/s41467-025-59910-z"
+      }
+    },
+    {
+      "id": "quench-product-output",
+      "title": "检测氧猝灭产物能否补回晚态尺度？",
+      "type": "本项目条件推导和测量设计",
+      "inputs": [
+        "ta-beer-lambert",
+        "triplet",
+        "singlet"
+      ],
+      "output": "triplet",
+      "conditions": "同一链式动力学，已扣单重态及背景贡献。溶解氧浓度 z 已标定，早晚态猝灭率随 z 线性；相对产物分支 ηL/ηE 已知、各条件发光探测与早态吸收标尺可比。收全时间响应或校正单线态氧寿命。",
+      "operation": "Y(z) 是单线态氧全时间校正信号除以 z 与早态吸收分量的全时间积分。由晚态平衡方程消去晚态面积，Y 对 qL/(C+zqL) 成一条直线。两点求截距 A、斜率 B，第三区间核查。若两态形成产物效率之比未知，则只确定该比值乘 u。",
+      "result": "Y(z)=A+B\\frac{q_L}{C+zq_L},\\qquad u=q_E\\frac{B}{A}\\frac{\\eta_E}{\\eta_L}",
+      "reference": {
+        "label": "单线态氧发光信号的实验与动力学分析",
+        "href": "https://www.sciencedirect.com/science/article/pii/S1011134407000462"
+      }
+    },
+    {
+      "id": "duschinsky-normal-coordinate-map",
+      "title": "两套正常模怎样进入同一个 Franck–Condon 重叠？",
+      "inputs": [
+        "band-fc-sum",
+        "thermal-vibronic-sum"
+      ],
+      "output": "thermal-vibronic-sum",
+      "type": "来源原式，已核对式（1）",
+      "operation": "采用原文约定，Q₁ 是初始面的正常坐标，Q₂ 是终态面的正常坐标。用 J 旋转或混合振动模，用 K 描述两个平衡构型在坐标上的位移，再计算波函数重叠。",
+      "conditions": "同一分子的两个谐振曲面，使用一致的振动坐标、参考构型与质量标度。交换方向需要变换 J 与 K。多维坐标映射不直接给出转移速率。",
+      "result": "\\mathbf Q_1=\\mathbf J\\mathbf Q_2+\\mathbf K",
+      "reference": {
+        "label": "Cerezo 与 Santoro，FCclasses3，式（1）",
+        "href": "https://doi.org/10.1002/jcc.27027"
+      }
+    },
+    {
+      "id": "isc-risc-paired-boltzmann",
+      "title": "按热平衡生成反向 ISC/RISC 时怎样保留三重自旋简并？",
+      "inputs": [
+        "thermal-gap",
+        "triplet",
+        "soc-direct"
+      ],
+      "output": "triplet",
+      "type": "来源模型，补充方法式（A6、A8）",
+      "operation": "按作者的能隙符号选取放热方向的速率，用 Boltzmann 因子和三个三重自旋子态的计数生成吸热方向。两个能级排序下可化为同一个比值。",
+      "conditions": "原文采用单一 S₁、三重流形 Tₙ、相同温度和三个子态的平均返回速率；其模型将列出的电子能差用于 Boltzmann 权重。振动配分不同、子态未热混合或正反独立作展宽金规则时需另核查。",
+      "result": "\\frac{k_{\\mathrm{RISC}}(T_n\\to S_1)}{k_{\\mathrm{ISC}}(S_1\\to T_n)}=\\frac{1}{3}\\exp\\!\\left[-\\frac{E(S_1)-E(T_n)}{k_{\\mathrm B}T}\\right]",
+      "reference": {
+        "label": "Nature Communications 2024，补充方法第 S3 页式（A6、A8）",
+        "href": "https://doi.org/10.1038/s41467-024-49069-4"
+      }
+    },
+    {
+      "id": "harmonic-state-vibrational-free-energy",
+      "title": "从各电子面的正常频率怎样得到热振动自由能？",
+      "inputs": [
+        "thermal-vibronic-sum"
+      ],
+      "output": "thermal-vibronic-sum",
+      "type": "来源原式，谐振配分函数与 Helmholtz 自由能",
+      "operation": "对独立正频正常模求振动配分函数。自由能含零点项与热项；在相同能量零点下，将两个面的振动自由能差加到电子极小值之差。",
+      "conditions": "严格谐振的稳定势面，以 ℏω 表示单量子能量。分子剔除整体平移与转动并保留每个振动模的重数；晶体原式的波矢与支指标在独立分子情形换成正常模指标。若能隙已经含零点能须避免重复计入。",
+      "result": "F_i^{\\rm vib}(T)=\\sum_m\\left[\\frac{\\hbar\\omega_{im}}2+k_{\\rm B}T\\ln\\left(1-e^{-\\hbar\\omega_{im}/k_{\\rm B}T}\\right)\\right],\\quad F_i=E_i^{\\rm min}+F_i^{\\rm vib}",
+      "reference": {
+        "label": "Phonopy，Formulations，Helmholtz free energy 原式",
+        "href": "https://phonopy.github.io/phonopy/formulation.html#helmholtz-free-energy"
+      }
+    },
+    {
+      "id": "gaussian-crooks-work-shift",
+      "title": "两次能量测量有高斯误差时，正反功分布如何比较？",
+      "inputs": [
+        "thermal-vibronic-sum"
+      ],
+      "output": "thermal-vibronic-sum",
+      "type": "跨学科来源原式，Watanabe 等式（30）",
+      "operation": "起止能量读数误差的方差相加为 σ²。以功 w 和协议自由能差 ΔF 为原文符号，分别在两个移位横坐标读取正反功分布。比较振动谱时应先把能量释放和做功的符号换算到同一约定。",
+      "conditions": "原始功分布满足 Crooks 关系，测量误差为所述齐次高斯，正反过程核相匹配。采用归一 Franck–Condon 热谱作数学对应时需核对同一微观配对、去除非谱因素，并使用共同高斯人工展宽；Lorentz 谱不适用。",
+      "result": "p_{\\Lambda}(w-\\beta\\sigma^2/2)=e^{\\beta(w-\\Delta F)}p_{\\bar\\Lambda}(-w-\\beta\\sigma^2/2),\\quad \\sigma^2=\\mu^2(\\tau)+\\mu^2(0)",
+      "reference": {
+        "label": "Watanabe、Venkatesh 与 Talkner，Physical Review E 2014，式（30）",
+        "href": "https://doi.org/10.1103/PhysRevE.89.052116"
+      }
+    },
+    {
+      "id": "thermal-triplet-emission-yield",
+      "title": "三重子能级快速交换时，如何从逐态出口得到磷光量子产率？",
+      "inputs": [
+        "triplet",
+        "thermal-vibronic-sum"
+      ],
+      "output": "triplet",
+      "type": "来源原式，热化三重子态的分支产率",
+      "operation": "对三个三重子态分别以其 Boltzmann 因子加权辐射速率及总失活速率，再将两项求和结果相除。能量取相对最低子态的差。",
+      "conditions": "三重态形成近乎定量，内部分布能在失活过程中保持热化，一阶总速率含辐射及各竞争损失。各零场子能级在此逐个计数。应用到脉冲制备须核对初态和早期弛豫。",
+      "result": "\\Phi_{\\rm PL}(T)=\\frac{k_{\\rm I}^{r}+k_{\\rm II}^{r}e^{-\\Delta E_{\\rm II,I}/k_BT}+k_{\\rm III}^{r}e^{-\\Delta E_{\\rm III,I}/k_BT}}{k_{\\rm I}+k_{\\rm II}e^{-\\Delta E_{\\rm II,I}/k_BT}+k_{\\rm III}e^{-\\Delta E_{\\rm III,I}/k_BT}}",
+      "reference": {
+        "label": "Hofbeck 博士论文，PDF 第 70 页式（4.2），Ir(ppy)₃/PMMA",
+        "href": "https://epub.uni-regensburg.de/23600/1/Dissertation_Hofbeck.pdf#page=70"
+      }
+    },
+    {
+      "id": "orbach-unequal-gaps",
+      "title": "两个高低能隙不等时，Orbach 子态弛豫如何依赖两条声子跃迁？",
+      "inputs": [
+        "slr-orbach-low",
+        "triplet"
+      ],
+      "output": "slr-orbach-low",
+      "type": "来源原式，真实第三态介导的有效自旋晶格弛豫",
+      "operation": "置 x=exp[(EⅢ−EⅠ)/(kBT)]、y=exp[(EⅢ−EⅡ)/(kBT)]。C₁、C₂ 分别为原式（20）、（21）的 Ⅲ→Ⅰ、Ⅲ→Ⅱ 自发单声子速率系数，含各自声子耦合模方及能隙三次方。",
+      "conditions": "三个分辨的子态、热声子、经同一真实高态的顺序通道。读出为两个低态的有效交换弛豫。两个高低能隙近等时退到原式（22），再取低温近似才得到库内 Arrhenius 式。",
+      "result": "k^{\\rm SLR}_{\\rm II-I}({\\rm Orbach})=\\frac{C_1 C_2(x+y)}{C_1 x(y-1)+C_2 y(x-1)}",
+      "reference": {
+        "label": "Finkenzeller 博士论文，PDF 第 78 页式（19）至（23）",
+        "href": "https://epub.uni-regensburg.de/12091/1/Thesis_WJF.pdf#page=78"
+      }
+    },
+    {
+      "id": "spin-lattice-three-processes",
+      "title": "直接、Orbach 和 Raman 过程如何共同进入低温子态弛豫曲线？",
+      "inputs": [
+        "slr-direct",
+        "slr-orbach-low",
+        "slr-raman"
+      ],
+      "output": "triplet",
+      "type": "来源原式，三种晶格弛豫通道的低温加和",
+      "operation": "分别计算直接单声子项、真实高态参与的低温 Orbach 项和虚中间态参与的 Raman 幂律项，按相同的子态弛豫读出相加。",
+      "conditions": "δ=EⅡ−EⅠ，Δ≈EⅢ−EⅡ≈EⅢ−EⅠ，kBT≪Δ。直接项的 coth 包含正反过程。c₁、c₂、c₃ 的单位分别与所用能量和温度单位相配，使每项均为时间的倒数。作者的低温两位点数据可由前两项解释，Raman 项为经验模型。",
+      "result": "k^{\\rm SLR}_{\\rm II-I}=c_1\\delta^3\\coth\\!\\left(\\frac{\\delta}{2k_{\\rm B}T}\\right)+c_2\\Delta^3e^{-\\Delta/(k_{\\rm B}T)}+c_3T^n",
+      "reference": {
+        "label": "Finkenzeller 博士论文，PDF 第 81 页式（26）及后两页的位点比较",
+        "href": "https://epub.uni-regensburg.de/12091/1/Thesis_WJF.pdf#page=81"
+      }
+    },
+    {
+      "id": "solvent-initial-field-average",
+      "title": "怎样从给定溶剂反应场的 RISC 速率算出溶液速率？",
+      "inputs": [
+        "thermal-vibronic-sum"
+      ],
+      "output": "thermal-vibronic-sum",
+      "type": "来源模型，图 4 前后正文给出的两次热平均",
+      "operation": "在给定取向反应场 F 时对初始振电态按布居平均、对可达末态求和，随后用初始电子流形平衡时的归一反应场分布对条件速率积分。",
+      "conditions": "DMAC-TRZ 液态溶剂模型假定相应溶剂取向弛豫快于光物理过程。RISC 用 T₁ 场分布，ISC 用 S₁ 场分布。静态非均匀介质需对各局部动力学另作平均。",
+      "result": "\\bar k_{i\\to f}=\\int dF\\,p_i^{\\mathrm{eq}}(F)\\,k_{i\\to f}(F),\\quad k_{i\\to f}(F)=\\sum_{\\alpha\\in i}p_{\\alpha|i,F}\\sum_{\\beta\\in f}k_{\\alpha\\to\\beta}(F)",
+      "reference": {
+        "label": "Phan Huu 等，JACS 2022，液态溶剂段、图 4、表 2",
+        "href": "https://doi.org/10.1021/jacs.2c05537"
+      }
+    },
+    {
+      "id": "thermal-vibronic-input",
+      "title": "非辐射跃迁怎样对初态和末态振动态求和？",
+      "inputs": [
+        "soc-direct",
+        "thermal-vibronic-sum"
+      ],
+      "output": "thermal-vibronic-sum",
+      "type": "来源原式，已对照式（1）",
+      "operation": "对每一对振动态，先相加直接与虚中间态振幅，再取模方；按初始振动态的布居加权，对允许的末态求和。",
+      "conditions": "非辐射弱耦合微扰与能量匹配。简并或近共振中间态使能量分母趋零时须另解耦合动力学。P 是同一初始电子态内的归一布居。",
+      "result": "k_{f\\leftarrow i}=\\frac{2\\pi}{\\hbar}\\sum_{\\nu,\\mu}P_{i\\nu}\\left|H'_{f\\mu,i\\nu}+\\sum_{n,\\kappa}\\frac{H'_{f\\mu,n\\kappa}H'_{n\\kappa,i\\nu}}{E_{i\\nu}-E_{n\\kappa}}\\right|^{2}\\delta\\!\\left(E_{i\\nu}-E_{f\\mu}\\right)",
+      "reference": {
+        "label": "Acta Chimica Sinica 2013，PDF 第 2 页式（1）",
+        "href": "https://doi.org/10.6023/a13010113"
+      }
+    },
+    {
+      "id": "spin-sublevel-isc-aggregation",
+      "title": "报告 ISC 和 RISC 时三个自旋子态如何计数？",
+      "inputs": [
+        "thermal-vibronic-sum",
+        "triplet"
+      ],
+      "output": "triplet",
+      "type": "补表明示的定义，按通量写出",
+      "operation": "从一个单态到不同三重子态，对互斥末态的速率求和。从三重态返回时，对初始子态的单粒子速率按其布居求平均。代入补表的等布居得到 1/3。",
+      "conditions": "同一 S 和 T，分态速率均以每个相应初态粒子计。补表把 +1 和 −1 合列且简并；取向选择、子态未热化或明显零场分裂时须用实际布居。",
+      "result": "k_{S\\to T}=\\sum_{m=-1}^{1}k_{S\\to T_m},\\qquad k_{T\\to S}=\\sum_{m=-1}^{1}p_m k_{T_m\\to S},\\quad p_m=1/3\\ \\mathrm{(equal\\ populations)}",
+      "reference": {
+        "label": "KinLuv 原补表 S1、S2 注 a，PDF 第 16 页",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13129759/#associated-data"
+      }
+    },
+    {
+      "id": "cie-xy-common-scale",
+      "title": "同比例改变三刺激值，色品坐标怎样变化？",
+      "inputs": [
+        "zno-cie-x"
+      ],
+      "output": "zno-cie-y",
+      "type": "按定义约分",
+      "operation": "将 X、Y、Z 同乘正数，两个比值的分子与分母均含同一个因子。",
+      "conditions": "固定标准观察者，三刺激值之和大于零；缩放系数为正。",
+      "result": "(x,y)(aX,aY,aZ)=(x,y)(X,Y,Z)",
+      "reference": {
+        "label": "CIE S 017:2020 色品坐标",
+        "href": "https://cie.co.at/eilvterm/17-23-053"
+      }
+    },
+    {
+      "id": "gsp-thickness-slope",
+      "title": "偶极取向如何决定表面电势随厚度的斜率？",
+      "inputs": [
+        "gsp-film-x"
+      ],
+      "output": "gsp-film-y",
+      "type": "同一薄膜静电关系的两种写法",
+      "operation": "把取向偶极矩除以每分子体积得到法向极化，再除以介电常数得到电势斜率。",
+      "conditions": "横向无限、均匀介质，取向、分子体积和介电响应沿膜厚恒定。仅计取向偶极贡献。",
+      "result": "\\alpha=\\frac{d\\langle o\\rangle}{\\varepsilon\\varepsilon_0 V},\\quad \\Delta V=\\alpha\\Delta t",
+      "reference": {
+        "label": "原文式（1）和（2）",
+        "href": "https://doi.org/10.1021/acsami.7b11762"
+      }
     }
   ],
   "routes": [
@@ -779,6 +2135,88 @@
         "expected": {
           "EQE": {
             "value": 0.15,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "exciton-energy-statistics",
+      "title": "有限寿命、选择性衰减与激子能量分布",
+      "goal": "从同一能量分布比较持续注入、脉冲存活和热化发光三种观测，并检验能量分箱是否闭合。",
+      "steps": [
+        "energy-lifetime-gap",
+        "energy-survival-bound",
+        "energy-cold-peak",
+        "energy-hidden-sites"
+      ],
+      "question": "若同能量位点连接不同的低能邻居，已知能量直方图能否决定下一时刻升温还是降温？",
+      "benchmark": "合成两态高能平衡份额 0.25，全注入高能态、κ=1 且 g=4 时稳态为 0.40。若初始布居高斯且有 80% 存活，选择性损失最多产生 0.350 个初始标准差的均值红移。",
+      "example": {
+        "origin": "两态解析及截断正态算例",
+        "inputs": {
+          "loss": {
+            "value": 1,
+            "unit": "µs⁻¹"
+          },
+          "gap": {
+            "value": 4,
+            "unit": "µs⁻¹"
+          }
+        },
+        "expected": {
+          "high_fraction": {
+            "value": 0.4,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "ct-branch-yields",
+      "title": "链间电荷转移形成比例与发光产率",
+      "goal": "用分带发光量子产率约束链间形成比例，判断何时两次测量足以分离两个通道。",
+      "steps": [
+        "ct-formation-interval",
+        "ct-yield-intercepts"
+      ],
+      "question": "若不同条件下暗链间态所占比例改变，轴截距还能代表同一个有效发光产率吗？",
+      "benchmark": "依次测得 (A,B)=(0.6,0.1)、(0.2,0.3)。单次给出 p∈[0.1,0.4]；共享产率时两次联立得 a=0.8、b=0.4，p 分别为 0.25、0.75。",
+      "example": {
+        "origin": "本项目合成算例",
+        "inputs": {
+          "A1": {
+            "value": 0.6,
+            "unit": "1"
+          },
+          "B1": {
+            "value": 0.1,
+            "unit": "1"
+          },
+          "A2": {
+            "value": 0.2,
+            "unit": "1"
+          },
+          "B2": {
+            "value": 0.3,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "a": {
+            "value": 0.8,
+            "unit": "1"
+          },
+          "b": {
+            "value": 0.4,
+            "unit": "1"
+          },
+          "p1": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "p2": {
+            "value": 0.75,
             "unit": "1"
           }
         }
@@ -841,6 +2279,222 @@
           },
           "LE_fraction": {
             "value": 0.75,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "spin-vibronic-channels",
+      "title": "从 CT/LE 态性到自旋耦合",
+      "goal": "同一个发光体的不同态对，为什么会有不同的自旋耦合？",
+      "steps": [
+        "soc-three-terms"
+      ],
+      "question": "哪些瞬态电子自旋共振信号支持局域三重态与电荷转移三重态的分别形成？",
+      "benchmark": "在相同能量单位下，若 M=1、导数项为 0、V=0，则有效项为 1。库内该 PDF 的 DOI 元数据指向预印本，已按 PDF 页眉核对期刊版 10.1038/s41467-021-24612-9。",
+      "example": {
+        "origin": "合成算例，使用所列条件",
+        "inputs": {
+          "M": {
+            "value": 1,
+            "unit": "meV"
+          },
+          "vibrational_term": {
+            "value": 0,
+            "unit": "meV"
+          },
+          "V": {
+            "value": 0,
+            "unit": "meV"
+          },
+          "denominator": {
+            "value": 50,
+            "unit": "meV"
+          }
+        },
+        "expected": {
+          "H": {
+            "value": 1,
+            "unit": "meV"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-effective-risc",
+      "title": "从多三重态返回通量到温度斜率",
+      "goal": "测得的有效 RISC 速率和温度斜率各约束了什么？",
+      "steps": [
+        "triplet-flux-average",
+        "active-fraction",
+        "marcus-spin-plot",
+        "triplet-local-slope"
+      ],
+      "question": "怎样用同一样品的瞬态吸收或选择性三重态制备检验快速热平衡？",
+      "benchmark": "取等简并、300 K、恒定 Δ=kBT ln 3≈28.40 meV，则 f=0.75。仅 LE 回流、通道速率 2×10⁵ s⁻¹、局部斜率 5 meV，得到有效速率 1.5×10⁵ s⁻¹，局部斜率约 −2.10 meV。",
+      "example": {
+        "origin": "合成算例，使用所列条件",
+        "inputs": {
+          "T": {
+            "value": 300,
+            "unit": "K"
+          },
+          "gap_over_kBT": {
+            "value": 1.0986122886681098,
+            "unit": "1"
+          },
+          "channel_rate": {
+            "value": 200000,
+            "unit": "s⁻¹"
+          },
+          "channel_slope": {
+            "value": 5,
+            "unit": "meV"
+          },
+          "gap_derivative": {
+            "value": 0,
+            "unit": "meV/K"
+          }
+        },
+        "expected": {
+          "active_fraction": {
+            "value": 0.75,
+            "unit": "1"
+          },
+          "effective_rate": {
+            "value": 150000,
+            "unit": "s⁻¹"
+          },
+          "effective_slope": {
+            "value": -2.1,
+            "unit": "meV"
+          }
+        }
+      }
+    },
+    {
+      "id": "risc-pl-bounds",
+      "title": "从瞬态 PL 给 RISC 定上下界",
+      "goal": "容许非辐射损失在单、三重态之间重新分配时，哪些温度效应仍然成立？",
+      "steps": [
+        "risc-loss-interval"
+      ],
+      "question": "将仪器响应与相对产率标定误差一起传播后，250 K 和 300 K 的可行区间还分开吗？",
+      "benchmark": "TMCz-BO，甲苯，300 K。取补表 4、5 微秒窗振幅和速率以及 PLQY=84.4%，得到 [5.215,5.908]×10⁵ s⁻¹（表值舍入）。",
+      "example": {
+        "origin": "Tsuchiya 等补表 4–5，PDF 第 9 页；按表值重算",
+        "inputs": {
+          "Ap": {
+            "value": 0.9459,
+            "unit": "1"
+          },
+          "Ad": {
+            "value": 0.01,
+            "unit": "1"
+          },
+          "p": {
+            "value": 31046000,
+            "unit": "s⁻¹"
+          },
+          "d": {
+            "value": 268810,
+            "unit": "s⁻¹"
+          },
+          "PLQY": {
+            "value": 0.844,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "lower": {
+            "value": 521537,
+            "unit": "s⁻¹"
+          },
+          "upper": {
+            "value": 590781,
+            "unit": "s⁻¹"
+          }
+        }
+      }
+    },
+    {
+      "id": "risc-temperature-robustness",
+      "title": "RISC 温度趋势的误差阈值",
+      "goal": "量子产率和拟合误差多大时，仍能保证冷却使有效回流变快？",
+      "steps": [
+        "risc-loss-interval",
+        "risc-yield-threshold",
+        "risc-box-threshold"
+      ],
+      "question": "把单个温度端点的结论推广到每个相邻温区时，哪个测量最需要补做？",
+      "benchmark": "TMCz-BO 甲苯 250/300 K 在 5% 相对误差盒中最小速率比为 1.4725，误差到约 14.462% 时两端界首次相遇。",
+      "example": {
+        "origin": "Tsuchiya 补表 4、5，最坏方向误差压力测试",
+        "inputs": {
+          "cold": {
+            "value": 250,
+            "unit": "K"
+          },
+          "warm": {
+            "value": 300,
+            "unit": "K"
+          },
+          "relative_error": {
+            "value": 0.05,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "minimum_rate_ratio": {
+            "value": 1.4725,
+            "unit": "1"
+          },
+          "critical_relative_error": {
+            "value": 0.144617,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-preparation-test",
+      "title": "用不同三重态初态检验内部交换",
+      "goal": "什么读数能暴露常规单重态脉冲下不可见的等待过程？",
+      "steps": [
+        "triplet-flux-average",
+        "triplet-hidden-exchange",
+        "triplet-preparation-gates"
+      ],
+      "question": "如果只有一种制备需要敏化剂，怎样独立测出注入时间分布以排除外部延迟？",
+      "benchmark": "取 u=8、ℓ=2 µs⁻¹，两初态面积比为 0.8。在权重 s=10、20 µs⁻¹ 下得到 Z=1/2、1/3。将相同等待过程移到激子注入端可产生相同读数。",
+      "example": {
+        "origin": "合成三态主方程，含共同探测器响应",
+        "inputs": {
+          "transfer": {
+            "value": 8,
+            "unit": "µs⁻¹"
+          },
+          "loss": {
+            "value": 2,
+            "unit": "µs⁻¹"
+          },
+          "s": {
+            "value": 10,
+            "unit": "µs⁻¹"
+          }
+        },
+        "expected": {
+          "area_ratio": {
+            "value": 0.8,
+            "unit": "1"
+          },
+          "Z1": {
+            "value": 0.5,
+            "unit": "1"
+          },
+          "Z2": {
+            "value": 0.3333333333333333,
             "unit": "1"
           }
         }
@@ -1040,7 +2694,8 @@
       "steps": [
         "population-observation",
         "lifetime-channels",
-        "inverse-branch"
+        "inverse-branch",
+        "micro-fluor-branch-check"
       ],
       "question": "若时间曲线有两个指数分量，单个绝对产率还能否唯一确定各自的速率？列出未知数并构造一个反例。",
       "benchmark": "设 Φ=0.75、τ=20 ns，则 kᵣ=3.75×10⁷ s⁻¹，kₙᵣ=1.25×10⁷ s⁻¹。两者之和的倒数须回到 20 ns。",
@@ -1214,6 +2869,511 @@
           }
         }
       }
+    },
+    {
+      "id": "donor-distance-scale",
+      "research_index": "../../process/reasoning/research/donor-distance-scale/reverse-index.json",
+      "title": "从距离律到参与权重的下界",
+      "goal": "只改变已知的距离尺度，两份面积能约束多少参与权重，第三份能排除什么？",
+      "steps": [
+        "distance-area-transform",
+        "distance-weight-bound",
+        "distance-curvature",
+        "distance-dexter-curvature",
+        "distance-area-weights"
+      ],
+      "question": "若改变浓度同时改变活跃群权重，三点曲率还能判别距离律吗？",
+      "benchmark": "x=1、2 时，等权 u=1/9、9 和单一 u=27/155、W=91/155 得到相同面积亏损；x=4 时，分别得到 173/481 和 91/263。",
+      "example": {
+        "origin": "本项目精确构造",
+        "inputs": {
+          "c": {
+            "value": 2,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "lower_weight": {
+            "value": 0.5870967741935483,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "tadf-el-pl-return",
+      "title": "从电致与光致发光产率比看三重态损失",
+      "goal": "改变初始自旋分布后，同一材料的发光产率比能告诉我们多少三重态返回单重态？",
+      "steps": [
+        "tadf-el-pl-partition"
+      ],
+      "question": "若把所有三重态出口速率同时放大两倍，保持其余速率不变，产率比能区分这两组动力学吗？",
+      "benchmark": "初始单重态占 1/4，内禀 EL 与 PL 产率比为 5/8，返回概率为 1/2。返回速率与非辐射速率均为 1 或均为 2（同一速率单位）给出相同结果。",
+      "example": {
+        "origin": "式（39）的无量纲算例",
+        "inputs": {
+          "alpha": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "beta": {
+            "value": 0.625,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "return_probability": {
+            "value": 0.5,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "lambert-cone-fraction",
+      "title": "从数值孔径到朗伯收光比例",
+      "goal": "已知物镜数值孔径，能收集单侧出射光功率的几分之几？",
+      "steps": [
+        "lambert-cone-integral"
+      ],
+      "question": "若器件存在微腔而改变了角分布，如何用实测角谱重算比例？",
+      "benchmark": "Nag 2014 年多伦多大学硕士论文 PDF 第 41–42 页。空气中 NA 为 0.25 时得 6.25%，式（3.6）列 6.24%。上游 DOI 指向同名书章，此处按 PDF 指纹引用。",
+      "example": {
+        "origin": "朗伯角分布的半球归一化积分",
+        "inputs": {
+          "NA": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "n": {
+            "value": 1,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "fraction": {
+            "value": 0.0625,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "ta-spectral-discrimination",
+      "title": "用瞬态吸收多波段检验三重态谱形",
+      "goal": "当 660 nm 衰减不能区分暗态时，哪些波长、延迟和读数精度足以检验一个固定谱形？",
+      "steps": [
+        "ta-projected-shape",
+        "ta-three-spectra",
+        "ta-shared-modes"
+      ],
+      "question": "如果 545 nm 上升而 660 nm 下降，加入波长线性背景后能否仍排除固定谱形？怎样在另一批样品区分谱移与第二个三重态？",
+      "benchmark": "TMCz-BO 甲苯 250 K，事后选取 50、100、500 ns 及 545、575、660、730 nm。单谱可相容的最小共同绝对误差约 0.01705 mOD，或逐点读图误差的 1.22 倍。该阈值取决于补图 10 的中央读数。",
+      "example": {
+        "origin": "2025 年 Tsuchiya 等补图 10a，固定谱形和线性背景的事后读图算例",
+        "inputs": {
+          "times": {
+            "value": 3,
+            "unit": "延迟"
+          },
+          "bands": {
+            "value": 4,
+            "unit": "波段"
+          }
+        },
+        "expected": {
+          "minimum_uniform_radius": {
+            "value": 0.01705,
+            "unit": "mOD"
+          },
+          "reading_error_multiplier": {
+            "value": 1.219,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "emission-lineshapes",
+      "title": "从 OLED 发射谱换轴到线型与肩峰检验",
+      "goal": "同一条发射谱的峰位、半高全宽和振动带面积各能支持什么物理结论？",
+      "steps": [
+        "band-density-axis",
+        "band-gaussian-axis-mode",
+        "band-equal-width-wings",
+        "band-asymmetric-log",
+        "band-vibronic-area"
+      ],
+      "question": "给定未知光学传递和一条归一化 EL 谱，怎样用薄膜 PL、角度或时间门区分振动肩峰与第二发光通道？",
+      "benchmark": "波长光子谱为 520 nm、半高全宽 80 nm 的高斯时，能量谱峰为 2.3643 eV。深蓝 PSF OLED 原图 6b 给出 467 nm、17 nm，矢量读取得约 466.8 nm、16.8 nm。",
+      "example": {
+        "origin": "波长高斯光子密度的合成换轴自检",
+        "inputs": {
+          "center": {
+            "value": 520,
+            "unit": "nm"
+          },
+          "fwhm": {
+            "value": 80,
+            "unit": "nm"
+          }
+        },
+        "expected": {
+          "energy_peak": {
+            "value": 2.3643,
+            "unit": "eV"
+          },
+          "wavelength_at_energy_peak": {
+            "value": 524.4018,
+            "unit": "nm"
+          }
+        }
+      }
+    },
+    {
+      "id": "reciprocal-emission-bands",
+      "title": "哪些发射线型在 nm 和 eV 下给出相同的箱计数？",
+      "goal": "区分坐标变换、同一分布的重新参数化，以及改用另一种发射模型。",
+      "steps": [
+        "band-density-axis",
+        "band-lorentz-reciprocal",
+        "band-lognormal-reciprocal"
+      ],
+      "question": "把每 nm 的洛伦兹谱正确换到每 eV 时，为什么重新拟合可以得到相同的各箱计数，而峰位置通常不会等于 hc 除以原中心波长？",
+      "benchmark": "取 C=1200 eV nm、μ=480 nm、γ=40 nm。变换后中心约 2.48276 eV，半高半宽约 0.20690 eV。若未乘 Jacobian 就没在比较同一测度。",
+      "example": {
+        "origin": "洛伦兹带换轴验算",
+        "inputs": {
+          "C": {
+            "value": 1200,
+            "unit": "eV nm"
+          },
+          "center": {
+            "value": 480,
+            "unit": "nm"
+          },
+          "halfwidth": {
+            "value": 40,
+            "unit": "nm"
+          }
+        },
+        "expected": {
+          "center_energy": {
+            "value": 2.4827586206896552,
+            "unit": "eV"
+          },
+          "halfwidth_energy": {
+            "value": 0.20689655172413793,
+            "unit": "eV"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-rate-identifiability",
+      "title": "怎样从发光和吸收区分两个三重态的交换与回流？",
+      "goal": "从同一单重态激发、已标定态谱和选择性三重态制备出发，比较能检验的交换方向与能测出的速率。",
+      "steps": [
+        "triplet-spectrum-similarity",
+        "triplet-calibrated-trajectories",
+        "triplet-preparation-inverse",
+        "triplet-curvature-sign",
+        "triplet-curvature-precision",
+        "triplet-temperature-attribution"
+      ],
+      "question": "若只能获得一个选择性三重态初态、制备效率未知，怎样先判别从该态出发的交换？如果曲线为直线，能排除交换吗？",
+      "benchmark": "合成算例的 1→2 交换为 0.8 µs⁻¹。三种标定制备和三个积分权重可回收六个速率。允许比值变化 0.91056% 时，一组 1→2 交换为零的非负模型也能解释六个比值。",
+      "example": {
+        "origin": "合成三态动力学，权重 0、1、5 µs⁻¹；材料依赖预测另见研究报告",
+        "inputs": {
+          "return_1": {
+            "value": 2,
+            "unit": "µs⁻¹"
+          },
+          "return_2": {
+            "value": 0.4,
+            "unit": "µs⁻¹"
+          },
+          "exchange_12": {
+            "value": 0.8,
+            "unit": "µs⁻¹"
+          },
+          "exchange_21": {
+            "value": 1.3,
+            "unit": "µs⁻¹"
+          },
+          "loss_1": {
+            "value": 0.3,
+            "unit": "µs⁻¹"
+          },
+          "loss_2": {
+            "value": 0.7,
+            "unit": "µs⁻¹"
+          }
+        },
+        "expected": {
+          "zero_forward_threshold": {
+            "value": 0.00910558,
+            "unit": "1"
+          },
+          "heldout_mixed_PL_ratio": {
+            "value": 0.29009346,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-standard-transfer",
+      "title": "有限个参比能把多少光谱通量测准？",
+      "goal": "已知几支参比的积分和探测谱形，判断一个新样品或两个样品的差值可以校准到什么程度。",
+      "steps": [
+        "flux-calibration-radius"
+      ],
+      "question": "若两条待测谱很相似，共用响应对它们的通量差以及各自绝对通量有何不同影响？",
+      "benchmark": "两带参考谱为 (0.5,0.5)，目标为 (0.6,0.4)，逆响应各带偏差至多 20%，参比总量准确。取权重扰动 (+0.2,−0.2) 或其相反数，两种通量距标称值各 0.04。",
+      "example": {
+        "origin": "两波段可达端点算例",
+        "inputs": {
+          "delta": {
+            "value": 0.2,
+            "unit": "1"
+          },
+          "epsilon": {
+            "value": 0,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "radius": {
+            "value": 0.04,
+            "unit": "标称通量"
+          }
+        }
+      }
+    },
+    {
+      "id": "gated-photon-fraction",
+      "title": "晚时间窗能测出多少延迟发光？",
+      "goal": "先算同光路晚门的光子占比范围，再检查两类通道的入门概率是否足以反推延迟光子份额。",
+      "steps": [
+        "flux-gate-fraction",
+        "flux-gate-mixture"
+      ],
+      "question": "若两类光子进入晚门的概率越来越接近，相同精度的晚门读数对通道份额还有多大约束？",
+      "benchmark": "瞬时与延迟通道进入晚门的概率分别为 0.1 和 0.9，晚门占窗内光子数 0.42，窗内延迟光子份额为 0.40。两条件概率相同时不可由此读数识别。",
+      "example": {
+        "origin": "两类光子通过概率算例",
+        "inputs": {
+          "prompt": {
+            "value": 0.1,
+            "unit": "1"
+          },
+          "delayed": {
+            "value": 0.9,
+            "unit": "1"
+          },
+          "observed": {
+            "value": 0.42,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "fraction": {
+            "value": 0.4,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "angular-photon-correction",
+      "title": "正视光子谱如何换为半球光子通量？",
+      "goal": "将相同正视强度的朗伯与非朗伯器件置于同一外部光子通量尺度。",
+      "steps": [
+        "flux-angular-photons"
+      ],
+      "question": "两个器件若正视光子强度相等，但一者明显集中于轴向，半球通量是否仍相同？",
+      "benchmark": "光子辐射强度正比于 cos²θ，取 μ=cosθ 可得 K=2/3。理想朗伯器件 K=1。",
+      "example": {
+        "origin": "广义余弦角分布",
+        "inputs": {
+          "exponent": {
+            "value": 2,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "factor": {
+            "value": 0.6666666666666666,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "spectral-channel-identification",
+      "title": "从参考发射谱界定额外谱成分",
+      "goal": "不指定第二个峰的线型，能从一对窗口归一谱读出多少额外发光？",
+      "steps": [
+        "band-extra-mass"
+      ],
+      "question": "第二种源谱可以与参考谱任意相似时，设有无限光子计数，真实占比能否唯一确定？",
+      "benchmark": "三个波段的参考份额为 0.5、0.3、0.2，目标份额为 0.4、0.3、0.3。最大可解释参考份额为 0.8，其余至少占 20%。",
+      "example": {
+        "origin": "三波段归一谱的定理算例",
+        "inputs": {
+          "minimum_ratio": {
+            "value": 0.8,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "extra_fraction_floor": {
+            "value": 0.2,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "emission-quantile-width",
+      "title": "光谱宽度排名与未测两翼",
+      "goal": "更换 nm/eV 坐标或丢失一小部分尾部光，哪些材料的带宽次序仍可确定？",
+      "steps": [
+        "band-log-quantiles",
+        "band-missing-tail-width"
+      ],
+      "question": "若两种器件的未知响应改变了窗内的相对强度，窗外缺失通量的上限还够用吗？",
+      "benchmark": "每 nm 密度在 400–800 nm 均匀时，四分位波长为 500、700 nm，B₅₀=ln(1.4)。在此窗外至多漏掉全谱的 2% 时，完整谱的 B₅₀ 在 0.33647 到 0.34587 之间。",
+      "example": {
+        "origin": "均匀波长谱加未知两侧尾部的解析算例",
+        "inputs": {
+          "epsilon": {
+            "value": 0.02,
+            "unit": "1"
+          }
+        },
+        "expected": {
+          "minimum": {
+            "value": 0.33647224,
+            "unit": "1"
+          },
+          "maximum": {
+            "value": 0.34587301,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-quenching-scale",
+      "title": "氧猝灭与归一化光谱能否分开三重态交换？",
+      "goal": "给定一个 S↔E↔L 链，在多个氧条件下得到同一组发光和归一化吸收时，判断哪些速率、产额和改造收益可唯一预测。",
+      "steps": [
+        "quench-chain-fraction",
+        "quench-late-scale",
+        "quench-yield-bounds",
+        "quench-disable-exchange",
+        "quench-window-calibration",
+        "quench-equilibrium-calibration",
+        "quench-product-output"
+      ],
+      "question": "当两个参数组给出完全一样的单重态起始发光与分态归一吸收，能否从中断定从晚态起始必然损失多少？给出一个独立标定来缩小范围。",
+      "benchmark": "OQAO(mes)₂，298 K，补表 S2 甲苯中心值。固定光学组合与 r，晚态/早态产额比的可达范围为 0.2268–1；邻二氯苯为 0.9264–1。",
+      "example": {
+        "origin": "补表 S2，甲苯；固定拓扑，非负损失",
+        "inputs": {
+          "forward_tau": {
+            "value": 55,
+            "unit": "µs"
+          },
+          "back_tau": {
+            "value": 240,
+            "unit": "µs"
+          },
+          "loss_E_tau": {
+            "value": 52,
+            "unit": "µs"
+          },
+          "loss_L_tau": {
+            "value": 210,
+            "unit": "µs"
+          }
+        },
+        "expected": {
+          "late_to_early_yield_floor": {
+            "value": 0.22679,
+            "unit": "1"
+          },
+          "late_to_early_yield_ceiling": {
+            "value": 1,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "triplet-microstate-counting",
+      "title": "从振动态的初始布居到三重子态的速率口径",
+      "goal": "回查微观速率的初态平均、末态求和与自旋简并约定，在比较 ISC/rISC 前对齐量纲与分母。",
+      "steps": [
+        "thermal-vibronic-input",
+        "duschinsky-normal-coordinate-map",
+        "spin-sublevel-isc-aggregation",
+        "isc-risc-paired-boltzmann",
+        "harmonic-state-vibrational-free-energy",
+        "gaussian-crooks-work-shift",
+        "thermal-triplet-emission-yield",
+        "orbach-unequal-gaps",
+        "spin-lattice-three-processes",
+        "solvent-initial-field-average"
+      ],
+      "question": "若三个自旋子态的正向单态输入速率、反向单子态返回速率分别全部相同，报告的两种总速率各为单个分量的几倍？",
+      "benchmark": "相同正向分量 k 时总 ISC 为 3k；反向各为 h 时总 RISC 为 h。",
+      "example": {
+        "origin": "补表 S1/S2 注 a 的等分量极限",
+        "inputs": {
+          "forward_each": {
+            "value": 1,
+            "unit": "s⁻¹"
+          },
+          "return_each": {
+            "value": 2,
+            "unit": "s⁻¹"
+          }
+        },
+        "expected": {
+          "total_ISC": {
+            "value": 3,
+            "unit": "s⁻¹"
+          },
+          "averaged_RISC": {
+            "value": 2,
+            "unit": "s⁻¹"
+          }
+        }
+      }
+    },
+    {
+      "id": "cie-xy-common-scale",
+      "title": "从三刺激值到色品坐标",
+      "goal": "识别色品坐标丢失的整体强度信息。",
+      "steps": [
+        "cie-xy-common-scale"
+      ],
+      "question": "三刺激值 (2,3,5) 同时加倍后，x 和 y 是多少？",
+      "benchmark": "两次均得 x=0.2、y=0.3。全零输入没有定义。"
+    },
+    {
+      "id": "gsp-thickness-slope",
+      "title": "从分子取向到薄膜表面电势",
+      "goal": "用膜厚斜率表述同一偶极层关系。",
+      "steps": [
+        "gsp-thickness-slope"
+      ],
+      "question": "斜率为每纳米20毫伏，膜厚增加10纳米，电势增加多少？",
+      "benchmark": "理想均匀薄膜增加0.20伏。平均法向取向为零时，偶极贡献也为零。"
     }
   ]
 }

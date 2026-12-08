@@ -175,7 +175,7 @@ export function buildXY(
       };
     }
     measurementAxes.set(series.length, horizontal ? 0 : yAxisIndex);
-    fitLabels.measurements?.push({ index: series.length, name, datasetId: m.datasetId, points });
+    fitLabels.measurements?.push({ index: series.length, sid: s.sid, name, datasetId: m.datasetId, points });
 
     if (isBar) {
       series.push({
@@ -265,6 +265,17 @@ export function buildXY(
         id: totalId, name: totalName, color: totalColor, rightAxis: m.y2, points: result.residuals,
       });
       if (!showComponents) continue;
+      if (result.mlj) {
+        result.mlj.components.forEach(({ label, points }, index) => {
+          const color = palette[(index + i + 1) % palette.length];
+          series.push({
+            id: `spectral-component:${key}:${label}`, type: 'line', yAxisIndex, symbol: 'none',
+            name: `${totalName} · ${label}`, data: points, silent: true, tooltip: { show: false },
+            lineStyle: { color, width: Math.max(1, style.lineWidth * 0.75), type: 'dashed' },
+            itemStyle: { color }, z: 3,
+          });
+        });
+      }
       const componentAxis = m.y2 ? chart.y2Axis : chart.yAxis;
       const { min, max } = axisBounds(componentAxis);
       const showZero = componentAxis.scale !== 'log' && (min === undefined || min <= 0) && (max === undefined || max >= 0);
@@ -346,6 +357,18 @@ export function buildXY(
       if (trend.residuals.length) fitLabels.residuals?.push({
         id: `trend:${s.sid}:${kind}`, name: fitName, color: fitColor, rightAxis: m.y2, points: trend.residuals,
       });
+      if (chart.showMljComponents !== false && trend.components) {
+        const prefix = resolved.length > 1 ? `${name} · ` : '';
+        trend.components.forEach(({ label, points }, index) => {
+          const componentColor = palette[(index + i + 1) % palette.length];
+          series.push({
+            id: `mlj-component:${s.sid}:${kind}:${label}`, type: 'line', name: prefix + label,
+            data: points, yAxisIndex, symbol: 'none', silent: true, tooltip: { show: false },
+            lineStyle: { color: componentColor, width: Math.max(1, style.lineWidth * 0.75) },
+            itemStyle: { color: componentColor }, z: 3,
+          });
+        });
+      }
       const annotation = trend.fit ? fitAnnotation(trend.fit, kind === 'linear') : (fitLabels.movingAverage ?? 'Moving average');
       const fontSize = Math.max(8, style.fontSize - 1);
       const labelLimit = Math.min(195, Math.max(64, (fitLabels.size?.().width ?? 454) * 0.56));

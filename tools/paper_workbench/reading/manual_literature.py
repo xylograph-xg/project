@@ -1,6 +1,7 @@
 """Local user-library intake; notes never become source evidence or model input."""
 import fcntl
 import hashlib
+import html
 import json
 import re
 import subprocess
@@ -108,13 +109,13 @@ def inspect_file(path):
         text = validate_pdf(path)
         with pymupdf.open(path) as doc:
             heading = _first_page_heading(doc)
-            metadata_title = (doc.metadata.get('title') or '').strip()
+            metadata_title = html.unescape(doc.metadata.get('title') or '').strip()
             # Publisher PDF metadata is often just a filename stem ("ci6c00425
             # 1..7").  Use the printed heading when the metadata title is not
             # actually present on the first page, so identity is verified
             # against the document instead of rejected.
             title = metadata_title
-            if (not title or title.lower() not in text[:4000].lower()) and heading:
+            if (not title or ' '.join(title.casefold().split()) not in ' '.join(text[:4000].casefold().split())) and heading:
                 title = heading
             record = {'title': title}
             if _supplement_cover(text):

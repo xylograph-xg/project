@@ -135,12 +135,17 @@ def make_families(rows, models, papers, rules):
     sources = [(r["id"], r, papers[r["paper"]]["sha"]) for r in rows]
     sources.extend((m["key"], m, m["citation"]["sha"]) for m in models)
     buckets = defaultdict(list)
+    unmatched = set(reviewed)
     for entry, row, sha in sources:
         form, mapping = signature(row["latex"])
         # Without a reviewed mapping, keep cross-paper notation in its own physical context.
         key = (row["paper"], sha, form)
-        rule = reviewed.get(source_key(row["paper"], sha, row["latex"]))
+        original = source_key(row["paper"], sha, row["latex"])
+        unmatched.discard(original)
+        rule = reviewed.get(original)
         buckets[key].append((entry, row, mapping, rule))
+    if unmatched:
+        raise ValueError("归并规则未命中原式：" + str(sorted(unmatched)))
     groups = {}
     contexts = defaultdict(list)
     for key, members in buckets.items():
@@ -153,14 +158,23 @@ def make_families(rows, models, papers, rules):
         if len(matches) > 1:
             raise ValueError("同一式形命中不兼容的归并规则：" + str(list(matches)))
         rule = next(iter(matches.values()), None)
+        if rule and any(m[3] is None for m in members):
+            missing = [entry for entry, _, _, match in members if match is None]
+            raise ValueError(f"归并规则 {rule['key']} 含未声明成员：{missing}")
         identifier = rule["key"] if rule else hashlib.sha256(json.dumps(shared.get(key, key)).encode()).hexdigest()
         family = groups.setdefault(identifier, dict(id=identifier, title=rule["title"] if rule else members[0][1]["title"],
             reason=rule["reason"] if rule else "", members=[]))
         if key in shared:
-            family["reason"] = "跨文献的式形、主题和变量表在一致的索引重命名后匹配，适用条件随来源保留。"
+            family["reason"] = "不同条目的式形、主题和变量表匹配；适用条件仍需对照原文。"
         elif not rule and len(members) > 1:
             renamed = len({tuple(notation(row["latex"])) for _,row,_,_ in members}) > 1
             family["reason"] = ("同一文献中，索引字母按首次出现的顺序一一对应，重复位置及运算保持一致。"
                                 if renamed else "同一文献中原式一致，已统一数学空白、定界符尺寸及单符号上下标的括号。")
+        if not rule and len({" ".join(row["title"].split()) for _, row, _, _ in members}) > 1:
+            family["title"] = "同篇同式形 · 多个物理主题"
+            family["reason"] = "仅按数学记法归组；各成员的物理主题分别列出，未认定为同一机理。"
         family["members"].extend(entry for entry,_,_,_ in members)
+    actual = [source for group in groups.values() for source in group["members"]]
+    if len(actual) != len(set(actual)) or set(actual) != {entry for entry, _, _ in sources}:
+        raise ValueError("归并后来源未恰好覆盖一次")
     return sorted(groups.values(), key=lambda g: (-len(g["members"]),g["title"],g["id"]))

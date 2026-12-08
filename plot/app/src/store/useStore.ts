@@ -91,7 +91,7 @@ export function defaultSeries(datasetId: string): SeriesMapping {
     lineStyle: 'solid',
     symbol: '',
     opacity: 1,
-    trendline: 'linear',
+    trendline: 'none',
     errorDisplay: 'bars',
   };
 }
@@ -111,6 +111,34 @@ function initialSeries(dataset: Dataset, template: ChartTemplate | null): Series
     ...columnsForTemplate(mapping, template, dataset, fallback),
     id: index === 0 ? fallback.id : uid('ser'),
   }));
+}
+
+function remapFitRows(charts: ChartConfig[], datasetId: string, nextRow: (index: number) => number | undefined) {
+  const next = charts.map((chart) => {
+    const targets = new Set(chart.series.filter((series) => series.datasetId === datasetId).map(({ id }) => id));
+    const fits = activeSpectrumFits(chart);
+    const spectrumFits = fits.map((fit) => {
+      const previous = fit.selectedRows;
+      if (!previous?.length || !targets.has(fit.seriesId)) return fit;
+      const selectedRows = previous.map(nextRow).filter((row) => row !== undefined);
+      if (selectedRows.length === previous.length && selectedRows.every((row, i) => row === previous[i])) return fit;
+      return { ...fit, selectedRows };
+    });
+    return spectrumFits.some((fit, i) => fit !== fits[i]) ? { ...chart, spectrumFits } : chart;
+  });
+  return next.some((chart, i) => chart !== charts[i]) ? next : charts;
+}
+
+// A reread constructs new row arrays. Pair identical measurements in occurrence order.
+function reloadedRowPositions(previous: Dataset, next: Dataset) {
+  const positions = new Map<string, number[]>();
+  for (let i = next.rows.length - 1; i >= 0; i--) {
+    const key = JSON.stringify(next.rows[i]);
+    const indices = positions.get(key);
+    if (indices) indices.push(i);
+    else positions.set(key, [i]);
+  }
+  return previous.rows.map((row) => positions.get(JSON.stringify(row))?.pop());
 }
 
 function withoutAutoStart(filter: RowFilter): RowFilter | undefined {
@@ -366,11 +394,19 @@ const documentStore = create<State>()((baseSet, get) => {
         const scan = autoScan ? scanRowFilter(dataset, autoScan) : autoImport ? 'missingColumn' : undefined;
         if (scan && typeof scan !== 'string') dataset.rowFilter = scan;
         else if (dataset.rowFilter?.autoStart) dataset.rowFilter = withoutAutoStart(dataset.rowFilter);
-        const charts = !stored || sameSchema ? state.charts : state.charts.map((chart) => {
+        let charts = !stored || sameSchema ? state.charts : state.charts.map((chart) => {
           if (!chart.series.some((mapping) => mapping.datasetId === data.id)) return chart;
           return { ...chart, series: chart.series.map((mapping) =>
             mapping.datasetId === data.id ? rebindSeries(mapping, stored, dataset) : mapping) };
         });
+        if (stored && (!sameSchema || stored.rows !== dataset.rows)) {
+          let positions: (number | undefined)[] | undefined;
+          charts = remapFitRows(charts, dataset.id, (row) => {
+            if (!sameSchema) return undefined;
+            positions ??= reloadedRowPositions(stored, dataset);
+            return positions[row];
+          });
+        }
         return {
           ...fileSelection(state, dataset, charts),
           datasets: stored
@@ -451,17 +487,23 @@ const documentStore = create<State>()((baseSet, get) => {
         ),
       })),
     deleteRow: (dsId, row) =>
-      set((s) => ({
-        datasets: s.datasets.map((d) => {
-          if (d.id !== dsId) return d;
-          let rowFilter = d.rowFilter;
-          if (rowFilter?.autoStart && rowFilter.first !== undefined) {
-            if (row === rowFilter.first - 1) rowFilter = withoutAutoStart(rowFilter);
-            else if (row < rowFilter.first - 1) rowFilter = { ...rowFilter, first: rowFilter.first - 1 };
-          }
-          return { ...d, rowFilter, rows: d.rows.filter((_, ri) => ri !== row) };
-        }),
-      })),
+      set((s) => {
+        const dataset = s.datasets.find((d) => d.id === dsId);
+        if (!dataset || !Number.isInteger(row) || row < 0 || row >= dataset.rows.length) return s;
+        let rowFilter = dataset.rowFilter;
+        if (rowFilter?.autoStart && rowFilter.first !== undefined) {
+          if (row === rowFilter.first - 1) rowFilter = withoutAutoStart(rowFilter);
+          else if (row < rowFilter.first - 1) rowFilter = { ...rowFilter, first: rowFilter.first - 1 };
+        }
+        const rows = dataset.rows.filter((_, ri) => ri !== row);
+        return {
+          datasets: s.datasets.map((d) => d === dataset ? { ...d, rows, rowFilter } : d),
+          charts: remapFitRows(s.charts, dsId, (index) => {
+            if (index === row || index >= dataset.rows.length) return undefined;
+            return index > row ? index - 1 : index;
+          }),
+        };
+      }),
     deleteColumn: (dsId, col) =>
       set((s) => ({
         datasets: s.datasets.map((d) => {
@@ -502,24 +544,27 @@ const documentStore = create<State>()((baseSet, get) => {
         })),
       })),
     sortByColumn: (dsId, col, asc) =>
-      set((s) => ({
-        datasets: s.datasets.map((d) => {
-          if (d.id !== dsId) return d;
-          const rows = [...d.rows].sort((a, b) => {
-            const va = a[col];
-            const vb = b[col];
-            if (va === vb) return 0;
-            if (va === null) return 1;
-            if (vb === null) return -1;
-            const cmp =
-              typeof va === 'number' && typeof vb === 'number'
-                ? va - vb
-                : String(va).localeCompare(String(vb));
-            return asc ? cmp : -cmp;
-          });
-          return { ...d, rows, rowFilter: d.rowFilter?.autoStart ? withoutAutoStart(d.rowFilter) : d.rowFilter };
-        }),
-      })),
+      set((s) => {
+        const dataset = s.datasets.find((d) => d.id === dsId);
+        if (!dataset) return s;
+        const order = dataset.rows.map((_, i) => i).sort((a, b) => {
+          const va = dataset.rows[a][col];
+          const vb = dataset.rows[b][col];
+          if (va === vb) return 0;
+          if (va === null) return 1;
+          if (vb === null) return -1;
+          const cmp = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb));
+          return asc ? cmp : -cmp;
+        });
+        const positions: number[] = [];
+        order.forEach((source, index) => { positions[source] = index; });
+        const rows = order.map((i) => dataset.rows[i]);
+        const rowFilter = dataset.rowFilter?.autoStart ? withoutAutoStart(dataset.rowFilter) : dataset.rowFilter;
+        return {
+          datasets: s.datasets.map((d) => d === dataset ? { ...d, rows, rowFilter } : d),
+          charts: remapFitRows(s.charts, dsId, (index) => positions[index]),
+        };
+      }),
 
     setActiveChart: (id, view) => set((state) => {
       const chart = state.charts.find((item) => item.id === id);
@@ -649,7 +694,7 @@ const documentStore = create<State>()((baseSet, get) => {
         return {
           charts: s.charts.map((c) =>
             c.id === chartId ? { ...c, series: c.series.length
-              ? [...c.series, { ...defaultSeries(ds.id), trendline: c.series[0].trendline, trendlines: c.series[0].trendlines,
+              ? [...c.series, { ...defaultSeries(ds.id),
                   normalization: c.series[0].normalization }] : initialSeries(ds, s.defaultTemplate) } : c,
           ),
         };
@@ -715,9 +760,10 @@ const documentStore = create<State>()((baseSet, get) => {
       set({
         datasets: p.datasets,
         charts,
-        layout: p.layout,
-        annotations: p.annotations,
-        canvasAnnotations: p.canvasAnnotations,
+        layout: p.layout ? { ...p.layout, showPanelLabels: p.layout.showPanelLabels ?? true }
+          : layoutForCharts({ rows: 1, cols: 1, showPanelLabels: true }, charts.length),
+        annotations: p.annotations ?? [],
+        canvasAnnotations: p.canvasAnnotations ?? [],
         figureWidthMm: validFigureDimension(p.figureWidthMm) ? p.figureWidthMm : 120,
         figureHeightMm: validFigureDimension(p.figureHeightMm) ? p.figureHeightMm : 90,
         activeChartId: active.id,

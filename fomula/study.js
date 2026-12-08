@@ -46,12 +46,27 @@ function renderRoute(key) {
       <summary><small>${esc(edge.type)}</small> ${esc(edge.title)}</summary>
       <div class="step-body"><div class="formula-flow"><div>${edge.inputs.map(anchorButton).join(" + ")}</div><span>→</span>${anchorButton(edge.output)}</div>
         <p>${esc(edge.operation)}</p>${equation(edge.result)}
-        <p class="muted">成立条件　${esc(edge.conditions)}</p></div></details>`;
+        <p class="muted">成立条件　${esc(edge.conditions)}</p>
+        ${edge.reference ? ref(edge.reference.href, edge.reference.label) : ""}</div></details>`;
   }).join("");
+  const names = new Set(route.steps.flatMap(id => relationNames(knowledge.relations[id])));
+  const sourceIds = new Set([...names].filter(name => knowledge.anchors[name]).map(name => knowledge.anchors[name].record));
+  const sources = [...sourceIds].map(id => entries.get(id));
+  const papers = new Set(sources.map(row => row.paper));
+  const incomplete = [...papers].filter(id => !db.papers[id].complete).length;
+  const visual = sources.filter(row => row.notes.includes("原页需视觉复核")).length;
+  const verified = sources.filter(row => row.scientific).length;
+  const needsTranscription = sources.filter(row => row.status === "needs_review").length;
+  const topicReview = [...papers].filter(id => db.papers[id].topic_status === "needs_topic_review").length;
+  const example = route.example;
+  const values = fields => Object.entries(fields).map(([k, v]) => esc(k) + " = " + esc(v.value) + " " + esc(v.unit)).join("，");
   $("routeDetail").innerHTML = `<div class="eyebrow">学习目标</div><h2>${esc(route.goal)}</h2>
+    ${route.research_index ? `<p>${ref(route.research_index, "研究交付索引")} · ${ref("reverse-index.json", "发布文件与核验状态")}</p>` : ""}
     <div class="route-steps">${steps}</div>
-    <div class="study-exercises"><div><h3>数值自检</h3><p>${esc(route.benchmark)}</p></div>
+    <div class="study-exercises"><div><h3>数值自检</h3><p>${esc(route.benchmark)}</p>
+      ${example ? `<p>${esc(example.origin)}</p><p>输入　${values(example.inputs)}</p><p>期望值　${values(example.expected)}</p>` : ""}</div>
       <div><h3>进一步推导</h3><p>${esc(route.question)}</p></div></div>
+    <p class="muted">已绑定 ${sources.length} 条原式，其中 ${verified} 条有上游科学核验回执，${needsTranscription} 条转录待复核，${visual} 条原页待视觉复核。涉及 ${papers.size} 篇来源，其中 ${incomplete} 篇尚未查完全部预期页，${topicReview} 篇的主题待复核。</p>
     <div class="actions"><button class="primary" data-import-route="${esc(key)}" ${route.available ? "" : "disabled"}>将推导和出处加入探索材料</button>
     <small>${route.available ? "公式来自逐篇导出，连接与练习由本项目整理。" : "部分来源版本待核对。"}</small></div>`;
 }
@@ -68,15 +83,44 @@ function renderConnections(family) {
       <p class="muted">${esc(e.conditions)}</p><div class="formula-flow">${e.inputs.map(anchorButton).join(" + ")} → ${anchorButton(e.output)}</div></details>`;
   }).join("");
   const members = new Set(family.members);
-  const leads = knowledge.leads.filter(e => members.has(e.source) || members.has(e.target));
+  // Expand only this neighborhood; global single-letter postings can be very large.
+  const leads = [];
+  let leadCount = 0;
+  const checked = new Set(Object.values(db.inference?.signatures || {}).map(s => s.record));
+  function visible(id) {
+    const r = entries.get(id);
+    return r && !r.page_conflict && (r.scientific || checked.has(id) ||
+      (!r.visual_review_required && r.status !== "needs_review"));
+  }
+  function addLead(source,target,symbol) {
+    if (!visible(source) || !visible(target)) return;
+    leadCount++;
+    if (leads.length < 30) leads.push({source,target,symbol});
+  }
+  for (const [symbol,defs] of Object.entries(knowledge.symbol_index.definitions)) {
+    const users = knowledge.symbol_index.uses[symbol] || [];
+    for (const m of members) {
+      if (defs.includes(m)) for (const t of users) { if (!members.has(t)) addLead(m,t,symbol); }
+      if (users.includes(m)) for (const s of defs) { if (!members.has(s)) addLead(s,m,symbol); }
+    }
+  }
   const suggestions = leads.map(e => {
     const used = members.has(e.source);
     const other = entries.get(used ? e.target : e.source);
     return `<button data-jump="${esc(other.id)}">${esc(e.symbol)} · ${used ? "使用处" : "定义候选"} · p.${esc(other.page)} ${esc(formulaLabel(other))}</button>`;
   }).join("");
+  const physics = db.inference || {};
+  const signatures = Object.entries(physics.signatures || {}).filter(([,s]) => s.family === family.id);
+  const findings = Object.values(physics.claims || {}).filter(c => signatures.some(([k]) => k in c.premises));
+  const claims = findings.map(c => {
+    const results = c.candidates.map(x => x.output + " = " + x.expression +
+      (x.nonzero.length ? "（要求 " + x.nonzero.join("、") + " 均非零）" : ""));
+    return `<details><summary>条件推论 · ${esc(c.domain)}</summary><p>${esc(results.join("；"))}</p>
+      <p>${esc(c.conditions.join("；"))}</p>${c.scale_invariance ? `<p>${esc(c.scale_invariance.failure_regime)}</p>` : ""}</details>`;
+  }).join("");
   $("familyConnections").innerHTML = `<div class="actions"><small>知识点</small>${topic ? topicButton(topic) : '<small>待定位</small>'}
-    ${topic ? `<button data-scope="${esc(topic)}">同知识点公式组</button>` : ""}</div>${methods ? `<div class="actions"><small>数学结构</small>${methods}</div>` : ""}${links}
-    ${leads.length ? `<details><summary>同篇符号线索 · ${leads.length} 条</summary><p class="muted">相距三页以内的一式左端量在另一式右端出现，需对照定义及适用条件。</p><div class="actions">${suggestions}</div></details>` : ""}`;
+    ${topic ? `<button data-scope="${esc(topic)}">同知识点公式组</button>` : ""}</div>${methods ? `<div class="actions"><small>数学结构</small>${methods}</div>` : ""}${links}${claims}
+    ${leads.length ? `<details><summary>同符号线索 · ${leadCount} 条</summary><p class="muted">展示前 ${leads.length} 条定义与使用候选，跨篇须核对物理量、单位与条件。</p><div class="actions">${suggestions}</div></details>` : ""}`;
 }
 
 function importRoute(key) {
@@ -96,6 +140,7 @@ function importRoute(key) {
     };
     parts.push(edge.title + "（" + edge.type + "）\n" + edge.inputs.map(label).join(" + ") + " → " + label(edge.output) +
       "\n" + edge.operation + "\n条件　" + edge.conditions + "\n关系式　" + edge.result);
+    if (edge.reference) parts.push(edge.reference.label + "　" + edge.reference.href);
   }
   parts.push("数值自检　" + route.benchmark, route.question);
   const text = parts.join("\n\n");

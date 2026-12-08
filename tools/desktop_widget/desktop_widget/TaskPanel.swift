@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 struct TaskRow: Decodable, Identifiable {
@@ -7,6 +8,8 @@ struct TaskRow: Decodable, Identifiable {
     let progress: Double?
     let resultPath: String?
     let endedAt: String?
+    let cliRunning: Int?, cliQueued: Int?
+    let queuedBatches: Int?
     let formulaEnabled: Bool?
     let fetchRunning: Bool?
     let paperID: String?, cardAction: String?
@@ -14,11 +17,43 @@ struct TaskRow: Decodable, Identifiable {
 struct CommandFile: Decodable, Identifiable {
     let id: String, name: String, path: String, relativePath: String
 }
+struct PanelFolder: Decodable {
+    let group: String, label: String, path: String
+}
+struct ResearchQuestions: Decodable {
+    let inbox: String, results: String
+
+    func submit(_ text: String) throws {
+        let question = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !question.isEmpty else { throw CocoaError(.validationMissingMandatoryProperty) }
+        let directory = URL(fileURLWithPath: inbox, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let id = UUID().uuidString
+        let record = ["id": id, "submittedAt": ISO8601DateFormatter().string(from: Date()), "question": question]
+        let data = try JSONEncoder().encode(record)
+        try data.write(to: directory.appendingPathComponent(id + ".json"), options: .atomic)
+    }
+}
 struct Snapshot: Decodable {
+    let researchQuestions: ResearchQuestions?
+    let folders: [PanelFolder]?
     let commands: [CommandFile]
     let updated: Double, rows: [TaskRow], warnings: [String]
-    let ended: [TaskRow]
     let app: AppStatus
+    var menuHeader: String {
+        let running = rows.compactMap(\.cliRunning)
+        let web = app.healthyWebCount.map(String.init) ?? "—"
+        let cli = running.isEmpty ? "—" : String(running.reduce(0, +))
+        return "网页 \(web)，运行 \(cli)"
+    }
+    var cliHeader: String? {
+        let totals = rows.compactMap { row -> (Int, Int)? in
+            guard let running = row.cliRunning, let queued = row.cliQueued else { return nil }
+            return (running, queued)
+        }
+        guard !totals.isEmpty else { return nil }
+        return "运行 \(totals.map { $0.0 }.reduce(0, +))，排队 \(totals.map { $0.1 }.reduce(0, +))"
+    }
 }
 
 struct ProjectFolderSize {
@@ -83,6 +118,59 @@ struct ProjectFolderSize {
 
 class Model: ObservableObject {
     @Published var snapshot: Snapshot?
+    @Published private(set) var liveWeb: AppStatus?
+    private var webProcess: Process?
+    var webPaneShown = false { didSet { updateWebMonitor() } }
+    var windowVisible = false { didSet { updateWebMonitor() } }
+
+    private func updateWebMonitor() {
+        guard webPaneShown && windowVisible else {
+            let previous = webProcess
+            webProcess = nil
+            if previous?.isRunning == true { previous?.terminate() }
+            if liveWeb != nil { liveWeb = nil }
+            return
+        }
+        guard webProcess == nil else { return }
+        let child = Process(), pipe = Pipe()
+        child.executableURL = python
+        child.currentDirectoryURL = URL(fileURLWithPath: root)
+        child.arguments = ["-B", "-m", "desktop_widget.web_watch"]
+        child.standardOutput = pipe
+        child.standardError = FileHandle.nullDevice
+        do { try child.run() } catch { return }
+        webProcess = child
+        Task { @MainActor in
+            defer {
+                if self.webProcess === child {
+                    self.webProcess = nil
+                    self.liveWeb = nil
+                }
+                if child.isRunning { child.terminate() }
+            }
+            do {
+                for try await line in pipe.fileHandleForReading.bytes.lines {
+                    guard self.webProcess === child else { break }
+                    self.liveWeb = try JSONDecoder().decode(AppStatus.self, from: Data(line.utf8))
+                }
+            } catch { return }
+        }
+    }
+
+    @Published var question = ""
+    @Published var questionFeedback = ""
+
+    func submitQuestion() {
+        guard let destination = snapshot?.researchQuestions, !question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        do {
+            try destination.submit(question)
+            question = ""
+            questionFeedback = "已收到，下次整点汇总时处理。"
+        } catch {
+            questionFeedback = "提交失败：" + error.localizedDescription
+        }
+    }
+
     @Published var error = ""
     @Published var pinned = false
     @Published var selected = ""
@@ -240,6 +328,7 @@ class Model: ObservableObject {
         }
     }
     func refresh() {
+        updateWebMonitor()
         refreshProjectSize()
         guard !busy else { return }; busy = true
         DispatchQueue.global(qos: .utility).async {
@@ -299,14 +388,38 @@ struct PanelView: View {
                     .background(PanelPalette.orange.opacity(0.48), in: RoundedRectangle(cornerRadius: 12))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("共享任务状态").font(.system(size: 22, weight: .semibold))
-                    Text("每 20 秒更新").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
+                    HStack(spacing: 12) {
+                        Text("共享任务状态").font(.system(size: 22, weight: .semibold))
+                        Text(model.snapshot?.cliHeader ?? "运行 —，排队 —")
+                            .font(.headline.monospacedDigit()).help("科研 CLI 任务")
+                    }
+                    Text("总览每 20 秒更新").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
                 }
                 Spacer()
                 Button { model.pinned.toggle(); setPinned(model.pinned) } label: { Image(systemName: model.pinned ? "pin.fill" : "pin") }
                     .buttonStyle(.borderless).help("置顶 / 普通窗口")
                 Button { model.refresh() } label: { Image(systemName: "arrow.clockwise") }.buttonStyle(.borderless).help("立即刷新")
             }.padding(.horizontal, 20).padding(.vertical, 16).background(PanelPalette.skyWash)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    TextField("你想了解什么？", text: $model.question, onCommit: model.submitQuestion)
+                        .textFieldStyle(.roundedBorder)
+                        .accessibilityLabel("研究提问")
+                    Button("提交问题", action: model.submitQuestion)
+                        .disabled(model.snapshot?.researchQuestions == nil ||
+                                  model.question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    if let destination = model.snapshot?.researchQuestions {
+                        Button("查看结果") {
+                            if !NSWorkspace.shared.open(URL(fileURLWithPath: destination.results)) {
+                                model.questionFeedback = "暂时无法打开结果清单。"
+                            }
+                        }
+                    }
+                }
+                if !model.questionFeedback.isEmpty {
+                    Text(model.questionFeedback).font(.caption).foregroundStyle(PanelPalette.detail)
+                }
+            }.padding(.horizontal, 20).padding(.top, 8)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Button(model.pushingProject ? "推送中…" : "推送整个 project") { model.pushProject() }
                     .disabled(model.pushingProject)
@@ -322,14 +435,8 @@ struct PanelView: View {
             }.font(.system(size: 13)).padding(.horizontal, 20).padding(.vertical, 8)
             Divider()
             if let s = model.snapshot {
-                HStack {
-                    Button { model.selected = app } label: {
-                        Label(app + (s.app.formulaAppOnline ? " · 已连接" : " · 未就绪"), systemImage: "macwindow")
-                    }.buttonStyle(.borderless)
-                    Text("App 运行任务 " + (s.app.formulaAppTurns.map(String.init) ?? "待观测"))
-                    Spacer()
-                }.font(.system(size: 13)).padding(.horizontal, 20).padding(.vertical, 12)
-                let available = Set((s.rows + s.ended).map(category))
+                let web = [s.app, model.liveWeb].compactMap { $0 }.max { ($0.webSampledAt ?? 0) < ($1.webSampledAt ?? 0) } ?? s.app
+                let available = Set(s.rows.map(category) + (s.folders ?? []).map { $0.group })
                 let primary = [app, "paper · 拉取", manual]
                 let categories = primary + available.subtracting(primary).sorted() + ["运行入口"]
                 let current = categories.contains(model.selected) ? model.selected : (categories.first ?? "")
@@ -368,7 +475,9 @@ struct PanelView: View {
                                             get: { entry.formulaEnabled == true },
                                             set: { model.control(.formula, stop: !$0) }
                                         )).toggleStyle(.switch).disabled(model.controlling)
-                                        Text(entry.state).font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
+                                        if entry.state != "运行中" && entry.state != "已暂停" {
+                                            Text(entry.state).font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
+                                        }
                                     }.padding(.horizontal, 12)
                                 }
                                 }
@@ -378,7 +487,7 @@ struct PanelView: View {
                     Divider()
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text(current).font(.system(size: 17, weight: .semibold))
+                            if current != app { Text(current).font(.system(size: 17, weight: .semibold)) }
                             if current == "运行入口" {
                                 Text("点击运行会在终端执行原 command 文件；任务面板不会自动启动它们。").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
                                 ForEach(s.commands) { command in
@@ -391,9 +500,20 @@ struct PanelView: View {
                                         Button("运行") { model.runCommand(command) }
                                     }.padding(12).background(Color.white, in: RoundedRectangle(cornerRadius: 8))
                                 }
+                            } else if current == app {
+                                CodexWebWindows(status: web, newCount: s.app.formulaNewCount,
+                                                queued: s.rows.first { category($0) == app }?.queuedBatches)
+                                    .onAppear { model.webPaneShown = true }
+                                    .onDisappear { model.webPaneShown = false }
                             } else {
-                            if current == app {
-                                CodexWebWindows(online: s.app.formulaAppOnline, turns: s.app.formulaAppTurns, observation: s.app.formulaAppWindows)
+                            HStack {
+                                ForEach((s.folders ?? []).filter { $0.group == current }, id: \.label) { folder in
+                                    Button {
+                                        if !NSWorkspace.shared.open(URL(fileURLWithPath: folder.path, isDirectory: true)) {
+                                            model.controlMessage = "无法打开" + folder.label
+                                        }
+                                    } label: { Label(folder.label, systemImage: "folder") }
+                                }
                             }
                             Text(current == manual ? "登记状态" : "当前任务").font(.system(size: 15)).foregroundStyle(PanelPalette.detail)
                             ForEach(s.rows.filter { category($0) == current }) { row in
@@ -403,10 +523,7 @@ struct PanelView: View {
                                 }
                             }
                             if !s.rows.contains(where: { category($0) == current }) { Text(current == manual ? "暂无导入或标记记录" : "当前没有运行任务").foregroundStyle(PanelPalette.detail) }
-                            Divider()
-                            Text("最近结束的任务").font(.system(size: 15))
-                            ForEach(s.ended.filter { category($0) == current }) { row in TaskCard(row: row) }
-                            if !s.ended.contains(where: { category($0) == current }) { Text("暂无结束结果").font(.system(size: 13)).foregroundStyle(PanelPalette.detail) }
+
                             }
                             ForEach(s.warnings, id: \.self) { Label($0, systemImage: "info.circle").font(.system(size: 13)).foregroundStyle(PanelPalette.detail) }
                         }.padding(18).frame(maxWidth: .infinity, alignment: .leading)
@@ -437,20 +554,39 @@ struct PanelView: View {
 struct AppStatus: Decodable {
     let formulaAppOnline: Bool
     let formulaAppTurns: Int?
+    let readingTurns: Int?
+    let formulaTurns: Int?
     let formulaAppWindows: AppWindowObservation?
+    let formulaNewCount: Int?
+    let webSampledAt: Double?
+    var healthyWebCount: Int? {
+        guard let active = formulaAppTurns, let tabs = formulaAppWindows?.tabs,
+              tabs.allSatisfy({ $0.healthy != nil }) else { return nil }
+        return min(active, tabs.filter { $0.healthy == true }.count)
+    }
 }
 
-struct AppTaskTab: Decodable, Identifiable {
-    let id: String, state: String, checked: String
+struct AppTaskTab: Decodable {
+    let state: String
+    let terminal: Bool
+    let healthy: Bool?
 
-    var tint: Color {
+    var badge: (label: String, tint: Color) {
         switch state {
-        case "等待登录", "任务失败 · 登录受阻": return .orange
-        case "页面无响应", "任务失败 · 页面无响应", "页面进程已退出", "任务失败 · 页面进程已退出", "任务心跳超时", "任务失败 · 任务心跳超时": return .red
-        case "任务已完成": return PanelPalette.deepBlue
-        case "等待执行工具", "等待回答", "等待工具批准", "已发送，等待回答", "等待回答（曾连续 60 秒无变化）": return PanelPalette.sky
-        case "待观测", "任务已中止", "任务失败", "页面导航失败", "任务失败 · 页面导航失败": return PanelPalette.detail
-        default: return PanelPalette.blue
+        case "打开任务页", "准备任务页", "准备临时聊天", "准备提示", "设置模型强度":
+            return ("准备中", PanelPalette.blue)
+        case "上传附件中", "上传附件": return ("上传中", PanelPalette.blue)
+        case "发送中": return (state, PanelPalette.blue)
+        case "已观测到生成": return ("生成中", PanelPalette.blue)
+        case "执行工具": return (state, PanelPalette.blue)
+        case "回答已出现，读取中": return ("提取结果", PanelPalette.deepBlue)
+        case "已提取最终回答": return ("结果已提取", PanelPalette.deepBlue)
+        case "任务已完成": return ("已完成", PanelPalette.deepBlue)
+        case "等待登录", "任务失败 · 登录受阻": return (state, .orange)
+        case "待观测", "任务已中止": return (state, PanelPalette.detail)
+        default:
+            if state.contains("等待") { return ("等待中", PanelPalette.sky) }
+            return (state, .red)
         }
     }
 }
@@ -461,55 +597,41 @@ struct AppWindowObservation: Decodable {
 }
 
 struct CodexWebWindows: View {
-    let online: Bool
-    let turns: Int?
-    let observation: AppWindowObservation?
-    let bundle = "dev.codexwebgpt.launcher"
+    let status: AppStatus
+    let newCount: Int?
+    let queued: Int?
+
     var body: some View {
-        let apps = NSRunningApplication.runningApplications(withBundleIdentifier: bundle)
-        let pids = Set(apps.map { Int($0.processIdentifier) })
-        let windows = (CGWindowListCopyWindowInfo(.optionAll, kCGNullWindowID) as? [[String: Any]] ?? [])
-            .compactMap { window -> (Int, Bool)? in
-                // The 6.2 launcher sets its main window minimum to 720 × 600.
-                // Electron also registers menu strips and a small helper surface at layer zero.
-                guard pids.contains(window[kCGWindowOwnerPID as String] as? Int ?? -1),
-                      (window[kCGWindowLayer as String] as? Int) == 0,
-                      let bounds = window[kCGWindowBounds as String] as? [String: Any],
-                      (bounds["Width"] as? Double ?? 0) >= 720, (bounds["Height"] as? Double ?? 0) >= 600,
-                      let number = window[kCGWindowNumber as String] as? Int else { return nil }
-                return (number, window[kCGWindowIsOnscreen as String] as? Bool ?? false)
-            }.sorted { $0.0 < $1.0 }
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text("Codex Web GPT 窗口").font(.system(size: 17, weight: .semibold))
-                Spacer()
-                Button("查看 App") {
-                    if let app = apps.first { app.unhide(); app.activate(options: []) }
-                }.disabled(apps.isEmpty)
-            }
-            Text((online ? "已连接" : "App 未就绪") + " · App 当前网页任务 " + (turns.map(String.init) ?? "待观测"))
-            if let count = observation?.registered, let tabs = observation?.tabs {
-                ForEach(tabs) { tab in
-                    HStack {
-                        Text("任务页 " + String(tab.id.prefix(8))).font(.system(size: 13, design: .monospaced))
-                            .help(tab.id)
-                        StatusBadge(text: tab.state, tint: tab.tint)
-                        Spacer()
-                        Text(tab.checked).monospacedDigit().foregroundStyle(PanelPalette.detail)
-                    }.font(.system(size: 13))
+        let tabs = status.formulaAppWindows?.tabs ?? []
+        let groups = Dictionary(grouping: tabs.filter { !$0.terminal }, by: { $0.badge.label })
+        VStack(alignment: .leading, spacing: 10) {
+            Text("正常网页 " + (status.healthyWebCount.map(String.init) ?? "待观测"))
+                .font(.system(size: 22, weight: .semibold)).monospacedDigit()
+            Text("精读 " + (status.readingTurns.map(String.init) ?? "待观测") +
+                 "　公式 " + (status.formulaTurns.map(String.init) ?? "待观测"))
+                .monospacedDigit()
+            Divider()
+            Text("新增公式 " + (newCount.map { String($0) + " 条" } ?? "暂不可用"))
+                .font(.system(size: 22, weight: .semibold)).monospacedDigit()
+            Text("较最近图谱快照，按式形去重").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
+            Divider()
+            Text([status.formulaAppOnline ? "已连接" : "未就绪",
+                  "公式待办 " + (queued.map { String($0) + " 批" } ?? "待观测")].joined(separator: " · "))
+            if !groups.isEmpty {
+                ViewThatFits(in: .horizontal) {
+                    HStack { stages(groups) }
+                    VStack(alignment: .leading) { stages(groups) }
                 }
-                let idle = observation?.idle ?? 0
-                if idle > 0 { Text("空闲任务页 " + String(idle)).font(.system(size: 13)) }
-                if count > tabs.count + idle {
-                    StatusBadge(text: "另有 " + String(count - tabs.count - idle) + " 个任务页待观测", tint: PanelPalette.detail)
-                }
-                if count == 0 { Text("当前没有已登记的任务页").font(.system(size: 13)) }
-            } else {
-                StatusBadge(text: "任务页状态待观测", tint: PanelPalette.detail)
             }
-            Text(windows.isEmpty ? "当前未观测到窗口" : windows.map { "窗口 #" + String($0.0) + ($0.1 ? " · 屏幕可见" : " · 当前屏幕未显示") }.joined(separator: "、"))
-                .font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
         }.padding(12).background(Color.white, in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    @ViewBuilder private func stages(_ groups: [String: [AppTaskTab]]) -> some View {
+        ForEach(groups.keys.sorted(), id: \.self) { name in
+            if let tabs = groups[name], let first = tabs.first {
+                StatusBadge(text: name + " " + String(tabs.count), tint: first.badge.tint)
+            }
+        }
     }
 }
 
@@ -572,6 +694,7 @@ struct TaskCard: View {
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var window: NSWindow!
     var item: NSStatusItem!
+    private var statusCounts: AnyCancellable?
     var model: Model!
     func applicationDidFinishLaunching(_ notification: Notification) {
         let root = Bundle.main.object(forInfoDictionaryKey: "TaskProjectRoot") as? String ?? FileManager.default.currentDirectoryPath
@@ -597,14 +720,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             window.setFrameOrigin(NSPoint(x: frame.maxX - 840, y: frame.maxY - 640))
         }
         if window.frame.width < 720 { window.setContentSize(NSSize(width: 820, height: 620)) }
-        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "waveform.path", accessibilityDescription: "任务状态")
+        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.button?.toolTip = "正常监控中的网页和运行中的科研 CLI 任务"
+        statusCounts = model.$snapshot.sink { [weak self] snapshot in
+            self?.item.button?.title = snapshot?.menuHeader ?? "网页 —，运行 —"
+        }
         let menu = NSMenu()
         let show = menu.addItem(withTitle: "显示任务面板", action: #selector(showPanel), keyEquivalent: ""); show.target = self
         menu.addItem(NSMenuItem.separator())
         let quit = menu.addItem(withTitle: "退出任务面板", action: #selector(quitApp), keyEquivalent: "q"); quit.target = self
         item.menu = menu
         window.orderFrontRegardless()
+        model.windowVisible = window.occlusionState.contains(.visible)
         model.start()
         if let position = CommandLine.arguments.firstIndex(of: "--preview"), CommandLine.arguments.count > position + 1 {
             let destination = CommandLine.arguments[position + 1]
@@ -616,6 +743,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 NSApplication.shared.terminate(nil)
             }
         }
+    }
+    func windowDidChangeOcclusionState(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        model.windowVisible = window.occlusionState.contains(.visible)
     }
     func windowShouldClose(_ sender: NSWindow) -> Bool { sender.orderOut(nil); return false }
     @objc func showPanel() { window.orderFrontRegardless() }
