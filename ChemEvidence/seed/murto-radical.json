@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "method_id": "murto-radical",
+  "paper_id": "murto-radical",
+  "doi": "10.1038/s41467-023-39834-2",
+  "title": "Mesitylated trityl radicals, a platform for doublet emission: symmetry breaking, charge-transfer states and conjugated polymers",
+  "method_category": "excited_state",
+  "research_purpose": "计算垂直激发能",
+  "target_system": "mesitylated trityl radicals",
+  "molecular_classes": [
+    "发光三苯甲基自由基"
+  ],
+  "software": "Gaussian",
+  "software_version": "16",
+  "theoretical_method": "unrestricted CAM-B3LYP TD-DFT",
+  "workflow_steps": [
+    "UB3LYP 优化自由基基态",
+    "计算垂直激发能"
+  ],
+  "input_requirements": [
+    "自由基 D0 优化坐标及电子态"
+  ],
+  "parameters": {
+    "functional": {
+      "value": "UCAM-B3LYP",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "basis_set": {
+      "value": "def2-TZVP (excitation)",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "ecp": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "dispersion": {
+      "value": "Grimme D3 (geometry)",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "auxiliary_basis": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "integration_grid": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "scf_threshold": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "geometry_method": {
+      "value": "UB3LYP/def2-SVP (radicals)",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "charge": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multiplicity": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "spin_treatment": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excited_state_method": {
+      "value": "TD-DFT",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "roots": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "solvent": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excited_geometry": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "nto": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "soc": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ip_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ea_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "reorganization_energy": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excitation_definition": {
+      "value": "vertical at optimized radical ground-state geometry",
+      "status": "reported",
+      "evidence_refs": [
+        "murto-radical-e1"
+      ],
+      "rationale": null
+    },
+    "embedding": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multireference": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ct_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "le_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "state_mixing": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "diradical_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    }
+  },
+  "calculated_properties": [
+    {
+      "name": "vertical excitation energy",
+      "definition": "Excitation at optimized D0 geometry",
+      "unit": null,
+      "value": null,
+      "evidence_refs": [
+        "murto-radical-e1"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "applicability": [
+    "mesitylated trityl radicals"
+  ],
+  "limitations": [
+    "闭壳层前体采用不同方法；D1 优化与垂直单点的基组也不同。"
+  ],
+  "validation_evidence": [],
+  "evidence": [
+    {
+      "source_id": "murto-radical-main",
+      "doi": "10.1038/s41467-023-39834-2",
+      "pdf_hash": "c63fab35416e4a2e7e219da302386780edc38fe17ea4627947a974fdafdc896c",
+      "page": 7,
+      "section": "DFT calculations",
+      "locator": null,
+      "quote": "The density functional theory (DFT) calculations were performed using Gaussian 16 program. Ground state geometries were optimized at UB3LYP/def2-SVP level (for radicals) or at B3LYP/def2-SVP level (for αH precursors and CBP). The dispersion correction was conducted by Grimme’s D3 version40. Basing on the optimized ground state geo- metries, the vertical excitation energies were evaluated at UCAM- B3LYP/def2-TZVP by time-dependent DFT (TD-DFT) treatment.",
+      "evidence_id": "P007",
+      "evidence_item_id": "murto-radical-e1",
+      "source_type": "main",
+      "status": "quoted"
+    }
+  ],
+  "reproducibility_status": "INCOMPLETE",
+  "review_status": "pending",
+  "source_file_hash": "c63fab35416e4a2e7e219da302386780edc38fe17ea4627947a974fdafdc896c",
+  "provenance": "performed",
+  "method_sources": [],
+  "inferences": [],
+  "field_evidence": {
+    "target_system": [
+      "murto-radical-e1"
+    ],
+    "workflow_steps": [
+      "murto-radical-e1"
+    ],
+    "theoretical_method": [
+      "murto-radical-e1"
+    ],
+    "software": [
+      "murto-radical-e1"
+    ],
+    "software_version": [
+      "murto-radical-e1"
+    ],
+    "research_purpose": [
+      "murto-radical-e1"
+    ],
+    "applicability": [
+      "murto-radical-e1"
+    ]
+  },
+  "formula_links": [],
+  "resources": null,
+  "structure_hash": null,
+  "raw_data_hash": null,
+  "source_availability": {
+    "main": "available",
+    "si": "available",
+    "note": "正文与配套 SI 均已登记。"
+  }
+}

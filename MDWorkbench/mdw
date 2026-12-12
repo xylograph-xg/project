@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+export PYTHONPATH="$root"
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="$HOME/process/MDWorkbench/matplotlib"
+exec "$HOME/venv/MDWorkbench/bin/python" -m mdworkbench.cli "$@"

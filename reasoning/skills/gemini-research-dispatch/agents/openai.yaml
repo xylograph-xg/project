@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini 科研回复续派"
+  short_description: "自动收发 OLED 科研咨询，核对 Gemini 回复并接续本地任务"
+  default_prompt: "用 $gemini-research-dispatch 处理本轮 Gemini 科研咨询或回复，核对已有研究并派发下一项任务。"

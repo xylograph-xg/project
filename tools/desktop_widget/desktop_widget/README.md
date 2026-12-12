@@ -28,6 +28,8 @@ Web 面板可见时，独立的[只读监视器](web_watch.py)每秒查看启动
 
 科研 CLI 项目可在面板配置的 `folders` 中按按钮标签登记目录，相对路径以配置文件所在目录为基准。快照的 `folders` 返回分组、标签和已解析目录。桌面页显示当前任务并可在 Finder 打开登记目录。历史回执仍可从快照的 `ended` 查询。
 
-CLI 批次总览行提供整数 `cliRunning` 和 `cliQueued`；窗口顶部汇总两个字段，系统菜单栏只汇总运行数，并显示活动任务页中监控正常的数量。网页字段取自任务页观测中的 healthy。
+窗口顶部与菜单栏统一显示“网页 n，Host m”，详情显示“本地模型 m”。网页取更新的 healthy 观测。可选配置 hostQueue 按配置文件所在目录解析为 Host 的 live 目录。快照通过只读 SQLite 事务读取 queue.sqlite，结合 worker.lock 核对 sending 数，返回 Host 行的 hostParallel。无在途请求为 0，缺库、读取失败或在途记录丢失工作锁时为 null。review.lock 和审核事件只用于显示审批状态。面板不派发或审核研究任务。宿主配置指向本机 Host 队列时，Host 分组通过相邻项目的[睡眠控制入口](../../../host/sleep_mode.py)读取状态，用户点击时传入 on 或 off。面板每 5 秒刷新风扇读数，切换会短暂重启 Stats。CLI 批次总览行保留 cliRunning 和 cliQueued。
 
 顶部「你想了解什么？」支持回车或点击「提交问题」。面板按宿主配置 `researchQuestions.inbox` 原子保存每条提问，整点主控答复后可点「查看结果」打开 `researchQuestions.results`。两个路径均相对面板配置文件解析。
+
+公式 queuedBatches 包含等待重试的批次。详情单列队尾重试和暂不派发数量，旧队列仍按原字段显示。

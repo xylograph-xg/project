@@ -1,5 +1,11 @@
 # OLED 公式图谱
 
+[构建](build.py) · [查询](study.py) · [公式分组](families.py) · [推理图](inference_graph.py) · [证据过滤](trust.py)
+
+辅助模块在 [atlas/](atlas/)，离线页面源码在 [web/](web/)。根目录的配置、理论模块链接和 [atlas.js](atlas.js) 仍供旧研究回执定位。
+
+[激子平均能量持续探索与审批](../host/README.md) · [探索运行索引](../../process/host/reverse-index.json)。使用 `python3 study.py research` 查询独立的项目研究层。
+
 公式收录、归并、学习路线和浏览由本项目维护。[理论推导与复算](../reasoning/README.md)由同级 reasoning 项目维护。
 
 [相邻停留时间与三相位测量](../../process/reasoning/research/two-boundary-partitions/PAPER.md)给出一个整圈计时完全通过、但配对时长可排除可逆性的六态例，并用三个相位标签恢复胶体驱动方向。
@@ -41,6 +47,28 @@
 [TMCz-BO 冷却趋势的误差阈值与三重态交换判别](../../process/reasoning/research/triplet-risc-discrimination/report.md)比较五种溶剂，并检验敏化剂注入延迟与分子内等待过程的混淆。可用 `python3 study.py route risc-temperature-robustness` 和 `python3 study.py route triplet-preparation-test` 查询四条新增关系。[复算程序](../reasoning/theory_lab/triplet_discrimination.py) · [结果与图](../../process/reasoning/research/triplet-risc-discrimination/reverse-index.json)
 
 [OLED 多三重态转移速率研究记录](../../process/reasoning/research/triplet-transfer-rates/report.md)核对了自旋–振动耦合、合并三重态后的返回速率和温度斜率。运行 `python3 study.py route spin-vibronic-channels`、`python3 study.py route triplet-effective-risc` 或 `python3 study.py route risc-pl-bounds` 查看原式和适用条件。运行 `python3 ../reasoning/theory_lab/triplet_rates.py` 重算 TMCz-BO 在五种溶剂、六个温度下与荧光数据相容的速率区间。[补充材料与结果索引](../../process/reasoning/research/triplet-transfer-rates/reverse-index.json)
+
+[12 月 12 日午间吸收回执](../../process/fomula/research/review-20261212-124050/report.md)核对磷光寿命与总非辐射损失的可辨识范围。
+
+[12 月 11 日晚间吸收回执](../../process/fomula/research/review-20261211-204035/report.md)新增 275 条出处，核对余辉指数符号与迁移率漏收。
+
+[12 月 11 日午间吸收回执](../../process/fomula/research/review-20261211-124215/report.md)核对场效应迁移率的斜率平方与等量吸附热的量纲。
+
+[12 月 11 日早间吸收回执](../../process/fomula/research/review-20261211-044509/report.md)新增 265 条出处，核对注入效率与内量子效率的分母。
+
+[12 月 10 日晚间复核回执](../../process/fomula/research/review-20261210-184934/report.md)核对多目标优化两式与第 751 批回收情况。
+
+[12 月 10 日早间复核回执](../../process/fomula/research/review-20261210-064907/report.md)核对颜色偏好评分及对象功耗四式。
+
+[12 月 9 日晚间复核回执](../../process/fomula/research/review-20261209-224703/report.md)核对自旋轨道混合前后的辐射速率两式。
+
+[12 月 9 日下午吸收回执](../../process/fomula/research/review-20261209-144529/report.md)收录 121 条出处记录，核对磷光产率的三重态形成与辐射分支。
+
+[12 月 9 日早间吸收回执](../../process/fomula/research/review-20261209-064352/report.md)收录 709 条出处记录，核对 TADF 单重态与三重态猝灭和扩散公式。
+
+[12 月 8 日晚间吸收回执](../../process/fomula/research/review-20261208-224519/report.md)收录 280 条出处记录，核对蓝光器件半寿命外推及激发态衰减原式。
+
+[12 月 8 日下午吸收回执](../../process/fomula/research/review-20261208-143842/report.md)收录 422 条出处记录，核对半寿命缩放与拉伸指数衰减。
 
 [12 月 8 日早间吸收回执](../../process/fomula/research/review-20261208-064307/report.md)收录 346 条出处记录，核查亮度加速寿命式并记录同页缺收。
 
@@ -96,7 +124,7 @@
 
 [共掺 CBP 薄膜的供体衰减与受体敏化小试](../../process/reasoning/research/donor-window/report.html)核对了图 31、有限时间窗内的参数相容区域和一次受体上升沿测量的光子预算。从项目根运行 `python3 donor_window/replay.py` 可重建数值与图。[源码入口](../reasoning/donor_window/replay.py) · [运行索引](../../process/reasoning/research/donor-window/reverse-index.json)
 
-[OLED 理论选题与可行性研究](../../process/reasoning/research/2026-11-28/report.html)比较低偏压猝灭、TADF 速率反演与顶发射角谱三个课题，附论文先例、GitHub 版本和实测基线。运行 `python3 quenching_pilot.py`（NumPy 2.x）可重算六组泵浦剖面的奇异值及对应的发光预测。
+[OLED 理论选题与可行性研究](../../process/reasoning/research/2026-11-28/report.html)比较低偏压猝灭、TADF 速率反演与顶发射角谱三个课题，附论文先例、GitHub 版本和实测基线。运行 `python3 ../reasoning/quenching_pilot.py`（NumPy 2.x）可重算六组泵浦剖面的奇异值及对应的发光预测。
 
 打开[本地图谱](../../process/fomula/index.html)。首页打开可离线交互的三维图谱。点领域、知识点逐层展开，或搜索主题、公式、文献与 DOI 直接定位公式组。选择公式组可查看归属与已整理的推导，继续打开文献出处。选择学习路线时，箭头依次连接输入公式、推导步骤和目标公式。
 
@@ -152,7 +180,7 @@ python3 study.py pending
 - [知识点](topics.json)维护领域、学习目标与先修关系。[定位清单](topic-members.json)以公式组 ID 指向知识点。新增组先进入“待定位”，开发者可通过 `pending` 列出全部，或用 `pending <公式组ID>` 取一组。知识点查询的 `unavailable_routes` 标明相关路线中暂不可导入的部分。
 - [学习路线](learning-routes.json)按关系指定输入、目标、条件、结果与算例。来源绑定论文、PDF 页、PDF 指纹和 LaTeX 指纹。端点缺失或命中多条时保留缺口，暂停该路线的一键导入。
 - [数学结构](methods.json)按原式的排版词元生成检索索引；每次命中保留具体原式。当前识别显式算符，其他等价记法可能尚未命中。
-- [关系构建](knowledge.py)检查先修环、悬空配置和重复定位。[快照查询](study.py)为后续开发提供与网页相同的数据。运行 `python3 -m unittest discover` 检查归并和学习图谱的回归用例。
+- [关系构建](atlas/knowledge.py)检查先修环、悬空配置和重复定位。[快照查询](study.py)为后续开发提供与网页相同的数据。归并和学习图谱的回归命令见下文。
 
 ## 公式归并
 
@@ -161,6 +189,8 @@ python3 study.py pending
 [有依据的映射](family-rules.json)记录分量特例、变量换名和条件等价变形，绑定论文 ID、PDF 指纹和原式指纹。例如层号、偏振方向可作为同一关系的不同实例；取逆、归一化等变形的前提写在组说明中。原式改变后旧规则不会仅凭页码或行号套用。每条记录恰属一组，单条组表示尚无已识别的对应版本。组数随新证据和映射更新，组内各式的取值、适用对象和复核状态分别保留。
 
 ## 数据与更新
+
+本机的 [Git 外置对象与缓存登记](../../process/fomula/source-storage-20261128.json) 记录共享历史对象和字节码的位置。迁移本机工作区时要保留登记中的 Git 对象目录，或先用 `git repack -a` 将历史对象复制回仓库，并检查 `git fsck --full`。
 
 双击[更新图谱.command](更新图谱.command)使用当前结果重建并打开页面。命令行使用 Python 3.9+ 标准库，在项目目录运行：
 
@@ -173,6 +203,16 @@ python3 build.py
 构建期间按文件读取上游的已发布版本，每篇导出均记录独立指纹。快照覆盖本次实际读取的材料。无公式的导出仍在“全部单篇导出”中可查。一个模型示例与同篇候选属于不同来源层，面板分别计数。文献的解释及本项目推论可随证据修订，上游核验结论沿用其发布状态。
 
 [结果索引](../../process/fomula/reverse-index.json)登记页面、按内容指纹保存的数据快照和产生方。课题条目中的 `missing` 列出构建时缺失的登记项；带快照与页面指纹的路线回执用 `page_verification_current` 标记是否对应本次发布。排版依赖本机已有的 [KaTeX](vendor/katex/KATEX-LICENSE)。首次打开和后续浏览均可离线进行。
+
+[路径配置](atlas_common.py)默认沿用相邻目录。迁移时可用 `PROCESS_ROOT`、`FOMULA_OUT`、`FOMULA_CONTROL`、`FOMULA_EXAMPLES` 指定运行根目录、图谱输出、语料控制文件和示例目录。用 `REASONING_ROOT`、`HOST_ROOT` 指定推导与研究查询源码目录，`REASONING_PYTHON` 指定装有 SymPy 和 Pint 的解释器。相对路径以图谱项目目录为基准。旧研究模块的导入仍使用相邻目录的相对链接，包括 [research_paths.py](research_paths.py)。这些链接与 `study.py` 的常规快照查询相互独立。
+
+构建会重新核对每份导出指纹。上次快照校验通过、转换逻辑和导出均未变化且来源链接仍有效时，可复用对应记录。每次都刷新 DOI、原页核对、分组与推论。构建前后核对输入源码和配置的文件标识、长度、纳秒级修改与状态变更时间，以及 Git 版本。单条推论回执或引理卡失效会记入 `unavailable`。外部检查器异常写入标准错误。数学绑定每条限时 3 秒，超限、恒零输出或奇异分母均不进入可执行层。
+
+[查询索引](atlas/index.py)随页面同时切换。`lookup.json.gz` 服务于 `list`、`route`、`physics`、`failures` 和 `research`，`expressions.json.gz` 用于 `new-count`。查询核对发布版本、压缩快照和索引指纹，索引不可用时回退至完整快照。`--snapshot` 始终校验原始数据并重放。可能使用条件推论的查询仍需核对当前引擎锁。
+
+离线页面内嵌 gzip 数据，需支持 `DecompressionStream` 的浏览器。文献详情每批显示 12 条公式。安装好 Node、Playwright 和 Chrome 后，在完整语料构建完成后运行 `node tests/test_atlas.cjs` 验证分批浏览、来源往返、学习路线和探索材料。
+
+从项目根目录运行 `python3 -m unittest discover -s tests`，只收集[本仓测试](tests/)。数学绑定测试通过 `REASONING_PYTHON` 指定的研究环境运行。
 
 ### 按物理量探索推导
 

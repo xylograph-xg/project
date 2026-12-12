@@ -1,0 +1,4 @@
+interface:
+  display_name: "科学研究工作流"
+  short_description: "从可检验问题和竞争解释出发，冻结预测、检验反例，沉淀有适用边界的研究经验。"
+  default_prompt: "使用 $scientific-inquiry 从我库里的公式出发，推导一个可检验的结论或反例，说明成立条件；遇到具体缺口再定向补证。"

@@ -1,0 +1,13 @@
+name: QuantumLab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pyscf=2.15.1
+  - xtb=6.8.0
+  - rdkit=2026.09.3
+  - ase=3.30.0
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib-base=3.11.2
+  - psutil

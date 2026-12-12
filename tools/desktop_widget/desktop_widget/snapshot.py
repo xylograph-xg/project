@@ -162,6 +162,17 @@ def formula_row(config, data, observation):
     if counts:
         detail = ('排队 {queued} 批 · 已备料 {prepared} 批（含处理中）'
                   ' · 归档中 {publishing} 批 · 已归档 {done} 批 · 待核对 {held} 批').format(**counts[0])
+    retries = db_rows(output / 'queue.sqlite3', '''
+        SELECT count(*) AS waiting FROM retry_queue r JOIN batches b ON b.id=r.batch
+        WHERE r.blocked IS NULL AND b.state IN ('review','held')''')
+    if counts and retries:
+        pending = retries[0]['waiting']
+        c = counts[0]
+        c['queued'] += pending
+        detail = (f"排队 {c['queued']} 批（含队尾重试 {pending} 批） · 已备料 {c['prepared']} 批（含处理中）"
+                  f" · 归档中 {c['publishing']} 批 · 已归档 {c['done']} 批 · 暂不派发 {max(0,c['held']-pending)} 批")
+        if owner=='finished' and c['held']>pending:
+            state = '可派发队列已清空'
     if active_receipt and receipt.get('batches'):
         detail += ' · 处理批号 ' + '、'.join(map(str, receipt['batches']))
     if active_receipt and receipt.get('reason'):
@@ -370,12 +381,75 @@ def cli_rows(folder, group, rows, ended, warnings):
                     cliRunning=counts['running'], cliQueued=counts['queued']))
 
 
+def lock_held(path):
+    # A crashed process can leave a sending row behind. The kernel drops its flock.
+    with path.open("rb") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        return False
+
+
+def host_row(folder):
+    """Read only the queue counts. Host keeps the review key and candidate text private."""
+    folder = NativePath(folder)
+    key = str(folder / "queue.sqlite")
+    try:
+        uri = (folder / "queue.sqlite").resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True, timeout=.25)) as db:
+            db.execute("BEGIN")
+            paused, earliest = db.execute("SELECT paused,next FROM control WHERE id=1").fetchone()
+            counts = dict(db.execute("SELECT state,count(*) FROM jobs GROUP BY state"))
+            n = counts.get("sending", 0)
+            unconfirmed = db.execute("""SELECT count(*) FROM jobs j WHERE state='review'
+                AND (SELECT event FROM events e WHERE e.id=j.id AND event IN ('codex_sent','codex_cleared')
+                     ORDER BY e.rowid DESC LIMIT 1)='codex_sent'""").fetchone()[0]
+            active = n if not n or lock_held(folder / "worker.lock") else None
+            auditing = bool(unconfirmed and lock_held(folder / "review.lock"))
+    except (OSError, sqlite3.Error, TypeError, ValueError):
+        return row(key, "Host", "OLED", "本地模型 —", "待观测", "暂时无法读取 Host 队列",
+                   hostParallel=None, icon="cpu")
+    queued = counts.get("queued", 0)
+    reviews = counts.get("review", 0)
+    approved = counts.get("approve", 0)
+    unknown = counts.get("uncertain", 0) + (0 if auditing else unconfirmed)
+    if active is None or unknown:
+        state = "待核对"
+    elif paused:
+        state = "已暂停"
+    elif active:
+        state = "推理中"
+    elif auditing:
+        state = "审核中"
+    elif approved:
+        state = "等待入库"
+    elif reviews:
+        state = "待审核"
+    elif counts.get("leased") or counts.get("received"):
+        state = "处理中"
+    elif queued and earliest > time.time():
+        state = "冷却至 " + time.strftime("%H:%M", time.localtime(earliest))
+    elif queued:
+        state = "待派发"
+    else:
+        state = "等待新题"
+    number = "—" if active is None else str(active)
+    detail = (f"排队 {queued} · 待审 {reviews - int(auditing)} · 审核中 {int(auditing)} · 待入库 {approved}"
+              f"\n已入库 {counts.get('imported', 0)} · 驳回 {counts.get('reject', 0)} · 待核对 {unknown + (n if active is None else 0)}")
+    return row(key, "Host", "OLED 探索", "本地模型 " + number, state, detail,
+               hostParallel=active, icon="cpu")
+
+
 def snapshot(root=ROOT,question_root=None,*,panel=False):
     root=Path(root);rows,ended,warnings,commands=[],[],[],[]
     folders = []
     observation = app_status()
     config_path = root / 'config/task_panel_projects.json'
     config = read(config_path)
+    host = config.get("hostQueue")
+    if isinstance(host, str) and host.strip():
+        rows.append(host_row((config_path.parent / host).resolve()))
     entries = projects(root, config)
     if question_root:entries.append({'name':'question','root':str(question_root),'adapter':'question'})
     for project in entries:

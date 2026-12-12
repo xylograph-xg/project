@@ -1,0 +1,102 @@
+[
+  {
+    "metadata": {
+      "source_id": "cho-md-main",
+      "paper_id": "cho-md",
+      "doi": "10.1038/s41566-024-01458-3",
+      "pdf_hash": "b7378b64f3deef5621e3b1329185a9442edd6071ad890816170bd40dd9e0eb52",
+      "source_type": "main"
+    },
+    "library_path": "MADN主客体双通道能量转移近红外OLED/MADN主客体双通道能量转移近红外OLED.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "cho-md-si",
+      "paper_id": "cho-md",
+      "doi": "10.1038/s41566-024-01458-3",
+      "pdf_hash": "49b633de2daac68ac907a07416ca5f314bf8ea8912e356061e4159fdd4e41c4d",
+      "source_type": "si"
+    },
+    "library_path": "MADN主客体双通道能量转移近红外OLED/补充材料/41566_2024_1458_MOESM1_ESM.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "aizawa-adc-main",
+      "paper_id": "aizawa-adc",
+      "doi": "10.1038/s41586-022-05132-y",
+      "pdf_hash": "a01a1daec2f45e4ef11a7e180d9ddcb11fabc54d144602e58946e6e0cb53f0fc",
+      "source_type": "main"
+    },
+    "library_path": "能级反转产生延迟荧光的实验证据/能级反转产生延迟荧光的实验证据.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "aizawa-adc-si",
+      "paper_id": "aizawa-adc",
+      "doi": "10.1038/s41586-022-05132-y",
+      "pdf_hash": "d52bc3b538661d93213fa9e0e3ac00bd5690f1b1b5e669fca546172c9bdb481c",
+      "source_type": "si"
+    },
+    "library_path": "能级反转产生延迟荧光的实验证据/补充材料/41586_2022_5132_MOESM1_ESM.docx.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "ehrmaier-adc-main",
+      "paper_id": "ehrmaier-adc",
+      "doi": "10.1021/acs.jpca.9b06215",
+      "pdf_hash": "eff38122f042b76f893f07774cdf6541a739cc9eca8e03ea23ce36b96201f8b8",
+      "source_type": "main"
+    },
+    "library_path": "七嗪与聚合氮化碳的单三重态反转/七嗪与聚合氮化碳的单三重态反转.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "ehrmaier-adc-si",
+      "paper_id": "ehrmaier-adc",
+      "doi": "10.1021/acs.jpca.9b06215",
+      "pdf_hash": "9b7148f965cb3737439173fab9d15ad09b4dccc2665917cdf68a850822f2f13b",
+      "source_type": "si"
+    },
+    "library_path": "七嗪与聚合氮化碳的单三重态反转/补充材料/jp9b06215_si_001.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "kim-tddft-main",
+      "paper_id": "kim-tddft",
+      "doi": "10.1039/d5dd00463b",
+      "pdf_hash": "fca4d6f4244fc52df21e25904164c4e2b25ab460f5b0ce2cd7b2b1db685a0193",
+      "source_type": "main"
+    },
+    "library_path": "d5dd00463b/d5dd00463b.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "kim-tddft-si",
+      "paper_id": "kim-tddft",
+      "doi": "10.1039/d5dd00463b",
+      "pdf_hash": "00b294ce96d045650aa6f5c88a9136bfc2a16f816924056cf9d3bac0225ad02a",
+      "source_type": "si"
+    },
+    "library_path": "d5dd00463b/补充材料/d5dd00463b1_suppl.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "murto-radical-main",
+      "paper_id": "murto-radical",
+      "doi": "10.1038/s41467-023-39834-2",
+      "pdf_hash": "c63fab35416e4a2e7e219da302386780edc38fe17ea4627947a974fdafdc896c",
+      "source_type": "main"
+    },
+    "library_path": "均三甲苯基取代三苯甲基自由基发光/均三甲苯基取代三苯甲基自由基发光.pdf"
+  },
+  {
+    "metadata": {
+      "source_id": "murto-radical-si",
+      "paper_id": "murto-radical",
+      "doi": "10.1038/s41467-023-39834-2",
+      "pdf_hash": "a2cc73a140c5341601d2f18d42802116cf7084d48fdfd57b7c560ab87a6dcb5f",
+      "source_type": "si"
+    },
+    "library_path": "均三甲苯基取代三苯甲基自由基发光/补充材料/41467_2023_39834_MOESM1_ESM.pdf"
+  }
+]

@@ -25,6 +25,47 @@ class PanelSnapshotTest(unittest.TestCase):
         self.fetch = self.enterContext(patch('fetch.api.fetch_service__panel_status', create=True,
                                             return_value={'state': 'running'}))
 
+    def test_host_badge_counts_only_confirmed_local_requests(self):
+        config = self.root / 'config'
+        config.mkdir()
+        folder = self.root / 'live'
+        folder.mkdir()
+        (config / 'task_panel_projects.json').write_text(json.dumps({'hostQueue': '../live'}))
+
+        def observe():
+            return next(r for r in snapshot(self.root, panel=True)['rows'] if r['group'] == 'Host')
+
+        missing = observe()
+        self.assertIsNone(missing['hostParallel'])
+        self.assertEqual(missing['title'], '本地模型 —')
+        path = folder / 'queue.sqlite'
+        self.assertFalse(path.exists())
+        with closing(sqlite3.connect(path)) as db:
+            db.executescript("""
+                CREATE TABLE control(id,paused,next);
+                INSERT INTO control VALUES(1,0,0);
+                CREATE TABLE jobs(id,state);
+                INSERT INTO jobs VALUES(1,'queued'),(2,'leased'),(3,'review'),(4,'imported');
+                CREATE TABLE events(id,event);
+            """)
+            self.assertEqual(observe()['hostParallel'], 0)
+            db.executescript("UPDATE jobs SET state='sending' WHERE id IN (1,2);")
+            with (folder / 'worker.lock').open('w') as worker:
+                fcntl.flock(worker, fcntl.LOCK_EX)
+                current = observe()
+                self.assertEqual(current['hostParallel'], 2)
+                self.assertEqual(current['title'], '本地模型 2')
+                self.assertIn('待审 1', current['detail'])
+                self.assertIn('已入库 1', current['detail'])
+                self.assertEqual(current['state'], '推理中')
+            self.assertIsNone(observe()['hostParallel'])
+            db.executescript("UPDATE jobs SET state='queued' WHERE id IN (1,2); INSERT INTO events VALUES(3,'codex_sent');")
+            with (folder / 'review.lock').open('w') as reviewer:
+                fcntl.flock(reviewer, fcntl.LOCK_EX)
+                self.assertEqual(observe()['state'], '审核中')
+                self.assertEqual(observe()['hostParallel'], 0)
+            self.assertEqual(observe()['state'], '待核对')
+
     def test_default_and_panel_do_not_collect_retired_workflows(self):
         for name in ('web-card-service.json', 'literature-level1-service.json', 'seed-tracking-error.json'):
             (self.data / name).write_text('{"state":"running"}')
@@ -84,6 +125,14 @@ class PanelSnapshotTest(unittest.TestCase):
             db.executescript("CREATE TABLE batches(state); INSERT INTO batches VALUES ('app_queued'),('app_prepared'),('publishing'),('done'),('held');")
         self.assertEqual(formula()['queuedBatches'], 1)
         self.assertIn('排队 1 批 · 已备料 1 批（含处理中） · 归档中 1 批 · 已归档 1 批 · 待核对 1 批 · 处理批号 7', formula()['detail'])
+        with closing(sqlite3.connect(output / 'queue.sqlite3')) as db:
+            db.executescript('''ALTER TABLE batches ADD COLUMN id;
+                UPDATE batches SET id=rowid;
+                CREATE TABLE retry_queue(batch,blocked);
+                INSERT INTO retry_queue VALUES(5,NULL),(4,NULL);''')
+        self.assertEqual(formula()['queuedBatches'], 2)
+        self.assertIn('含队尾重试 1 批', formula()['detail'])
+        self.assertIn('暂不派发 0 批', formula()['detail'])
         self.app.update(formulaAppOnline=False, formulaAppTurns=None)
         self.assertIn('App 未就绪', formula()['detail'])
         status.update(state='offline', pid=None)

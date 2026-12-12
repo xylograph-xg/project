@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import test_links
 
-HUB = Path(__file__).resolve().parents[1]
+HUB = Path(__file__).absolute().parents[1]
 sys.path.insert(0, str(HUB))
 import sync_tools as sync
 

@@ -20,7 +20,7 @@
   "proof": "消元得 ηout=s/(r−b)。对给定 b，物理约束等价于 b∈[0,B]，因为 r−s 仿射且端点取最小值。反向构造辐射率 r−b 和收集概率 s/(r−b)，在整条曲线上均复现同一 τ 和 Y。求导得 N(b)/(r−b)²。分母严格正、分子对 b 仿射，因此两端穷尽可行方向。若 s₁≠s₀，翻转阈值为 (s₁r₀−s₀r₁)/(s₁−s₀)。",
   "counterexample": "取 r=2+2h、s=1/2+7h/10。b=0、4/7、3/2 给出同一 τ 和 Y，对应出光效率递增、恒定、递减。去掉仿射条件，r=2、s=1+h(1−h)、b=0 时，两端相等而中间存在峰值。",
   "solver": "../reasoning/orientation_identifiability.py",
-  "solver_sha256": "5b16f6518c5b5bd98e1c94927adb6b7f67a4927e124223ea44cf2a2728b6c898",
+  "solver_sha256": "f1c56b21b3f9701e3aa9bd1e0e8eed5de895f4ff82914805912acaf6eec74029",
   "prior_art": {
     "date": "2026-12-06",
     "queries": [

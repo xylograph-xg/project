@@ -134,6 +134,6 @@
   "storage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "storage/sqlite.py": "1fc987d2623a83204c9eb9aeab87bcdc75b5b9c5922448fcf3c26b55cf300f7f",
   "tests/test_audit_regressions.py": "4e07af4238fa210309d4116b3bb0581750e0f6c2fa812b1093c35eedd043e4ca",
-  "tests/test_core.py": "51c650fff06bb2c9a3ac82128db0b163d52c4f9a9a474b72f8eda38955b0bb25"
+  "tests/test_core.py": "0273b048d83a9f38e55134efed2949fa3f652500bda400d1ac4da93ea2588d5b"
 }
 ```

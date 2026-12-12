@@ -49,31 +49,31 @@
       ],
       "environment": "已登录 Codex Web GPT Full、临时聊天、Codex Native2、Codex CLI",
       "status": "source_inspected",
-      "inspected_at": "2026-11-29",
+      "inspected_at": "2026-12-12",
       "observed_source_files_sha256": {
-        "README.md": "3fe96d77e80ec488ec63099765812efb22978b0d0d033372261a05717f5cb9a8",
+        "README.md": "0605cd2c8a4f364bb648a1d535ae1f69e1b5c98955fb7859a72674d442736635",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
-        "api.py": "aea28dbb2e3131625e9814a7f103eb9c32bfcb3a793713ae30beb63425e44fbb",
-        "interface.json": "a65d536c2c3ab7b6f2568459b55428302e3dccc2e39e55d201df351d5b9dbc48",
+        "api.py": "85d9ce3493d7177a11043118f1bb43d77956f57d00f195f8e5ead44b994c4d97",
+        "interface.json": "5860f1f16ddb82a146b1badbd108d13eaede86d14b200299b62d46898211c3be",
         "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
         "setup.cfg": "15d16abb5ba9eb774ec7a80b5825f7e5a717cf417344e7054bf2c8e2178a3890",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_client.py": "4b940a535d84e5e2b67714771cf4d51292981f42aeeea7f7a90a8ce173413520"
+        "tests/test_client.py": "2fe9fcfcaa2d3c94464e1df322f9400a7ce4079e97d92f7e3e5fc28b66952888"
       },
       "verified_at": null,
       "verified_source_files_sha256": {},
-      "verification": "文献制卡仍调用 document_turn，正文和综合标记已通过离线解析，无需修改队列。",
+      "verification": "已核对原键、CLI 实际输入指纹和命令验收，客户端与调度 30 项本地测试通过。",
       "current_source_files_sha256": {
-        "README.md": "3fe96d77e80ec488ec63099765812efb22978b0d0d033372261a05717f5cb9a8",
+        "README.md": "0605cd2c8a4f364bb648a1d535ae1f69e1b5c98955fb7859a72674d442736635",
         "__init__.py": "e6a2cd2a4b36d0a21213b66d110e3fd37562efa8d5b36f41ac85db52d982c7a4",
         "__main__.py": "97194f8f36876c9aeb75cc510efe37232f308d92c8f82160e37d7ae11072d3a4",
-        "api.py": "aea28dbb2e3131625e9814a7f103eb9c32bfcb3a793713ae30beb63425e44fbb",
-        "interface.json": "a65d536c2c3ab7b6f2568459b55428302e3dccc2e39e55d201df351d5b9dbc48",
+        "api.py": "85d9ce3493d7177a11043118f1bb43d77956f57d00f195f8e5ead44b994c4d97",
+        "interface.json": "5860f1f16ddb82a146b1badbd108d13eaede86d14b200299b62d46898211c3be",
         "pyproject.toml": "ad41b5014e61f09ea8ba291caac35a20e1e119de7a823fa0735e98b0e377ccd5",
         "setup.cfg": "15d16abb5ba9eb774ec7a80b5825f7e5a717cf417344e7054bf2c8e2178a3890",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tests/test_client.py": "4b940a535d84e5e2b67714771cf4d51292981f42aeeea7f7a90a8ce173413520"
+        "tests/test_client.py": "2fe9fcfcaa2d3c94464e1df322f9400a7ce4079e97d92f7e3e5fc28b66952888"
       },
       "sync_state": "current"
     },
@@ -92,63 +92,67 @@
         "desktop_queue_directory"
       ],
       "status": "source_inspected",
-      "inspected_at": "2026-11-28",
+      "inspected_at": "2026-12-11",
       "verified_at": null,
       "current_source_files_sha256": {
-        "README.md": "15fa88f43287727d58f0d1d4a344e4720e406081f76f7c8dcb8223e37da44e2d",
+        "README.md": "bac73059cdd693e06ed58461b9b926fbc0aec601482af1fc4fc50053a6109906",
         "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
         "__main__.py": "6511c24f9c0432c4d867ee2f325f82fdc1ac948be6314f8fbaa3d1a725bc9a76",
         "api.py": "8541afae3506dc532b50a67fc6136b72a52f57822727a19cd5474fef9a4b428e",
-        "app_queue.py": "c14b48d6c21e12ca359e17fb15a8c15d2fbaf90f3eb257ec015ec08e73e82a44",
+        "app_queue.py": "bb24c31aee549ff0e3fb238280367dc703c3c43aa50625a88998ee622652fdc2",
         "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
         "formula_only.py": "35ba56486b823c10c69ee9ad78c0bb56d58055c518857ae493b817905744fda2",
         "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
         "formula_queue.py": "a265268dfad4b891c5a5a52aeb8aac7a2bd07e60d1b86c8766210a5bf5ee138e",
         "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
-        "interface.json": "dd0499527e112787842509cb5cc551e4430741dcee9b34612a3270d10909c56c",
+        "interface.json": "8e0d401fb96ed2f97e37a0a6a1c7b99b830105d545f0a6e25bf63e1ab8f0d0fc",
         "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
-        "owner.py": "a8a30523340d514d95eaf74cfde8b2204c9dbff262dd0eaf66aafb5acb9e23bd",
+        "owner.py": "fa46c46e2994043b34d3728425eb43c1bd9c63f8f0f4faa9b9d09433064b0567",
         "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
         "pyproject.toml": "1f09280e38fbb1a5e636044b70f45e348449facc99ec76484c71cbbbd0ced8a8",
+        "retry_queue.py": "256ec1e8561b9b0f79d0ee3d64ccf46e394089e972d05bde7c7ee13adb79a4a0",
         "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/test_app_queue.py": "0578d89ca2dd9881eaf0cd3f5f31db2ec1305c772a0dd90e73a3d9321d040b04",
         "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
         "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
-        "tests/test_owner.py": "ab40a6cf6b748a284750114739ef4634b2ed56d53198478bd282d550f7283378",
+        "tests/test_owner.py": "54eab83a9c938a0831c03ce97289bf2d4c93b2e542214bec3cd1de0b78cfb60f",
         "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
         "tests/test_project_entry.py": "1cf54f82ad0fb2feb435cd416378c013ff3e7f224b14652595b1038f25791873",
-        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
+        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d",
+        "tests/test_retry_queue.py": "3332fdaf50cae244e26ba9adb63572224845cf5b2d2533c8f185243ecd5e6e78"
       },
       "sync_state": "current",
       "observed_source_files_sha256": {
-        "README.md": "15fa88f43287727d58f0d1d4a344e4720e406081f76f7c8dcb8223e37da44e2d",
+        "README.md": "bac73059cdd693e06ed58461b9b926fbc0aec601482af1fc4fc50053a6109906",
         "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
         "__main__.py": "6511c24f9c0432c4d867ee2f325f82fdc1ac948be6314f8fbaa3d1a725bc9a76",
         "api.py": "8541afae3506dc532b50a67fc6136b72a52f57822727a19cd5474fef9a4b428e",
-        "app_queue.py": "c14b48d6c21e12ca359e17fb15a8c15d2fbaf90f3eb257ec015ec08e73e82a44",
+        "app_queue.py": "bb24c31aee549ff0e3fb238280367dc703c3c43aa50625a88998ee622652fdc2",
         "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
         "formula_only.py": "35ba56486b823c10c69ee9ad78c0bb56d58055c518857ae493b817905744fda2",
         "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
         "formula_queue.py": "a265268dfad4b891c5a5a52aeb8aac7a2bd07e60d1b86c8766210a5bf5ee138e",
         "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
-        "interface.json": "dd0499527e112787842509cb5cc551e4430741dcee9b34612a3270d10909c56c",
+        "interface.json": "8e0d401fb96ed2f97e37a0a6a1c7b99b830105d545f0a6e25bf63e1ab8f0d0fc",
         "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
-        "owner.py": "a8a30523340d514d95eaf74cfde8b2204c9dbff262dd0eaf66aafb5acb9e23bd",
+        "owner.py": "fa46c46e2994043b34d3728425eb43c1bd9c63f8f0f4faa9b9d09433064b0567",
         "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
         "pyproject.toml": "1f09280e38fbb1a5e636044b70f45e348449facc99ec76484c71cbbbd0ced8a8",
+        "retry_queue.py": "256ec1e8561b9b0f79d0ee3d64ccf46e394089e972d05bde7c7ee13adb79a4a0",
         "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/test_app_queue.py": "0578d89ca2dd9881eaf0cd3f5f31db2ec1305c772a0dd90e73a3d9321d040b04",
         "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
         "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
-        "tests/test_owner.py": "ab40a6cf6b748a284750114739ef4634b2ed56d53198478bd282d550f7283378",
+        "tests/test_owner.py": "54eab83a9c938a0831c03ce97289bf2d4c93b2e542214bec3cd1de0b78cfb60f",
         "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
         "tests/test_project_entry.py": "1cf54f82ad0fb2feb435cd416378c013ff3e7f224b14652595b1038f25791873",
-        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
+        "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d",
+        "tests/test_retry_queue.py": "3332fdaf50cae244e26ba9adb63572224845cf5b2d2533c8f185243ecd5e6e78"
       },
       "verified_source_files_sha256": {},
-      "verification": "已核对渐进停止与面板、手选制卡和公式接入。"
+      "verification": "核对队尾重试、同键终态证据与面板计数。65 项本地回归通过，七类回执副本完成离线备料，逐篇结果契约不变。"
     },
     {
       "id": "desktop_widget",
@@ -164,45 +168,45 @@
       "status": "source_inspected",
       "verified_at": null,
       "current_source_files_sha256": {
-        "README.md": "871174d0dca3a6618ef26afa9ac09385cceae24bdb281278b587766dc4cb2455",
-        "TaskPanel.swift": "118483bd60a6148babb6ec298ed8994602d60620ba691a74b3387802c385b867",
+        "README.md": "02a849abb75871bb21d4444da62fa6518fddf58331b92362be4cda11d8bf85af",
+        "TaskPanel.swift": "0f04c432aed030498a9fb270054f6950aada3e0395c189997d5f64569b353f62",
         "__init__.py": "078975e13a62652e925d3c196677526ca623e526ba3ee1985870ae67e0e2ca8f",
         "api.py": "eec65b732bc369c5216bb8eecc31191b7950850b19f47f8158353ea537d5bd3e",
         "app_windows.py": "96655a6fad109c1288143cb23b2be498f22cb7c4490544aa55cf1419bf0af800",
         "control.py": "8dfa631eb584cdf587e0e1f9d8edc3cef0607cb5db1e4c705aecdbda46676794",
-        "interface.json": "83f2158568026a07ec38d487bc2521d3b92dd1a53601fec7fb0e6fc448d8635d",
+        "interface.json": "1e728c87f6ae0544e96f01218c8a4d9ed521ccc946b1c3a8d3cc85abfe607d49",
         "panel_config.py": "19f58a24ab4b2fcb19112b6b079de2b67548f78b2ce0878ebfb5bd969dd7b71a",
         "pyproject.toml": "880bd4217f68e6f86c91e80649deb6594dfdda681363db590ebf04c57956577f",
-        "snapshot.py": "15aa4b427431c4a99134562ea254d9e95efa2c989840f92019a32a8a99afb328",
+        "snapshot.py": "e02012349409e1477e310a0f40e94d1ad7dc37645c8a4db3b9f03f7baf582a69",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/test_app_windows.py": "3bdacf639bec232feabbad5d723a8e194f3a184f0b2709e6aaba2bd5293e4564",
         "tests/test_panel_boundaries.py": "8e36bfb360138d807f7d08a53a025831a26c6c64beba1ba765033ead61eacd7c",
-        "tests/test_panel_snapshot.py": "d5a093ab640801bbcb7fd0b6e792a529ce94dcc33f00cd4073832e7d51f8191f",
+        "tests/test_panel_snapshot.py": "3bab65b39cf030bdc08bbf91d6b3b7b96867d7cf88888d400b3a7bd8fa7225f5",
         "web_watch.py": "40a6924fd7cfd9e5f2b78b8d23eee60d40407cac6076960ce048015f79940328",
         "启动任务面板.command": "839c888467c0842f01bb9baff51e2b5d679dd990b6265d0843e906784fb3a469"
       },
       "sync_state": "current",
-      "inspected_at": "2026-12-04",
+      "inspected_at": "2026-12-12",
       "observed_source_files_sha256": {
-        "README.md": "871174d0dca3a6618ef26afa9ac09385cceae24bdb281278b587766dc4cb2455",
-        "TaskPanel.swift": "118483bd60a6148babb6ec298ed8994602d60620ba691a74b3387802c385b867",
+        "README.md": "02a849abb75871bb21d4444da62fa6518fddf58331b92362be4cda11d8bf85af",
+        "TaskPanel.swift": "0f04c432aed030498a9fb270054f6950aada3e0395c189997d5f64569b353f62",
         "__init__.py": "078975e13a62652e925d3c196677526ca623e526ba3ee1985870ae67e0e2ca8f",
         "api.py": "eec65b732bc369c5216bb8eecc31191b7950850b19f47f8158353ea537d5bd3e",
         "app_windows.py": "96655a6fad109c1288143cb23b2be498f22cb7c4490544aa55cf1419bf0af800",
         "control.py": "8dfa631eb584cdf587e0e1f9d8edc3cef0607cb5db1e4c705aecdbda46676794",
-        "interface.json": "83f2158568026a07ec38d487bc2521d3b92dd1a53601fec7fb0e6fc448d8635d",
+        "interface.json": "1e728c87f6ae0544e96f01218c8a4d9ed521ccc946b1c3a8d3cc85abfe607d49",
         "panel_config.py": "19f58a24ab4b2fcb19112b6b079de2b67548f78b2ce0878ebfb5bd969dd7b71a",
         "pyproject.toml": "880bd4217f68e6f86c91e80649deb6594dfdda681363db590ebf04c57956577f",
-        "snapshot.py": "15aa4b427431c4a99134562ea254d9e95efa2c989840f92019a32a8a99afb328",
+        "snapshot.py": "e02012349409e1477e310a0f40e94d1ad7dc37645c8a4db3b9f03f7baf582a69",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/test_app_windows.py": "3bdacf639bec232feabbad5d723a8e194f3a184f0b2709e6aaba2bd5293e4564",
         "tests/test_panel_boundaries.py": "8e36bfb360138d807f7d08a53a025831a26c6c64beba1ba765033ead61eacd7c",
-        "tests/test_panel_snapshot.py": "d5a093ab640801bbcb7fd0b6e792a529ce94dcc33f00cd4073832e7d51f8191f",
+        "tests/test_panel_snapshot.py": "3bab65b39cf030bdc08bbf91d6b3b7b96867d7cf88888d400b3a7bd8fa7225f5",
         "web_watch.py": "40a6924fd7cfd9e5f2b78b8d23eee60d40407cac6076960ce048015f79940328",
         "启动任务面板.command": "839c888467c0842f01bb9baff51e2b5d679dd990b6265d0843e906784fb3a469"
       },
       "verified_source_files_sha256": {},
-      "verification": "从宿主启动器重建，macOS 菜单栏实读“网页 1，运行 0”，快照仅计一页等待回答，排除四个空闲页。"
+      "verification": "工作台启动器重建并实测 Host 睡眠开关，宿主 17 项测试通过。原设置已恢复。"
     },
     {
       "id": "fetchpdf",
@@ -447,6 +451,16 @@
         "../fetch/discovery_bridge.py"
       ],
       "notes": "当前fetch.discovery_bridge通过crawler.api.load_metadata_parsers复用登记工具的解析器，隔离其顶层模块；来源HTTP与游标仍由fetch控制。"
+    },
+    {
+      "project_name": "host",
+      "source_files": [
+        "sleep_mode.py"
+      ],
+      "used_by": [
+        "../../tools/desktop_widget/desktop_widget/TaskPanel.swift"
+      ],
+      "notes": "Host 栏读取睡眠状态，用户切换时调用 on 或 off。"
     }
   ]
 }

@@ -320,6 +320,11 @@
         "paper": "2bb4ce50-3464-486c-a2b6-72381325e93d",
         "pdf_sha256": "f3c13865b63bf081c05b54494e22e9f6aac4b266219a4b673b294f80a0713803",
         "latex_sha256": "20b7e9bfa40f3dfad17108722e20b33206c5ad97ef54e0ec90b17323e5f3862e"
+      },
+      {
+        "paper": "1121f119-3ccd-49e9-a382-808d0f255a17",
+        "pdf_sha256": "dc684b5af6f27071aa06d3180026324bd86c48c896252e8adc00ad56721e3e3a",
+        "latex_sha256": "57a50bf9ebe385eebcb7322e21266eafb675001eb5275c9681c3f7017719fa7e"
       }
     ]
   },
@@ -649,6 +654,40 @@
         "paper": "02685bde-5148-42dc-895e-7523319cadb2",
         "pdf_sha256": "f1359ee34e2c91e3e734d847396ee6e55d9c4c93497337f815fc7ff6f7adfda0",
         "latex_sha256": "612b9ddb3fca067cd5458de0dd6b38cf9adb67b0228e087b79b1ffb2d962aec0"
+      }
+    ]
+  },
+  {
+    "key": "08c19fb3f0317b0766512e7cf72990161bd7446cb4421c401cc3f8df88c10a1f",
+    "title": "延迟荧光与瞬时荧光量子产率之比",
+    "reason": "式（1）的两个 I 表示同次衰减的积分面积，对应式（3.6）的时间积分。瞬时面积和瞬时产率均非零且两段探测响应可比时，乘以瞬时产率可得延迟产率。峰高不可直接代入。",
+    "sources": [
+      {
+        "paper": "1a29a1d5-bb29-4409-975c-df82b4cdb2cc",
+        "pdf_sha256": "c1d52c1a428053dfff37278eba018bab2644bac257f4ea9e5496fdd84e57128f",
+        "latex_sha256": "494ad8b5f2bdbe93e2e17e695325b5dbe2f118749e58354d30cc021f1b2390fe"
+      },
+      {
+        "paper": "0f75f94b-50aa-4c3b-a4f7-96f038d2334d",
+        "pdf_sha256": "1c280d279e88b4bb799fb836e3c17cb3e3037124012692ccb2993f5fec205102",
+        "latex_sha256": "4a0a06921fb9af2ac661e47faacb4415ebca632c5774156f2d82ae698d5f0f06"
+      }
+    ]
+  },
+  {
+    "key": "alternant-fock-offdiagonal",
+    "title": "Fock 矩阵非对角元的密度修正",
+    "reason": "同篇式（39b）和（45c）沿用相同的 β、P 与 γ。前者用于不同原子，后者限交替烃中分属两类的原子。同类不同原子按原页式（45b）取零。",
+    "sources": [
+      {
+        "paper": "11d5a767-d76b-4989-b1ed-707ce11bdff3",
+        "pdf_sha256": "dd59247a4ae244bc7713ebe2c1bc10dff836c74524b0d32f1b77d24d39972138",
+        "latex_sha256": "71c7a3b45ba18ae0ef1d84c489dff097e65986643688662e26c70f36dfe23581"
+      },
+      {
+        "paper": "11d5a767-d76b-4989-b1ed-707ce11bdff3",
+        "pdf_sha256": "dd59247a4ae244bc7713ebe2c1bc10dff836c74524b0d32f1b77d24d39972138",
+        "latex_sha256": "0fc6acae928498e1ce652d8a1799fe398979ef7b99c024e151dbb9cccee78d67"
       }
     ]
   }

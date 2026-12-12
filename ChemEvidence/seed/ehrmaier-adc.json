@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "method_id": "ehrmaier-adc",
+  "paper_id": "ehrmaier-adc",
+  "doi": "10.1021/acs.jpca.9b06215",
+  "title": "Singlet−Triplet Inversion in Heptazine and in Polymeric Carbon Nitrides",
+  "method_category": "excited_state",
+  "research_purpose": "计算垂直单重态和三重态能量",
+  "target_system": "heptazine (Hz)",
+  "molecular_classes": [
+    "七嗪"
+  ],
+  "software": "TURBOMOLE",
+  "software_version": null,
+  "theoretical_method": "ADC(2)",
+  "workflow_steps": [
+    "MP2 优化 S0 几何",
+    "计算垂直单重态和三重态能量"
+  ],
+  "input_requirements": [
+    "Hz 的 MP2 基态几何"
+  ],
+  "parameters": {
+    "functional": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "basis_set": {
+      "value": "cc-pVDZ",
+      "status": "reported",
+      "evidence_refs": [
+        "ehrmaier-adc-e2"
+      ],
+      "rationale": null
+    },
+    "ecp": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "dispersion": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "auxiliary_basis": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "integration_grid": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "scf_threshold": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "geometry_method": {
+      "value": "MP2 on S0",
+      "status": "reported",
+      "evidence_refs": [
+        "ehrmaier-adc-e1"
+      ],
+      "rationale": null
+    },
+    "charge": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multiplicity": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "spin_treatment": {
+      "value": "singlet and triplet",
+      "status": "reported",
+      "evidence_refs": [
+        "ehrmaier-adc-e1"
+      ],
+      "rationale": null
+    },
+    "excited_state_method": {
+      "value": "ADC(2)",
+      "status": "reported",
+      "evidence_refs": [
+        "ehrmaier-adc-e1"
+      ],
+      "rationale": null
+    },
+    "roots": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "solvent": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excited_geometry": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "nto": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "soc": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ip_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ea_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "reorganization_energy": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excitation_definition": {
+      "value": "vertical, S0 geometry",
+      "status": "reported",
+      "evidence_refs": [
+        "ehrmaier-adc-e1"
+      ],
+      "rationale": null
+    },
+    "embedding": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multireference": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ct_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "le_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "state_mixing": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "diradical_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    }
+  },
+  "calculated_properties": [
+    {
+      "name": "ΔEST",
+      "definition": "E(S1) − E(T1), vertical at MP2 S0 geometry",
+      "unit": "eV",
+      "value": -0.28,
+      "evidence_refs": [
+        "ehrmaier-adc-e3"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "applicability": [
+    "heptazine (Hz)"
+  ],
+  "limitations": [
+    "孤立分子结果不能直接用于聚合氮化碳或掺杂薄膜。"
+  ],
+  "validation_evidence": [
+    "ehrmaier-adc-e3"
+  ],
+  "evidence": [
+    {
+      "source_id": "ehrmaier-adc-main",
+      "doi": "10.1021/acs.jpca.9b06215",
+      "pdf_hash": "eff38122f042b76f893f07774cdf6541a739cc9eca8e03ea23ce36b96201f8b8",
+      "page": 2,
+      "section": "2.1 Electronic-Structure Calculations",
+      "locator": null,
+      "quote": "The ground-state equilibrium geometries of Hz and several derivatives of Hz were optimized with the second-order Møller−Plesset (MP2) method. The structures are planar and exhibit D3h symmetry. The vertical excitation energies of the singlet and triplet excited states were computed with four wave-function-based electronic-structure methods and with time-dependent density functional theory (TDDFT). We employed a single-reference propagator method (second-order algebraic diagrammatic construction (ADC(2)),18",
+      "evidence_id": "P002",
+      "evidence_item_id": "ehrmaier-adc-e1",
+      "source_type": "main",
+      "status": "quoted"
+    },
+    {
+      "source_id": "ehrmaier-adc-main",
+      "doi": "10.1021/acs.jpca.9b06215",
+      "pdf_hash": "eff38122f042b76f893f07774cdf6541a739cc9eca8e03ea23ce36b96201f8b8",
+      "page": 2,
+      "section": "2.1 Electronic-Structure Calculations",
+      "locator": null,
+      "quote": "Dunning’s correlation-consistent double-ζ basis set (cc- pVDZ)29 was used for all electronic-structure calculations. Calculations for Hz with the triple-ζ basis set (cc-pVTZ) and with the augmented double-ζ basis set (aug-cc-pVDZ) conﬁrmed that the S1 and T1 excitation energies are insensitive to extensions of the double-ζ basis set. The MP2, ADC(2), and CC2 calculations were performed with the TURBOMOLE program package.30",
+      "evidence_id": "P002",
+      "evidence_item_id": "ehrmaier-adc-e2",
+      "source_type": "main",
+      "status": "quoted"
+    },
+    {
+      "source_id": "ehrmaier-adc-main",
+      "doi": "10.1021/acs.jpca.9b06215",
+      "pdf_hash": "eff38122f042b76f893f07774cdf6541a739cc9eca8e03ea23ce36b96201f8b8",
+      "page": 3,
+      "section": "3.1 Heptazine",
+      "locator": null,
+      "quote": "The S1/T1 vertical energy gap is deﬁned as ΔST = ES1 −ET1. For Hz, ΔST = −0.28 eV.",
+      "evidence_id": "P003",
+      "evidence_item_id": "ehrmaier-adc-e3",
+      "source_type": "main",
+      "status": "quoted"
+    }
+  ],
+  "reproducibility_status": "INCOMPLETE",
+  "review_status": "pending",
+  "source_file_hash": "eff38122f042b76f893f07774cdf6541a739cc9eca8e03ea23ce36b96201f8b8",
+  "provenance": "performed",
+  "method_sources": [],
+  "inferences": [],
+  "field_evidence": {
+    "target_system": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ],
+    "workflow_steps": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ],
+    "theoretical_method": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ],
+    "software": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ],
+    "research_purpose": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ],
+    "applicability": [
+      "ehrmaier-adc-e1",
+      "ehrmaier-adc-e2",
+      "ehrmaier-adc-e3"
+    ]
+  },
+  "formula_links": [],
+  "resources": null,
+  "structure_hash": null,
+  "raw_data_hash": null,
+  "source_availability": {
+    "main": "available",
+    "si": "available",
+    "note": "正文与配套 SI 均已登记。"
+  }
+}

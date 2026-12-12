@@ -1,0 +1,234 @@
+[
+  {
+    "name": "NPB",
+    "role": "HTL",
+    "lookup": "123847-85-8",
+    "expected_formula": "C44H32N2",
+    "registry_numbers": {
+      "CID": 5069127,
+      "RN": [
+        "123847-85-8",
+        "206886-03-5",
+        "2247491-97-8"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 5069127,\n        \"MolecularFormula\": \"C44H32N2\",\n        \"SMILES\": \"C1=CC=C(C=C1)N(C2=CC=C(C=C2)C3=CC=C(C=C3)N(C4=CC=CC=C4)C5=CC=CC6=CC=CC=C65)C7=CC=CC8=CC=CC=C87\",\n        \"InChI\": \"InChI=1S/C44H32N2/c1-3-17-37(18-4-1)45(43-23-11-15-35-13-7-9-21-41(35)43)39-29-25-33(26-30-39)34-27-31-40(32-28-34)46(38-19-5-2-6-20-38)44-24-12-16-36-14-8-10-22-42(36)44/h1-32H\",\n        \"InChIKey\": \"IBHBKWKFFTZAHE-UHFFFAOYSA-N\",\n        \"IUPACName\": \"N-[4-[4-(N-naphthalen-1-ylanilino)phenyl]phenyl]-N-phenylnaphthalen-1-amine\",\n        \"Title\": \"N~4~,N~4'~-Di(naphthalen-1-yl)-N~4~,N~4'~-diphenyl(1,1'-biphenyl)-4,4'-diamine\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "联苯对位二胺，两端各接一个 1-萘基和一个苯基。"
+  },
+  {
+    "name": "TAPC",
+    "role": "HTL",
+    "lookup": "58473-78-2",
+    "expected_formula": "C46H46N2",
+    "registry_numbers": {
+      "CID": 94071,
+      "RN": [
+        "1174006-36-0",
+        "148044-18-2",
+        "58473-78-2",
+        "6018-94-6"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 94071,\n        \"MolecularFormula\": \"C46H46N2\",\n        \"SMILES\": \"CC1=CC=C(C=C1)N(C2=CC=C(C=C2)C)C3=CC=C(C=C3)C4(CCCCC4)C5=CC=C(C=C5)N(C6=CC=C(C=C6)C)C7=CC=C(C=C7)C\",\n        \"InChI\": \"InChI=1S/C46H46N2/c1-34-8-20-40(21-9-34)47(41-22-10-35(2)11-23-41)44-28-16-38(17-29-44)46(32-6-5-7-33-46)39-18-30-45(31-19-39)48(42-24-12-36(3)13-25-42)43-26-14-37(4)15-27-43/h8-31H,5-7,32-33H2,1-4H3\",\n        \"InChIKey\": \"ZOKIJILZFXPFTO-UHFFFAOYSA-N\",\n        \"IUPACName\": \"4-methyl-N-[4-[1-[4-(4-methyl-N-(4-methylphenyl)anilino)phenyl]cyclohexyl]phenyl]-N-(4-methylphenyl)aniline\",\n        \"Title\": \"Benzenamine, 4,4'-cyclohexylidenebis(N,N-bis(4-methylphenyl)-\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "环己烷同一碳连接两个对位二芳胺苯基，氮上的四个芳基均为对甲苯基。"
+  },
+  {
+    "name": "TCTA",
+    "role": "HTL",
+    "lookup": "139092-78-7",
+    "expected_formula": "C54H36N4",
+    "registry_numbers": {
+      "CID": 9962045,
+      "RN": [
+        "139092-78-7",
+        "139092-85-6",
+        "625-738-6"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 9962045,\n        \"MolecularFormula\": \"C54H36N4\",\n        \"SMILES\": \"C1=CC=C2C(=C1)C3=CC=CC=C3N2C4=CC=C(C=C4)N(C5=CC=C(C=C5)N6C7=CC=CC=C7C8=CC=CC=C86)C9=CC=C(C=C9)N1C2=CC=CC=C2C2=CC=CC=C21\",\n        \"InChI\": \"InChI=1S/C54H36N4/c1-7-19-49-43(13-1)44-14-2-8-20-50(44)56(49)40-31-25-37(26-32-40)55(38-27-33-41(34-28-38)57-51-21-9-3-15-45(51)46-16-4-10-22-52(46)57)39-29-35-42(36-30-39)58-53-23-11-5-17-47(53)48-18-6-12-24-54(48)58/h1-36H\",\n        \"InChIKey\": \"AWXGSYPUMWKTBR-UHFFFAOYSA-N\",\n        \"IUPACName\": \"4-carbazol-9-yl-N,N-bis(4-carbazol-9-ylphenyl)aniline\",\n        \"Title\": \"Tris(4-carbazoyl-9-ylphenyl)amine\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "三苯胺的三个对位均以 N–C 键连接咔唑。"
+  },
+  {
+    "name": "TPBi",
+    "role": "ETL",
+    "lookup": "192198-85-9",
+    "expected_formula": "C45H30N6",
+    "registry_numbers": {
+      "CID": 21932919,
+      "RN": [
+        "192198-85-9",
+        "848-939-2"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 21932919,\n        \"MolecularFormula\": \"C45H30N6\",\n        \"SMILES\": \"C1=CC=C(C=C1)N2C3=CC=CC=C3N=C2C4=CC(=CC(=C4)C5=NC6=CC=CC=C6N5C7=CC=CC=C7)C8=NC9=CC=CC=C9N8C1=CC=CC=C1\",\n        \"InChI\": \"InChI=1S/C45H30N6/c1-4-16-34(17-5-1)49-40-25-13-10-22-37(40)46-43(49)31-28-32(44-47-38-23-11-14-26-41(38)50(44)35-18-6-2-7-19-35)30-33(29-31)45-48-39-24-12-15-27-42(39)51(45)36-20-8-3-9-21-36/h1-30H\",\n        \"InChIKey\": \"GEQBRULPNIVQPP-UHFFFAOYSA-N\",\n        \"IUPACName\": \"2-[3,5-bis(1-phenylbenzimidazol-2-yl)phenyl]-1-phenylbenzimidazole\",\n        \"Title\": \"1,3,5-Tris(phenyl-2-benzimidazolyl)-benzene\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "中心苯 1,3,5 位连接三个 N-苯基苯并咪唑的 2 位。"
+  },
+  {
+    "name": "BPhen",
+    "role": "ETL",
+    "lookup": "1662-01-7",
+    "expected_formula": "C24H16N2",
+    "registry_numbers": {
+      "CID": 72812,
+      "RN": [
+        "123148-15-2",
+        "1662-01-7",
+        "216-767-1",
+        "68309-97-7",
+        "6940-73-4"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 72812,\n        \"MolecularFormula\": \"C24H16N2\",\n        \"SMILES\": \"C1=CC=C(C=C1)C2=C3C=CC4=C(C=CN=C4C3=NC=C2)C5=CC=CC=C5\",\n        \"InChI\": \"InChI=1S/C24H16N2/c1-3-7-17(8-4-1)19-13-15-25-23-21(19)11-12-22-20(14-16-26-24(22)23)18-9-5-2-6-10-18/h1-16H\",\n        \"InChIKey\": \"DHDHJYNTEFLIHY-UHFFFAOYSA-N\",\n        \"IUPACName\": \"4,7-diphenyl-1,10-phenanthroline\",\n        \"Title\": \"4,7-Diphenyl-1,10-phenanthroline\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "1,10-菲咯啉的 4,7 位为苯基，无 2,9 位甲基。"
+  },
+  {
+    "name": "TmPyPB",
+    "role": "ETL",
+    "lookup": "921205-03-0",
+    "expected_formula": "C39H27N3",
+    "registry_numbers": {
+      "CID": 51358305,
+      "RN": [
+        "2387670-75-7",
+        "631-370-7",
+        "921205-03-0"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 51358305,\n        \"MolecularFormula\": \"C39H27N3\",\n        \"SMILES\": \"C1=CC(=CC(=C1)C2=CC(=CC(=C2)C3=CC=CC(=C3)C4=CN=CC=C4)C5=CC=CC(=C5)C6=CN=CC=C6)C7=CN=CC=C7\",\n        \"InChI\": \"InChI=1S/C39H27N3/c1-7-28(34-13-4-16-40-25-34)19-31(10-1)37-22-38(32-11-2-8-29(20-32)35-14-5-17-41-26-35)24-39(23-37)33-12-3-9-30(21-33)36-15-6-18-42-27-36/h1-27H\",\n        \"InChIKey\": \"CINYXYWQPZSTOT-UHFFFAOYSA-N\",\n        \"IUPACName\": \"3-[3-[3,5-bis(3-pyridin-3-ylphenyl)phenyl]phenyl]pyridine\",\n        \"Title\": \"4,4',4''-Tris[(3-methylphenyl)phenylamino]triphenylamine\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "中心 1,3,5-取代苯，三个间苯撑臂连接吡啶的 3 位。"
+  },
+  {
+    "name": "CBP",
+    "role": "Host",
+    "lookup": "58328-31-7",
+    "expected_formula": "C36H24N2",
+    "registry_numbers": {
+      "CID": 11248716,
+      "RN": [
+        "58328-31-7",
+        "627-757-5"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 11248716,\n        \"MolecularFormula\": \"C36H24N2\",\n        \"SMILES\": \"C1=CC=C2C(=C1)C3=CC=CC=C3N2C4=CC=C(C=C4)C5=CC=C(C=C5)N6C7=CC=CC=C7C8=CC=CC=C86\",\n        \"InChI\": \"InChI=1S/C36H24N2/c1-5-13-33-29(9-1)30-10-2-6-14-34(30)37(33)27-21-17-25(18-22-27)26-19-23-28(24-20-26)38-35-15-7-3-11-31(35)32-12-4-8-16-36(32)38/h1-24H\",\n        \"InChIKey\": \"VFUDMQLBKNMONU-UHFFFAOYSA-N\",\n        \"IUPACName\": \"9-[4-(4-carbazol-9-ylphenyl)phenyl]carbazole\",\n        \"Title\": \"4,4'-Bis(9H-carbazol-9-yl)biphenyl\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "联苯 4,4′ 位分别连接咔唑氮。"
+  },
+  {
+    "name": "mCP",
+    "role": "Host",
+    "lookup": "550378-78-4",
+    "expected_formula": "C30H20N2",
+    "registry_numbers": {
+      "CID": 22020377,
+      "RN": [
+        "550378-78-4",
+        "625-885-6"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 22020377,\n        \"MolecularFormula\": \"C30H20N2\",\n        \"SMILES\": \"C1=CC=C2C(=C1)C3=CC=CC=C3N2C4=CC(=CC=C4)N5C6=CC=CC=C6C7=CC=CC=C75\",\n        \"InChI\": \"InChI=1S/C30H20N2/c1-5-16-27-23(12-1)24-13-2-6-17-28(24)31(27)21-10-9-11-22(20-21)32-29-18-7-3-14-25(29)26-15-4-8-19-30(26)32/h1-20H\",\n        \"InChIKey\": \"MZYDBGLUVPLRKR-UHFFFAOYSA-N\",\n        \"IUPACName\": \"9-(3-carbazol-9-ylphenyl)carbazole\",\n        \"Title\": \"1,3-Bis(N-carbazolyl)benzene\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "单苯环 1,3 位分别连接咔唑氮。"
+  },
+  {
+    "name": "DPEPO",
+    "role": "Host",
+    "lookup": "808142-23-6",
+    "expected_formula": "C36H28O3P2",
+    "registry_numbers": {
+      "CID": 84820820,
+      "RN": [
+        "808142-23-6"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 84820820,\n        \"MolecularFormula\": \"C36H28O3P2\",\n        \"SMILES\": \"C1=CC=C(C=C1)P(=O)(C2=CC=CC=C2)C3=CC=CC=C3OC4=CC=CC=C4P(=O)(C5=CC=CC=C5)C6=CC=CC=C6\",\n        \"InChI\": \"InChI=1S/C36H28O3P2/c37-40(29-17-5-1-6-18-29,30-19-7-2-8-20-30)35-27-15-13-25-33(35)39-34-26-14-16-28-36(34)41(38,31-21-9-3-10-22-31)32-23-11-4-12-24-32/h1-28H\",\n        \"InChIKey\": \"ATTVYRDSOVWELU-UHFFFAOYSA-N\",\n        \"IUPACName\": \"1-diphenylphosphoryl-2-(2-diphenylphosphorylphenoxy)benzene\",\n        \"Title\": \"Dpepo\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "二苯醚两端各在醚氧邻位接一个二苯基膦氧基。"
+  },
+  {
+    "name": "mCBP",
+    "role": "Host",
+    "lookup": "342638-54-4",
+    "expected_formula": "C36H24N2",
+    "registry_numbers": {
+      "CID": 23386664,
+      "RN": [
+        "342638-54-4",
+        "803-683-0"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 23386664,\n        \"MolecularFormula\": \"C36H24N2\",\n        \"SMILES\": \"C1=CC=C2C(=C1)C3=CC=CC=C3N2C4=CC=CC(=C4)C5=CC(=CC=C5)N6C7=CC=CC=C7C8=CC=CC=C86\",\n        \"InChI\": \"InChI=1S/C36H24N2/c1-5-19-33-29(15-1)30-16-2-6-20-34(30)37(33)27-13-9-11-25(23-27)26-12-10-14-28(24-26)38-35-21-7-3-17-31(35)32-18-4-8-22-36(32)38/h1-24H\",\n        \"InChIKey\": \"NSXJEEMTGWMJPY-UHFFFAOYSA-N\",\n        \"IUPACName\": \"9-[3-(3-carbazol-9-ylphenyl)phenyl]carbazole\",\n        \"Title\": \"3,3'-Di(9H-carbazol-9-yl)-1,1'-biphenyl\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "联苯 3,3′ 位分别连接咔唑氮，与 CBP 的对位连接可区分。"
+  },
+  {
+    "name": "4CzIPN",
+    "role": "D–A TADF",
+    "lookup": "1416881-52-1",
+    "expected_formula": "C56H32N6",
+    "registry_numbers": {
+      "CID": 102198498,
+      "RN": [
+        "1416881-52-1",
+        "863-265-9"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 102198498,\n        \"MolecularFormula\": \"C56H32N6\",\n        \"SMILES\": \"C1=CC=C2C(=C1)C3=CC=CC=C3N2C4=C(C(=C(C(=C4C#N)N5C6=CC=CC=C6C7=CC=CC=C75)N8C9=CC=CC=C9C1=CC=CC=C18)N1C2=CC=CC=C2C2=CC=CC=C21)C#N\",\n        \"InChI\": \"InChI=1S/C56H32N6/c57-33-43-53(59-45-25-9-1-17-35(45)36-18-2-10-26-46(36)59)44(34-58)55(61-49-29-13-5-21-39(49)40-22-6-14-30-50(40)61)56(62-51-31-15-7-23-41(51)42-24-8-16-32-52(42)62)54(43)60-47-27-11-3-19-37(47)38-20-4-12-28-48(38)60/h1-32H\",\n        \"InChIKey\": \"PRWATGACIORDEL-UHFFFAOYSA-N\",\n        \"IUPACName\": \"2,4,5,6-tetra(carbazol-9-yl)benzene-1,3-dicarbonitrile\",\n        \"Title\": \"4CzIPN\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "间苯二甲腈的其余四个位置均以 N–C 键连接咔唑。"
+  },
+  {
+    "name": "DABNA-1",
+    "role": "MR-TADF",
+    "lookup": "DABNA-1",
+    "expected_formula": "C30H21BN2",
+    "registry_numbers": {
+      "CID": 123168845,
+      "RN": [
+        "1689552-89-3"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 123168845,\n        \"MolecularFormula\": \"C30H21BN2\",\n        \"SMILES\": \"B12C3=CC=CC=C3N(C4=C1C(=CC=C4)N(C5=CC=CC=C25)C6=CC=CC=C6)C7=CC=CC=C7\",\n        \"InChI\": \"InChI=1S/C30H21BN2/c1-3-12-22(13-4-1)32-26-18-9-7-16-24(26)31-25-17-8-10-19-27(25)33(23-14-5-2-6-15-23)29-21-11-20-28(32)30(29)31/h1-21H\",\n        \"InChIKey\": \"NHWWLKZWVYEXLH-UHFFFAOYSA-N\",\n        \"IUPACName\": \"8,14-diphenyl-8,14-diaza-1-borapentacyclo[11.7.1.02,7.09,21.015,20]henicosa-2,4,6,9(21),10,12,15,17,19-nonaene\",\n        \"Title\": \"Dabna-1\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "稠合骨架含一个中性三配位硼和两个 N-苯基氮，与报告的 B,N 骨架相符。"
+  },
+  {
+    "name": "fac-Ir(ppy)3",
+    "role": "磷光配合物",
+    "lookup": "94928-86-6",
+    "expected_formula": "C33H24IrN3",
+    "registry_numbers": {
+      "CID": 11388194,
+      "RN": [
+        "344426-19-3",
+        "693794-98-8",
+        "94928-86-6"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 11388194,\n        \"MolecularFormula\": \"C33H24IrN3\",\n        \"SMILES\": \"C1=CC=C([C-]=C1)C2=CC=CC=N2.C1=CC=C([C-]=C1)C2=CC=CC=N2.C1=CC=C([C-]=C1)C2=CC=CC=N2.[Ir+3]\",\n        \"InChI\": \"InChI=1S/3C11H8N.Ir/c3*1-2-6-10(7-3-1)11-8-4-5-9-12-11;/h3*1-6,8-9H;/q3*-1;+3\",\n        \"InChIKey\": \"NSABRUJKERBGOU-UHFFFAOYSA-N\",\n        \"IUPACName\": \"iridium(3+);tris(2-phenylpyridine)\",\n        \"Title\": \"Ir(ppy)3\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "来源分离书写铱离子与配体，不能从该图确定 fac/mer 或手性。"
+  },
+  {
+    "name": "Rubrene",
+    "role": "荧光材料",
+    "lookup": "517-51-1",
+    "expected_formula": "C42H28",
+    "registry_numbers": {
+      "CID": 68203,
+      "RN": [
+        "208-242-0",
+        "517-51-1"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 68203,\n        \"MolecularFormula\": \"C42H28\",\n        \"SMILES\": \"C1=CC=C(C=C1)C2=C3C=CC=CC3=C(C4=C(C5=CC=CC=C5C(=C24)C6=CC=CC=C6)C7=CC=CC=C7)C8=CC=CC=C8\",\n        \"InChI\": \"InChI=1S/C42H28/c1-5-17-29(18-6-1)37-33-25-13-14-26-34(33)39(31-21-9-3-10-22-31)42-40(32-23-11-4-12-24-32)36-28-16-15-27-35(36)38(41(37)42)30-19-7-2-8-20-30/h1-28H\",\n        \"InChIKey\": \"YYMBJDOZVAITBP-UHFFFAOYSA-N\",\n        \"IUPACName\": \"5,6,11,12-tetraphenyltetracene\",\n        \"Title\": \"Rubrene\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "并四苯骨架 5,6,11,12 位各接一个苯基。"
+  },
+  {
+    "name": "BCP",
+    "role": "ETL",
+    "lookup": "4733-39-5",
+    "expected_formula": "C26H20N2",
+    "registry_numbers": {
+      "CID": 65149,
+      "RN": [
+        "225-240-5",
+        "4733-39-5"
+      ]
+    },
+    "response": "{\n  \"PropertyTable\": {\n    \"Properties\": [\n      {\n        \"CID\": 65149,\n        \"MolecularFormula\": \"C26H20N2\",\n        \"SMILES\": \"CC1=CC(=C2C=CC3=C(C=C(N=C3C2=N1)C)C4=CC=CC=C4)C5=CC=CC=C5\",\n        \"InChI\": \"InChI=1S/C26H20N2/c1-17-15-23(19-9-5-3-6-10-19)21-13-14-22-24(20-11-7-4-8-12-20)16-18(2)28-26(22)25(21)27-17/h3-16H,1-2H3\",\n        \"InChIKey\": \"STTGYIUESPWXOW-UHFFFAOYSA-N\",\n        \"IUPACName\": \"2,9-dimethyl-4,7-diphenyl-1,10-phenanthroline\",\n        \"Title\": \"Bathocuproine\"\n      }\n    ]\n  }\n}\n",
+    "identity_note": "4,7-二苯基-1,10-菲咯啉另含 2,9 位甲基，可与 BPhen 区分。"
+  }
+]

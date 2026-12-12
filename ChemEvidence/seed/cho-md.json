@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "method_id": "cho-md",
+  "paper_id": "cho-md",
+  "doi": "10.1038/s41566-024-01458-3",
+  "title": "Efficient near-infrared organic light-emitting diodes with emission from spin doublet excitons",
+  "method_category": "md_host_guest",
+  "research_purpose": "末段 NPT 构建非晶样品",
+  "target_system": "MADN:TTM-TPA",
+  "molecular_classes": [
+    "非晶主客体薄膜"
+  ],
+  "software": "NAMD",
+  "software_version": null,
+  "theoretical_method": "classical MD / GAFF",
+  "workflow_steps": [
+    "NVT 引入热无序",
+    "NPT 压缩、松弛和冷却",
+    "末段 NPT 构建非晶样品"
+  ],
+  "input_requirements": [
+    "324 个 MADN 和 6 个 TTM-TPA 的坐标、拓扑、ESP 电荷"
+  ],
+  "parameters": {
+    "force_field": {
+      "value": "GAFF",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "force_field_version": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "atom_types": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "charge_model": {
+      "value": "ESP, ωB97X-D/6-311++G(d,p)",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "nonbonded": {
+      "value": "Lennard-Jones and electrostatic",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "mixing_rules": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "components": {
+      "value": "MADN + TTM-TPA",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "molecule_counts": {
+      "value": "324 + 6",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "dopant_fraction": {
+      "value": "3.1%",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "fraction_definition": {
+      "value": "m/m",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e1"
+      ],
+      "rationale": null
+    },
+    "periodic_box": {
+      "value": "3D periodic; initial 100 Å cube",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "initial_density": {
+      "value": "~0.2 g/cm3",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "temperature": {
+      "value": "2000 K (NVT); 1000 to 298 K (NPT); 298 K",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "pressure": {
+      "value": "1000 to 1 atm; final 1 atm",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "ensemble": {
+      "value": "NVT then NPT",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "thermostat": {
+      "value": "velocity rescaling",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "barostat": {
+      "value": "Berendsen",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "integrator": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "timestep": {
+      "value": "1 fs",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "constraints": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "electrostatics": {
+      "value": "particle mesh Ewald",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "cutoff": {
+      "value": "12 Å (Lennard-Jones)",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "minimization": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "annealing": {
+      "value": "500 ps NVT; 7 ns compression/relaxation and cooling; final 5 ns NPT",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e2"
+      ],
+      "rationale": null
+    },
+    "equilibration_time": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "production_time": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "trajectory_interval": {
+      "value": "50 ps",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e3"
+      ],
+      "rationale": null
+    },
+    "sampling": {
+      "value": "last MD frame",
+      "status": "reported",
+      "evidence_refs": [
+        "cho-md-e3"
+      ],
+      "rationale": null
+    },
+    "initial_configuration": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "replicates": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "convergence": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    }
+  },
+  "calculated_properties": [
+    {
+      "name": "density",
+      "definition": "末段 298 K、1 atm NPT 结束密度",
+      "unit": "g/cm3",
+      "value": 1.125,
+      "evidence_refs": [
+        "cho-md-e2"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "applicability": [
+    "MADN:TTM-TPA"
+  ],
+  "limitations": [
+    "末帧作为代表样品；单构型不足以估计取向分布的不确定度。"
+  ],
+  "validation_evidence": [
+    "cho-md-e2"
+  ],
+  "evidence": [
+    {
+      "source_id": "cho-md-si",
+      "doi": "10.1038/s41566-024-01458-3",
+      "pdf_hash": "49b633de2daac68ac907a07416ca5f314bf8ea8912e356061e4159fdd4e41c4d",
+      "page": 25,
+      "section": "Sample Preparation",
+      "locator": null,
+      "quote": "Classical Molecular Dynamics (MD) simulations were performed in order to build an amorphous MADN:TTM-TPA sample, made of 324 host MADN molecules doped with 6 radicals TTM-TPA in a m/m concentration of 3.1%. The general AMBER force field (GAFF)21 for organic molecules was used, where atomic ESP charges were computed at the DFT ωB97X-D/6-311++G(d,p) level of theory on the previously optimised species.",
+      "evidence_id": "P025",
+      "evidence_item_id": "cho-md-e1",
+      "source_type": "si",
+      "status": "quoted"
+    },
+    {
+      "source_id": "cho-md-si",
+      "doi": "10.1038/s41566-024-01458-3",
+      "pdf_hash": "49b633de2daac68ac907a07416ca5f314bf8ea8912e356061e4159fdd4e41c4d",
+      "page": 25,
+      "section": "Sample Preparation",
+      "locator": null,
+      "quote": "An initial NVT simulation to introduce thermal disorder was run for 500 ps at 2000 K on a cubic box with each side of 100 Ȧ and a starting density of ~0.2 g/cm3. Then, a series of NPT simulations (7 ns in total) were run by compressing and relaxing the applied pressure from 1000 to 1 atm and by cooling the system from 1000 K down to 298 K. At last, a 5 ns NPT was run at 1 atm and 298 K, reaching a final density of 1.125 g/cm3. At the end of the MD simulations, the final cell parameters were a = 60.6 Ȧ, b = 60.4 Ȧ and c = 59.9 Ȧ while the angles α, β and γ were kept fixed at 90° (see Supplementary Fig. 19). All MD simulations were performed with the NAMD software,22 using a timestep of 1 fs, 3D periodic boundary conditions and the particle mesh Ewald summation for electrostatic interactions, a cutoff of 12 Å for Lennard-Jones interactions, the velocity rescaling thermostat and the Berendsen barostat.",
+      "evidence_id": "P025",
+      "evidence_item_id": "cho-md-e2",
+      "source_type": "si",
+      "status": "quoted"
+    },
+    {
+      "source_id": "cho-md-si",
+      "doi": "10.1038/s41566-024-01458-3",
+      "pdf_hash": "49b633de2daac68ac907a07416ca5f314bf8ea8912e356061e4159fdd4e41c4d",
+      "page": 26,
+      "section": "Sample Preparation",
+      "locator": null,
+      "quote": "The last MD frame (where each snapshot was taken every 50 ps) was used as a representative sample for the subsequent analysis of the excited state energetic landscape and electronic couplings of MADN:TTM-TPA CPs.",
+      "evidence_id": "P026",
+      "evidence_item_id": "cho-md-e3",
+      "source_type": "si",
+      "status": "quoted"
+    }
+  ],
+  "reproducibility_status": "INCOMPLETE",
+  "review_status": "pending",
+  "source_file_hash": "b7378b64f3deef5621e3b1329185a9442edd6071ad890816170bd40dd9e0eb52",
+  "provenance": "performed",
+  "method_sources": [],
+  "inferences": [],
+  "field_evidence": {
+    "target_system": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ],
+    "workflow_steps": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ],
+    "theoretical_method": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ],
+    "software": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ],
+    "research_purpose": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ],
+    "applicability": [
+      "cho-md-e1",
+      "cho-md-e2",
+      "cho-md-e3"
+    ]
+  },
+  "formula_links": [],
+  "resources": null,
+  "structure_hash": null,
+  "raw_data_hash": null,
+  "source_availability": {
+    "main": "available",
+    "si": "available",
+    "note": "正文与配套 SI 均已登记。"
+  }
+}

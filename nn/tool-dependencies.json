@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "project_name": "nn",
+  "project_root": ".",
+  "registry_path": "../tools/registry.json",
+  "projects_index_path": "../tools/projects.json",
+  "rules_path": "../tools/tool_registry/README.md",
+  "exports": [],
+  "tools": [],
+  "module_dependencies": []
+}

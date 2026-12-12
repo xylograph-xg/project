@@ -23,10 +23,10 @@
 - `gate()` — [app_queue.py:168](oled_formulas/app_queue.py#L168)
 - `sources_ok(config, root, rows)` — [app_queue.py:196](oled_formulas/app_queue.py#L196)
 - `set_state(db, batch, state, reason=…)` — [app_queue.py:204](oled_formulas/app_queue.py#L204)
-- `prepare_job(client, db, config, root, folder, batch)` — [app_queue.py:209](oled_formulas/app_queue.py#L209)
-- `dispatch_job(client, config, root, output, batch, active, slot, guard)` — [app_queue.py:234](oled_formulas/app_queue.py#L234)
-- `collect_job(db, control, root, output, batch, receipt)` — [app_queue.py:272](oled_formulas/app_queue.py#L272)
-- `run(config, control, db, output, active)` — [app_queue.py:297](oled_formulas/app_queue.py#L297)
+- `prepare_job(client, db, config, root, folder, batch, *, ticket=…)` — [app_queue.py:209](oled_formulas/app_queue.py#L209)
+- `dispatch_job(client, config, root, output, batch, active, slot, guard)` — [app_queue.py:238](oled_formulas/app_queue.py#L238)
+- `collect_job(db, control, root, output, batch, receipt)` — [app_queue.py:276](oled_formulas/app_queue.py#L276)
+- `run(config, control, db, output, active)` — [app_queue.py:301](oled_formulas/app_queue.py#L301)
 - `plan(db, root, seeds)` — [display_equations.py:32](oled_formulas/display_equations.py#L32)
 - `evidence(page)` — [display_equations.py:49](oled_formulas/display_equations.py#L49)
 - `build_packet(db, config, root, folder, batch)` — [display_equations.py:69](oled_formulas/display_equations.py#L69)
@@ -83,13 +83,18 @@
 - `check_legacy_drained(config)` — [owner.py:99](oled_formulas/owner.py#L99)
 - `verify_legacy_unloaded()` — [owner.py:109](oled_formulas/owner.py#L109)
 - `change(config, action)` — [owner.py:121](oled_formulas/owner.py#L121)
-- `live_pid(base)` — [owner.py:166](oled_formulas/owner.py#L166)
-- `status(config)` — [owner.py:180](oled_formulas/owner.py#L180)
-- `serve(config, stopping=…)` — [owner.py:203](oled_formulas/owner.py#L203)
+- `live_pid(base)` — [owner.py:183](oled_formulas/owner.py#L183)
+- `status(config)` — [owner.py:197](oled_formulas/owner.py#L197)
+- `serve(config, stopping=…)` — [owner.py:220](oled_formulas/owner.py#L220)
 - `read_menu(folder, since, now)` — [pro_menu.py:12](oled_formulas/pro_menu.py#L12)
 - `ProMenu.__init__(self, path, diagnostics)` — [pro_menu.py:45](oled_formulas/pro_menu.py#L45)
 - `ProMenu.observe(self, now)` — [pro_menu.py:55](oled_formulas/pro_menu.py#L55)
 - `ProMenu.retire_slot(self, slot, job)` — [pro_menu.py:82](oled_formulas/pro_menu.py#L82)
+- `init(db)` — [retry_queue.py:9](oled_formulas/retry_queue.py#L9)
+- `enqueue(db, output, traces, *, batch=…)` — [retry_queue.py:18](oled_formulas/retry_queue.py#L18)
+- `check(db, output, folder, n, state, reason, traces)` — [retry_queue.py:42](oled_formulas/retry_queue.py#L42)
+- `candidates(db, limit)` — [retry_queue.py:106](oled_formulas/retry_queue.py#L106)
+- `reopen(client, db, folder, batch, ticket)` — [retry_queue.py:116](oled_formulas/retry_queue.py#L116)
 - `oled_candidate(title, abstract)` — [scope.py:8](oled_formulas/scope.py#L8)
 - `ordinary_words_only(record)` — [scope.py:19](oled_formulas/scope.py#L19)
 - `AppQueueTests.test_only_clean_unsent_batches_move_and_restart_is_idempotent(self)` — [tests/test_app_queue.py:13](oled_formulas/tests/test_app_queue.py#L13)
@@ -117,13 +122,14 @@
 - `OwnerTests.adopt(self)` — [tests/test_owner.py:59](oled_formulas/tests/test_owner.py#L59)
 - `OwnerTests.cli(self, action)` — [tests/test_owner.py:64](oled_formulas/tests/test_owner.py#L64)
 - `OwnerTests.test_pause_handoff_double_start_fence_and_rollback(self)` — [tests/test_owner.py:67](oled_formulas/tests/test_owner.py#L67)
-- `OwnerTests.test_orphaned_app_worker_blocks_both_handoffs(self)` — [tests/test_owner.py:97](oled_formulas/tests/test_owner.py#L97)
-- `OwnerTests.test_disabled_and_bootout_are_both_required(self)` — [tests/test_owner.py:112](oled_formulas/tests/test_owner.py#L112)
-- `OwnerTests.test_changed_pauses_or_receipt_database_fail_closed(self)` — [tests/test_owner.py:124](oled_formulas/tests/test_owner.py#L124)
-- `OwnerTests.test_real_service_and_cli_resume_sending_into_review_without_resend(self)` — [tests/test_owner.py:143](oled_formulas/tests/test_owner.py#L143)
-- `OwnerTests.test_pause_drains_under_exclusive_lease(self)` — [tests/test_owner.py:185](oled_formulas/tests/test_owner.py#L185)
-- `OwnerTests.test_unbound_or_missing_traces_cannot_admit_an_old_batch(self)` — [tests/test_owner.py:222](oled_formulas/tests/test_owner.py#L222)
-- `OwnerTests.test_orphaned_client_request_cannot_create_a_new_batch_key(self)` — [tests/test_owner.py:233](oled_formulas/tests/test_owner.py#L233)
+- `OwnerTests.test_manual_start_releases_one_idle_probe_and_wakes_owner(self)` — [tests/test_owner.py:97](oled_formulas/tests/test_owner.py#L97)
+- `OwnerTests.test_orphaned_app_worker_blocks_both_handoffs(self)` — [tests/test_owner.py:114](oled_formulas/tests/test_owner.py#L114)
+- `OwnerTests.test_disabled_and_bootout_are_both_required(self)` — [tests/test_owner.py:129](oled_formulas/tests/test_owner.py#L129)
+- `OwnerTests.test_changed_pauses_or_receipt_database_fail_closed(self)` — [tests/test_owner.py:141](oled_formulas/tests/test_owner.py#L141)
+- `OwnerTests.test_real_service_and_cli_resume_sending_into_review_without_resend(self)` — [tests/test_owner.py:160](oled_formulas/tests/test_owner.py#L160)
+- `OwnerTests.test_pause_drains_under_exclusive_lease(self)` — [tests/test_owner.py:202](oled_formulas/tests/test_owner.py#L202)
+- `OwnerTests.test_unbound_or_missing_traces_cannot_admit_an_old_batch(self)` — [tests/test_owner.py:239](oled_formulas/tests/test_owner.py#L239)
+- `OwnerTests.test_orphaned_client_request_cannot_create_a_new_batch_key(self)` — [tests/test_owner.py:250](oled_formulas/tests/test_owner.py#L250)
 - `ProMenuTests.test_single_window_cadence_across_restart_and_preservation(self)` — [tests/test_pro_menu.py:12](oled_formulas/tests/test_pro_menu.py#L12)
 - `ProjectEntry.test_owner_status_is_public_and_card_hook_cannot_dispatch(self)` — [tests/test_project_entry.py:7](oled_formulas/tests/test_project_entry.py#L7)
 - `ReportRegressions.test_training_candidates_and_printed_labels(self)` — [tests/test_report_regressions.py:15](oled_formulas/tests/test_report_regressions.py#L15)
@@ -131,34 +137,39 @@
 - `ReportRegressions.test_code_is_validated_without_execution(self)` — [tests/test_report_regressions.py:51](oled_formulas/tests/test_report_regressions.py#L51)
 - `ReportRegressions.test_publish_recovery_and_partial_coverage(self)` — [tests/test_report_regressions.py:63](oled_formulas/tests/test_report_regressions.py#L63)
 - `ReportRegressions.test_disjoint_box_requires_unique_printed_equation_number(self)` — [tests/test_report_regressions.py:135](oled_formulas/tests/test_report_regressions.py#L135)
+- `RetryTests.setUp(self)` — [tests/test_retry_queue.py:14](oled_formulas/tests/test_retry_queue.py#L14)
+- `RetryTests.test_rotate_after_failure_restart_and_delay(self)` — [tests/test_retry_queue.py:38](oled_formulas/tests/test_retry_queue.py#L38)
+- `RetryTests.test_same_key_recovery_and_terminal_proof(self)` — [tests/test_retry_queue.py:50](oled_formulas/tests/test_retry_queue.py#L50)
 
 ## 文件 SHA-256
 
 ```json
 {
-  "README.md": "15fa88f43287727d58f0d1d4a344e4720e406081f76f7c8dcb8223e37da44e2d",
+  "README.md": "bac73059cdd693e06ed58461b9b926fbc0aec601482af1fc4fc50053a6109906",
   "__init__.py": "e32755f0d241922a2fe762b0b98dfaee58c735acb5e36675259fb474b1f62aa9",
   "__main__.py": "6511c24f9c0432c4d867ee2f325f82fdc1ac948be6314f8fbaa3d1a725bc9a76",
   "api.py": "8541afae3506dc532b50a67fc6136b72a52f57822727a19cd5474fef9a4b428e",
-  "app_queue.py": "c14b48d6c21e12ca359e17fb15a8c15d2fbaf90f3eb257ec015ec08e73e82a44",
+  "app_queue.py": "bb24c31aee549ff0e3fb238280367dc703c3c43aa50625a88998ee622652fdc2",
   "display_equations.py": "4885c74f395a17480272994706c4e8fc9c8f7cd563b1a46269ab2dd67801f2c3",
   "formula_only.py": "35ba56486b823c10c69ee9ad78c0bb56d58055c518857ae493b817905744fda2",
   "formula_pilot.py": "95255727243a1aa1e7885f24f28a6a42a005854292d142a45ca480bac9b76d46",
   "formula_queue.py": "a265268dfad4b891c5a5a52aeb8aac7a2bd07e60d1b86c8766210a5bf5ee138e",
   "formula_results.py": "60a8a5928d3963764ffcc5628a00ab2b3aa62f7218e3d409a1934db543a95ff2",
-  "interface.json": "dd0499527e112787842509cb5cc551e4430741dcee9b34612a3270d10909c56c",
+  "interface.json": "8e0d401fb96ed2f97e37a0a6a1c7b99b830105d545f0a6e25bf63e1ab8f0d0fc",
   "legacy_receipts.py": "604acb8fd971a278a27d9811586e197b39a96026820c2a6381f2a58951687e6f",
-  "owner.py": "a8a30523340d514d95eaf74cfde8b2204c9dbff262dd0eaf66aafb5acb9e23bd",
+  "owner.py": "fa46c46e2994043b34d3728425eb43c1bd9c63f8f0f4faa9b9d09433064b0567",
   "pro_menu.py": "f710edc7315bdcc2e295386205b0d71bdfda577ed7665428777454cb20939fb4",
   "pyproject.toml": "1f09280e38fbb1a5e636044b70f45e348449facc99ec76484c71cbbbd0ced8a8",
+  "retry_queue.py": "256ec1e8561b9b0f79d0ee3d64ccf46e394089e972d05bde7c7ee13adb79a4a0",
   "scope.py": "886ca1522d1be1ff118b71f25a15361ebe7b4475b8fa9a50af550223452f6bf1",
   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "tests/test_app_queue.py": "0578d89ca2dd9881eaf0cd3f5f31db2ec1305c772a0dd90e73a3d9321d040b04",
   "tests/test_display_equations.py": "6270253739f70c8549aa2af7d5b3e0f152e0bf0df0ff981720a3aaf6f6a69f14",
   "tests/test_formula_only.py": "0419cf20cdbc0617977bb769104298aaddb53dfe387ff06abc1202925723e95f",
-  "tests/test_owner.py": "ab40a6cf6b748a284750114739ef4634b2ed56d53198478bd282d550f7283378",
+  "tests/test_owner.py": "54eab83a9c938a0831c03ce97289bf2d4c93b2e542214bec3cd1de0b78cfb60f",
   "tests/test_pro_menu.py": "5958e1d6c36b8420791e20e5824a348d63b952cbbf3846aea37ebc6b94d17a42",
   "tests/test_project_entry.py": "1cf54f82ad0fb2feb435cd416378c013ff3e7f224b14652595b1038f25791873",
-  "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d"
+  "tests/test_report_regressions.py": "8e6bd1c90f99015d4edfa9ec2de2138a3dedd9e654da5715d41855d3bbd30f4d",
+  "tests/test_retry_queue.py": "3332fdaf50cae244e26ba9adb63572224845cf5b2d2533c8f185243ecd5e6e78"
 }
 ```

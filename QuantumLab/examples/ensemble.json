@@ -1,0 +1,4 @@
+{
+  "inputs":[{"file":"butane.sdf","charge":0,"multiplicity":1,"ensemble":"n-butane ETKDGv3","dihedral":[1,2,3,4]}],
+  "steps":[{"id":"relax","kind":"xtb_opt","profile":"gfn2"},{"id":"orbitals","kind":"ground","profile":"hf","geometry_from":"relax"}]
+}

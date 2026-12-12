@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec "${MOLREGISTRY_PYTHON:-$HOME/venv/MolRegistry/bin/python}" -m molregistry.cli "$@"

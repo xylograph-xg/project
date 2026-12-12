@@ -8,39 +8,30 @@ class DiscoveryFallback(FetchFixtures):
   return {'queries':['OLED'],'seeds':[],'preprints':{},'state_dir':str(self.root),'positions':positions or {},'discovery_channels':['oled_topic']}
  def crossref(self):
   return {'message':{'items':[{'DOI':'10.1000/new','title':['Organic OLED emitter']}],'next-cursor':'next-crossref'}}
- def test_empty_openalex_and_s2_continue_crossref_cursor(self):
+ def empty_primary(self,request):
   seen=[]
   def get(client,url,params=None,provider=None,xml=False):
    seen.append((provider,params))
    if provider=='openalex':return {'results':[],'meta':{'next_cursor':None}}
    if provider=='s2':return {'data':[]}
    return self.crossref()
+  with patch('fetch.network.ProviderClient.get',new=get):out=discover(request)
+  return out,[p for p,_ in seen],seen[-1][1]
+ def test_empty_openalex_and_s2_continue_crossref_cursor(self):
   positions={'v2:crossref-topic:OLED':{'cursor':'original-crossref','snapshot':'2026-10-05'}}
-  with patch('fetch.network.ProviderClient.get',new=get):out=discover(self.request(positions))
-  self.assertEqual([p for p,_ in seen],['openalex','s2','crossref'])
-  self.assertEqual(seen[-1][1]['cursor'],'original-crossref')
-  self.assertTrue(seen[-1][1]['filter'].startswith('type:journal-article,until-created-date:2026-10-05,from-pub-date:'))
+  out,providers,last=self.empty_primary(self.request(positions))
+  self.assertEqual(providers,['openalex','s2','crossref'])
+  self.assertEqual(last['cursor'],'original-crossref')
+  self.assertTrue(last['filter'].startswith('type:journal-article,until-created-date:2026-10-05,from-pub-date:'))
   self.assertEqual(len(out['pool']),1)
   self.assertTrue(out['positions']['v2:oa-topic:OLED']['done'])
  def test_provider_failure_mode_skips_crossref_when_primary_empty(self):
-  seen=[]
-  def get(client,url,params=None,provider=None,xml=False):
-   seen.append(provider)
-   if provider=='openalex':return {'results':[],'meta':{'next_cursor':None}}
-   if provider=='s2':return {'data':[]}
-   return self.crossref()
   request=self.request();request['network']={'crossref_topic_fallback':'provider_failure'}
-  with patch('fetch.network.ProviderClient.get',new=get):out=discover(request)
+  out,seen,_=self.empty_primary(request)
   self.assertNotIn('crossref',seen);self.assertEqual(len(out['pool']),0)
  def test_crossref_topic_budget_caps_fallbacks(self):
-  seen=[]
-  def get(client,url,params=None,provider=None,xml=False):
-   seen.append(provider)
-   if provider=='openalex':return {'results':[],'meta':{'next_cursor':None}}
-   if provider=='s2':return {'data':[]}
-   return self.crossref()
   request=self.request();request['queries']=['a','b','c','d','e'];request['network']={'crossref_topic_fallback':'always','crossref_topic_budget':2,'topic_workers':1}
-  with patch('fetch.network.ProviderClient.get',new=get):discover(request)
+  _,seen,_=self.empty_primary(request)
   self.assertEqual(seen.count('crossref'),2)
 
  def test_cooling_primary_does_not_block_s2_offset(self):

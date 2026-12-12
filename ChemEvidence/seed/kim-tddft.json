@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "method_id": "kim-tddft",
+  "paper_id": "kim-tddft",
+  "doi": "10.1039/d5dd00463b",
+  "title": "Harnessing generative AI for efficient organic materials discovery in low-data regimes",
+  "method_category": "excited_state",
+  "research_purpose": "计算 S1、T1 垂直激发能",
+  "target_system": "BBAR training molecules",
+  "molecular_classes": [
+    "OLED 候选有机分子"
+  ],
+  "software": "Gaussian",
+  "software_version": "16",
+  "theoretical_method": "TD-B3LYP",
+  "workflow_steps": [
+    "ETKDG、UFF 和 GFN2-xTB 预处理",
+    "B3LYP 优化基态结构",
+    "计算 S1、T1 垂直激发能"
+  ],
+  "input_requirements": [
+    "训练分子的连接关系及初始构象"
+  ],
+  "parameters": {
+    "functional": {
+      "value": "B3LYP",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "basis_set": {
+      "value": "6-31G(d)",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "ecp": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "dispersion": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "auxiliary_basis": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "integration_grid": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "scf_threshold": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "geometry_method": {
+      "value": "ETKDG / UFF / GFN2-xTB / B3LYP",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "charge": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multiplicity": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "spin_treatment": {
+      "value": "S1 and T1",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "excited_state_method": {
+      "value": "TD-DFT",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "roots": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "solvent": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excited_geometry": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "nto": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "soc": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ip_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ea_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "reorganization_energy": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excitation_definition": {
+      "value": "vertical, optimized ground-state geometry",
+      "status": "reported",
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ],
+      "rationale": null
+    },
+    "embedding": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multireference": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ct_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "le_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "state_mixing": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "diradical_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    }
+  },
+  "calculated_properties": [
+    {
+      "name": "ΔEST",
+      "definition": "E(S1) − E(T1), vertical at optimized B3LYP S0 geometry",
+      "unit": "eV",
+      "value": null,
+      "evidence_refs": [
+        "kim-tddft-e1"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "applicability": [
+    "BBAR training molecules"
+  ],
+  "limitations": [
+    "1182 个分子中 64 个计算失败；收敛样本构成筛选偏差。"
+  ],
+  "validation_evidence": [],
+  "evidence": [
+    {
+      "source_id": "kim-tddft-main",
+      "doi": "10.1039/d5dd00463b",
+      "pdf_hash": "fca4d6f4244fc52df21e25904164c4e2b25ab460f5b0ce2cd7b2b1db685a0193",
+      "page": 2,
+      "section": "2 Methods",
+      "locator": null,
+      "quote": "To obtain these two properties, we rst generated initial molecular geometries using the ETKDG algorithm,47 followed by universal force eld (UFF) optimization,48 implemented in the RDKit library (RDKit: Open-source cheminformatics, https://www.rdkit.org). To reduce computational cost, these geometries were pre-optimized with the GFN2-xTB method49 and then optimized using DFT with the B3LYP functional50 and the 6-31g(d) basis set, as implemented in Gaussian 16.51 From the optimized ground-state geometries, the vertical excitation energies to the S1 state and T1 state were calculated using time-dependent DFT (TD-DFT) at the same level of theory.",
+      "evidence_id": "P002",
+      "evidence_item_id": "kim-tddft-e1",
+      "source_type": "main",
+      "status": "quoted"
+    },
+    {
+      "source_id": "kim-tddft-main",
+      "doi": "10.1039/d5dd00463b",
+      "pdf_hash": "fca4d6f4244fc52df21e25904164c4e2b25ab460f5b0ce2cd7b2b1db685a0193",
+      "page": 2,
+      "section": "2 Methods",
+      "locator": null,
+      "quote": "Out of 1182 molecules, 64 failed during the calculations, mainly due to optimization convergence failures, resulting in a nal dataset of 1118 molecules. The distributions of their calculated electronic properties are provided in Section 1 of the SI.",
+      "evidence_id": "P002",
+      "evidence_item_id": "kim-tddft-e2",
+      "source_type": "main",
+      "status": "quoted"
+    }
+  ],
+  "reproducibility_status": "INCOMPLETE",
+  "review_status": "pending",
+  "source_file_hash": "fca4d6f4244fc52df21e25904164c4e2b25ab460f5b0ce2cd7b2b1db685a0193",
+  "provenance": "performed",
+  "method_sources": [],
+  "inferences": [],
+  "field_evidence": {
+    "target_system": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "workflow_steps": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "theoretical_method": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "software": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "software_version": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "research_purpose": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ],
+    "applicability": [
+      "kim-tddft-e1",
+      "kim-tddft-e2"
+    ]
+  },
+  "formula_links": [],
+  "resources": null,
+  "structure_hash": null,
+  "raw_data_hash": null,
+  "source_availability": {
+    "main": "available",
+    "si": "available",
+    "note": "正文与配套 SI 均已登记。"
+  }
+}

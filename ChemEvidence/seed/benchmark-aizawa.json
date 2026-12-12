@@ -1,0 +1,20 @@
+{
+  "schema_version":"1.0",
+  "benchmark_id":"HzTFEX2-adc2-gap",
+  "method_id":"aizawa-adc",
+  "method_revision":1,
+  "target_property":"ΔEST",
+  "molecular_system":"HzTFEX2",
+  "input_structure":null,
+  "reference_value":-34,
+  "reference_unit":"meV",
+  "reference_source":{"kind":"literature","citation":"10.1038/s41586-022-05132-y, SI Supplementary Table 1, HzTFEX2 ADC(2), T1 geometry","evidence_item_id":"aizawa-adc-e3"},
+  "reference_uncertainty":null,
+  "tolerance":0.5,
+  "tolerance_basis":"表中能隙以整数 meV 报告，半个末位用于检验能否复现表中舍入值。此阈值仅用于该数值转录精度；作者未报告物理不确定度。",
+  "required_software":["Q-Chem 5.3.0"],
+  "expected_outputs":["vertical S1 excitation energy","vertical T1 excitation energy","ΔEST"],
+  "actual_results":null,
+  "comparison_metrics":"absolute_error",
+  "validation_status":"REGISTERED"
+}

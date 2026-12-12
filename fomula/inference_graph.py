@@ -1,17 +1,14 @@
 """Source-bound semantic annotations and exploratory retrieval for atlas snapshots."""
 import ast
-import hashlib
 import json
-import re
 import os
+import re
 import subprocess
-from pathlib import Path
+import sys
 from collections import defaultdict
+from pathlib import Path
 
-
-
-def fingerprint(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+from atlas_common import configured_path, digest, file_digest, fingerprint, reasoning_path
 
 
 # SI base exponents (kg, m, s, A, mol) and relative scale. eV keeps a distinct
@@ -45,15 +42,74 @@ def dimension(text, symbols, unit=False):
 
 
 def research_python():
-    return os.environ.get("REASONING_PYTHON", str(Path.home()/"venv/fomula-theory/bin/python"))
+    command = os.environ.get("REASONING_PYTHON")
+    if command and "/" not in command:
+        return command
+    return str(configured_path("REASONING_PYTHON", Path.home()/"venv/fomula-theory/bin/python"))
+
+
+def run_checker(script, timeout, requests=None):
+    try:
+        raw = subprocess.run([research_python(), script], capture_output=True, check=True,
+                             input=json.dumps(requests).encode() if requests is not None else None,
+                             timeout=timeout)
+        value = json.loads(raw.stdout)
+        if not isinstance(value, dict):
+            raise ValueError("检查器未返回 JSON 对象")
+        return value
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        stderr = (getattr(exc, "stderr", None) or b"").decode(errors="replace").strip()
+        print(f"{script.name} 检查失败：{exc} {stderr[-1500:]}", file=sys.stderr)
+        return None
 
 
 def engine_identity(root):
-    try:
-        return json.loads(subprocess.check_output([research_python(), root/"../reasoning/engine_lock.py"],
-                                                   stderr=subprocess.DEVNULL))
-    except (OSError, subprocess.CalledProcessError):
+    script = reasoning_path("../reasoning/engine_lock.py", root)
+    lock = run_checker(script, 10)
+    if lock is not None and not all(isinstance(lock.get(k), str) and lock[k] for k in ("source","sympy","pint")):
+        print("engine_lock.py 返回的引擎锁不完整", file=sys.stderr)
         return None
+    return lock
+
+
+def load_receipts(root, active, lock, unavailable):
+    claims, lemmas = {}, {}
+    for folder in ("derived-claims", "lemma-cards"):
+        for file in sorted((root / folder).glob("*.json")):
+            key = file.stem
+            try:
+                item = json.loads(file.read_bytes())
+                if not isinstance(item, dict) or not isinstance(item.get("premises"), dict) or not item["premises"]:
+                    raise ValueError("前提无效")
+                premises = item["premises"]
+                if folder == "derived-claims":
+                    if fingerprint({k:v for k,v in item.items() if k != "snapshot"}) != key:
+                        raise ValueError("推论回执指纹无效")
+                    if not lock or item.get("engine_lock") != lock:
+                        raise ValueError("stale: 引擎源码、SymPy 或 Pint 版本未锁定或已变更")
+                    candidates = item.get("candidates")
+                    if (not isinstance(candidates, list) or not candidates
+                        or not isinstance(item.get("conditions"), list) or not item.get("domain")
+                        or any(not isinstance(c, dict) or not c.get("output") or not c.get("expression")
+                               or not isinstance(c.get("nonzero"), list)
+                               or not isinstance(c.get("independent_inputs"), list) for c in candidates)):
+                        raise ValueError("推论候选无效")
+                elif item.get("id") != key or not isinstance(item.get("quantities"), list) or "assumptions" not in item:
+                    raise ValueError("引理卡标识或字段无效")
+                if any(k not in active or active[k]["fingerprint"] != v for k,v in premises.items()):
+                    raise ValueError("推论前提已变更，须重放")
+                if folder == "derived-claims":
+                    claims[key] = item
+                else:
+                    solver = reasoning_path(item["solver"], root)
+                    if not solver.is_file() or file_digest(solver) != item["solver_sha256"]:
+                        raise ValueError("引理原式或算例程序已变更，须重放")
+                    lemmas[key] = dict(item, records=[active[k]["record"] for k in premises])
+            except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
+                unavailable[key] = str(exc)
+                if not str(exc).startswith("stale:"):
+                    print(f"{file.name} 不可用：{exc}", file=sys.stderr)
+    return claims, lemmas
 
 
 def attach(data, root):
@@ -64,7 +120,7 @@ def attach(data, root):
         if page_conflict(row):
             continue
         key = (row["paper"], data["papers"][row["paper"]]["sha"], row["page"], row["label"],
-               hashlib.sha256(row["latex"].encode()).hexdigest())
+               digest(row["latex"].encode()))
         if row.get("page_review", {}).get("checked", True):
             sources[key].append(row["id"])
     family_of = {member: f["id"] for f in data["families"] for member in f["members"]}
@@ -73,7 +129,7 @@ def attach(data, root):
         key = tuple(spec[k] for k in ("paper", "pdf_sha256", "page", "label", "latex_sha256"))
         matches = sources[key]
         evidence = root / spec["evidence"]
-        if len(matches) != 1 or not evidence.is_file() or hashlib.sha256(evidence.read_bytes()).hexdigest() != spec["evidence_sha256"]:
+        if len(matches) != 1 or not evidence.is_file() or file_digest(evidence) != spec["evidence_sha256"]:
             unavailable[name] = "原式版本、唯一位置或原页证据缺失"
             continue
         symbols = {q: catalog["quantities"][q] for q in [spec["output"], *spec["inputs"]]}
@@ -95,13 +151,13 @@ def attach(data, root):
         requests[k] = dict(latex=row_by_id[s["record"]]["latex"], spec=s,
                            dimensions={q:catalog["quantities"][q]["dimension"] for q in [s["output"], *s["inputs"]]},
                            aliases={re.sub(r"\s+","",a):q for a,q in scoped.items()})
-    try:
-        receipts = json.loads(subprocess.check_output([research_python(),root/"math_binding.py"],
-                              input=json.dumps(requests).encode()))
-    except (OSError,subprocess.CalledProcessError):
-        receipts = {}
+    receipts = run_checker(root / "atlas/math_binding.py", 15 + 4*len(requests), requests) if requests else {}
     for name,s in active.items():
-        check = receipts.get(name,dict(passed=False,reason="绑定检查器不可用"))
+        check = (receipts or {}).get(name)
+        if not isinstance(check, dict) or type(check.get("passed")) is not bool:
+            if receipts is not None:
+                print(f"math_binding.py 缺少有效回执：{name}", file=sys.stderr)
+            check = dict(passed=False, reason="绑定检查器不可用")
         if "diagnostics" in check:
             s["diagnostics"] = check.pop("diagnostics")
         s["math_binding"] = check
@@ -110,29 +166,7 @@ def attach(data, root):
         if check.get("nonzero"):
             s["conditions"] = [*s["conditions"], *(g+" ≠ 0" for g in check["nonzero"])]
     lock = engine_identity(root)
-    claims = {}
-    for file in sorted((root / "derived-claims").glob("*.json")):
-        claim = json.loads(file.read_bytes())
-        if fingerprint({k:v for k,v in claim.items() if k != "snapshot"}) != file.stem or not claim["premises"]:
-            raise ValueError(f"推论回执指纹无效 {file.name}")
-        if not lock or claim.get("engine_lock") != lock:
-            unavailable[file.stem] = "stale: 引擎源码、SymPy 或 Pint 版本未锁定或已变更"
-        elif all(active.get(k, {}).get("fingerprint") == v for k,v in claim["premises"].items()):
-            claims[file.stem] = claim
-        else:
-            unavailable[file.stem] = "推论前提已变更，须重放"
-    lemmas = {}
-    for file in sorted((root / "lemma-cards").glob("*.json")):
-        card = json.loads(file.read_bytes())
-        if card["id"] != file.stem or not card["premises"]:
-            raise ValueError(f"引理卡标识或前提无效 {file.name}")
-        solver = root / card["solver"]
-        if (all(active.get(k, {}).get("fingerprint") == v for k,v in card["premises"].items())
-            and solver.is_file() and hashlib.sha256(solver.read_bytes()).hexdigest() == card["solver_sha256"]):
-            lemmas[file.stem] = dict(card, records=[active[k]["record"] for k in card["premises"]])
-
-        else:
-            unavailable[file.stem] = "引理原式或算例程序已变更，须重放"
+    claims, lemmas = load_receipts(root, active, lock, unavailable)
     return dict(engine_lock=lock,alias_index=dict(aliases),lemmas=lemmas, quantities=catalog["quantities"], signatures=active, claims=claims, unavailable=unavailable)
 
 
@@ -235,7 +269,7 @@ def search(data, inputs, output, domain, terms, limit, *, include_unverified=Fal
     def source(row):
         return dict(record=row["id"], page=row["page"], label=row.get("label"), latex=row["latex"],
                     variables=row.get("variables", []), title=row["title"], status=row.get("status"),
-                    latex_sha256=hashlib.sha256(row["latex"].encode()).hexdigest(),crop=row.get("crop"),
+                    latex_sha256=digest(row["latex"].encode()),crop=row.get("crop"),
                     page_review=row.get("page_review"), python_mapping_issues=row.get("python_mapping_issues", []),
                     python_lhs=row.get("python_lhs"), python_rhs=row.get("python_rhs"), python_status=row.get("python_status"),
                     blockers=(["页冲突"] if page_conflict(row) else []) + ([] if row["id"] in local else ["缺少绑定原页复核"])
@@ -243,10 +277,15 @@ def search(data, inputs, output, domain, terms, limit, *, include_unverified=Fal
                     approved=row["id"] in approved, page_conflict=page_conflict(row), notes=row.get("notes", []))
     for row in eligible:
         by_page[row["paper"], row["page"]].append(row)
-        text = " ".join((row["title"], row["latex"], json.dumps(row.get("variables", []), ensure_ascii=False)))
         if lemma and row["id"] not in graph.get("lemmas", {}).get(lemma, {}).get("records", []):
             continue
-        if (not record or row["id"] == record) and (patterns or record or lemma) and all(p.search(text) for p in patterns):
+        if record and row["id"] != record:
+            continue
+        if patterns:
+            text = " ".join((row["title"], row["latex"], json.dumps(row.get("variables", []), ensure_ascii=False)))
+            if not all(p.search(text) for p in patterns):
+                continue
+        if patterns or record or lemma:
             hits.append(row)
     hits.sort(key=lambda row: (
         row["id"] not in approved,

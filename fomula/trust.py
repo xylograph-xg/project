@@ -1,34 +1,38 @@
 """Visibility of transcription evidence; symbolic inference has its own fingerprint gate."""
 
+from copy import deepcopy
+
+CONFLICT_NOTE = "同页回执存在冲突"
+REVIEW_NOTE = "原页需视觉复核"
+
 
 def page_conflict(row):
-    return bool(row.get("page_conflict") or "同页回执存在冲突" in row.get("notes", []))
+    return bool(row.get("page_conflict") or CONFLICT_NOTE in row.get("notes", []))
 
 
 def needs_check(row):
-    return (row.get("visual_review_required") or "原页需视觉复核" in row.get("notes", [])
+    return (row.get("visual_review_required") or REVIEW_NOTE in row.get("notes", [])
             or row.get("status") == "needs_review")
 
 
 def query_view(data, include_unverified=False):
     """Filter a deserialized query snapshot, including indirect route and family references."""
-    data = dict(data)
-    graph = data["knowledge"] = dict(data["knowledge"])
-    physics = dict(data.get("inference", {}))
-    if physics:
-        data["inference"] = physics
-        physics["unavailable"] = dict(physics.get("unavailable", {}))
+    return filter_snapshot(deepcopy(data), include_unverified)
+
+
+def filter_snapshot(data, include_unverified=False):
+    """Consume a private, freshly decoded snapshot in place (CLI only)."""
+    graph = data["knowledge"]
+    physics = data.get("inference", {})
     conflicts = {r["id"] for r in data["rows"] if page_conflict(r)}
-    signatures = dict(physics.get("signatures", {}))
-    if physics:
-        physics["signatures"] = signatures
+    signatures = physics.get("signatures", {})
     for key in list(signatures):
         if signatures[key]["record"] in conflicts:
             del signatures[key]
             physics.setdefault("unavailable", {})[key] = "原页归属冲突"
     if physics:
         physics["lemmas"] = {k:c for k,c in physics.get("lemmas", {}).items() if c["premises"].keys() <= signatures.keys()}
-        physics["claims"] = {k:c for k,c in physics["claims"].items() if c["premises"].keys() <= signatures.keys()}
+        physics["claims"] = {k:c for k,c in physics.get("claims", {}).items() if c["premises"].keys() <= signatures.keys()}
     if include_unverified:
         return data
     checked = {s["record"] for s in signatures.values()}
@@ -50,10 +54,6 @@ def query_view(data, include_unverified=False):
     graph["method_of"] = {k:{m:[r for r in rows if r not in hidden] for m,rows in methods.items()
                              if any(r not in hidden for r in rows)}
                           for k,methods in graph["method_of"].items() if k in ids}
-    graph["anchors"] = dict(graph["anchors"])
-    graph["unavailable"] = dict(graph["unavailable"])
-    graph["relations"] = {k:dict(v) for k,v in graph["relations"].items()}
-    graph["routes"] = {k:dict(v) for k,v in graph["routes"].items()}
     for name, anchor in list(graph["anchors"].items()):
         if anchor["record"] in hidden:
             del graph["anchors"][name]

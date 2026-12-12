@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "method_id": "aizawa-adc",
+  "paper_id": "aizawa-adc",
+  "doi": "10.1038/s41586-022-05132-y",
+  "title": "Delayed fluorescence from inverted singlet and triplet excited states",
+  "method_category": "excited_state",
+  "research_purpose": "计算 S1 与 T1 垂直激发能及差值",
+  "target_system": "HzTFEX2",
+  "molecular_classes": [
+    "七嗪衍生物"
+  ],
+  "software": "Q-Chem",
+  "software_version": "5.3.0",
+  "theoretical_method": "ADC(2)",
+  "workflow_steps": [
+    "非限制性 MP2 优化 T1 几何",
+    "计算 S1 与 T1 垂直激发能及差值"
+  ],
+  "input_requirements": [
+    "HzTFEX2 的 UMP2/cc-pVDZ T1 坐标"
+  ],
+  "parameters": {
+    "functional": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "basis_set": {
+      "value": "cc-pVDZ",
+      "status": "reported",
+      "evidence_refs": [
+        "aizawa-adc-e2"
+      ],
+      "rationale": null
+    },
+    "ecp": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "dispersion": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "auxiliary_basis": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "integration_grid": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "scf_threshold": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "geometry_method": {
+      "value": "unrestricted MP2/cc-pVDZ on T1",
+      "status": "reported",
+      "evidence_refs": [
+        "aizawa-adc-e2"
+      ],
+      "rationale": null
+    },
+    "charge": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multiplicity": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "spin_treatment": {
+      "value": "S1 and T1",
+      "status": "reported",
+      "evidence_refs": [
+        "aizawa-adc-e1"
+      ],
+      "rationale": null
+    },
+    "excited_state_method": {
+      "value": "ADC(2)",
+      "status": "reported",
+      "evidence_refs": [
+        "aizawa-adc-e2"
+      ],
+      "rationale": null
+    },
+    "roots": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "solvent": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excited_geometry": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "nto": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "soc": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ip_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ea_definition": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "reorganization_energy": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "excitation_definition": {
+      "value": "vertical, T1 geometry",
+      "status": "reported",
+      "evidence_refs": [
+        "aizawa-adc-e1"
+      ],
+      "rationale": null
+    },
+    "embedding": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "multireference": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "ct_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "le_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "state_mixing": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    },
+    "diradical_character": {
+      "value": null,
+      "status": "missing",
+      "evidence_refs": [],
+      "rationale": null
+    }
+  },
+  "calculated_properties": [
+    {
+      "name": "ΔEST",
+      "definition": "E(S1) − E(T1), vertical at UMP2 T1 geometry",
+      "unit": "meV",
+      "value": -34,
+      "evidence_refs": [
+        "aizawa-adc-e3"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "applicability": [
+    "HzTFEX2"
+  ],
+  "limitations": [
+    "能隙依赖几何与方法，其他取代体需独立验证。"
+  ],
+  "validation_evidence": [
+    "aizawa-adc-e3"
+  ],
+  "evidence": [
+    {
+      "source_id": "aizawa-adc-main",
+      "doi": "10.1038/s41586-022-05132-y",
+      "pdf_hash": "a01a1daec2f45e4ef11a7e180d9ddcb11fabc54d144602e58946e6e0cb53f0fc",
+      "page": 6,
+      "section": "Methods",
+      "locator": null,
+      "quote": "At the MP2 geometries of HzTFEX2 and HzPipX2, the vertical excitation energies of S1 and T1 were calculated using EOM-CCSD29, ADC(2)40 and CASPT241 with the cc-pVDZ basis set.",
+      "evidence_id": "P006",
+      "evidence_item_id": "aizawa-adc-e1",
+      "source_type": "main",
+      "status": "quoted"
+    },
+    {
+      "source_id": "aizawa-adc-si",
+      "doi": "10.1038/s41586-022-05132-y",
+      "pdf_hash": "d52bc3b538661d93213fa9e0e3ac00bd5690f1b1b5e669fca546172c9bdb481c",
+      "page": 7,
+      "section": "Supplementary Table 1",
+      "locator": "Table 1, footnotes c–d",
+      "quote": "cADC(2)/cc-pVDZ using the T1 geometry optimized by unrestricted MP2/cc-pVDZ. dCASPT2(12,12)/cc-pVDZ using the T1 geometry optimized by unrestricted MP2/cc-pVDZ. The DFT, TDDFT, MP2, and EOM-CCSD calculations were performed using the Gaussian 16 RevC.01 program1. The ADC(2) calculations were performed using the Q-Chem 5.3.0 program2.",
+      "evidence_id": "P007",
+      "evidence_item_id": "aizawa-adc-e2",
+      "source_type": "si",
+      "status": "quoted"
+    },
+    {
+      "source_id": "aizawa-adc-si",
+      "doi": "10.1038/s41586-022-05132-y",
+      "pdf_hash": "d52bc3b538661d93213fa9e0e3ac00bd5690f1b1b5e669fca546172c9bdb481c",
+      "page": 7,
+      "section": "Supplementary Table 1",
+      "locator": "Table 1, HzTFEX2 ADC(2)",
+      "quote": "HzTFEX2 TDDFTa 2.708 2.498 210 0.010 EOM-CCSDb 2.678 2.690 –12 0.019 ADC(2)c 2.199 2.233 –34 0.018",
+      "evidence_id": "P007",
+      "evidence_item_id": "aizawa-adc-e3",
+      "source_type": "si",
+      "status": "quoted"
+    }
+  ],
+  "reproducibility_status": "INCOMPLETE",
+  "review_status": "pending",
+  "source_file_hash": "a01a1daec2f45e4ef11a7e180d9ddcb11fabc54d144602e58946e6e0cb53f0fc",
+  "provenance": "performed",
+  "method_sources": [],
+  "inferences": [],
+  "field_evidence": {
+    "target_system": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "workflow_steps": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "theoretical_method": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "software": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "software_version": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "research_purpose": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ],
+    "applicability": [
+      "aizawa-adc-e1",
+      "aizawa-adc-e2",
+      "aizawa-adc-e3"
+    ]
+  },
+  "formula_links": [],
+  "resources": null,
+  "structure_hash": null,
+  "raw_data_hash": null,
+  "source_availability": {
+    "main": "available",
+    "si": "available",
+    "note": "正文与配套 SI 均已登记。"
+  }
+}

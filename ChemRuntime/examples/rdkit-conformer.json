@@ -1,0 +1,5 @@
+{
+  "engine": "rdkit",
+  "task_type": "conformer",
+  "smiles": "CCO"
+}

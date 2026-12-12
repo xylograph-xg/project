@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   // GitHub Pages serves the site from /<repo-name>/, override via env when deploying
   base: process.env.SCIPLOT_BASE ?? '/',
+  // Resolve test imports from their workspace paths when the suites live outside src.
+  resolve: { preserveSymlinks: !!process.env.VITEST },
   plugins: [react(), tailwindcss()],
   build: {
     chunkSizeWarningLimit: 1500,

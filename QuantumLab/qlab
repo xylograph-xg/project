@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")" && root=$(pwd)
+cd "$OLDPWD"
+prefix="${QUANTUMLAB_ENV:-$HOME/venv/ChemRuntime/runtime}"
+export PATH="$prefix/bin:$PATH" PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+export MPLCONFIGDIR="$HOME/process/QuantumLab/matplotlib"
+exec "$prefix/bin/python" -m quantumlab "$@"

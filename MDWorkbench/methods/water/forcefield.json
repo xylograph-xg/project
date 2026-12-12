@@ -1,0 +1,12 @@
+{
+  "name":"GROMACS oplsaa.ff/spce.itp", "version":"发行包版本及预处理拓扑 SHA256 随运行存档",
+  "source":"Berendsen, Grigera & Straatsma (1987), DOI 10.1021/j100308a038；GROMACS top/oplsaa.ff",
+  "elements":["H","O"], "scope":"纯刚性 SPC/E 水", "atom_types":["opls_116","opls_117"],
+  "charge_model":"固定点电荷 OW -0.8476，HW +0.4238 e",
+  "bond_angle_dihedral":"SETTLE，OH 0.1 nm，HH 0.16330 nm，无二面角",
+  "nonbonded":"OPLS 水氧 LJ 12-6，氢无 LJ；库中 ffnonbonded.itp",
+  "gromacs_defaults":["1","3","yes","0.5","0.5"], "mixing":"comb-rule 3", "pairs14":"gen-pairs yes，LJ/QQ 均 0.5；水无 1–4 对",
+  "units":"nm, ps, kJ/mol, e, u", "parameterization":"SPC/E 三点有效势，发行版参数",
+  "validation":"短时 CPU 流程及电荷和结构一致性检查", "limits":"仅限水教学；未验证平衡性质或 OLED",
+  "molecular_charges":{"SOL":0.0}
+}

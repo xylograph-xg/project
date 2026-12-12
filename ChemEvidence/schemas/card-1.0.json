@@ -1,0 +1,985 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "method_id",
+    "schema_version",
+    "paper_id",
+    "doi",
+    "title",
+    "method_category",
+    "research_purpose",
+    "target_system",
+    "molecular_classes",
+    "software",
+    "software_version",
+    "theoretical_method",
+    "input_requirements",
+    "parameters",
+    "workflow_steps",
+    "calculated_properties",
+    "assumptions",
+    "applicability",
+    "limitations",
+    "validation_evidence",
+    "reproducibility_status",
+    "evidence",
+    "review_status",
+    "source_file_hash",
+    "provenance",
+    "method_sources",
+    "inferences",
+    "field_evidence",
+    "formula_links",
+    "resources",
+    "structure_hash",
+    "raw_data_hash",
+    "source_availability"
+  ],
+  "properties": {
+    "method_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "paper_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "doi": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "method_category": {
+      "enum": [
+        "electronic_structure",
+        "excited_state",
+        "md_amorphous_film",
+        "md_vapor_deposition",
+        "md_orientation",
+        "md_host_guest",
+        "md_interface",
+        "md_parameterization"
+      ]
+    },
+    "research_purpose": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "target_system": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "molecular_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "software": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "software_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "theoretical_method": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "parameters": {},
+    "workflow_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "calculated_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "definition",
+          "unit",
+          "value",
+          "evidence_refs"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "definition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reproducibility_status": {
+      "enum": [
+        "EXTRACTED",
+        "EVIDENCE_CHECKED",
+        "INCOMPLETE",
+        "EXECUTABLE_CANDIDATE",
+        "REPRODUCED",
+        "SCIENTIFICALLY_APPROVED",
+        "REJECTED"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "doi",
+          "pdf_hash",
+          "page",
+          "section",
+          "locator",
+          "quote",
+          "evidence_id",
+          "evidence_item_id",
+          "source_type",
+          "status"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pdf_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "locator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 15
+          },
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^P[0-9]{3,}$"
+          },
+          "evidence_item_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "source_type": {
+            "enum": [
+              "main",
+              "si"
+            ]
+          },
+          "status": {
+            "enum": [
+              "quoted"
+            ]
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "source_file_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "performed",
+        "proposed",
+        "cited"
+      ]
+    },
+    "method_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameter",
+          "value",
+          "software_version",
+          "documentation",
+          "uncertainty"
+        ],
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "software_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "documentation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uncertainty": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "field_evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "formula_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "formula_id",
+          "parameter",
+          "definition",
+          "conditions"
+        ],
+        "properties": {
+          "formula_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "parameter": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "conditions": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "resources": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "structure_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "raw_data_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main",
+        "si",
+        "note"
+      ],
+      "properties": {
+        "main": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "si": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method_category": {
+            "enum": [
+              "electronic_structure",
+              "excited_state"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "functional",
+              "basis_set",
+              "ecp",
+              "dispersion",
+              "auxiliary_basis",
+              "integration_grid",
+              "scf_threshold",
+              "geometry_method",
+              "charge",
+              "multiplicity",
+              "spin_treatment",
+              "excited_state_method",
+              "roots",
+              "solvent",
+              "excited_geometry",
+              "nto",
+              "soc",
+              "ip_definition",
+              "ea_definition",
+              "reorganization_energy",
+              "excitation_definition",
+              "embedding",
+              "multireference",
+              "ct_character",
+              "le_character",
+              "state_mixing",
+              "diradical_character"
+            ],
+            "properties": {
+              "functional": {
+                "$ref": "#/$defs/parameter"
+              },
+              "basis_set": {
+                "$ref": "#/$defs/parameter"
+              },
+              "ecp": {
+                "$ref": "#/$defs/parameter"
+              },
+              "dispersion": {
+                "$ref": "#/$defs/parameter"
+              },
+              "auxiliary_basis": {
+                "$ref": "#/$defs/parameter"
+              },
+              "integration_grid": {
+                "$ref": "#/$defs/parameter"
+              },
+              "scf_threshold": {
+                "$ref": "#/$defs/parameter"
+              },
+              "geometry_method": {
+                "$ref": "#/$defs/parameter"
+              },
+              "charge": {
+                "$ref": "#/$defs/parameter"
+              },
+              "multiplicity": {
+                "$ref": "#/$defs/parameter"
+              },
+              "spin_treatment": {
+                "$ref": "#/$defs/parameter"
+              },
+              "excited_state_method": {
+                "$ref": "#/$defs/parameter"
+              },
+              "roots": {
+                "$ref": "#/$defs/parameter"
+              },
+              "solvent": {
+                "$ref": "#/$defs/parameter"
+              },
+              "excited_geometry": {
+                "$ref": "#/$defs/parameter"
+              },
+              "nto": {
+                "$ref": "#/$defs/parameter"
+              },
+              "soc": {
+                "$ref": "#/$defs/parameter"
+              },
+              "ip_definition": {
+                "$ref": "#/$defs/parameter"
+              },
+              "ea_definition": {
+                "$ref": "#/$defs/parameter"
+              },
+              "reorganization_energy": {
+                "$ref": "#/$defs/parameter"
+              },
+              "excitation_definition": {
+                "$ref": "#/$defs/parameter"
+              },
+              "embedding": {
+                "$ref": "#/$defs/parameter"
+              },
+              "multireference": {
+                "$ref": "#/$defs/parameter"
+              },
+              "ct_character": {
+                "$ref": "#/$defs/parameter"
+              },
+              "le_character": {
+                "$ref": "#/$defs/parameter"
+              },
+              "state_mixing": {
+                "$ref": "#/$defs/parameter"
+              },
+              "diradical_character": {
+                "$ref": "#/$defs/parameter"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method_category": {
+            "enum": [
+              "md_amorphous_film",
+              "md_vapor_deposition",
+              "md_orientation",
+              "md_host_guest",
+              "md_interface",
+              "md_parameterization"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "force_field",
+              "force_field_version",
+              "atom_types",
+              "charge_model",
+              "nonbonded",
+              "mixing_rules",
+              "components",
+              "molecule_counts",
+              "dopant_fraction",
+              "fraction_definition",
+              "periodic_box",
+              "initial_density",
+              "temperature",
+              "pressure",
+              "ensemble",
+              "thermostat",
+              "barostat",
+              "integrator",
+              "timestep",
+              "constraints",
+              "electrostatics",
+              "cutoff",
+              "minimization",
+              "annealing",
+              "equilibration_time",
+              "production_time",
+              "trajectory_interval",
+              "sampling",
+              "initial_configuration",
+              "replicates",
+              "convergence"
+            ],
+            "properties": {
+              "force_field": {
+                "$ref": "#/$defs/parameter"
+              },
+              "force_field_version": {
+                "$ref": "#/$defs/parameter"
+              },
+              "atom_types": {
+                "$ref": "#/$defs/parameter"
+              },
+              "charge_model": {
+                "$ref": "#/$defs/parameter"
+              },
+              "nonbonded": {
+                "$ref": "#/$defs/parameter"
+              },
+              "mixing_rules": {
+                "$ref": "#/$defs/parameter"
+              },
+              "components": {
+                "$ref": "#/$defs/parameter"
+              },
+              "molecule_counts": {
+                "$ref": "#/$defs/parameter"
+              },
+              "dopant_fraction": {
+                "$ref": "#/$defs/parameter"
+              },
+              "fraction_definition": {
+                "$ref": "#/$defs/parameter"
+              },
+              "periodic_box": {
+                "$ref": "#/$defs/parameter"
+              },
+              "initial_density": {
+                "$ref": "#/$defs/parameter"
+              },
+              "temperature": {
+                "$ref": "#/$defs/parameter"
+              },
+              "pressure": {
+                "$ref": "#/$defs/parameter"
+              },
+              "ensemble": {
+                "$ref": "#/$defs/parameter"
+              },
+              "thermostat": {
+                "$ref": "#/$defs/parameter"
+              },
+              "barostat": {
+                "$ref": "#/$defs/parameter"
+              },
+              "integrator": {
+                "$ref": "#/$defs/parameter"
+              },
+              "timestep": {
+                "$ref": "#/$defs/parameter"
+              },
+              "constraints": {
+                "$ref": "#/$defs/parameter"
+              },
+              "electrostatics": {
+                "$ref": "#/$defs/parameter"
+              },
+              "cutoff": {
+                "$ref": "#/$defs/parameter"
+              },
+              "minimization": {
+                "$ref": "#/$defs/parameter"
+              },
+              "annealing": {
+                "$ref": "#/$defs/parameter"
+              },
+              "equilibration_time": {
+                "$ref": "#/$defs/parameter"
+              },
+              "production_time": {
+                "$ref": "#/$defs/parameter"
+              },
+              "trajectory_interval": {
+                "$ref": "#/$defs/parameter"
+              },
+              "sampling": {
+                "$ref": "#/$defs/parameter"
+              },
+              "initial_configuration": {
+                "$ref": "#/$defs/parameter"
+              },
+              "replicates": {
+                "$ref": "#/$defs/parameter"
+              },
+              "convergence": {
+                "$ref": "#/$defs/parameter"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "status",
+        "evidence_refs",
+        "rationale"
+      ],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "reported",
+            "missing",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "reported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]+$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

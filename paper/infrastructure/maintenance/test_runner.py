@@ -26,6 +26,22 @@ def source_errors(tests, root, projects):
     """Native paths are intentional: compatibility relocation must not hide imports."""
     roots = [root, (root.parent / "tools/literature_explorer/literature_explorer").resolve()]
     roots.extend((root / item["path"]).resolve() for item in projects.values() if "path" in item)
+    def trusted(filename):
+        path = Path(filename).absolute()
+        real = path.resolve()
+        if any(real.is_relative_to(base) for base in roots):
+            return True
+        if (not path.is_symlink() or path.readlink().is_absolute() or path.parent.name != "tests"
+                or path.suffix != ".py" or not (path.name == "__init__.py" or path.name.startswith("test_"))
+                or not any(path.is_relative_to(base) for base in roots)):
+            return False
+        for repo in (root, root.parent / "tools"):
+            if path.is_relative_to(repo):
+                relative = path.relative_to(repo)
+                return (".." not in relative.parts and
+                        real == root.parent.parent / "process" / repo.name / "test-source" / relative)
+        return False
+
     errors = []
     for test in tests:
         if isinstance(test, unittest.loader._FailedTest):
@@ -35,12 +51,12 @@ def source_errors(tests, root, projects):
         filenames = [getattr(module, '__file__', None),
                      getattr(getattr(method, '__code__', None), 'co_filename', None)]
         for filename in filenames:
-            if not filename or not any(Path(filename).resolve().is_relative_to(base) for base in roots):
+            if not filename or not trusted(filename):
                 errors.append(f'{test.id()}: source outside workspace: {filename}')
     for name, module in list(sys.modules.items()):
         if name.split('.')[0] in set(projects) | {'pipeline'}:
             filename = getattr(module, '__file__', None)
-            if filename and not any(Path(filename).resolve().is_relative_to(base) for base in roots):
+            if filename and not trusted(filename):
                 errors.append(f'{name}: component outside workspace: {filename}')
     return sorted(set(errors))
 
@@ -70,7 +86,7 @@ def discover(project, root, projects, pattern):
                    duplicate_ids=len(ids)-len(set(ids)), loader_errors=loader.errors[:])
     summary['class_defined_elsewhere'] = sum(
         not Path(getattr(sys.modules.get(type(test).__module__), '__file__',
-                         str(folder))).resolve().is_relative_to(folder)
+                         str(folder))).absolute().is_relative_to(folder)
         for test in tests if not isinstance(test, unittest.loader._FailedTest))
     summary['source_errors'] = source_errors(tests, root, projects)
     summary['status'] = ('DISCOVERY_FAILED' if loader.errors else

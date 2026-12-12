@@ -1,0 +1,7 @@
+{
+  "engine": "openmm",
+  "task_type": "oscillator",
+  "parameters": {
+    "platform": "CPU"
+  }
+}

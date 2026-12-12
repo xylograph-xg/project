@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import requests
-import download_by_doi as app
+import download as app
 
 
 class DownloadRecovery(unittest.TestCase):
@@ -21,7 +21,7 @@ class DownloadRecovery(unittest.TestCase):
                 yield b"%PDF-1.4"
                 raise requests.ConnectionError("interrupted")
 
-            with patch("download_by_doi.requests.get", return_value=response):
+            with patch("download.requests.get", return_value=response):
                 for chunks in (interrupted(), [b"<html>Login</html>"], [pdf[:-6]], []):
                     response.iter_content.return_value = chunks
                     self.assertFalse(app.download_pdf("unused", output))

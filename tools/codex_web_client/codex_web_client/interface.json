@@ -18,5 +18,8 @@
   "image_transport": "submit(images=..., guarded=True); run_once(key=..., before_send=...). Ordered image SHA-256 rechecked before dispatch.",
   "guarded_model_order": "受保护的分档派发使用 pro_first=True。allow_pro=False 只在 GPT-6.2 Sol Extra High、High 中按额度选择；allow_pro=True 保留 GPT-6 Pro 优先。明确未发送的模型专属额度错误允许原批继续，其他不确定提交存入复核。",
   "parallel_dispatch": "OLED 公式队列在同一 App 所有者下使用五个并行位置。run_once(key=..., before_send=..., pro_first=True, parallel_slot=0..4) 分别锁定批号和位置，默认串行工作进程与并行模式互斥。各批独立收取，所有者依次发布单篇结果，并在空位补入待办。实际 App 活动数读取 /healthz 的 active_browser_turns。",
-  "inspection_cooldown": "受保护的并行请求遇到明确的 HTTP 400 会话检查占用，且没有任务执行进展时，原批进入待复核。本位置冷却 30 秒，累计三次升至 300 秒，本位置成功后清零。账户额度和其他不确定失败继续使用共享退避。"
+  "inspection_cooldown": "受保护的并行请求遇到明确的 HTTP 400 会话检查占用，且没有任务执行进展时，原批记录失败。本位置冷却 30 秒，累计三次升至 300 秒，本位置成功后清零。账户额度和其他不确定失败继续使用共享退避。",
+  "conversation_limit": "网页明确返回对话次数上限时，OLED 队列共享 30 分钟冷却，到期放行一次探测。再次受限则重新计时。明确未发送的冻结任务自动排队，已成功的探测恢复正常派发。探测收到完整回答但缺少成功命令时，解除对话冷却，保留该批复核状态和常规失败退避。",
+  "retry_queue": "Client.retry_guarded(key, updated=..., rejected_sha256=...) 仅供获授权的所有者按原版本重开有明确失败证据的受保护请求。已执行但下游拒收的回答还须匹配 SHA-256。保留 retry_history 与各次 attempt 目录，重投继续使用受保护的 pro_first 派发。普通 submit 和 work 不自动重发。",
+  "oled_command_retry": "OLED 已有尝试的并行页图任务要求先用本地命令读取 layouts.json。保留原请求，在尝试目录 execution-instruction.json 另存执行提示与本次实际输入 SHA-256，继续核验成功命令和回执。"
 }

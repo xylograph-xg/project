@@ -1,0 +1,6 @@
+#include "oplsaa.ff/forcefield.itp"
+#include "oplsaa.ff/spce.itp"
+[ system ]
+216 rigid SPC/E waters
+[ molecules ]
+SOL 216

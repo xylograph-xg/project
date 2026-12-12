@@ -1,0 +1,53 @@
+{
+  "inputs": [
+    {
+      "file": "formaldehyde.xyz",
+      "charge": 0,
+      "multiplicity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "opt",
+      "kind": "xtb_opt",
+      "profile": "gfn2"
+    },
+    {
+      "id": "pbe0",
+      "kind": "tda",
+      "geometry_from": "opt",
+      "profile": "pbe0"
+    },
+    {
+      "id": "hf",
+      "kind": "ground",
+      "geometry_from": "opt",
+      "profile": "hf"
+    },
+    {
+      "id": "response",
+      "kind": "tddft",
+      "geometry_from": "opt",
+      "profile": "pbe0"
+    },
+    {
+      "id": "ions",
+      "kind": "delta_scf",
+      "geometry_from": "opt",
+      "profile": "pbe0",
+      "ion_multiplicities": {
+        "anion": 2,
+        "cation": 2
+      },
+      "override": {
+        "basis_set": "def2-svpd"
+      }
+    },
+    {
+      "id": "relax_dft",
+      "kind": "ground_opt",
+      "profile": "pbe0",
+      "geometry_from": "opt"
+    }
+  ]
+}

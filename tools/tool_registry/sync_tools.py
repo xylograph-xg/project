@@ -139,10 +139,11 @@ def locked(root):
 
 
 def snapshot(tool, root=None):
-    folder = ((root or Path(__file__).resolve().parents[1]) / tool['source_dir']).resolve()
+    root = (root or Path(__file__).resolve().parents[1]).resolve()
+    folder = (root / tool['source_dir']).resolve()
     if not folder.is_dir():
         raise ValueError(f'源码目录不存在：{folder}')
-    generated_path = ((root or Path(__file__).resolve().parents[1]) / tool["guide"]).with_name("INTERFACE.generated.md").resolve()
+    generated_path = (root / tool["guide"]).with_name("INTERFACE.generated.md").resolve()
     hashes, declarations = {}, []
     for path in sorted(folder.rglob('*')):
         relative = path.relative_to(folder)
@@ -152,7 +153,7 @@ def snapshot(tool, root=None):
             continue
         if not path.is_file() or (path.suffix not in SUFFIXES and relative.as_posix() not in tool['source_files_sha256']):
             continue
-        if not path.resolve().is_relative_to(folder.resolve()):
+        if not check_links.valid_source(path, folder, root):
             raise ValueError(f'源码文件链接越出目录：{path}')
         data = path.read_bytes()
         hashes[relative.as_posix()] = digest(data)
@@ -171,7 +172,7 @@ def snapshot(tool, root=None):
     # Explicit baseline entries also detect removal or unsupported file types.
     for relative in tool['source_files_sha256']:
         path = folder / relative
-        if not path.resolve().is_relative_to(folder.resolve()):
+        if not check_links.valid_source(path, folder, root):
             raise ValueError(f'非法基线路径：{relative}')
         if path.is_file() and relative not in hashes:
             hashes[relative] = digest(path.read_bytes())

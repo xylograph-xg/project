@@ -29,14 +29,16 @@
 - `active_workflows(data, active_turns)` — [snapshot.py:82](desktop_widget/snapshot.py#L82)
 - `app_status(history=…)` — [snapshot.py:101](desktop_widget/snapshot.py#L101)
 - `formula_row(config, data, observation)` — [snapshot.py:128](desktop_widget/snapshot.py#L128)
-- `manual_rows(catalog)` — [snapshot.py:175](desktop_widget/snapshot.py#L175)
-- `clock(value)` — [snapshot.py:204](desktop_widget/snapshot.py#L204)
-- `fetch_status(config)` — [snapshot.py:211](desktop_widget/snapshot.py#L211)
-- `paper_rows(root, rows, ended, warnings, observation)` — [snapshot.py:235](desktop_widget/snapshot.py#L235)
-- `question_rows(root, rows, ended, warnings)` — [snapshot.py:289](desktop_widget/snapshot.py#L289)
-- `desktop_turn_running(task)` — [snapshot.py:305](desktop_widget/snapshot.py#L305)
-- `cli_rows(folder, group, rows, ended, warnings)` — [snapshot.py:328](desktop_widget/snapshot.py#L328)
-- `snapshot(root=…, question_root=…, *, panel=…)` — [snapshot.py:373](desktop_widget/snapshot.py#L373)
+- `manual_rows(catalog)` — [snapshot.py:186](desktop_widget/snapshot.py#L186)
+- `clock(value)` — [snapshot.py:215](desktop_widget/snapshot.py#L215)
+- `fetch_status(config)` — [snapshot.py:222](desktop_widget/snapshot.py#L222)
+- `paper_rows(root, rows, ended, warnings, observation)` — [snapshot.py:246](desktop_widget/snapshot.py#L246)
+- `question_rows(root, rows, ended, warnings)` — [snapshot.py:300](desktop_widget/snapshot.py#L300)
+- `desktop_turn_running(task)` — [snapshot.py:316](desktop_widget/snapshot.py#L316)
+- `cli_rows(folder, group, rows, ended, warnings)` — [snapshot.py:339](desktop_widget/snapshot.py#L339)
+- `lock_held(path)` — [snapshot.py:384](desktop_widget/snapshot.py#L384)
+- `host_row(folder)` — [snapshot.py:394](desktop_widget/snapshot.py#L394)
+- `snapshot(root=…, question_root=…, *, panel=…)` — [snapshot.py:444](desktop_widget/snapshot.py#L444)
 - `event(name, stamp, tab=…, trace=…, **detail)` — [tests/test_app_windows.py:10](desktop_widget/tests/test_app_windows.py#L10)
 - `runtime(stamp, line)` — [tests/test_app_windows.py:18](desktop_widget/tests/test_app_windows.py#L18)
 - `AppWindows.test_interleaved_stages_reuse_and_expired_evidence(self)` — [tests/test_app_windows.py:23](desktop_widget/tests/test_app_windows.py#L23)
@@ -51,11 +53,12 @@
 - `PanelBoundaries.test_existing_fetch_control_persists_intent_before_dispatch(self)` — [tests/test_panel_boundaries.py:71](desktop_widget/tests/test_panel_boundaries.py#L71)
 - `PanelBoundaries.test_keeper_heartbeat_uses_no_writable_catalog(self)` — [tests/test_panel_boundaries.py:94](desktop_widget/tests/test_panel_boundaries.py#L94)
 - `PanelSnapshotTest.setUp(self)` — [tests/test_panel_snapshot.py:16](desktop_widget/tests/test_panel_snapshot.py#L16)
-- `PanelSnapshotTest.test_default_and_panel_do_not_collect_retired_workflows(self)` — [tests/test_panel_snapshot.py:28](desktop_widget/tests/test_panel_snapshot.py#L28)
-- `PanelSnapshotTest.test_manual_marks_and_fetch_receipts_are_read_only(self)` — [tests/test_panel_snapshot.py:45](desktop_widget/tests/test_panel_snapshot.py#L45)
-- `PanelSnapshotTest.test_formula_app_health_and_local_work_are_independent(self)` — [tests/test_panel_snapshot.py:71](desktop_widget/tests/test_panel_snapshot.py#L71)
-- `PanelSnapshotTest.test_unavailable_fetch_does_not_hide_app_or_enable_a_control(self)` — [tests/test_panel_snapshot.py:100](desktop_widget/tests/test_panel_snapshot.py#L100)
-- `PanelSnapshotTest.test_desktop_job_counts_only_the_live_registered_turn(self)` — [tests/test_panel_snapshot.py:107](desktop_widget/tests/test_panel_snapshot.py#L107)
+- `PanelSnapshotTest.test_host_badge_counts_only_confirmed_local_requests(self)` — [tests/test_panel_snapshot.py:28](desktop_widget/tests/test_panel_snapshot.py#L28)
+- `PanelSnapshotTest.test_default_and_panel_do_not_collect_retired_workflows(self)` — [tests/test_panel_snapshot.py:69](desktop_widget/tests/test_panel_snapshot.py#L69)
+- `PanelSnapshotTest.test_manual_marks_and_fetch_receipts_are_read_only(self)` — [tests/test_panel_snapshot.py:86](desktop_widget/tests/test_panel_snapshot.py#L86)
+- `PanelSnapshotTest.test_formula_app_health_and_local_work_are_independent(self)` — [tests/test_panel_snapshot.py:112](desktop_widget/tests/test_panel_snapshot.py#L112)
+- `PanelSnapshotTest.test_unavailable_fetch_does_not_hide_app_or_enable_a_control(self)` — [tests/test_panel_snapshot.py:149](desktop_widget/tests/test_panel_snapshot.py#L149)
+- `PanelSnapshotTest.test_desktop_job_counts_only_the_live_registered_turn(self)` — [tests/test_panel_snapshot.py:156](desktop_widget/tests/test_panel_snapshot.py#L156)
 - `WindowHistory.__init__(self)` — [web_watch.py:11](desktop_widget/web_watch.py#L11)
 - `WindowHistory.advance(self, now=…)` — [web_watch.py:17](desktop_widget/web_watch.py#L17)
 - `WindowHistory.snapshot(self, path, launched, now)` — [web_watch.py:27](desktop_widget/web_watch.py#L27)
@@ -66,20 +69,20 @@
 
 ```json
 {
-  "README.md": "871174d0dca3a6618ef26afa9ac09385cceae24bdb281278b587766dc4cb2455",
-  "TaskPanel.swift": "118483bd60a6148babb6ec298ed8994602d60620ba691a74b3387802c385b867",
+  "README.md": "02a849abb75871bb21d4444da62fa6518fddf58331b92362be4cda11d8bf85af",
+  "TaskPanel.swift": "0f04c432aed030498a9fb270054f6950aada3e0395c189997d5f64569b353f62",
   "__init__.py": "078975e13a62652e925d3c196677526ca623e526ba3ee1985870ae67e0e2ca8f",
   "api.py": "eec65b732bc369c5216bb8eecc31191b7950850b19f47f8158353ea537d5bd3e",
   "app_windows.py": "96655a6fad109c1288143cb23b2be498f22cb7c4490544aa55cf1419bf0af800",
   "control.py": "8dfa631eb584cdf587e0e1f9d8edc3cef0607cb5db1e4c705aecdbda46676794",
-  "interface.json": "83f2158568026a07ec38d487bc2521d3b92dd1a53601fec7fb0e6fc448d8635d",
+  "interface.json": "1e728c87f6ae0544e96f01218c8a4d9ed521ccc946b1c3a8d3cc85abfe607d49",
   "panel_config.py": "19f58a24ab4b2fcb19112b6b079de2b67548f78b2ce0878ebfb5bd969dd7b71a",
   "pyproject.toml": "880bd4217f68e6f86c91e80649deb6594dfdda681363db590ebf04c57956577f",
-  "snapshot.py": "15aa4b427431c4a99134562ea254d9e95efa2c989840f92019a32a8a99afb328",
+  "snapshot.py": "e02012349409e1477e310a0f40e94d1ad7dc37645c8a4db3b9f03f7baf582a69",
   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "tests/test_app_windows.py": "3bdacf639bec232feabbad5d723a8e194f3a184f0b2709e6aaba2bd5293e4564",
   "tests/test_panel_boundaries.py": "8e36bfb360138d807f7d08a53a025831a26c6c64beba1ba765033ead61eacd7c",
-  "tests/test_panel_snapshot.py": "d5a093ab640801bbcb7fd0b6e792a529ce94dcc33f00cd4073832e7d51f8191f",
+  "tests/test_panel_snapshot.py": "3bab65b39cf030bdc08bbf91d6b3b7b96867d7cf88888d400b3a7bd8fa7225f5",
   "web_watch.py": "40a6924fd7cfd9e5f2b78b8d23eee60d40407cac6076960ce048015f79940328",
   "启动任务面板.command": "839c888467c0842f01bb9baff51e2b5d679dd990b6265d0843e906784fb3a469"
 }

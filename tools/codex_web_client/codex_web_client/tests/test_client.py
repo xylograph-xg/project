@@ -34,7 +34,11 @@ class ClientTests(unittest.TestCase):
 
     def test_finished_without_command(self):
         self.client.submit("a", "read", require_command=True)
+        with self.client._connect() as db:
+            db.execute("INSERT INTO conversation_wait VALUES(1,1800,'a')")
         self.assertEqual(self.evidence("tool rejected")["reason"], "missing_successful_command")
+        with self.client._connect() as db:
+            self.assertIsNone(db.execute("SELECT probe FROM conversation_wait").fetchone())
         self.assertEqual(self.client.run_once()["state"], "idle")
 
     def test_incomplete(self):
@@ -151,6 +155,19 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(c.get("a")["state"],"queued")
         self.assertEqual(len(list(c._receipt_dir("a").glob("attempt-*/events.jsonl"))),3)
 
+    def test_conversation_limit_persists_and_retries_after_half_hour(self):
+        c=self.client
+        c.submit("a","read",guarded=True)
+        failure={"type":"turn.failed","error":{"message":"Conversation limit reached. The message was not sent."}}
+        cli=self.fake_cli("echo '"+json.dumps(failure)+"'\nexit 1")
+        for now,attempts in [(100,1),(1899,1),(1900,2),(1901,2)]:
+            c=Client(c.root)
+            with patch.object(c,"health",return_value={"ready":True}),patch("shutil.which",return_value=cli),patch("time.time",return_value=now):
+                self.assertEqual(c.run_once(key="a",pro_first=True,before_send=lambda k:None)["reason"],"conversation_limit")
+            with c._connect() as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM model_attempts").fetchone()[0],attempts)
+            self.assertEqual(c.get("a")["state"],"queued")
+
     def test_general_limit_and_uncertain_submission_never_retry_job(self):
         from codex_web_client.api import _quota_error, PRO_FIRST
         path = Path(self.temp.name)/"events.jsonl"
@@ -252,3 +269,34 @@ class ClientTests(unittest.TestCase):
         cli = self.fake_cli("echo '"+json.dumps(ambiguous)+"'\necho '"+json.dumps(failure)+"'\nexit 1")
         self.assertEqual(run(c, 'e', 2)['reason'], 'cli_exit_1')
         self.assertGreater(c.dispatch_status()['next_dispatch_at'], now)
+
+    def test_retry_preserves_attempt_and_rechecks_command(self):
+        c = self.client
+        image = Path(self.temp.name) / "page.jpg"
+        image.write_bytes(b"test")
+        key = "oled-1-demo"
+        c.submit(key, "read layouts.json", guarded=True, require_command=True,
+                 workdir=image.parent, images=[image])
+        cli = self.fake_cli("""while [ "$1" != "-o" ]; do shift; done
+cat > "$2.input"
+echo result > "$2"
+echo '{"type":"item.completed","item":{"type":"agent_message","text":"result"}}'
+echo '{"type":"turn.completed"}'""")
+        with patch.object(c,"health",return_value={"ready":True,"active_browser_turns":0}), patch("shutil.which",return_value=cli):
+            for number in (1,2):
+                result = c.run_once(key=key, before_send=lambda _: None, parallel_slot=0, pro_first=True)
+                self.assertEqual(result["reason"],"missing_successful_command")
+                self.assertTrue((c._receipt_dir(key)/f"attempt-{number}"/"cli-exit-0").exists())
+                folder = c._receipt_dir(key)/f"attempt-{number}"
+                actual = (folder/"answer.txt.input").read_text()
+                if number == 1:
+                    self.assertEqual(actual, "read layouts.json")
+                else:
+                    note = json.loads((folder/"execution-instruction.json").read_text())
+                    self.assertEqual(actual, note["instruction"]+"read layouts.json")
+                c.retry_guarded(key,updated=result["updated"])
+                with self.assertRaises(ValueError):
+                    c.retry_guarded(key,updated=result["updated"])
+                with c._connect() as db:
+                    db.execute("UPDATE dispatch SET next_at=0")
+        self.assertEqual(c.get(key)["state"],"queued")

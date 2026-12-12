@@ -1,0 +1,29 @@
+{
+  "system": "aromatic_mixture",
+  "components": [
+    {
+      "molecule_id": "MWPLVEDNUUSJAV-UHFFFAOYSA-N",
+      "geometry_id": "anthracene-etkdg-431",
+      "smiles": "c1ccc2cc3ccccc3cc2c1",
+      "source": "RDKit ETKDGv3 seed 431；MolRegistry.describe 核对身份",
+      "structure": "anthracene.xyz",
+      "mass_g_mol": 178.23399999999995,
+      "weight": 0.8
+    },
+    {
+      "molecule_id": "UFWIBTONFRDIAS-UHFFFAOYSA-N",
+      "geometry_id": "naphthalene-etkdg-431",
+      "smiles": "c1ccc2ccccc2c1",
+      "source": "RDKit ETKDGv3 seed 431；MolRegistry.describe 核对身份",
+      "structure": "naphthalene.xyz",
+      "mass_g_mol": 128.17399999999995,
+      "weight": 0.2
+    }
+  ],
+  "basis": "mass_fraction",
+  "total": 12,
+  "periodic": true,
+  "initial_density_g_cm3": 0.38,
+  "tolerance_A": 2.0,
+  "seed": 2141
+}

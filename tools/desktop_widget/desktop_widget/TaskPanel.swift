@@ -8,7 +8,7 @@ struct TaskRow: Decodable, Identifiable {
     let progress: Double?
     let resultPath: String?
     let endedAt: String?
-    let cliRunning: Int?, cliQueued: Int?
+    let cliRunning: Int?, cliQueued: Int?, hostParallel: Int?
     let queuedBatches: Int?
     let formulaEnabled: Bool?
     let fetchRunning: Bool?
@@ -40,19 +40,11 @@ struct Snapshot: Decodable {
     let commands: [CommandFile]
     let updated: Double, rows: [TaskRow], warnings: [String]
     let app: AppStatus
-    var menuHeader: String {
-        let running = rows.compactMap(\.cliRunning)
-        let web = app.healthyWebCount.map(String.init) ?? "—"
-        let cli = running.isEmpty ? "—" : String(running.reduce(0, +))
-        return "网页 \(web)，运行 \(cli)"
-    }
-    var cliHeader: String? {
-        let totals = rows.compactMap { row -> (Int, Int)? in
-            guard let running = row.cliRunning, let queued = row.cliQueued else { return nil }
-            return (running, queued)
-        }
-        guard !totals.isEmpty else { return nil }
-        return "运行 \(totals.map { $0.0 }.reduce(0, +))，排队 \(totals.map { $0.1 }.reduce(0, +))"
+    func header(liveWeb: AppStatus?) -> String {
+        let newest = [app, liveWeb].compactMap { $0 }.max { ($0.webSampledAt ?? 0) < ($1.webSampledAt ?? 0) } ?? app
+        let web = newest.healthyWebCount.map(String.init) ?? "—"
+        let host = rows.compactMap(\.hostParallel).first.map(String.init) ?? "—"
+        return "网页 \(web)，Host \(host)"
     }
 }
 
@@ -352,6 +344,70 @@ class Model: ObservableObject {
     }
 }
 
+private final class SleepModel: ObservableObject {
+    struct Reading: Decodable { let enabled: Bool; let detail: String; let failed: Bool? }
+    @Published var reading: Reading?
+    @Published var busy = false
+    @Published var switching = false
+    @Published var failure = ""
+
+    func read(_ root: String, _ action: String = "status") {
+        guard !busy else { return }
+        busy = true
+        switching = action != "status"
+        let script = URL(fileURLWithPath: root).deletingLastPathComponent().appendingPathComponent("host/sleep_mode.py")
+        DispatchQueue.global(qos: .userInitiated).async {
+            let process = Process(), pipe = Pipe()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+            process.arguments = [script.path, action]
+            process.currentDirectoryURL = script.deletingLastPathComponent()
+            process.standardOutput = pipe
+            process.standardError = FileHandle.nullDevice
+            do {
+                try process.run()
+                let data = pipe.fileHandleForReading.readDataToEndOfFile()
+                process.waitUntilExit()
+                let value = try JSONDecoder().decode(Reading.self, from: data)
+                DispatchQueue.main.async { [self] in
+                    reading = value
+                    if action != "status" { failure = value.failed == true ? value.detail : "" }
+                    busy = false
+                    switching = false
+                }
+            } catch {
+                DispatchQueue.main.async { [self] in
+                    reading = nil
+                    busy = false
+                    switching = false
+                }
+            }
+        }
+    }
+}
+
+private struct HostSleepView: View {
+    let root: String
+    @StateObject private var status = SleepModel()
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "moon.fill").foregroundStyle(Color.indigo).font(.title3)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("睡眠").font(.headline)
+                Text("风扇上限 2000 转/分 · 90°C 起逐路减载").font(.subheadline)
+                Text(status.switching ? "正在重新载入 Stats 并核对转速…" : (status.reading?.detail ?? (status.busy ? "正在读取…" : "无法读取 Host 风扇状态")))
+                    .font(.footnote.monospacedDigit()).foregroundStyle(PanelPalette.detail)
+                if !status.failure.isEmpty { Text(status.failure).font(.footnote).foregroundStyle(.red) }
+            }
+            Spacer()
+            Toggle("睡眠", isOn: Binding(get: { status.reading?.enabled == true }, set: { status.read(root, $0 ? "on" : "off") }))
+                .labelsHidden().toggleStyle(.switch).disabled(status.busy || status.reading == nil)
+                .help("切换时会短暂重启 Stats，关闭后恢复原风扇设置。系统保护优先。")
+        }.padding(12).background(Color.white, in: RoundedRectangle(cornerRadius: 10))
+            .onAppear { status.read(root) }
+            .onReceive(Timer.publish(every: 5, on: .main, in: .common).autoconnect()) { _ in status.read(root) }
+    }
+}
+
 private enum PanelPalette {
     static let canvas = Color(red: 1.00, green: 0.985, blue: 0.953)
     static let orange = Color(red: 0.92, green: 0.64, blue: 0.39)
@@ -390,8 +446,8 @@ struct PanelView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 12) {
                         Text("共享任务状态").font(.system(size: 22, weight: .semibold))
-                        Text(model.snapshot?.cliHeader ?? "运行 —，排队 —")
-                            .font(.headline.monospacedDigit()).help("科研 CLI 任务")
+                        Text(model.snapshot?.header(liveWeb: model.liveWeb) ?? "网页 —，Host —")
+                            .font(.headline.monospacedDigit()).help("监控正常的活动网页数和 Host 本地在途推理数")
                     }
                     Text("总览每 20 秒更新").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
                 }
@@ -437,7 +493,7 @@ struct PanelView: View {
             if let s = model.snapshot {
                 let web = [s.app, model.liveWeb].compactMap { $0 }.max { ($0.webSampledAt ?? 0) < ($1.webSampledAt ?? 0) } ?? s.app
                 let available = Set(s.rows.map(category) + (s.folders ?? []).map { $0.group })
-                let primary = [app, "paper · 拉取", manual]
+                let primary = [app] + (available.contains("Host") ? ["Host"] : []) + ["paper · 拉取", manual]
                 let categories = primary + available.subtracting(primary).sorted() + ["运行入口"]
                 let current = categories.contains(model.selected) ? model.selected : (categories.first ?? "")
                 HStack(alignment: .top, spacing: 0) {
@@ -445,7 +501,7 @@ struct PanelView: View {
                         VStack(spacing: 8) {
                             if !model.controlMessage.isEmpty { Text(model.controlMessage).font(.system(size: 13)).foregroundStyle(PanelPalette.detail) }
                             ForEach(categories, id: \.self) { name in
-                                let running = s.rows.contains { category($0) == name && $0.state == "运行中" }
+                                let running = s.rows.contains { category($0) == name && ($0.state == "运行中" || ($0.hostParallel ?? 0) > 0 || $0.state == "审核中") }
                                 VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 4) {
                                 Button { model.selected = name } label: {
@@ -488,6 +544,10 @@ struct PanelView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
                             if current != app { Text(current).font(.system(size: 17, weight: .semibold)) }
+                            if current == "Host", let host = s.rows.first(where: { $0.group == current }),
+                               URL(fileURLWithPath: host.id).resolvingSymlinksInPath() == FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("process/host/live/queue.sqlite").resolvingSymlinksInPath() {
+                                HostSleepView(root: model.root)
+                            }
                             if current == "运行入口" {
                                 Text("点击运行会在终端执行原 command 文件；任务面板不会自动启动它们。").font(.system(size: 13)).foregroundStyle(PanelPalette.detail)
                                 ForEach(s.commands) { command in
@@ -721,9 +781,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         if window.frame.width < 720 { window.setContentSize(NSSize(width: 820, height: 620)) }
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.toolTip = "正常监控中的网页和运行中的科研 CLI 任务"
-        statusCounts = model.$snapshot.sink { [weak self] snapshot in
-            self?.item.button?.title = snapshot?.menuHeader ?? "网页 —，运行 —"
+        item.button?.toolTip = "监控正常的活动网页数和 Host 本地在途推理数"
+        statusCounts = model.$snapshot.combineLatest(model.$liveWeb).sink { [weak self] snapshot, web in
+            self?.item.button?.title = snapshot?.header(liveWeb: web) ?? "网页 —，Host —"
         }
         let menu = NSMenu()
         let show = menu.addItem(withTitle: "显示任务面板", action: #selector(showPanel), keyEquivalent: ""); show.target = self

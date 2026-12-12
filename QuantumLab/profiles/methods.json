@@ -1,0 +1,19 @@
+{
+  "revision":"1.0",
+  "defaults":{
+    "engine":"PySCF", "version":"2.15.1", "electronic_structure_method":"DFT",
+    "functional":"PBE0", "basis_set":"def2-svp", "dispersion_correction":null,
+    "auxiliary_basis":null,"solvent_model":"gas","integration_grid":3,
+    "convergence_thresholds":{"energy_Eh":1e-9,"max_cycles":80,"response":1e-7},
+    "spin_treatment":"restricted closed shell or unrestricted open shell",
+    "charge":"from input","multiplicity":"from input","number_of_roots":2,
+    "geometry_reference":"resolved input Cartesian coordinates in angstrom",
+    "tier":"EDUCATIONAL","scope":"Small main-group molecules. Gas-phase demonstration; no OLED accuracy calibration.",
+    "references":["https://pyscf.org/user/dft.html","https://pyscf.org/user/tddft.html"]
+  },
+  "profiles":{
+    "pbe0":{},
+    "hf":{"electronic_structure_method":"HF","functional":null,"basis_set":"sto-3g","integration_grid":null,"references":["https://pyscf.org/user/scf.html"]},
+    "gfn2":{"engine":"xTB","version":"6.8.0","electronic_structure_method":"GFN2-xTB","functional":null,"basis_set":"GFN2 valence basis","dispersion_correction":"intrinsic D4","integration_grid":null,"tier":"SCREENING","spin_treatment":"xTB UHF occupation parameter","number_of_roots":0,"convergence_thresholds":{"optimization":"normal (xTB default)"},"scope":"Ground-state conformer preoptimization","references":["https://xtb-docs.readthedocs.io/en/latest/optimization.html"]}
+  }
+}

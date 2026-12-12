@@ -1,8 +1,8 @@
 """Group published transcriptions while retaining each source and its physical labels."""
-import hashlib
-import json
 import re
 from collections import defaultdict
+
+from atlas_common import digest, fingerprint
 
 # Keep control words atomic: dropping spaces in raw TeX could turn "\\mu x" into "\\mux".
 TOKEN = re.compile(r"\\[a-zA-Z]+|\\[\s\S]|\s+|.", re.S)
@@ -57,7 +57,11 @@ def notation(latex):
 
 
 def signature(latex):
-    tokens = notation(latex)
+    return _signature(notation(latex))
+
+
+def _signature(tokens):
+    tokens = tokens.copy()
     positions = set()
     for pos, token in enumerate(tokens[:-1]):
         if token != "_":
@@ -104,7 +108,7 @@ def signature(latex):
 
 
 def source_key(paper, sha, latex):
-    return (paper, sha, hashlib.sha256(latex.encode()).hexdigest())
+    return (paper, sha, digest(latex.encode()))
 
 
 def context_key(row, mapping):
@@ -124,7 +128,7 @@ def context_key(row, mapping):
     return title, tuple(sorted(roles))
 
 
-def make_families(rows, models, papers, rules):
+def make_families(rows, models, papers, rules, *, pinned_ids=(), tokens_by_id=None, expressions=None):
     reviewed = {}
     for rule in rules:
         for member in rule["sources"]:
@@ -137,7 +141,12 @@ def make_families(rows, models, papers, rules):
     buckets = defaultdict(list)
     unmatched = set(reviewed)
     for entry, row, sha in sources:
-        form, mapping = signature(row["latex"])
+        tokens = notation(row["latex"])
+        if tokens_by_id is not None:
+            tokens_by_id[entry] = tokens
+        form, mapping = _signature(tokens)
+        if expressions is not None and "key" not in row:
+            expressions.add(fingerprint(form))
         # Without a reviewed mapping, keep cross-paper notation in its own physical context.
         key = (row["paper"], sha, form)
         original = source_key(row["paper"], sha, row["latex"])
@@ -152,7 +161,19 @@ def make_families(rows, models, papers, rules):
         descriptors = {context_key(row, mapping) for _, row, mapping, _ in members}
         if len(descriptors) == 1 and None not in descriptors and not any(m[3] for m in members):
             contexts[(key[2], descriptors.pop())].append(key)
-    shared = {key: context for context, keys in contexts.items() if len(keys) > 1 for key in keys}
+    def family_id(key):
+        return fingerprint(key, ascii_only=True)
+
+    # Keep a topic's original address when a second paper matches its context.
+    shared = {}
+    for context, keys in contexts.items():
+        if len(keys) < 2:
+            continue
+        pinned = set(map(family_id, keys)).intersection(pinned_ids)
+        if len(pinned) > 1:
+            raise ValueError(f"同一跨文献公式组存在多个已定位标识：{sorted(pinned)}")
+        identifier = next(iter(pinned)) if pinned else family_id(context)
+        shared.update(dict.fromkeys(keys, identifier))
     for key, members in buckets.items():
         matches = {m[3]["key"]: m[3] for m in members if m[3]}
         if len(matches) > 1:
@@ -161,13 +182,14 @@ def make_families(rows, models, papers, rules):
         if rule and any(m[3] is None for m in members):
             missing = [entry for entry, _, _, match in members if match is None]
             raise ValueError(f"归并规则 {rule['key']} 含未声明成员：{missing}")
-        identifier = rule["key"] if rule else hashlib.sha256(json.dumps(shared.get(key, key)).encode()).hexdigest()
+        identifier = rule["key"] if rule else shared.get(key) or family_id(key)
         family = groups.setdefault(identifier, dict(id=identifier, title=rule["title"] if rule else members[0][1]["title"],
             reason=rule["reason"] if rule else "", members=[]))
         if key in shared:
             family["reason"] = "不同条目的式形、主题和变量表匹配；适用条件仍需对照原文。"
         elif not rule and len(members) > 1:
-            renamed = len({tuple(notation(row["latex"])) for _,row,_,_ in members}) > 1
+            # Equal canonical forms differ only by their reversible index mappings.
+            renamed = len({tuple(mapping.items()) for _,_,mapping,_ in members}) > 1
             family["reason"] = ("同一文献中，索引字母按首次出现的顺序一一对应，重复位置及运算保持一致。"
                                 if renamed else "同一文献中原式一致，已统一数学空白、定界符尺寸及单符号上下标的括号。")
         if not rule and len({" ".join(row["title"].split()) for _, row, _, _ in members}) > 1:

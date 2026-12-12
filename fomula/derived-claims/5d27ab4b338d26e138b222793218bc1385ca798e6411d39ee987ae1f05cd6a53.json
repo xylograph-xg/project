@@ -1,0 +1,111 @@
+{
+  "kind": "conditional_algebra",
+  "origin": "reasoning/explore.py",
+  "engine_sha256": "86489d7e55109720d73b76bea60f4df90fd6eea1c6a4fcb3c57cfbc34aaf6259",
+  "engine_lock": {
+    "source": "86489d7e55109720d73b76bea60f4df90fd6eea1c6a4fcb3c57cfbc34aaf6259",
+    "sympy": "1.14.0",
+    "pint": "0.26.2"
+  },
+  "premise_order": [
+    "gsp-slope",
+    "interface-charge"
+  ],
+  "snapshot": "2e56b3361877da788d3c8ddddde8c7950bcacd3295df0c42fd37afc185d16c93",
+  "premises": {
+    "gsp-slope": "44e6db29c34cfa28ce76d2e4e2796709708a3e3ef93b91f990a46512b4f1d500",
+    "interface-charge": "f7520b389cb7225f00010e148072883666ecfcbc67440350a454e3f3920c07f9"
+  },
+  "target": "charge",
+  "control": "slope",
+  "right_limit_at": null,
+  "scale": [],
+  "domain": "oxd7-cv",
+  "conditions": [
+    "同一 OXD-7 层、参考电压与极性约定",
+    "厚度和介电常数为正；属于 C–V 推断的表观量",
+    "thickness ≠ 0"
+  ],
+  "candidates": [
+    {
+      "operation": "linear_elimination",
+      "eliminated": "thickness",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "(v_inj - v_th)/slope",
+        "-slope"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "v_inj",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "thickness"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "v_th",
+      "output": "charge",
+      "expression": "-epsilon_0*epsilon_r*slope",
+      "nonzero": [
+        "thickness"
+      ],
+      "independent_inputs": [
+        "epsilon_0",
+        "epsilon_r",
+        "slope"
+      ],
+      "partial_derivative": "-epsilon_0*epsilon_r",
+      "stationary_candidates": []
+    }
+  ],
+  "scale_invariance": null,
+  "jacobian": {
+    "outputs": [
+      "slope",
+      "charge"
+    ],
+    "inputs": [
+      "epsilon_0",
+      "epsilon_r",
+      "thickness",
+      "v_inj",
+      "v_th"
+    ],
+    "entries": [
+      [
+        "0",
+        "0",
+        "-(v_inj - v_th)/thickness**2",
+        "1/thickness",
+        "-1/thickness"
+      ],
+      [
+        "epsilon_r*(-v_inj + v_th)/thickness",
+        "epsilon_0*(-v_inj + v_th)/thickness",
+        "-epsilon_0*epsilon_r*(-v_inj + v_th)/thickness**2",
+        "-epsilon_0*epsilon_r/thickness",
+        "epsilon_0*epsilon_r/thickness"
+      ]
+    ],
+    "generic_rank": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "selection": "molnum 0",
+  "molecule_id": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+  "charge": 0,
+  "multiplicity": 1,
+  "state_source": "完整中性 H2O 基态单重态；SPC/E 拓扑电荷和为零",
+  "sampling": {
+    "method": "interval",
+    "interval_ps": 0.8
+  },
+  "sampling_basis": "教学演示按时间取样，独立性未知",
+  "neighbor_radius_nm": 0.32,
+  "correlation_axis": {
+    "local_indices": [
+      0,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      1
+    ]
+  }
+}

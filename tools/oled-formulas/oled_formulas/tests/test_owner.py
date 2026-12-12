@@ -94,6 +94,23 @@ class OwnerTests(unittest.TestCase):
             self.change('start')
         self.assertFalse(owner.read(self.control)['enabled'])
 
+    def test_manual_start_releases_one_idle_probe_and_wakes_owner(self):
+        self.adopt()
+        with patch.object(owner, 'live_pid', return_value=os.getpid()), closing(sqlite3.connect(self.client.db)) as db:
+            original = self.change('start')
+            deadline = time.time() + 1800
+            db.execute("INSERT INTO conversation_wait VALUES(1,?,NULL)", (deadline,))
+            db.commit()
+            resumed = self.change('start')
+            self.assertNotEqual(original['app_epoch'], resumed['app_epoch'])
+            self.assertEqual(db.execute('SELECT next_at,probe FROM conversation_wait').fetchone(), (0, None))
+            self.assertEqual(self.change('start'), resumed)
+            db.execute("INSERT INTO jobs(id,spec,state,created,updated) VALUES('a','{}','sending',0,0)")
+            db.execute("UPDATE conversation_wait SET next_at=?,probe='a'", (deadline,))
+            db.commit()
+            self.assertEqual(self.change('start'), resumed)
+            self.assertEqual(db.execute('SELECT next_at,probe FROM conversation_wait').fetchone(), (deadline, 'a'))
+
     def test_orphaned_app_worker_blocks_both_handoffs(self):
         self.change('pause')
         with owner.exclusive(self.client.root/'worker.lock'), patch.object(owner,'verify_legacy_unloaded'):

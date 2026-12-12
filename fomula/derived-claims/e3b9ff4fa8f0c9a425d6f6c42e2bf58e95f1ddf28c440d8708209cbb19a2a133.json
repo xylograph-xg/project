@@ -1,0 +1,102 @@
+{
+  "kind": "conditional_algebra",
+  "origin": "reasoning/explore.py",
+  "engine_sha256": "86489d7e55109720d73b76bea60f4df90fd6eea1c6a4fcb3c57cfbc34aaf6259",
+  "engine_lock": {
+    "source": "86489d7e55109720d73b76bea60f4df90fd6eea1c6a4fcb3c57cfbc34aaf6259",
+    "sympy": "1.14.0",
+    "pint": "0.26.2"
+  },
+  "premise_order": [
+    "polar-degree",
+    "polar-ratio"
+  ],
+  "snapshot": "b028a8a7041eefdf2a34115664c7679a8b72ca4fc5b73c171333de6380c62046",
+  "premises": {
+    "polar-degree": "3ad49e69512adfe5f1e3313da707f2386e9203c647e834be53004a38b728b42f",
+    "polar-ratio": "4d208ad05b47bbc0b6e83cd2cd7eaee82e14cb9454ec69b1cd651df6ec277d2a"
+  },
+  "target": "rho",
+  "control": "ratio",
+  "right_limit_at": "1",
+  "scale": [
+    "channel_a",
+    "channel_b"
+  ],
+  "domain": "polarized-emission",
+  "conditions": [
+    "同一样品、波段、测量几何与通道标定，A、B 使用相同强度单位",
+    "按原页通道顺序；原文平行、垂直方向的文字排序存疑",
+    "两通道强度为正（选用原式的内域）",
+    "channel_a + channel_b ≠ 0",
+    "channel_b ≠ 0"
+  ],
+  "candidates": [
+    {
+      "operation": "linear_elimination",
+      "eliminated": "channel_a",
+      "output": "rho",
+      "expression": "(ratio - 1)/(ratio + 1)",
+      "nonzero": [
+        "channel_b",
+        "channel_b*(ratio + 1)"
+      ],
+      "independent_inputs": [
+        "ratio"
+      ],
+      "partial_derivative": "2/(ratio + 1)**2",
+      "stationary_candidates": [],
+      "right_limit": "0"
+    },
+    {
+      "operation": "linear_elimination",
+      "eliminated": "channel_b",
+      "output": "rho",
+      "expression": "(ratio - 1)/(ratio + 1)",
+      "nonzero": [
+        "-ratio",
+        "channel_a*(ratio + 1)/ratio",
+        "channel_a/ratio"
+      ],
+      "independent_inputs": [
+        "ratio"
+      ],
+      "partial_derivative": "2/(ratio + 1)**2",
+      "stationary_candidates": [],
+      "right_limit": "0"
+    }
+  ],
+  "scale_invariance": {
+    "operation": "common_positive_scaling",
+    "inputs": [
+      "channel_a",
+      "channel_b"
+    ],
+    "unchanged_outputs": [
+      "ratio",
+      "rho"
+    ],
+    "failure_regime": "只给这些读数时，共同绝对尺度不可辨识；缩放前后均须满足原条件"
+  },
+  "jacobian": {
+    "outputs": [
+      "rho",
+      "ratio"
+    ],
+    "inputs": [
+      "channel_a",
+      "channel_b"
+    ],
+    "entries": [
+      [
+        "-(channel_a - channel_b)/(channel_a + channel_b)**2 + 1/(channel_a + channel_b)",
+        "-(channel_a - channel_b)/(channel_a + channel_b)**2 - 1/(channel_a + channel_b)"
+      ],
+      [
+        "1/channel_b",
+        "-channel_a/channel_b**2"
+      ]
+    ],
+    "generic_rank": 1
+  }
+}

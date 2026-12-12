@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'check_links.py'
+SCRIPT = Path(__file__).absolute().parents[1] / 'check_links.py'
 spec = importlib.util.spec_from_file_location('check_links', SCRIPT)
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)

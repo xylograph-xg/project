@@ -2,9 +2,9 @@
 
 ## 当前版本做什么
 
-点击 `一键运行.command` 后：
+点击 `run.command` 后：
 
-1. 从 `input/seed_doi.csv` 读取种子 DOI。
+1. 从 `input/seeds.csv` 读取种子 DOI。
 2. 用 OpenAlex 查询论文元数据。
 3. 如果 OpenAlex 提供合法的 Open Access（开放获取，OA）PDF 地址，自动保存到 `papers/pdf/`。
 4. 对公开可访问的文章页面做“尽力而为”的 Supplementary / Supporting Information 链接发现，并保存到 `papers/supplements/`。
@@ -16,13 +16,13 @@
 ## 目录
 
 ```text
-oled_literature_traverser/
-├── 一键运行.command
+traverse/
+├── run.command
 ├── run.py
 ├── config.json
 ├── requirements.txt
 ├── input/
-│   └── seed_doi.csv
+│   └── seeds.csv
 ├── papers/
 │   ├── pdf/
 │   └── supplements/
@@ -46,7 +46,7 @@ oled_literature_traverser/
 
 可以直接编辑：
 
-`input/seed_doi.csv`
+`input/seeds.csv`
 
 继续添加 DOI。
 
@@ -87,17 +87,15 @@ oled_literature_traverser/
 
 双击：
 
-`一键运行.command`
+`run.command`
 
-首次会在项目目录自动创建：
-
-`.venv/`
+首次会自动创建 `~/venv/traverse/`
 
 并安装 `requests`、`beautifulsoup4`。
 
 如果 macOS 第一次阻止运行：
 
-1. Finder 中右键 `一键运行.command`
+1. Finder 中右键 `run.command`
 2. 选择“打开”
 3. 再确认“打开”
 
@@ -105,7 +103,7 @@ oled_literature_traverser/
 
 重新运行同一入口会按种子顺序和配置指纹恢复当前遍历。每处理完一篇，先保存待办 DOI 和本篇要追加的记录，再写 CSV 和 JSONL。中途退出后会补齐已经确认的字节；输出与断点冲突时会提示核对对应文件。正常结束后再次启动会开始新一轮。另一个进程占用同一数据目录时，第二次启动会退出。
 
-新下载的 PDF 文件名带 DOI 摘要，补充材料文件名带来源 URL 摘要，避免同名论文或链接顺序变化时串用文件。文件接收完毕才发布；重跑可复用已发布文件，旧命名产物原位保留。默认布局的锁与断点见[运行状态索引](../../process/oled_literature_traverser/reverse-index.json)。
+新下载的 PDF 文件名带 DOI 摘要，补充材料文件名带来源 URL 摘要，避免同名论文或链接顺序变化时串用文件。文件接收完毕才发布；重跑可复用已发布文件，旧命名产物原位保留。默认布局的锁与断点见[运行状态索引](../../process/traverse/reverse-index.json)。
 
 ## 输出
 
@@ -141,4 +139,4 @@ oled_literature_traverser/
 
 这个工具的目标是自动处理公开元数据和公开全文，不用于连续、系统地绕过出版社访问控制或学校电子资源限制。
 
-在本机 `~/project/` 工作区运行时，下载结果与运行记录写入 `~/process/oled_literature_traverser/`，macOS 启动器使用 `~/venv/oled_literature_traverser/`。路径登记见[反向索引](../../process/oled_literature_traverser/reverse-index.json)。
+在本机 `~/project/` 工作区运行时，下载结果与运行记录写入 `~/process/traverse/`，macOS 启动器使用 `~/venv/traverse/`。路径登记见[反向索引](../../process/traverse/reverse-index.json)。

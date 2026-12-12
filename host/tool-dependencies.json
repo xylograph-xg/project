@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_name": "host",
+  "project_root": ".",
+  "registry_path": "../tools/registry.json",
+  "projects_index_path": "../tools/projects.json",
+  "rules_path": "../tools/tool_registry/README.md",
+  "exports": [],
+  "tools": [],
+  "module_dependencies": [
+    {
+      "project_name": "fomula",
+      "source_files": [
+        "atlas_common.py",
+        "inference_graph.py",
+        "study.py",
+        "trust.py"
+      ],
+      "used_by": [
+        "discovery/sources.py",
+        "discovery/physics.py",
+        "discovery/queue.py",
+        "discovery/cycle.py",
+        "discovery/planner.py",
+        "discovery/review.py",
+        "discovery/depth.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "scope":"SPC/E rigid water teaching",
+  "stages":[{"name":"em","mdp":"em.mdp","kind":"em"},{"name":"nvt","mdp":"nvt.mdp","kind":"equilibration"},{"name":"sample","mdp":"sample.mdp","kind":"sampling"}],
+  "temperature_mean_K":[260,340], "potential_mean_kJ_mol":[-14000,-6000],
+  "density_mean_g_cm3":[0.9,1.1]
+}

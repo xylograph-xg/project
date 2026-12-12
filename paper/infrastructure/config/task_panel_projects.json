@@ -1,4 +1,5 @@
 {
+  "hostQueue": "../../../../process/host/live",
   "researchQuestions": {
     "inbox": "../../../../process/reasoning/research/面板提问",
     "results": "../../../../process/reasoning/research/关键结论与下一步/OLED 科研结果清单.md"

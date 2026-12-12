@@ -1,0 +1,5 @@
+{
+  "engine": "pyscf",
+  "task_type": "rhf",
+  "xyz": "2\nH2 0.74 Angstrom\nH 0 0 0\nH 0 0 0.74\n"
+}

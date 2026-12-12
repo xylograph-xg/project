@@ -14,7 +14,7 @@ import zipfile
 
 from codex_web_client.api import Client
 from core.api import control__read_record as read, seed_focus__allowed as allowed, services__atomic_json as write
-from . import display_equations
+from . import display_equations, retry_queue
 from .formula_only import digest, fresh
 from .formula_pilot import replace_text, save_formulas
 from .formula_queue import publish
@@ -206,7 +206,7 @@ def set_state(db, batch, state, reason=None):
         db.execute('update batches set state=?,reason=? where id=?',(state,reason,batch))
 
 
-def prepare_job(client, db, config, root, folder, batch):
+def prepare_job(client, db, config, root, folder, batch, *, ticket=None):
     prior = read(folder/'app-job.json')
     # A lost app-job.json must not turn a prior transfer into a new keyed request.
     with closing(sqlite3.connect(client.db.as_uri()+'?mode=ro', uri=True)) as ledger:
@@ -217,7 +217,7 @@ def prepare_job(client, db, config, root, folder, batch):
         if not (folder/'packet.json').is_file() or not (folder/'batch.zip').is_file():
             raise ValueError('原 App 批次冻结材料缺失')
         client.get(prior['key'])
-    elif any((folder/name).exists() for name in ('attempt.json', 'response.txt', 'records.jsonl')):
+    elif not ticket and any((folder/name).exists() for name in ('attempt.json', 'response.txt', 'records.jsonl')):
         raise ValueError('批次已有历史回执，须核对原请求')
     answer_format = prior.get('answer_format') if prior else 'fenced-jsonl-v1'
     sha, rows, images, prompt = material(config,root,folder,batch,db,answer_format=answer_format)
@@ -225,10 +225,14 @@ def prepare_job(client, db, config, root, folder, batch):
     key = f'oled-{batch}-{sha}'
     if prior and (prior.get('key'),prior.get('sha256'),prior.get('prompt'))!=(key,sha,prompt):
         raise ValueError('已有 App 请求与冻结材料不一致')
+    if ticket:
+        retry_queue.reopen(client,db,folder,batch,ticket)
     if not prior:
         write(folder/'app-job.json',dict(key=key,sha256=sha,prompt=prompt,answer_format=answer_format))
     client.submit(key,prompt,workdir=folder/'app-input',require_command=True,images=images,guarded=True)
-    set_state(db,batch,'app_prepared')
+    with db:
+        db.execute('delete from retry_queue where batch=?',(batch,))
+        db.execute("update batches set state='app_prepared',reason=null where id=?",(batch,))
 
 
 def dispatch_job(client, config, root, output, batch, active, slot, guard):
@@ -302,7 +306,10 @@ def run(config, control, db, output, active):
     state_dir = client_directory(output)
     client = Client(state_dir,timeout=900)
     from .legacy_receipts import EntryTraces
-    admit(db,output,control=control,traces=EntryTraces(base/'upload-attempt-events.jsonl'))
+    traces = EntryTraces(base/'upload-attempt-events.jsonl')
+    admit(db,output,control=control,traces=traces)
+    retry_queue.init(db)
+    retry_queue.enqueue(db,output,traces)
     index_paper_order(db)
     running = {}
     slot_retry_at = {}
@@ -316,7 +323,9 @@ def run(config, control, db, output, active):
         counts = dict(db.execute('select state,count(*) from batches group by state'))
         batches = sorted(running)
         values = dict(state=stage,batches=batches,batch=next(iter(batches),None),parallel_limit=PARALLEL,
-                      reason=reason,counts=counts)
+                      reason=reason,counts=counts,
+                      retry_waiting=db.execute('select count(*) from retry_queue where blocked is null').fetchone()[0],
+                      retry_blocked=db.execute('select count(*) from retry_queue where blocked is not null').fetchone()[0])
         if values!=last_status:
             write(output/'app-status.json',dict(route=ROUTE,pid=os.getpid(),time=time.time(),**values))
             last_status = values
@@ -333,17 +342,25 @@ def run(config, control, db, output, active):
                     receipt = future.result()
                     if receipt['state'] in ('unavailable','busy','cooldown'):
                         reason = receipt.get('reason',receipt['state'])
-                        if 'slot_retry_at' in receipt:
+                        if reason == 'conversation_limit' and 'next_dispatch_at' in receipt:
+                            retry_at = max(retry_at, now + max(0,receipt['next_dispatch_at']-time.time()))
+                        elif 'slot_retry_at' in receipt:
                             slot_retry_at[slot] = receipt['slot_retry_at']
                         else:
-                            retry_at = now+5
+                            retry_at = max(retry_at, now+5)
                     else:
+                        # Other slots may have cached the probe's 30-minute deadline.
+                        # Recheck the shared gate as soon as a probe succeeds.
+                        if reason == 'conversation_limit':
+                            retry_at = 0
+                            reason = None
                         collect_job(db,control,root,output,batch,receipt)
                 except errors as exc:
                     if db.execute('select state from batches where id=?',(batch,)).fetchone()!=('publishing',):
                         set_state(db,batch,'review',str(exc)[:500])
                 except (OSError,sqlite3.Error) as exc:
                     reason,retry_at = str(exc)[:250],now+5
+                retry_queue.enqueue(db,output,traces,batch=batch)
             if not active():
                 if not running:
                     status('paused')
@@ -366,27 +383,38 @@ def run(config, control, db, output, active):
                 pass
             if now>=retry_at and free:
                 reason = None
-                candidates = db.execute("""select b.id,b.state from batches b join formula_paper_order p on p.batch=b.id
-                    where b.state in ('app_queued','app_prepared')
-                    order by case b.state when 'app_prepared' then 0 else 1 end,p.first_batch,b.id limit ?""",
-                    (PARALLEL,)).fetchall()
+                candidates = retry_queue.candidates(db,PARALLEL)
                 if not candidates and not running:
-                    status('finished')
-                    return
-                for batch,previous in candidates:
+                    if db.execute('select 1 from retry_queue where blocked is null limit 1').fetchone():
+                        reason,retry_at = '等待队尾重试',now+2
+                    else:
+                        if db.execute('select 1 from retry_queue where blocked is not null limit 1').fetchone():
+                            reason = '可派发队列已清空，另有隔离记录'
+                        status('finished')
+                        return
+                for batch,previous,ticket in candidates:
                     if batch in running or not active() or not free:
                         continue
                     folder = output/'batches'/f'{batch:06d}'
                     try:
-                        if previous=='app_queued':
-                            prepare_job(client,db,config,root,folder,batch)
+                        if previous=='app_queued' or ticket:
+                            prepare_job(client,db,config,root,folder,batch,ticket=ticket)
                         slot = free.pop(0)
                         future = pool.submit(dispatch_job,client,config,root,output,batch,active,slot,guard)
                         running[batch] = slot,future
                         status('dispatching')
-                    except errors as exc:
-                        set_state(db,batch,'held' if previous=='app_queued' else 'review',str(exc)[:500])
+                    except (*errors,FileNotFoundError) as exc:
+                        if ticket:
+                            with db:
+                                db.execute('update retry_queue set blocked=? where ticket=?',(str(exc)[:500],ticket))
+                        else:
+                            set_state(db,batch,'held' if previous=='app_queued' else 'review',str(exc)[:500])
                     except (OSError,sqlite3.Error) as exc:
+                        if ticket and isinstance(exc,OSError):
+                            # Preserve the journal id across a partial archive move.
+                            with db:
+                                db.execute('update retry_queue set ready=? where ticket=?',(time.time()+60,ticket))
+                            continue
                         reason,retry_at = str(exc)[:250],time.monotonic()+5
                         break
             status('dispatching' if running else 'waiting_app')

@@ -1,0 +1,161 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "target_property",
+    "molecular_system",
+    "input_structure",
+    "method_id",
+    "method_revision",
+    "reference_value",
+    "reference_unit",
+    "reference_source",
+    "reference_uncertainty",
+    "tolerance",
+    "tolerance_basis",
+    "required_software",
+    "expected_outputs",
+    "actual_results",
+    "comparison_metrics",
+    "validation_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "benchmark_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "target_property": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "molecular_system": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "input_structure": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "method_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "method_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reference_value": {
+      "type": "number"
+    },
+    "reference_unit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reference_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "citation",
+        "evidence_item_id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "analytical",
+            "official_test",
+            "literature",
+            "experiment"
+          ]
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence_item_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "reference_uncertainty": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tolerance_basis": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "required_software": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "expected_outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "actual_results": {
+      "type": "null"
+    },
+    "comparison_metrics": {
+      "enum": [
+        "absolute_error"
+      ]
+    },
+    "validation_status": {
+      "enum": [
+        "REGISTERED"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

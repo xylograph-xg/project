@@ -1,0 +1,5 @@
+{
+  "engine": "xtb",
+  "task_type": "optimize",
+  "xyz": "3\nwater Angstrom\nO 0 0 0\nH 0.96 0 0\nH -0.24 0.93 0\n"
+}

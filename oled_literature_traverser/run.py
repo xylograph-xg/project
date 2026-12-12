@@ -20,9 +20,9 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = Path(__file__).resolve().parent
-OUTPUT_ROOT = (Path.home() / "process" / "oled_literature_traverser"
-               if BASE.parent == Path.home() / "project" else BASE)
-INPUT = BASE / "input" / "seed_doi.csv"
+OUTPUT_ROOT = (Path.home() / "process" / "traverse"
+               if Path.home() / "project" in BASE.parents else BASE)
+INPUT = BASE / "input" / "seeds.csv"
 CONFIG_PATH = BASE / "config.json"
 PDF_DIR = OUTPUT_ROOT / "papers" / "pdf"
 SUPP_DIR = OUTPUT_ROOT / "papers" / "supplements"
@@ -417,7 +417,7 @@ def publish_rows(appends):
 def run(checkpoints) -> int:
     seeds = read_seed_dois()
     if not seeds:
-        print("seed_doi.csv 中没有 DOI。")
+        print("seeds.csv 中没有 DOI。")
         return 1
 
     log("=" * 70)
@@ -467,7 +467,7 @@ def run(checkpoints) -> int:
 
 def main():
     dataset = hashlib.sha256(os.fsencode(DATA_DIR.resolve())).hexdigest()[:16]
-    runtime = Path.home() / "process" / "oled_literature_traverser" / dataset
+    runtime = Path.home() / "process" / "traverse" / dataset
     runtime.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(runtime / "writer.sqlite3", timeout=0)) as lock:
         try:

@@ -10,6 +10,18 @@ from urllib.parse import unquote
 from pathlib import Path
 
 
+def valid_source(path: Path, source: Path, root: Path) -> bool:
+    """Keep the source boundary, allowing only matching local test mirrors."""
+    target = path.resolve()
+    if target.is_relative_to(source.resolve()):
+        return True
+    if (not path.is_symlink() or path.readlink().is_absolute() or path.parent.name != "tests"
+            or not path.is_relative_to(root) or ".." in path.parts or path.suffix != ".py"
+            or not (path.name == "__init__.py" or path.name.startswith("test_"))):
+        return False
+    return target == root.parent.parent / "process/tools/test-source" / path.relative_to(root)
+
+
 def check(root: Path, *, staged=None, pending_reviews=None) -> tuple[list[str], list[str], dict]:
     errors, notes = [], []
 
@@ -78,7 +90,9 @@ def check(root: Path, *, staged=None, pending_reviews=None) -> tuple[list[str], 
         expect(bool(hashes), f'{tool_id} 没有源码基线')
         for relative, expected in hashes.items():
             path = source / relative
-            expect(path.resolve().is_relative_to(source.resolve()), f'{tool_id} 基线路径越界：{relative}')
+            if not valid_source(path, source, root):
+                errors.append(f'{tool_id} 基线路径越界：{relative}')
+                continue
             if not path.is_file():
                 expect_review(False, f'{tool_id} 已登记文件缺失：{path}')
                 continue

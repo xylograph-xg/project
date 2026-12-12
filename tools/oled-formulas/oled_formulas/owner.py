@@ -141,7 +141,24 @@ def change(config, action):
             return update({'enabled': False, 'app_enabled': False})
         if action == 'start':
             epoch = before.get('app_epoch') if before.get('app_enabled') is True else None
-            return update({'app_enabled': True, 'app_epoch': epoch or uuid.uuid4().hex})
+            changes = {'app_enabled': True, 'app_epoch': epoch or uuid.uuid4().hex}
+            if not eligible(base, {**before, **changes}):
+                raise ValueError('接管标识、原队列或四项暂停记录不匹配')
+            ledger = Path(before['app_binding']['client'][0])
+            with closing(sqlite3.connect(ledger.as_uri() + '?mode=rw', uri=True)) as db, db:
+                db.execute('BEGIN IMMEDIATE')
+                # Older ledgers gain the cooldown table on first client startup.
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='conversation_wait'").fetchone():
+                    released = db.execute("""
+                        UPDATE conversation_wait SET next_at=0, probe=NULL
+                        WHERE singleton=1 AND next_at>?
+                          AND NOT EXISTS (SELECT 1 FROM jobs WHERE state='sending')
+                    """, (time.time(),))
+                    if released.rowcount:
+                        # Wake the resident queue's in-memory timer. The client
+                        # still claims a single probe under its dispatch lock.
+                        changes['app_epoch'] = uuid.uuid4().hex
+                return update(changes)
         if action not in ('adopt', 'release'):
             raise ValueError(action)
         if before.get('enabled') is not False or before.get('app_enabled', False) is not False:
@@ -186,7 +203,7 @@ def status(config):
     if request.get('folder') and app_route(request):
         from .display_equations import OUTPUT
         record = read(Path(request['folder'])/OUTPUT/'app-status.json')
-        observation = {key: record[key] for key in ('time', 'pid', 'state', 'batches', 'counts', 'reason')
+        observation = {key: record[key] for key in ('time', 'pid', 'state', 'batches', 'counts', 'reason', 'retry_waiting', 'retry_blocked')
                        if key in record}
     state = 'offline'
     if pid:

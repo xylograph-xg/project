@@ -1,0 +1,4 @@
+{
+  "engine": "gromacs",
+  "task_type": "water_em"
+}

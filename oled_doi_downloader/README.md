@@ -11,10 +11,10 @@
 ## 目录
 
 ```text
-oled_doi_downloader/
-├── download_by_doi.py
-├── 一键运行.cmd              # Windows 一键运行
-├── macOS一键运行.command      # macOS 一键运行
+doi/
+├── download.py
+├── run.cmd              # Windows 一键运行
+├── run.command      # macOS 一键运行
 ├── requirements.txt
 ├── papers/                   # PDF 下载到这里
 ├── data/
@@ -22,12 +22,12 @@ oled_doi_downloader/
 └── README.md
 ```
 
-下载结果和人工队列沿用项目目录。单写入锁按数据目录区分，操作系统在进程退出后释放。默认布局可查[运行状态索引](../../process/oled_doi_downloader/reverse-index.json)。
+本机工作区通过相对链接访问外置的下载结果和人工队列。单写入锁按数据目录区分，操作系统在进程退出后释放。默认布局可查[运行状态索引](../../process/doi/reverse-index.json)。
 
 ## Windows
 双击：
 
-`一键运行.cmd`
+`run.cmd`
 
 首次运行会自动：
 - 创建 `.venv`
@@ -38,21 +38,21 @@ oled_doi_downloader/
 ## macOS
 双击：
 
-`macOS一键运行.command`
+`run.command`
 
 若 macOS 阻止首次打开，可右键文件 → 打开。
 
 也可以在终端执行：
 
 ```bash
-cd oled_doi_downloader
-./macOS一键运行.command
+# 在下载器目录执行
+./run.command
 ```
 
 ## 直接命令行
 
 ```bash
-python download_by_doi.py 10.1038/s41586-020-2649-2
+python download.py 10.1038/s41586-020-2649-2
 ```
 
 ## 输出
@@ -81,4 +81,4 @@ data/institution_queue.jsonl
 - CARSI/学校权限的集中人工队列
 - OLED 文献解析与知识图谱摄取
 
-在本机 `~/project/` 工作区运行时，下载结果与运行记录写入 `~/process/oled_doi_downloader/`，macOS 启动器使用 `~/venv/oled_doi_downloader/`。路径登记见[反向索引](../../process/oled_doi_downloader/reverse-index.json)。
+在本机 `~/project/` 工作区运行时，下载结果与运行记录写入 `~/process/doi/`，macOS 启动器使用 `~/venv/doi/`。路径登记见[反向索引](../../process/doi/reverse-index.json)。

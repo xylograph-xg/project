@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+prefix=${CHEM_ENV:-${CHEM_TOOLS:-$HOME/venv/ChemRuntime}/runtime}
+test -x "$prefix/bin/python" || { echo '请先运行 make bootstrap' >&2; exit 2; }
+export PATH="$prefix/bin:$PATH" PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONHOME
+exec "$prefix/bin/python" -IB "$root/scripts/main.py" "$@"
